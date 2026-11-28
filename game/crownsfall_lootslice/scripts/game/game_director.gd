@@ -593,6 +593,8 @@ func talk(npc_id: String) -> void:
 
 func complete_quest(id: String) -> void:
 	var q := quest_def(id)
+	# Deferred or repeated callbacks must not re-award rewards or reset successors.
+	if q.is_empty() or state.quest_state(id) not in ["active", "ready"]: return
 	state.set_quest(id, "done")
 	var r: Dictionary = q.get("reward", {})
 	state.gold += int(r.get("gold", 0))

@@ -1,0 +1,42 @@
+{
+  "checks": 9,
+  "failures": 5,
+  "results": [
+    {
+      "name": "First completion awards exact Act 1 quest rewards",
+      "passed": true
+    },
+    {
+      "name": "First completion marks quest done",
+      "passed": true
+    },
+    {
+      "name": "First completion opens main and side quests",
+      "passed": true
+    },
+    {
+      "name": "Repeat completion cannot duplicate gold or XP",
+      "passed": false
+    },
+    {
+      "name": "Repeat completion preserves successor progress",
+      "passed": false
+    },
+    {
+      "name": "Repeat completion causes no save, reward toast or sound",
+      "passed": false
+    },
+    {
+      "name": "Repeat completion cannot reopen completed successor",
+      "passed": false
+    },
+    {
+      "name": "Unstarted quest cannot grant rewards",
+      "passed": false
+    },
+    {
+      "name": "Ready quest remains completable",
+      "passed": true
+    }
+  ]
+}

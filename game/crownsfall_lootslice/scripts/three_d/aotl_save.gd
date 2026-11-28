@@ -10,18 +10,26 @@ const LEGACY := {"keybinds": "user://aotl_keybinds.cfg", "loadout": "user://aotl
 
 static func open() -> ConfigFile:
 	var cf := ConfigFile.new()
-	if cf.load(PATH) == OK:
+	if cf.load(PATH) == OK and not cf.get_sections().is_empty():
 		var v := int(cf.get_value("meta", "version", 0))
 		if v > VERSION:
 			push_warning("AOTL save is from a newer build (v%d); loading what this build understands" % v)
 		return cf
-	if cf.load(PATH + ".bak") == OK:            # last good save survives a failed write
+	if cf.load(PATH + ".bak") == OK and not cf.get_sections().is_empty():            # last good save survives a failed write
 		return cf
 	cf = ConfigFile.new()
 	_migrate_legacy(cf)
 	return cf
 
 static func commit(cf: ConfigFile) -> bool:
+	# Reject future-format data before mutating the caller or creating staging files.
+	if int(cf.get_value("meta", "version", 0)) > VERSION: return false
+	# A stale session must also respect the record currently selected by open().
+	var existing := ConfigFile.new()
+	if existing.load(PATH) != OK or existing.get_sections().is_empty():
+		existing = ConfigFile.new()
+		if existing.load(PATH + ".bak") != OK: existing = ConfigFile.new()
+	if int(existing.get_value("meta", "version", 0)) > VERSION: return false
 	cf.set_value("meta", "version", VERSION)
 	cf.set_value("meta", "saved_unix", Time.get_unix_time_from_system())
 	var tmp := PATH + ".tmp"

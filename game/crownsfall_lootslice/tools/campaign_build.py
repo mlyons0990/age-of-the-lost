@@ -563,31 +563,55 @@ PAINTED = {"highward_steps": "../../art/higgsfield_2026-11/crownsfall_districts/
            "crownsfall_citadel": "../../art/higgsfield_2026-11/crownsfall_districts/cit",
            "saltmarrow": "../../art/higgsfield_2026-11/act1_towns/salt",
            "oldwatch": "../../art/higgsfield_2026-11/act1_towns/old"}
-PAINTED = {k: v for k, v in PAINTED.items() if os.path.exists(v + "/walk.json")}
+for _d in sorted(glob.glob("../../art/higgsfield_2026-11/act1_zones/*/walk.json")):     # Act I zones painted 11-28
+    PAINTED.setdefault(os.path.basename(os.path.dirname(_d)), os.path.dirname(_d))
+PAINTED = {k: v for k, v in PAINTED.items() if os.path.exists(v + "/walk.json") and (os.path.exists(v + "/stitched.png") or os.path.exists(f"assets/zones/{k}/t_0_0.png") or k in ("highward_steps", "crownsfall_citadel", "saltmarrow", "oldwatch"))}
 PW = {k: json.load(open(v + "/walk.json")) for k, v in PAINTED.items()}
 def _centre(poly): return [int(sum(q[0] for q in poly) / len(poly)), int(sum(q[1] for q in poly) / len(poly))]
 for key, w in PW.items():
     EXITS[key] = dict(W=13533, H=5808, list=[{"to": to, "at": _centre(poly), "inside": w["arrive"][to]} for to, poly in w["exits"].items()])
+def map_outline(walkable, W=13533, H=5808, k=8):
+    """Outline of the union of a zone's walkable polygons (outer edges and holes), for the Tab overlay map."""
+    import numpy as np, cv2
+    m = np.zeros((H // k + 2, W // k + 2), np.uint8)
+    for p in walkable: cv2.fillPoly(m, [(np.array(p) / k).round().astype(np.int32)], 1)
+    cs, _ = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    out = []
+    for c in cs:
+        if cv2.contourArea(c) < 40: continue
+        ap = cv2.approxPolyDP(c, 1.2, True).reshape(-1, 2)
+        if len(ap) >= 3: out.append([[int(x * k), int(y * k)] for x, y in ap])
+    return out
+def exit_aura(poly, W=13533, H=5808, hw=300, e=170, far=900):
+    """Threshold portal for a painted exit (rig_lab _build_threshold_portal: [edge_l, edge_r, far_r, far_l]): a veil
+    across the road mouth just inside the map edge, its glow and mist fading inward along the road."""
+    xs = [q[0] for q in poly]; ys = [q[1] for q in poly]; cx = (min(xs) + max(xs)) / 2; cy = (min(ys) + max(ys)) / 2
+    if min(xs) <= 1:        return [[e, cy + hw], [e, cy - hw], [far, cy - hw], [far, cy + hw]]
+    if max(xs) >= W - 1:    return [[W - e, cy - hw], [W - e, cy + hw], [W - far, cy + hw], [W - far, cy - hw]]
+    if min(ys) <= 1:        return [[cx - hw, e], [cx + hw, e], [cx + hw, far], [cx - hw, far]]
+    return [[cx + hw, H - e], [cx - hw, H - e], [cx - hw, H - far], [cx + hw, H - far]]
 def build_painted(zid, d, key):
     w = PW[key]; src = PAINTED[key]
     z = {"size": [13533, 5808], "name": RG(zid)["name"], "world_id": key, "ppm": 120.0, "hero_px_1080": 110.0, "pitch": 31.0, "ground_ratio": 0.43,
          "scale_note": "Painted district (Higgsfield master + 9-section upscale, 11-28), same scale as the Crownsfall Grand City.",
          "sources": [{"image": src + "/stitched.png", "at": [0, 0], "feather": 0}],
-         "walkable": w["walkable"], "spawn": next(iter(w["arrive"].values())), "targets": w["pois"][:4], "occluders": [],
-         "exits": [{"name": zname(to), "to": to, "poly": poly, "aura": {"poly": poly}, "arrive": arrive_in(to, key)} for to, poly in w["exits"].items()],
+         "tile_format": "png",      # owner 11-28: no lossy art anywhere
+         **({"tile_root": f"assets/art/tiles/{key}"} if "act1_zones" in src else {}),
+         "walkable": w["walkable"], "map_outline": map_outline(w["walkable"]), "spawn": next(iter(w["arrive"].values())), "targets": w["pois"][:4], "occluders": [],
+         "exits": [{"name": zname(to), "to": to, "poly": poly, "aura": {"poly": exit_aura(poly)}, "arrive": arrive_in(to, key)} for to, poly in w["exits"].items()],
          "waypoints": [{"id": key + "_wp", "name": RG(zid)["name"], "at": w["hub"], "centre_of": w["hub"], "radius_px": 200}],
          "map_pois": [{"name": nm, "kind": "landmark", "at": p, "blurb": RG(zid)["look"]} for nm, p in zip(d.get("pois", []), w["pois"])]
                      + [{"name": zname(to), "kind": "landmark", "at": _centre(poly), "blurb": "To " + zname(to) + "."} for to, poly in w["exits"].items()]}
     json.dump(z, open(f"assets/zones/src/{key}.zone.json", "w"), indent=1)
     rt = f"assets/zones/{key}.json"
     if os.path.exists(src + "/stitched.png") and not args.no_maps:
-        for f in glob.glob(f"assets/zones/{key}/*"):
+        for f in glob.glob(f"assets/zones/{key}/*") + glob.glob(f"assets/art/tiles/{key}/*"):
             if not f.endswith(".import"): os.remove(f)
         r = subprocess.run([sys.executable, "tools/build_zone_tiles.py", f"assets/zones/src/{key}.zone.json"], capture_output=True, text=True)
         print(r.stdout.strip().splitlines()[-1] if r.returncode == 0 else ("BUILD FAILED " + key + "\n" + r.stderr[-1500:]))
     elif os.path.exists(rt):            # painting not on disk (it is rebuilt from the sections): refresh the runtime JSON only
         old = json.load(open(rt)); old.update({k: v for k, v in z.items() if k != "sources"}); json.dump(old, open(rt, "w"), indent=1)
-    return {"zid": zid, "W": 13533, "H": 5808, "hub": w["hub"], "pois": w["pois"], "boss": None,
+    return {"zid": zid, "W": 13533, "H": 5808, "hub": w["hub"], "pois": w["pois"], "boss": w.get("boss"),
             "exits": [{"to": to, "at": _centre(poly), "inside": w["arrive"][to]} for to, poly in w["exits"].items()], "kind": d["kind"]}
 def arrive_in(target, from_key):
     """Where a hero lands in `target` coming from `from_key`: just inside target's exit back to from_key."""

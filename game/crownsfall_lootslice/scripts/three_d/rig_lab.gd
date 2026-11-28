@@ -336,6 +336,11 @@ func _build_world() -> void:
 			_sphere(Vector3(x,1.1,float(z)),.55,Color("78966c"))
 			_sphere(Vector3(x+0.2,1.45,float(z)),.30,Color("d9d4a4"))
 
+## Zone tile paths are relative to res://assets/zones/, or absolute (painted zones whose lossless tiles live in the
+## art repository submodule, res://assets/art/tiles/<zone>/, owner 11-28).
+func _zone_res(p: String) -> String:
+	return p if p.begins_with("res://") else "res://assets/zones/" + p
+
 func zone_px_to_world(u: float, v: float) -> Vector3:
 	var size: Array = zone["size"]
 	return Vector3((u - float(size[0]) * 0.5) / ZONE_PPM, 0.0, (v - float(size[1]) * 0.5) / ZONE_PPM / sin(deg_to_rad(ZONE_PITCH)))
@@ -393,8 +398,8 @@ func _build_zone(settings: Environment, sun: DirectionalLight3D, shape: BoxShape
 		tile.visible = false
 		holder.add_child(tile)
 		zone_tiles.append({"node": tile, "mat": mat, "rect": Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])),
-			"image": "res://assets/zones/" + String(t["image"]),
-			"depth": ("res://assets/zones/" + String(t["depth"])) if String(t.get("depth", "")) != "" else "", "state": 0})
+			"image": _zone_res(String(t["image"])),
+			"depth": _zone_res(String(t["depth"])) if String(t.get("depth", "")) != "" else "", "state": 0})
 	var catcher := MeshInstance3D.new()             # receives the heroes' real shadows on the painting
 	catcher.name = "ZoneShadowCatcher"
 	var cm := PlaneMesh.new(); cm.size = Vector2(w, d); catcher.mesh = cm
@@ -503,7 +508,10 @@ func _build_threshold_portal(parent: Node3D, ex: Dictionary) -> void:
 	var light := OmniLight3D.new(); light.light_color = Color(0.45, 0.7, 1.0); light.light_energy = 1.2; light.omni_range = width
 	light.position = mid + Vector3.UP * 1.0; light.shadow_enabled = false
 	root.add_child(light)
+	root.add_child(_exit_mist(mid, (P[2] + P[3]) * 0.5, width))
+	root.set_meta("exit_name", label); root.set_meta("exit_at", mid)
 	var lbl := Label3D.new()
+	lbl.visible = false                     # name plate drawn by the HUD on hover / when near (owner 11-28, PoE style)
 	lbl.text = "▲ " + label
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lbl.no_depth_test = true; lbl.fixed_size = true; lbl.pixel_size = 0.0011
@@ -512,6 +520,37 @@ func _build_threshold_portal(parent: Node3D, ex: Dictionary) -> void:
 	lbl.position = mid + Vector3.UP * 2.6
 	lbl.add_to_group("zone_exit_label")
 	root.add_child(lbl)
+
+## Drifting mist bank at a zone transition (owner 11-28, after PoE's area-transition haze): big soft billboards rolling
+## out of the exit opening toward the walkable side, pale blue-white, slowly turning.
+func _exit_mist(at: Vector3, inward: Vector3, width: float) -> CPUParticles3D:
+	var mist := CPUParticles3D.new(); mist.name = "Mist"
+	mist.amount = 26; mist.lifetime = 5.0; mist.preprocess = 5.0
+	mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	var dir := inward - at; dir.y = 0.0
+	var len := maxf(dir.length(), 0.5); dir = dir / len
+	mist.position = at + Vector3.UP * 0.6
+	mist.rotation.y = atan2(dir.x, dir.z)
+	mist.emission_box_extents = Vector3(width * 0.45, 0.4, 0.6)
+	mist.direction = Vector3(0, 0.15, 1); mist.spread = 25.0; mist.gravity = Vector3.ZERO
+	mist.initial_velocity_min = 0.15; mist.initial_velocity_max = 0.45
+	mist.angular_velocity_min = -8.0; mist.angular_velocity_max = 8.0
+	mist.scale_amount_min = 2.2; mist.scale_amount_max = 3.6
+	var q := QuadMesh.new(); q.size = Vector2.ONE
+	var g := Gradient.new(); g.set_color(0, Color(1, 1, 1, 0.55)); g.set_color(1, Color(1, 1, 1, 0))
+	var gt := GradientTexture2D.new(); gt.gradient = g; gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5); gt.fill_to = Vector2(1.0, 0.5); gt.width = 64; gt.height = 64
+	var mm := StandardMaterial3D.new(); mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mm.albedo_texture = gt
+	mm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES; mm.vertex_color_use_as_albedo = true
+	mm.cull_mode = BaseMaterial3D.CULL_DISABLED; mm.no_depth_test = false
+	q.material = mm; mist.mesh = q
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.85, 0.92, 1.0, 0.0)); ramp.add_point(0.25, Color(0.85, 0.92, 1.0, 0.32))
+	ramp.add_point(0.7, Color(0.8, 0.88, 1.0, 0.22)); ramp.set_color(ramp.get_point_count() - 1, Color(0.8, 0.88, 1.0, 0.0))
+	mist.color_ramp = ramp
+	mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mist
 
 func _build_portal(parent: Node3D, poly: PackedVector2Array, centre: Vector3, label: String) -> void:
 	var mn := Vector2(INF, INF); var mx := -mn
@@ -560,7 +599,9 @@ func _build_portal(parent: Node3D, poly: PackedVector2Array, centre: Vector3, la
 	var light := OmniLight3D.new(); light.light_color = Color(0.45, 0.7, 1.0); light.light_energy = 1.4; light.omni_range = 4.0
 	light.position.y = 1.0; light.shadow_enabled = false
 	root.add_child(light)
+	root.set_meta("exit_name", label); root.set_meta("exit_at", Vector3.ZERO)
 	var lbl := Label3D.new()
+	lbl.visible = false                     # name plate drawn by the HUD on hover / when near
 	lbl.text = "▼ " + label
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lbl.no_depth_test = true; lbl.fixed_size = true; lbl.pixel_size = 0.0011

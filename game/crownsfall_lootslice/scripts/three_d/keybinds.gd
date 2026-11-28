@@ -30,6 +30,7 @@ const ACTIONS := [
 	["keybinds", "Open Key Bindings", "key:F1", ""],
 	["lab_panel", "Show / Hide Lab Panel", "key:F3", ""],
 	["map", "Open Map (Zone / World)", "key:M", ""],
+	["overlay_map", "Overlay Map", "key:Tab", ""],
 	["inventory", "Inventory / Equipment", "key:I", ""],
 	["character", "Character Sheet", "key:C", ""],
 	["skills", "Skills", "key:K", ""],

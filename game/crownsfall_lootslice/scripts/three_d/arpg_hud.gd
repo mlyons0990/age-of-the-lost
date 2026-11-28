@@ -124,6 +124,8 @@ var xp_rect: Rect2
 var quest_progress := 0
 
 const WORLD_MAP := preload("res://scripts/three_d/world_map.gd")
+const OVERLAY_MAP := preload("res://scripts/three_d/overlay_map.gd")
+var overlay_map                     # Tab overlay map + exit name plates (owner 11-28)
 var world_map                       # full-screen zone / world map (M)
 
 func setup(owner_lab: Node3D) -> void:
@@ -149,6 +151,11 @@ func setup(owner_lab: Node3D) -> void:
 	world_map.name = "WorldMap"
 	map_layer.add_child(world_map)
 	world_map.setup(lab, self)
+	var ov_layer := CanvasLayer.new(); ov_layer.layer = 30; ov_layer.name = "OverlayLayer"   # under the full map
+	add_child(ov_layer)
+	overlay_map = OVERLAY_MAP.new(); overlay_map.name = "OverlayMap"
+	ov_layer.add_child(overlay_map)
+	overlay_map.setup(lab, self, world_map)
 	refresh_quests()
 	_refresh_slots()
 	_refresh_keys()
@@ -874,6 +881,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_lab_panel()
 	elif a == "map":
 		world_map.toggle()
+	elif a == "overlay_map":
+		overlay_map.toggle()
 	elif a == "keybinds":
 		toggle_bind_menu()
 	elif a == "move":

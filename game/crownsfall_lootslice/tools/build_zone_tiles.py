@@ -57,7 +57,9 @@ def main():
         print("WARNING: %d canvas px not covered by any source" % int((cover < 0.99).sum()))
     img = np.clip(canvas, 0, 255).astype(np.uint8)
     depth = np.clip(bake(img, z.get("occluders", [])) / 4.0, 0, 255).astype(np.uint8)
-    out_dir = os.path.join(root, "assets/zones", name)
+    tile_root = z.get("tile_root", "")       # e.g. "assets/art/tiles/<zone>": lossless tiles kept in the art repo submodule
+    out_dir = os.path.join(root, tile_root or os.path.join("assets/zones", name))
+    ref = ("res://" + tile_root) if tile_root else name
     os.makedirs(out_dir, exist_ok=True)
     tiles = []
     for r, ty in enumerate(range(0, H, TILE)):
@@ -65,13 +67,21 @@ def main():
             tw, th = min(TILE, W - tx), min(TILE, H - ty)
             gx0, gy0 = max(0, tx - GUTTER), max(0, ty - GUTTER)
             gx1, gy1 = min(W, tx + tw + GUTTER), min(H, ty + th + GUTTER)
-            Image.fromarray(img[gy0:gy1, gx0:gx1]).save(os.path.join(out_dir, "t_%d_%d.png" % (c, r)))
+            ext = "jpg" if z.get("tile_format") == "jpg" else "png"     # painted zones (11-28): JPEG tiles, ~5x smaller
+            tp = os.path.join(out_dir, "t_%d_%d.%s" % (c, r, ext))
+            if ext == "jpg":
+                Image.fromarray(img[gy0:gy1, gx0:gx1]).save(tp, quality=92, subsampling=0)
+                if not os.path.exists(tp + ".import"):        # lossy (WebP) in the import cache too
+                    open(tp + ".import", "w").write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.9\nmipmaps/generate=false\n')
+            else:
+                Image.fromarray(img[gy0:gy1, gx0:gx1]).save(tp)
             has_depth = bool(depth[ty:ty + th, tx:tx + tw].any())
             if has_depth:
                 Image.fromarray(depth[gy0:gy1, gx0:gx1], "L").save(os.path.join(out_dir, "d_%d_%d.png" % (c, r)))
-            tiles.append({"image": "%s/t_%d_%d.png" % (name, c, r), "depth": ("%s/d_%d_%d.png" % (name, c, r)) if has_depth else "",
+            tiles.append({"image": "%s/t_%d_%d.%s" % (ref, c, r, ext), "depth": ("%s/d_%d_%d.png" % (ref, c, r)) if has_depth else "",
                           "rect": [tx, ty, tw, th], "img_rect": [gx0, gy0, gx1 - gx0, gy1 - gy0]})
-    Image.fromarray(img).resize((max(1, W // 8), max(1, H // 8)), Image.LANCZOS).save(os.path.join(out_dir, "overview.png"))
+    os.makedirs(os.path.join(root, "assets/zones", name), exist_ok=True)       # the small overview stays in the main repo
+    Image.fromarray(img).resize((max(1, W // 8), max(1, H // 8)), Image.LANCZOS).save(os.path.join(root, "assets/zones", name, "overview.png"))
     rt = {k: v for k, v in z.items() if k not in ("sources",)}
     rt["tiles"] = tiles
     rt["overview"] = name + "/overview.png"

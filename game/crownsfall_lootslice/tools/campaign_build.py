@@ -565,7 +565,7 @@ PAINTED = {"highward_steps": "../../art/higgsfield_2026-11/crownsfall_districts/
            "oldwatch": "../../art/higgsfield_2026-11/act1_towns/old"}
 for _d in sorted(glob.glob("../../art/higgsfield_2026-11/act1_zones/*/walk.json")):     # Act I zones painted 11-28
     PAINTED.setdefault(os.path.basename(os.path.dirname(_d)), os.path.dirname(_d))
-PAINTED = {k: v for k, v in PAINTED.items() if os.path.exists(v + "/walk.json") and (os.path.exists(v + "/stitched.png") or os.path.exists(f"assets/zones/{k}/t_0_0.png") or k in ("highward_steps", "crownsfall_citadel", "saltmarrow", "oldwatch"))}
+PAINTED = {k: v for k, v in PAINTED.items() if os.path.exists(v + "/walk.json") and (os.path.exists(v + "/stitched.png") or os.path.exists(f"assets/zones/{k}/t_0_0.png") or os.path.exists(f"assets/art/tiles/{k}/t_0_0.png") or k in ("highward_steps", "crownsfall_citadel", "saltmarrow", "oldwatch"))}
 PW = {k: json.load(open(v + "/walk.json")) for k, v in PAINTED.items()}
 def _centre(poly): return [int(sum(q[0] for q in poly) / len(poly)), int(sum(q[1] for q in poly) / len(poly))]
 for key, w in PW.items():

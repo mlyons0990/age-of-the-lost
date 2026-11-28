@@ -1,0 +1,128 @@
+{
+  "checks": 24,
+  "engine": "4.6.3-stable (official)",
+  "failed": 0,
+  "results": [
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "First save succeeds"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "First save reloads its data"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Second save succeeds"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Second save preserves previous primary bytes"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Successful publication removes staging file"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Game, keybind and waypoint sections round trip together"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Missing primary loads backup"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Recovered state can be saved"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Recovered state reloads after publication"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Reading future version retains unknown section"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Older build rejects commit of newer-version save"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Rejected newer-version save retains exact primary bytes"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Stale session cannot overwrite newer on-disk version"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Stale-session rejection preserves primary bytes"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Empty primary recovers valid backup"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Future backup rejects stale commit (empty primary=false)"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Future backup bytes survive refusal (empty primary=false)"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Refusal leaves caller and staging untouched (empty primary=false)"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Future backup rejects stale commit (empty primary=true)"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Future backup bytes survive refusal (empty primary=true)"
+    },
+    {
+      "category": "safety",
+      "passed": true,
+      "requirement": "Refusal leaves caller and staging untouched (empty primary=true)"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Legacy keybinds migrate"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Legacy input preference migrates"
+    },
+    {
+      "category": "regression",
+      "passed": true,
+      "requirement": "Successful migration preserves legacy file as migrated archive"
+    }
+  ],
+  "source_commit": "376547bc84be5a0a17fae4df4598f65a9e2534f7"
+}

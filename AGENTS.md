@@ -1,3 +1,6 @@
+<!-- PROMPT-FIRST SOURCE INSPECTION -->
+> **REQUIRED FIRST STEP:** Whenever an AOTL developer or AI agent is asked to "check GitHub", "review Drive", "inspect Blender/Godot", "check progress", or work on any AOTL task, FIRST read the project instructions and the relevant **copy-paste prompt in Section 34 of the [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md)**, plus its matching development section. Claude also reads CLAUDE.md. Select and note the prompt ID, goals, acceptance tests and permission/cost rules BEFORE browsing the codebase, branches, PRs, assets or tools. Limited reading of instruction files to locate the prompt is permitted. THEN inspect the requested sources and continue real work. Re-read the prompt at milestones, handoffs and task completion. Missing access: ask owner. Paid credits: obtain explicit approval for each exact charge.
+
 # AOTL — Project-wide instructions for coding and art agents
 
 Read [the owner's 2026-11-29 world/animation direction](docs/AOTL_TREE_OF_SAVIOR_WORLD_ANIMATION_DIRECTION_2026-11-29.md) before modifying the camera, zone design, environment art, locomotion, or combat animations.

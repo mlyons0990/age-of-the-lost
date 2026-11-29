@@ -1052,3 +1052,18 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 6. The 35 prompts cover development Sections 0–33 and one overall coordinator; this Section 35 is the permanent prompt-review process. The prior 162-task tracker still governs finer tasks.
 
 **No prompt grants paid spending or access escalation. Every charge requires explicit owner approval for that exact operation.**
+## 36. PROMPT-FIRST SOURCE INSPECTION — mandatory for all developers
+
+**Owner directive:** When asked to check GitHub, Google Drive, Blender, Godot, source files, project progress, or any related AOTL task, agents must **review the appropriate prompt library instructions FIRST**, then continue with the assigned inspection or development work. A vague request to "check GitHub" does not skip this rule.
+
+**Required order:**
+1. Read AGENTS.md and CLAUDE.md if Claude; identify the relevant Section 34 copy-paste prompt. For unspecific project-wide work begin with Prompt 34 (Executive coordinator), then select the relevant specialist prompt. Read that prompt in full, its matching blueprint section, the current AOTL art canon and safety rules. Accessing only those instruction files to locate prompts is permitted.
+2. Record prompt ID, development objective, exact success outputs, expected tests, applicable source paths, and permitted tools/credit boundaries before routine inspection.
+3. **Then inspect** appropriate GitHub branches/issues/PRs, Google Drive files, authorized local Blender/Godot projects, source assets or other resources. Mark unavailable sources honestly; ask owner for new permissions when needed.
+4. Continue actual assigned work on a reversible branch or source copy, execute real relevant Blender/Godot tests, produce real screenshots/GIFs where relevant, and document results. Reading a prompt is not completing the underlying task.
+5. Revisit the same prompt and matching section at each material checkpoint, change in technical approach, agent handoff, PR review and acceptance decision. If a task crosses subsystems, read the newly relevant specialist prompt too.
+6. In progress reports and PR descriptions record: **Prompt ID and title; blueprint/source revision; sources inspected; work performed; actual test/render evidence; blockers/owner permission requests; exact credit approval if applicable; next prompt ID.**
+
+**Preflight template:** "Prompt reviewed: [ID/title]; Blueprint/source SHA: [SHA]; Goal: [goal]; Planned inspected resources: [files/branches]; Required deliverables and tests: [evidence]; Permission/cost status: [zero or owner-approved individual quote]; Next step: [real action]."
+
+**Non-negotiables:** The owner's existing no-unapproved-credit rule and permissions restrictions remain in effect. Agents must not self-authorize a charge or access change. Do not stop after reviewing prompts unless a genuine blocker requires owner action.

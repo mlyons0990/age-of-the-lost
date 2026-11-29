@@ -665,11 +665,13 @@ for zid in todo:
     elif key == "crownsfall":
         for e in z["exits"]:
             if e["to"] in FIXED_EXITS[key]: e["arrive"] = arrive_in(e["to"], key); e["name"] = zname(e["to"])
+        z["map_outline"] = map_outline(z["walkable"])
         json.dump(z, open(p, "w"), indent=1)
         built[key] = {"zid": zid, "W": 13533, "H": 5808, "hub": [6640, 2920], "pois": [], "boss": None,
                       "exits": [{"to": to, "at": fx["at"], "inside": fx["arrive"]} for to, fx in FIXED_EXITS[key].items()], "kind": "fixed"}
 
 json.dump(built, open("data/campaign_built.json", "w"), indent=1)
+subprocess.run([sys.executable, "tools/add_map_outline.py"] + [k for k in built if k not in PAINTED])     # Tab overlay outlines for kit zones
 
 # ---------------------------------------------------------------- content: monsters, encounters, NPCs, quests, lorecasts, world map
 ART_BASE = {"revenant": dict(hp=66.0, dmg=13.0, speed=2.4, range=1.3, atk_cd=1.7, wind=0.5, rad=0.42, xp=1.4, height=1.95, speed_m=3.3),

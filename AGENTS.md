@@ -28,3 +28,8 @@ Read sections 25–27 of the [production blueprint](docs/production/2026-11-29/A
 ## Owner can authorize permission changes
 
 If any AOTL agent needs new or expanded permissions (repository/branch access, local filesystem or Windows app access, Google Drive sharing, OAuth scopes, account connections, Blender/Godot installations, administrative rights, MCP tools or external services), **ask the owner**. The owner has explicitly stated they can review and approve permission changes needed to complete AOTL. Specify the exact permission, affected account/tool/resource, reason, scope, cost and risks; request the minimum necessary access. Wait for the owner to perform/approve the change and confirm access before proceeding. Never bypass restrictions, assume approval, disclose credentials or escalate permissions independently. Continue other safe work. Paid Higgsfield/AI credits still require separate approval for **each individual charge**.
+
+
+## Comprehensive blueprint audit (2026-11-29)
+
+The master blueprint now also includes **Sections 29–33**: canonical content/data contracts, asset acceptance/provenance, production-scale tracking, Windows release and recovery, full-game journey testing and an audit signoff checklist. New agents must read these sections before claiming a project, subsystem or release milestone complete. These additions do **not** grant extra paid-generation permissions or replace the existing 162-task checklist.

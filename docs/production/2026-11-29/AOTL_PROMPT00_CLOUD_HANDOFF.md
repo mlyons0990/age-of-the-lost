@@ -33,3 +33,14 @@
 - Never claim Windows or Blender/Godot execution from this cloud-only audit.
 - **No Higgsfield credits used; no paid services.** Any future paid job still requires the owner's explicit approval of the exact individual cost.
 - Protected gameplay, current PR branches, canonical .blend, Git history and project saves remain unchanged.
+
+## Continuation checkpoint — follow-on session, 2026-11-29
+
+- **Stayed on PR #83** rather than opening another development cycle or altering PR #82 or the Knight/Mage branches. Previous PR #83 handoff and Prompt 00 were re-read before source inspection.
+- Improved `tools/aotl_preflight.py` to record Git submodule state, Git LFS availability and free disk space; added no-lazy-fetch and no-optional-git-locks environment settings to avoid incidental fetches/writes, and disabled the expensive untracked-file scan. This is still an inspection utility, not a gameplay modification.
+- Added `tools/tests/test_aotl_preflight.py` with four standard-library unittest cases covering missing resources, warning on changed submodule/dirty source, inability to verify Git SHA and JSON serialization. The unit suite has been **authored but not executed against the fetched GitHub checkout** in this session; actual validation remains pending. A limited local mock/fixture sanity check exercised warning logic; it is NOT equivalent to running the committed test file or checking Godot/Blender.
+- **Next developer action on actual checkout:** `python -m unittest discover -s tools/tests -p test_aotl_preflight.py -v`, followed by `python tools/aotl_preflight.py --root . --json`. Verify that tool captures real checkout SHA and current disk/LFS state without fetching assets or altering local files.
+- Exact Task 00 status: **IN PROGRESS; tooling candidate plus tests committed, native AOTL PC validation outstanding**. No visual/camera/Warrior milestone complete in this branch. Do not merge a proposed QA script solely because it appears in source.
+- No paid credits, asset generation, risky installs, or changes to game scenes/saves.
+
+**Task owner:** PR #83 preflight infrastructure; no claim on PR #82 Act 1, PR #74/#75 Knight/Mage, PR #76 HUD or PR #79 inventory. Keep branch/file ownership separate.

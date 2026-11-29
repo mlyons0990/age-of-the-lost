@@ -182,6 +182,20 @@ Start here: read AGENTS.md / CLAUDE.md, Section 34 assigned prompt (including it
 
 **Gate:** complete loot→equip→stat change→combat→save/reload loop, no item loss, consistent UI and visual equipment sockets.
 
+### 10.1 Canonical equipment-slot affix allocation (owner approved 2026-11-29)
+Mandatory for all item design, generation, crafting (if scoped), rewards, vendors, equip validation, comparison and tooltips. [ITEM-AFFIX-01 / issue #89](https://github.com/mlyons0990/age-of-the-lost/issues/89).
+- Weapons: damage, attack speed, critical chance, critical damage, offensive elemental modifiers. Never defensive affixes, including fire resistance.
+- Offhand shields: armor, block, resistances, defensive attributes.
+- Helmet: armor, health, resistances, attributes.
+- Chest armor: armor, health, resistances, damage mitigation.
+- Leg armor: armor, health, resistances; applies only if a canonical leg slot exists, not authorization to redesign paper doll.
+- Gloves: attack speed, cast speed, critical chance, offensive modifiers.
+- Boots: movement speed, armor, resistances, health.
+- Belt: health, resistances, defensive attributes, potion modifiers.
+- Rings: offensive and defensive modifiers.
+- Amulet: offensive and defensive modifiers, attributes.
+No arbitrary cross-slot modifiers or unique exceptions without explicit owner approval. Use AOTL-specific terminology and balance; PoE is inspiration only. Exact tiers, weights and values remain open for balance. Centralize versioned stable affix IDs, allowed slots, categories, item-level gates, tier ranges, weights, incompatibilities and approved class restrictions in one registry. All generation/import, loot, vendors, rewards, crafting, equip and tooltip paths consume it. Audit legacy items and use save-safe versioned migration with explicit repair policy; never silently delete gear. Test positive and negative slot matrix, seeded rolls, crafting/rewards, derived stats, save/reload and UI consistency. Preserve existing grid/slots, item IDs and no-gem rule. Implementation pending; no paid credits.
+
 ## 11. Progression, classes, skills and talents
 
 1. Create a class register of 13 planned selectable base classes, their resource, movement style, weapon proficiency, five initial skills and stat scaling. Treat class names beyond owner-approved entries as provisional.
@@ -785,6 +799,7 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 10: Items.
+Mandatory: implement and validate the owner-approved §10.1 slot affix matrix (ITEM-AFFIX-01, issue #89); all item pipelines and tooltips must share the registry. No defensive weapon affixes. Preserve saves and existing slot geometry.
 Execute the following specific project assignment: Preserve exact right-docked paper doll and grid: helm 2×2, chest 2×3, 1H sword 1×3 and other canonical footprints. Version item IDs, rarity, affixes, pickup, equip restrictions, vendors and actual equipped appearances. Test full bag, duplicate rewards, transactions and save integrity.
 DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 10 for additional implementation details and acceptance tests.
 REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.

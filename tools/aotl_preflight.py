@@ -2,6 +2,7 @@
 """Read-only AOTL preflight. Does not download, install, edit or run the game."""
 import argparse
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,7 +19,9 @@ FILES = [
 def git(root, *args):
     try:
         p = subprocess.run(["git", "-C", str(root), *args],
-                           capture_output=True, text=True, timeout=15, check=False)
+                           capture_output=True, text=True, timeout=15, check=False,
+                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0",
+                                "GIT_NO_LAZY_FETCH": "1"})
         return {"ok": p.returncode == 0,
                 "output": (p.stdout if p.returncode == 0 else p.stderr).strip()[:8000]}
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -32,7 +35,10 @@ def inspect(root):
         "root_exists": root.is_dir(),
         "branch": git(root, "branch", "--show-current"),
         "head": git(root, "rev-parse", "HEAD"),
-        "changes": git(root, "status", "--short"),
+        "changes": git(root, "status", "--short", "--untracked-files=no"),
+        "submodules": git(root, "submodule", "status"),
+        "lfs_status": git(root, "lfs", "env"),
+        "free_space_bytes": shutil.disk_usage(root).free if root.is_dir() else None,
         "executables": {name: shutil.which(name) for name in
                         ("git", "git-lfs", "blender", "godot", "godot4")},
         "project_files": {},
@@ -45,6 +51,12 @@ def inspect(root):
             data["warnings"].append("Unverified/missing file: " + name)
     if data["changes"]["ok"] and data["changes"]["output"]:
         data["warnings"].append("Uncommitted work exists: do not overwrite it.")
+    if data["submodules"]["ok"] and any(line.startswith(("-", "+", "U")) for line in data["submodules"]["output"].splitlines()):
+        data["warnings"].append("Uninitialized or changed submodule; verify pinned content before use.")
+    if not data["lfs_status"]["ok"]:
+        data["warnings"].append("Git LFS status unavailable; do not bulk-download until disk budget is checked.")
+    if data["free_space_bytes"] is not None and data["free_space_bytes"] < 4 * 1024**3:
+        data["warnings"].append("Less than 4 GiB free: avoid broad Git LFS downloads.")
     if not data["head"]["ok"]:
         data["warnings"].append("Git source baseline is not verified.")
     return data
@@ -63,6 +75,9 @@ def main():
         print("Branch:", report["branch"]["output"])
         print("Uncommitted files:", report["changes"]["output"] or "(none)")
         print("Executables:", report["executables"])
+        print("Free disk bytes:", report["free_space_bytes"])
+        print("Git submodules:", report["submodules"]["output"])
+        print("Git LFS:", "available" if report["lfs_status"]["ok"] else "not verified")
         print("File checks:", report["project_files"])
         for message in report["warnings"]:
             print("WARNING:", message)

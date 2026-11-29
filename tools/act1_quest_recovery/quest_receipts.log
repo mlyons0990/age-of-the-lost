@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Living guardians produce no recovery items
+PASS One dead guardian restores one uncollected item
+PASS Confirmed collected item is not restored
+PASS Later guardian death restores only its uncollected item
+PASS Legacy count preserves earned progress and restores only missing quota
+PASS Legacy receipt migration is idempotent
+PASS Full quota restores nothing
+PASS Over-quota legacy state restores nothing
+PASS Repeated marker cannot duplicate a restored page
+PASS Restored items cannot exceed remaining quota
+RECEIPT RESULT: 10 checks; 0 failures

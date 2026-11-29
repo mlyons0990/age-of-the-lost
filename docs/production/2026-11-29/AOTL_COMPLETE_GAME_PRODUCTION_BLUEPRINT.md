@@ -515,3 +515,43 @@ For EVERY task record task ID; agent role; actual running environment; source SH
 - Godot 4.6 CLI import/headless: https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html
 - Claude Code subagents: https://claude.com/resources/articles/subagents-in-claude-code
 - Claude Code workflow practices: https://www.anthropic.com/research/claude-code-best-practices
+
+## 28. PROJECT-WIDE AUTHORIZATION TO USE TOOLS, SOFTWARE, ASSETS AND AI AGENTS (OWNER DIRECTIVE — 2026-11-29)
+
+**This directive applies to every AOTL contributor and AI development agent (Claude Code, Codex, other agents, artists and engineers).** The owner explicitly wants the team to use **whatever appropriate tools and resources are necessary** to deliver the approved AOTL game; developers should not artificially restrict themselves to one AI, modeler, code editor or asset workflow. Use every **lawful, authorized, safe, cost-compliant** avenue to achieve the goal.
+
+### 28.1 What developers are empowered to do without routine check-ins
+1. Use installed or appropriately available free/open-source software: **Blender**, **Godot**, Python / Blender `bpy`, GDScript, shaders, Git/Git LFS, image/texture utilities, FFmpeg, Krita/GIMP, Rust/Node tooling, audio editors, renderers, profilers, testing frameworks, local procedural generators and compatible art-production software.
+2. Use approved existing AOTL reference imagery, project meshes, rigs, scripts, materials, architecture, textures, audio, animation files and backups within authorized access. Retain the original content and source provenance.
+3. Create new original artwork, 3D meshes, animation rigs/clips, UV maps, textures, shaders, VFX, music/audio prototypes, maps, props, UI art, character animation tools and test scenes using those tools.
+4. Have Claude/Codex and other permitted AI agents **write and execute Blender Python scripts, Godot commands, asset conversion scripts, rendering/test jobs and automation** where those runtimes are actually present and access is granted. Delegate tasks to authorized subagents and coordinate via worktrees/branches.
+5. Research, evaluate and obtain **free or open-source** plugins, add-ons, packages, templates, public assets and build tools needed for AOTL, provided licenses, trust and compatibility are checked. Use isolated test environments, verify download source/signatures or repository origin where practical, scan untrusted binaries and do not silently run elevated installers. Record added dependencies, versions, licenses, changes and rollback instructions.
+6. Experiment with alternatives (Blender native rigs versus legal animation libraries; original meshes versus licensed kitbash; 3D geometry versus painterly cards; custom shader versus licensed plugin) and choose the approach with strongest measured quality, reliability and integration benefits.
+7. Continue free/local/reversible work autonomously and submit actual editable sources, real Godot/Blender screenshots/GIFs, QA output, commits and peer-reviewed integration changes.
+
+**Authorization to use a tool is not proof it is connected or accessible.** Agents must establish real tool/file permissions and runtime presence. No false claims about accessing the Windows desktop, Google Drive, Blender or other apps.
+
+### 28.2 When developers must ask the owner
+- **Any Higgsfield credits**, even if already in the account, plus every other paid AI/API/generation/GPU call, paid asset, subscription, trial auto-renewal, licensing fee, service charge or monetary commitment. Request the **specific tool/provider, job, current cost, source inputs and expected deliverable** and wait for explicit approval of that exact charge. Every re-roll/new operation is a separate approval.
+- A needed connection, account login, OAuth scope, subscription, application install that requires admin privileges, private source, restricted repository or folder permission, credential, elevated device control, public publishing permission, or sharing project content with an external provider beyond existing granted scope. **Ask for access; do not bypass the restriction.**
+- Irreversible/destructive actions such as deleting production assets, overwriting accepted source, rewriting Git history, altering protected branches, exposing private content, or changing owner-locked game canon/visual direction. No unauthorized auto-merge to protected release branches.
+- Commercial or legally unclear assets, unclear licenses, assets requiring attribution/permission that cannot be satisfied automatically, or assets whose terms forbid game redistribution. Ask when necessary; do not assume a publicly downloadable asset is free to embed.
+
+If blocked, **send an actionable access request**: what tool/file/account, exact permission needed, why it benefits AOTL, cost if any, and a free alternative. Continue unrelated approved development while awaiting consent.
+
+### 28.3 Safe resource acquisition and installation playbook
+1. Search existing repository/Drive/local cache and already installed programs before acquiring duplicates.
+2. Identify reputable official source or trusted project release, current version, license (including dependencies), supported OS/Godot/Blender version and whether the asset may be redistributed with a commercial game.
+3. Categorize acquisition: (A) existing authorized/free + read-only, (B) free install to isolated user-space environment with standard permissions, (C) requires new access/admin/elevated scope, (D) costs credits/money, (E) license/security uncertainty.
+4. Proceed autonomously only with A and appropriately vetted B, if execution environment permits. Seek explicit owner authorization for C/D; quarantine or avoid E until reviewed.
+5. Prefer pinned versions, virtual environments, source checksums, read-only source archives and separate scratch directories. Never run unexplained scripts from random sites with access to private repo credentials.
+6. Test a simple sample in Blender/Godot and record actual outputs/performance/art match before adopting a dependency; update provenance, license and security register.
+7. Preserve an easy uninstall/rollback and ensure release builds include all legally required notices and no unlicensed source/assets.
+
+### 28.4 Agent ownership
+- Claude Code may be the Blender rig/animation/asset author; Codex may be the Godot integration lead or vice versa. Other capable agents may build and review specialized subsystems.
+- Keep the master blueprint and root AGENTS.md authoritative for all agents. CLAUDE.md provides Claude-specific onboarding, not separate incompatible rules.
+- A task handoff must include available source files, actual permissions, editable result files, expected in-engine demo, tests, visual comparison, resource license and whether any paid operation was separately approved.
+- Let developers choose appropriate free tools without seeking approval for each minor package or Blender utility **when the environment allows safe installation and there is no monetary, account-access, license or destructive impact**.
+
+**Bottom line: the owner grants broad creative and technical freedom to pursue the finished AOTL game. The owner does not grant unlimited spending, access escalation, copyright infringement, security bypasses or irreversible modification. Ask for the missing permission whenever necessary and proceed with all other safe work.**

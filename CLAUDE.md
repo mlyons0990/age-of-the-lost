@@ -57,3 +57,7 @@ Read the handoff at the top of the master blueprint before beginning work. The 3
 ## Executive developer directive — blueprint v2.2 (Section 40)
 
 Executive audits and milestone handoffs must follow Section 40, including verified LFS, Phase 11 recovery, dated system gap reports and M1–M5 gates. No restart of accepted work. Read consolidated Prompt 34 before executive work, check #84/#59/#3 and current related PRs, preserve approved Phase 11 Citadel and verify actual local LFS/engine before claiming execution. Report subsystem readiness with source and real test evidence in docs/status/YYYY-MM-DD.md; preserve no-gem/five-active-skill canon. No paid usage or asset changes without owner approval. See [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md).
+
+
+## Mandatory equipment-slot affix allocation (owner approved 2026-11-29)
+All developers must read blueprint §10.1 and Prompt 10 before item, loot, crafting, economy, balance, or equipment tooltip work. Follow [ITEM-AFFIX-01 / #89](https://github.com/mlyons0990/age-of-the-lost/issues/89): weapons offense only (never resistances/defense), gloves offense, boots defense/mobility, armor and shields defensive, rings/amulets mixed, belt defensive/potion modifiers. Use the full canonical matrix and one shared versioned registry across all item creation and display paths; validate rolls and preserve saves. No unapproved exceptions or inventory redesign; no paid credits.

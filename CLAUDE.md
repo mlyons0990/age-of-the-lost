@@ -1,3 +1,6 @@
+<!-- PROMPT-FIRST SOURCE INSPECTION -->
+> **CLAUDE FIRST-STEP RULE:** On any instruction to check GitHub, Google Drive, Blender, Godot, current files or progress, Claude and every subagent must first read AGENTS.md, this CLAUDE.md, the **matching full prompt in Blueprint Section 34**, the matching numbered blueprint section and owner art/cost requirements. Record prompt ID and scope. Only AFTER that preflight may they inspect repository code, branches/PRs, project files and continue implementation. Reading instruction files to locate prompts is allowed. Re-read at material checkpoints, handoff and completion. Missing permission: request owner approval; do not bypass. No Higgsfield or other paid credits without approval for each exact job.
+
 # AOTL — Claude Code developer instructions
 
 Read [AGENTS.md](AGENTS.md), the [full production blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md) (especially Sections 25–27), and the [owner-approved Tree of Savior world/animation direction](docs/AOTL_TREE_OF_SAVIOR_WORLD_ANIMATION_DIRECTION_2026-11-29.md) before any AOTL change.

@@ -24,3 +24,8 @@ The AOTL owner can grant expanded access and change permissions when necessary. 
 ## Blueprint completeness review
 
 The full AOTL blueprint was audited and now includes **Sections 29–33** for release content registers, source/asset contracts, cross-agent handoff, clean-machine builds, edge-case gameplay QA and final signoff. Claude and its subagents should apply these additional requirements when creating Blender/Godot content and reviewing completion. Maintain the explicit per-operation credit approval rule.
+
+
+## Required Claude Code prompt workflow
+
+Claude and every Claude Code subagent MUST read and use the **35 copy-paste prompts (00–34) in Section 34** of [the AOTL blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md), and follow **Section 35** throughout production. Assign the matching prompt to each Blender, animation, Godot, environment, UI, QA or integration task. Re-read the full prompt and related blueprint section at task kickoff, every progress checkpoint, changed implementation assumption, handoff, before PR merge and before reporting success; retain prompt ID, source SHA, actual tests, rendered evidence and next prompt ID in notes. Update prompts through reviewed GitHub/Drive sync rather than drifting from the owner's AOTL direction or bypassing any credit/access approval.

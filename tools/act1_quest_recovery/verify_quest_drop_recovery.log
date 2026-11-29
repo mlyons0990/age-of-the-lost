@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Normal first turn-in opens collection quest
+PASS Collection guardian exists
+PASS Guardian leaves exactly one required quest item before pickup
+PASS Guardian death recorded before pickup
+PASS Checkpoint saves successfully
+PASS Continue checkpoint has dead guardian and uncollected progress
+FAIL Required quest item remains obtainable after zone reconstruction
+QUEST DROP RECOVERY RESULT: 7 checks; 1 failures

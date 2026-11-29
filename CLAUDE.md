@@ -47,3 +47,8 @@ Before environment, narrative, VFX/audio, performance, QA or release work, read 
 ## AI model and reasoning resource policy (Section 39)
 
 Model and resource preflight: apply Section 39 and P-AI-01 before every assigned task; select eligible model/effort using task matrix, record actual setting, preserve usage and never authorize purchases. See task routing, Claude Code/Codex examples and cost safeguards in the [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). Default medium for routine, high for complex, extra high for difficult architecture, max only bounded critical work. No paid fallback, plan upgrades, credits or limit resets without explicit owner approval.
+
+
+## November 30 developer handoff (blueprint v2.1)
+
+Read the handoff at the top of the master blueprint before beginning work. The 35 numbered prompts plus P-LW-01 and P-AI-01 are active. Resolve historical conflicts using current owner direction, actual verified source, and Sections 36–39. Crownsfall remains the first Living World integration zone; resume unowned unfinished work rather than restart. PR #85 is documentation-only pending integrator review; the live Drive blueprint remains available while the PR is open. No paid charges authorized.

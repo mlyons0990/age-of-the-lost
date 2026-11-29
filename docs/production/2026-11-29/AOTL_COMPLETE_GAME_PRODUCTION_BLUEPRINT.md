@@ -1,5 +1,9 @@
 # AGE OF THE LOST — COMPLETE GAME PRODUCTION BLUEPRINT
-**Version:** 2.0 · **Date:** 2026-11-29 · **Status:** Project-wide implementation specification and production plan, not evidence of completed development.
+**Version:** 2.1 · **Date:** 2026-11-29 · **Status:** Developer handoff specification; implementation and release acceptance require actual verification.
+
+## Developer handoff — 2026-11-30
+
+Start here: read AGENTS.md / CLAUDE.md, Section 34 assigned prompt (including its Living World extension where applicable), Sections 36–39, and matching subsystem requirements. The 35 numbered prompts (00–34) plus P-LW-01 and P-AI-01 are the active prompt set. Read the latest verified handoff and task ownership before ordinary source inspection. Current priority: reconcile the newest playable branch and Crownsfall assets, then take the first unowned unfinished dependency for Crownsfall and LW-01–10; do not restart accepted work. Shared independent work is allowed only with disjoint ownership. The seven-act, 105-zone, 13-class direction is a production target, not a completed or guaranteed release scope. Where historic instructions conflict, the latest explicit owner direction and Sections 36–39 prevail; preserve canonical lore, approved art, save compatibility and stable gameplay. No new paid spending or subscription upgrade is authorized. Main branch PR #85 must be reviewed and integrated by the designated integrator; until then use the live Drive blueprint and the PR branch for these requirements. Every handoff must identify actual model/effort, prompt and task IDs, commit, changed files, tests, blockers, cost and next executable step. Do not claim runtime implementation from documentation alone.
 
 **Audience:** Executive technical director, engineering, technical art, character/animation, environment/level design, systems, narrative, UI/UX, VFX, audio, QA, build/release, and Codex specialist agents.
 
@@ -1081,7 +1085,7 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 3. At handoff, include complete prompt ID and canonical text/link, blueprint revision, source commit, edited files, tests, art captures, tool permissions, costs and next dependency. The receiving agent must read instructions again before executing.
 4. If requirements evolve, draft a tracked prompt revision with evidence, dependencies, and affected QA checks. Preserve explicit owner rules, obtain approval for canon/permission/paid changes, and sync GitHub and Drive copies. Never silently edit prompt standards.
 5. Before declaring a phase complete, independent reviewers must check prompt output against actual Blender/Godot scene, animation screenshots/GIF, full-game test and accepted visual direction. Owner visual approval is distinct from engineering signoff.
-6. The 35 prompts cover development Sections 0–33 and one overall coordinator; this Section 35 is the permanent prompt-review process. The prior 162-task tracker still governs finer tasks.
+6. The 35 numbered prompts cover development Sections 0–33 and one overall coordinator; P-LW-01 and P-AI-01 supplement them. Section 35 governs permanent prompt review. The prior 162-task tracker remains a historical reference for finer tasks; reconcile it against current source and owner direction.
 
 **No prompt grants paid spending or access escalation. Every charge requires explicit owner approval for that exact operation.**
 ## 36. PROMPT-FIRST SOURCE INSPECTION — mandatory for all developers

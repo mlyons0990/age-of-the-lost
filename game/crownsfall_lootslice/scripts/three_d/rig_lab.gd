@@ -80,6 +80,7 @@ var waypoint_panel: CanvasLayer
 signal waypoint_unlocked(id: String)
 var zone_block: Array = []            # blocked polygons (world xz) cut out of the walkable area
 var zone_nav_nodes := PackedVector2Array()  # pathfinding: corner points (world xz) just off every obstacle corner
+var zone_nav_links_ready: Dictionary = {}
 var zone_nav_links: Array = []        # per node: Array of [neighbour index, distance] with a clear straight line
 var zone_route := PackedVector2Array() # remaining corners of the current click-to-move route
 const NAV_CLEARANCE := 0.45           # metres kept between the hero's path and walls / pillars / water
@@ -1010,7 +1011,7 @@ func _walk_xz(p: Vector2, clearance := 0.0) -> bool:
 	return true
 
 func _build_zone_nav() -> void:
-	zone_nav_nodes = PackedVector2Array(); zone_nav_links.clear(); zone_route = PackedVector2Array()
+	zone_nav_nodes = PackedVector2Array(); zone_nav_links.clear(); zone_nav_links_ready.clear(); zone_route = PackedVector2Array()
 	if zone.has("kit"): return             # kit zones use the grid (_build_kit_nav)
 	kit_grid = null
 	var polys: Array = []
@@ -1042,12 +1043,19 @@ func _build_zone_nav() -> void:
 					for d in [Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]:
 						var c: Vector2 = hit + d * off
 						if _walk_xz(c, NAV_CLEARANCE * 0.8): zone_nav_nodes.append(c)
-	for i in zone_nav_nodes.size():
-		var links: Array = []
-		for j in zone_nav_nodes.size():
-			if i != j and zone_line_clear(zone_nav_nodes[i], zone_nav_nodes[j]):
-				links.append([j, zone_nav_nodes[i].distance_to(zone_nav_nodes[j])])
-		zone_nav_links.append(links)
+	# Visibility edges are evaluated only when A* expands a node. Computing every
+	# pair at zone entry stalls large traced paintings even when the next move is direct.
+	for i in zone_nav_nodes.size(): zone_nav_links.append([])
+
+func _zone_nav_links_for(i: int) -> Array:
+	if zone_nav_links_ready.has(i): return zone_nav_links[i]
+	var links: Array = []
+	for j in zone_nav_nodes.size():
+		if i != j and zone_line_clear(zone_nav_nodes[i], zone_nav_nodes[j]):
+			links.append([j, zone_nav_nodes[i].distance_to(zone_nav_nodes[j])])
+	zone_nav_links[i] = links
+	zone_nav_links_ready[i] = true
+	return links
 
 ## Shortest walkable route from `from` to `to` (world xz). Returns the corners to walk through, ending at the goal
 ## (or the nearest walkable point on the way to it when the goal itself is blocked).
@@ -1082,7 +1090,7 @@ func zone_find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 		if u == G: break
 		if done.has(u): continue
 		done[u] = true
-		var nbrs: Array = start_links if u == S else zone_nav_links[u]
+		var nbrs: Array = start_links if u == S else _zone_nav_links_for(u)
 		var extra: Array = []
 		if u != S and goal_links.has(u): extra = [[G, goal_links[u]]]
 		for e in nbrs + extra:

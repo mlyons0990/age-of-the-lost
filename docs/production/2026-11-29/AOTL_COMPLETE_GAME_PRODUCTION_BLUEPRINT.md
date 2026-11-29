@@ -1067,3 +1067,54 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 **Preflight template:** "Prompt reviewed: [ID/title]; Blueprint/source SHA: [SHA]; Goal: [goal]; Planned inspected resources: [files/branches]; Required deliverables and tests: [evidence]; Permission/cost status: [zero or owner-approved individual quote]; Next step: [real action]."
 
 **Non-negotiables:** The owner's existing no-unapproved-credit rule and permissions restrictions remain in effect. Agents must not self-authorize a charge or access change. Do not stop after reviewing prompts unless a genuine blocker requires owner action.
+
+## 37. CONTINUATION AND NON-OVERLAP — MANDATORY CROSS-AGENT DEVELOPMENT PROTOCOL
+
+**Owner directive:** Each AOTL developer, including Claude, Codex, subagents and human contributors, must **pick up exactly where previous developers stopped**. Do not restart a completed phase, duplicate work from another development cycle, overwrite an active contributor's changes, or assume a milestone finished without confirming actual source and QA evidence.
+
+### 37.1 Required startup and resumption order
+1. **Prompt-first:** Read AGENTS.md, CLAUDE.md if relevant, the assigned Section 34 copy-paste prompt, and its corresponding blueprint development section **before ordinary GitHub/Drive/project inspection** as required by Section 36.
+2. **Read prior handoff/state:** Inspect the current authoritative progress/task ledger, last developer handoff, open issues and PRs, relevant worktrees/branches, exact source commit SHAs, asset hashes, tests and blocker reports. If a ledger or handoff does not yet exist, create it from verified evidence; do not invent previous agent results.
+3. **Determine actual status:** Classify work as ACCEPTED/INTEGRATED, COMPLETE ON BRANCH (NOT INTEGRATED), IN PROGRESS, BLOCKED, UNVERIFIED, or NOT STARTED. The **next action is the earliest unfinished dependency** in the applicable development phase, not a fresh Phase 0 just because a new agent or chat began.
+4. **Check active ownership:** Before beginning, confirm task ID/prompt ID, named owner and reviewer, cycle/revision number, dependencies, currently assigned branch/worktree, files and Blender .blend/GLB assets being edited, and whether another agent holds the task. Reserve a unique task and nonconflicting file scope; coordinate transfers explicitly.
+5. **Continue from checkpoint:** Checkout/fetch the exact verified branch/commit; preserve existing assets and partial work. Re-run targeted validation to establish baseline, then implement only unfinished or defected portions. Reuse already accepted tools, rig, animations, classes, scenes and testing instead of recreating them.
+6. **Integrate safely:** Create branch-specific commits or PR; do not force-push, merge unreviewed binary asset edits, or edit the same canonical .blend concurrently. Single integrator resolves dependencies and conflicts after actual regression and visual review.
+7. **Write next handoff:** Record verified current commit, completed vs remaining work, tests and their environment, screenshots/GIFs, changed paths, task owner/lock status, next prompt and cycle/phase, blockers/access requests, separate paid approvals (or ZERO), and explicit next executable command/step.
+
+### 37.2 Cycle and task ownership rules
+- **No overlapping development cycles:** One canonical owner/integrator tracks current phase, loop/pass and revision. Parallel independent subprojects are allowed (e.g., environment kit vs combat tests) but must have **different task IDs and disjoint writable paths**, with shared dependencies frozen or intentionally coordinated. A new agent must not start "Cycle N" again if that cycle is already active or accepted; it must resume the remaining task or take the next unclaimed dependency.
+- **Historical goals are not completed passes:** The aspirational 960 phase passes and 1,000 revision passes are roadmap targets, not work claimed completed. Never increment a pass counter without verifiable implemented changes and accepted tests. Avoid redoing visual/animation changes merely to raise a cycle count.
+- **Binary asset ownership:** Assign one writer at a time for a canonical .blend, scene, texture atlas, rig and other binary/non-mergeable asset; contributors can work on separate copies/variants and pass reviewed exports to the integrator. Keep an asset ownership ledger, hashes and backup.
+- **Task claim is not proof of live execution:** A historical agent claim may be stale if that session ended. Confirm current assignment before takeover; record reason and last checkpoint. If no claim registry is available, check issues/PRs/branches and coordinate with integrator instead of assuming nothing is in progress.
+- **Completed work:** Reinspect only to validate dependencies or fix regressions; do not perform an unnecessary full rebuild. Accepted completed phases remain done unless a specific quality defect or owner change reopens them with explicit task and reason.
+- **Conflicts:** When two agents modified overlapping paths, STOP automatic merge. Preserve both commits, identify newest accepted base, compare tests and art, nominate the integrator, resolve deliberately, and document chosen source and rejected/superseded variant.
+
+### 37.3 Required living ledger and handoff
+Developers shall maintain source-controlled records (or link to the team's already established equivalent):
+- docs/AUTONOMOUS_DEVELOPMENT_STATUS.md — current integrated milestone/phase, actual game build SHA, validated features, tests, known blockers, owner approval state and next priority.
+- docs/AOTL_AGENT_TASKS.md — one task per ID with prompt ID, cycle/pass, accountable agent, file ownership, branch SHA, status, dependency, reviewer, last verification and next step.
+- docs/AOTL_DEV_HANDOFF.md — exact resume point for next developer, pending edits, tool commands/tests and required visual evidence.
+- docs/AOTL_ASSET_OWNERSHIP.md — Blender source/.blend, Godot scene, texture/rig/GLB path lock owner, active branch and transfer record. Prefer an existing project tracking system over duplicate ledgers, but retain equivalent fields.
+
+**Minimum task row:** Task ID | Blueprint prompt ID | Phase/cycle/revision | Owner | Reviewer | Status | Dependency | Branch and commit | Writable files/asset locks | Actual tests | Visual evidence | Blockers | Last verified | Next action.
+
+**Minimum handoff:**
+- Last verified playable commit / branch / workspace and Godot + Blender version.
+- Prompt ID and phase/cycle; accepted, branch-complete and unfinished tasks clearly separated.
+- Exact working files and hashes, test commands/results, actual render/GIF links, unresolved bugs.
+- Asset/branch ownership or locks and how to transfer them; any uncommitted local files.
+- Required permission from owner, per-operation Higgsfield approval status, and next **single concrete** step.
+- Documentation sync state between GitHub and Google Drive.
+
+### 37.4 Resume / duplicate-work test before every milestone
+Before accepting a newly initiated development cycle, the reviewer must answer:
+1. Did the agent read prompt first, then the latest progress/handoff?
+2. Is this the newest verified source with all accepted previous work included?
+3. Is this exact task unclaimed, genuinely incomplete or reopened with recorded reason?
+4. Are changes isolated from other active developers' branches, file paths and binary assets?
+5. Does the task advance an unmet acceptance criterion, rather than reproducing past screenshots or tests?
+6. Are actual artifacts/tests and the next resumable step recorded for the following agent?
+
+If any answer is **no or unknown**, clarify the handoff/ownership and reconcile source before beginning duplicate implementation. Continue safe independent tasks where possible. Never invent unavailable status.
+
+**Strict guardrails unchanged:** all expanded tool/access permissions require the owner's authorization where needed; **every paid Higgsfield or other credit operation needs its own explicit owner approval before spending**. This section is a protocol for continuity, not permission to access restricted systems or perform background work.

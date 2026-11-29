@@ -13,3 +13,8 @@ Maintain clear checkpoints, QA records and source provenance.
 ## Mandatory full-production blueprint (2026-11-29)
 
 Before proposing substantial world-zone, character-animation, combat, progression, UI, narrative, asset-production or release changes, read [AOTL Complete Game Production Blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). It contains the step-by-step phases, dependency gates, subsystem checklist, and release acceptance criteria. The 2026-11-29 Tree of Savior design direction remains authoritative. The older 2026-11-21 blueprint is historical research; reconcile the actual current project instead of assuming its tests or recommendations are already implemented. No new rights to spend Higgsfield credits are granted.
+
+
+## Claude Code and visual-prototype acceptance
+
+Read sections 25–27 of the [production blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md) for mandatory in-engine ToS-inspired visual tests, a concrete first development slice, and the authorized Blender/Godot AI-agent workflow. Claude Code must read the root CLAUDE.md. No paid credits without explicit per-operation owner approval.

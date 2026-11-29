@@ -16,10 +16,12 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.substr(6)
 		if a.begins_with("--act="): act = int(a.substr(6))
+		if a.begins_with("--from="): from_q = a.substr(7)       # debug: start at this quest
 	call_deferred("_run")
 func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	if out != "": root.get_texture().get_image().save_png("%s/act%d_%s.png" % [out, act, name])
+var from_q := ""
 func _wait(s: float) -> void:
 	await create_timer(s).timeout
 
@@ -113,6 +115,10 @@ func _run() -> void:
 	var seen := {}
 	for q in quests:
 		var qid := String(q["id"])
+		if from_q != "":
+			if qid != from_q: continue
+			from_q = ""
+		print("[t=%ds] %s" % [Time.get_ticks_msec() / 1000, qid])
 		if st.quest_state(qid) == "": st.set_quest(qid, "active", 0)
 		var zid := String(q["zone_id"])
 		var zone := String(zone_of.get(zid, ""))

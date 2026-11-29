@@ -27,6 +27,21 @@ def in_poly(x, y, poly):
         j = i
     return inside
 def on_walk(x, y): return any(in_poly(x, y, p) for p in z.get("walkable", []))
+# painted zones: only ground the hero can actually reach from the zone spawn (hero radius eroded), so no pack sits on an
+# island the traced walk left unconnected (11-29 reachability audit)
+REACH = None
+if not splat and z.get("walkable"):
+    import numpy as _np, cv2 as _cv2
+    _K = 8; _m = _np.zeros((H // _K + 2, W // _K + 2), _np.uint8)
+    for _p in z["walkable"]: _cv2.fillPoly(_m, [(_np.array(_p) / _K).round().astype(_np.int32)], 1)
+    _r = max(1, int(round(0.36 * float(z.get("ppm", 120)) / _K)))
+    _er = _cv2.erode(_m, _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (2 * _r + 1, 2 * _r + 1)))
+    _n, _cc = _cv2.connectedComponents(_er)
+    _sx, _sy = int(z["spawn"][0] / _K), int(z["spawn"][1] / _K)
+    _ids = set(_np.unique(_cc[max(0, _sy - 15):_sy + 16, max(0, _sx - 15):_sx + 16])) - {0}
+    REACH = _np.isin(_cc, list(_ids))
+    _ow = on_walk
+    def on_walk(x, y): return _ow(x, y) and bool(REACH[min(REACH.shape[0] - 1, int(y / _K)), min(REACH.shape[1] - 1, int(x / _K))])
 rng = random.Random(spec.get("seed", 7))
 clear = [list(c) for c in spec.get("keep_clear", [])]
 clear.append([z["spawn"][0], z["spawn"][1], 700])

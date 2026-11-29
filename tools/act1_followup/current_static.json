@@ -1,0 +1,801 @@
+{
+  "scope": "Static references/reachability only, not quest mechanics, walking, rendering, pacing or campaign acceptance",
+  "act1_quests": 28,
+  "act1_zones": 28,
+  "checks": 198,
+  "failures": 0,
+  "results": [
+    {
+      "passed": true,
+      "requirement": "Quest identifiers are unique"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_01 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_01 target exists: Q_A01_09"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_01 target exists: Q_A01_02"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_01 marker zone exists: crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_01 marker NPC exists: mira"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 target exists: Q_A01_03"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 target exists: Q_A01_07"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 target exists: Q_A01_04"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 marker zone exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 marker zone exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_02 marker zone exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_04 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_04 target exists: Q_A01_05"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_04 target exists: Q_A01_06"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_04 marker zone exists: whisperwood_forest"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_06 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_06 target exists: Q_A01_R05"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_06 marker zone exists: silverroot_grove"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R05 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R05 target exists: Q_A01_R06"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R05 marker zone exists: mossbarrow_crypts"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R06 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R06 target exists: Q_A01_R07"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R06 marker zone exists: hollowmere"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R07 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R07 target exists: Q_A01_13"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R07 marker zone exists: sunken_chapel"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_13 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_13 target exists: Q_A01_R09"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_13 marker zone exists: cathedral_of_the_nameless"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R09 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R09 target exists: Q_A01_R10"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R09 marker zone exists: greyfen_causeway"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R10 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R10 target exists: Q_A01_R11"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R10 marker zone exists: saltmarrow"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R10 marker NPC exists: harbourmaster"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 target exists: Q_A01_R12"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 marker zone exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 marker zone exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 marker zone exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 marker zone exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R11 marker NPC exists: harbourmaster_s"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R12 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R12 target exists: Q_A01_R13"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R12 marker zone exists: smugglers_grotto"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R12 marker zone exists: smugglers_grotto"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R12 marker NPC exists: tamsin"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R13 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R13 target exists: Q_A01_R14"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R13 marker zone exists: lanternfall_cliffs"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R13 marker zone exists: lanternfall_cliffs"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R13 marker zone exists: lanternfall_cliffs"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R14 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R14 target exists: Q_A01_R15"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R14 marker zone exists: riftscar_moor"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R15 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R15 target exists: Q_A01_R16"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R15 marker zone exists: oldwatch"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R15 marker NPC exists: rowan_o"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R16 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R16 target exists: Q_A01_R17"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R16 marker zone exists: brackwater_ruins"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R16 marker zone exists: brackwater_ruins"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R16 marker zone exists: brackwater_ruins"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R17 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R17 target exists: Q_A01_R18"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R17 marker zone exists: shattered_observatory"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R18 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R18 target exists: Q_A01_14"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_R18 marker zone exists: first_rift"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 target exists: Q_A01_15"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 target exists: Q_A02_01"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 marker zone exists: first_anchor_chamber"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 marker zone exists: first_anchor_chamber"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_14 marker NPC exists: joren"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_03 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_03 marker zone exists: bramblewatch"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_03 marker zone exists: bramblewatch"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_03 marker NPC exists: rowan"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_05 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_05 marker zone exists: mossbell_hamlet"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_07 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_07 target exists: Q_A01_08"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_07 marker zone exists: ashen_tollway"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_08 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_08 marker zone exists: bellwater_mills"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_09 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_09 target exists: Q_A01_10"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_09 marker zone exists: highward_steps"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_09 marker NPC exists: garran"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_10 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_10 target exists: Q_A01_11"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_10 marker zone exists: sablemarket_vaults"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_11 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_11 target exists: Q_A01_12"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_11 marker zone exists: old_crown_cistern"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_11 marker zone exists: old_crown_cistern"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_11 marker zone exists: old_crown_cistern"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_12 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_12 marker zone exists: undercroft"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 reachable through next/also unlocks"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 marker zone exists: crownsfall_citadel"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 marker NPC exists: maera"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 marker zone exists: crownsfall_citadel"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 marker NPC exists: maera"
+    },
+    {
+      "passed": true,
+      "requirement": "Q_A01_15 marker zone exists: crownsfall_citadel"
+    },
+    {
+      "passed": true,
+      "requirement": "highward_steps reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "highward_steps exit destination exists: crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "highward_steps exit destination exists: crownsfall_citadel"
+    },
+    {
+      "passed": true,
+      "requirement": "highward_steps exit destination exists: sablemarket_vaults"
+    },
+    {
+      "passed": true,
+      "requirement": "first_anchor_chamber reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "first_anchor_chamber exit destination exists: first_rift"
+    },
+    {
+      "passed": true,
+      "requirement": "sunken_chapel reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "sunken_chapel exit destination exists: hollowmere"
+    },
+    {
+      "passed": true,
+      "requirement": "sunken_chapel exit destination exists: cathedral_of_the_nameless"
+    },
+    {
+      "passed": true,
+      "requirement": "riftscar_moor reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "riftscar_moor exit destination exists: lanternfall_cliffs"
+    },
+    {
+      "passed": true,
+      "requirement": "riftscar_moor exit destination exists: oldwatch"
+    },
+    {
+      "passed": true,
+      "requirement": "riftscar_moor exit destination exists: brackwater_ruins"
+    },
+    {
+      "passed": true,
+      "requirement": "riftscar_moor exit destination exists: first_rift"
+    },
+    {
+      "passed": true,
+      "requirement": "mossbell_hamlet reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "mossbell_hamlet exit destination exists: bramblewatch"
+    },
+    {
+      "passed": true,
+      "requirement": "undercroft reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "undercroft exit destination exists: old_crown_cistern"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: whisperwood_forest"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: bramblewatch"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: ashen_tollway"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: bellwater_mills"
+    },
+    {
+      "passed": true,
+      "requirement": "kingsroad_fields exit destination exists: westgate_refuge"
+    },
+    {
+      "passed": true,
+      "requirement": "old_crown_cistern reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "old_crown_cistern exit destination exists: sablemarket_vaults"
+    },
+    {
+      "passed": true,
+      "requirement": "old_crown_cistern exit destination exists: undercroft"
+    },
+    {
+      "passed": true,
+      "requirement": "ashen_tollway reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "ashen_tollway exit destination exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "ashen_tollway exit destination exists: bellwater_mills"
+    },
+    {
+      "passed": true,
+      "requirement": "bellwater_mills reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "bellwater_mills exit destination exists: ashen_tollway"
+    },
+    {
+      "passed": true,
+      "requirement": "bellwater_mills exit destination exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "wreckers_strand reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "wreckers_strand exit destination exists: saltmarrow"
+    },
+    {
+      "passed": true,
+      "requirement": "wreckers_strand exit destination exists: smugglers_grotto"
+    },
+    {
+      "passed": true,
+      "requirement": "wreckers_strand exit destination exists: lanternfall_cliffs"
+    },
+    {
+      "passed": true,
+      "requirement": "first_rift reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "first_rift exit destination exists: riftscar_moor"
+    },
+    {
+      "passed": true,
+      "requirement": "first_rift exit destination exists: first_anchor_chamber"
+    },
+    {
+      "passed": true,
+      "requirement": "shattered_observatory reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "shattered_observatory exit destination exists: oldwatch"
+    },
+    {
+      "passed": true,
+      "requirement": "whisperwood_forest reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "whisperwood_forest exit destination exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "whisperwood_forest exit destination exists: hollowmere"
+    },
+    {
+      "passed": true,
+      "requirement": "whisperwood_forest exit destination exists: mossbarrow_crypts"
+    },
+    {
+      "passed": true,
+      "requirement": "whisperwood_forest exit destination exists: silverroot_grove"
+    },
+    {
+      "passed": true,
+      "requirement": "oldwatch reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "oldwatch exit destination exists: shattered_observatory"
+    },
+    {
+      "passed": true,
+      "requirement": "oldwatch exit destination exists: riftscar_moor"
+    },
+    {
+      "passed": true,
+      "requirement": "mossbarrow_crypts reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "mossbarrow_crypts exit destination exists: whisperwood_forest"
+    },
+    {
+      "passed": true,
+      "requirement": "brackwater_ruins reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "brackwater_ruins exit destination exists: riftscar_moor"
+    },
+    {
+      "passed": true,
+      "requirement": "bramblewatch reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "bramblewatch exit destination exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "bramblewatch exit destination exists: mossbell_hamlet"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall exit destination exists: highward_steps"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall exit destination exists: kingsroad_fields"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall exit destination exists: crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall exit destination exists: crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall_citadel reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "crownsfall_citadel exit destination exists: highward_steps"
+    },
+    {
+      "passed": true,
+      "requirement": "cathedral_of_the_nameless reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "cathedral_of_the_nameless exit destination exists: sunken_chapel"
+    },
+    {
+      "passed": true,
+      "requirement": "saltmarrow reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "saltmarrow exit destination exists: greyfen_causeway"
+    },
+    {
+      "passed": true,
+      "requirement": "saltmarrow exit destination exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "greyfen_causeway reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "greyfen_causeway exit destination exists: hollowmere"
+    },
+    {
+      "passed": true,
+      "requirement": "greyfen_causeway exit destination exists: saltmarrow"
+    },
+    {
+      "passed": true,
+      "requirement": "smugglers_grotto reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "smugglers_grotto exit destination exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "sablemarket_vaults reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "sablemarket_vaults exit destination exists: highward_steps"
+    },
+    {
+      "passed": true,
+      "requirement": "sablemarket_vaults exit destination exists: old_crown_cistern"
+    },
+    {
+      "passed": true,
+      "requirement": "hollowmere reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "hollowmere exit destination exists: whisperwood_forest"
+    },
+    {
+      "passed": true,
+      "requirement": "hollowmere exit destination exists: sunken_chapel"
+    },
+    {
+      "passed": true,
+      "requirement": "hollowmere exit destination exists: greyfen_causeway"
+    },
+    {
+      "passed": true,
+      "requirement": "lanternfall_cliffs reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "lanternfall_cliffs exit destination exists: wreckers_strand"
+    },
+    {
+      "passed": true,
+      "requirement": "lanternfall_cliffs exit destination exists: riftscar_moor"
+    },
+    {
+      "passed": true,
+      "requirement": "silverroot_grove reachable by Act 1 exits from Crownsfall"
+    },
+    {
+      "passed": true,
+      "requirement": "silverroot_grove exit destination exists: whisperwood_forest"
+    }
+  ]
+}

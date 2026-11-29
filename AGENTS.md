@@ -9,3 +9,7 @@ Read [the owner's 2026-11-29 world/animation direction](docs/AOTL_TREE_OF_SAVIOR
 **Strict costs:** Never spend Higgsfield credits or other paid-generation credits without explicit owner approval for **each exact charge**, including re-rolls. Estimates and budgets are not authorization.
 
 Maintain clear checkpoints, QA records and source provenance.
+
+## Mandatory full-production blueprint (2026-11-29)
+
+Before proposing substantial world-zone, character-animation, combat, progression, UI, narrative, asset-production or release changes, read [AOTL Complete Game Production Blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). It contains the step-by-step phases, dependency gates, subsystem checklist, and release acceptance criteria. The 2026-11-29 Tree of Savior design direction remains authoritative. The older 2026-11-21 blueprint is historical research; reconcile the actual current project instead of assuming its tests or recommendations are already implemented. No new rights to spend Higgsfield credits are granted.

@@ -6,6 +6,7 @@ extends Node
 ##   quests (data/quests.json) -> NPC dialogue in Crownsfall, objectives on the HUD tracker, minimap and map
 ##   hero damage scaled by gear and level, monster damage reduced by armour, potions from the character record
 ##   death -> respawn in town; travel / waypoints / pickups / quest steps -> autosave
+const QUEST_ITEMS := preload("res://scripts/game/quest_item_recovery.gd")
 const STATE := preload("res://scripts/game/game_state.gd")
 const MONSTER := preload("res://scripts/game/monster.gd")
 const LOOT := preload("res://scripts/game/loot_drop.gd")
@@ -186,6 +187,7 @@ func _enter_zone(first: bool) -> void:
 	_spawn_npcs(zid)
 	_spawn_encounters(zid)
 	_spawn_lorecasts(zid)
+	_restore_quest_items(zid)
 	if in_town():
 		state.potions["health"] = maxi(state.potions["health"], 3)    # the town healer tops you up
 		lab.player.restore(99999, 99999)
@@ -507,7 +509,19 @@ func _pickup(l: Node3D) -> bool:
 			ui.toast("+1 %s" % l.text(), l.colour(), 1.2, 18)
 		"quest":
 			var qid := String(l.item.get("quest", ""))
-			var need: int = int(quest_def(qid).get("count", 3))
+			var page := String(l.item.get("page", ""))
+			var record: Dictionary = state.quest(qid)
+			var def := quest_def(qid)
+			var pages := _quest_item_pages(def)
+			QUEST_ITEMS.pending(record, pages, state.dead_uniques, int(def.get("count", 0)))
+			var valid_page := pages.any(func(p): return p.page == page)
+			if state.quest_state(qid) != "active" or not valid_page or record.collected_pages.has(page):
+				loot.erase(l)
+				l.queue_free()
+				return true
+			record.collected_pages[page] = true
+			state.quests[qid] = record
+			var need: int = int(def.get("count", 3))
 			var n: int = int(state.quest(qid).get("progress", 0)) + 1
 			state.set_quest(qid, "ready" if n >= need else "active", n)
 			if n >= need and quest_def(qid).get("auto", false): complete_quest.call_deferred(qid)
@@ -593,7 +607,6 @@ func talk(npc_id: String) -> void:
 
 func complete_quest(id: String) -> void:
 	var q := quest_def(id)
-	# Deferred or repeated callbacks must not re-award rewards or reset successors.
 	if q.is_empty() or state.quest_state(id) not in ["active", "ready"]: return
 	state.set_quest(id, "done")
 	var r: Dictionary = q.get("reward", {})
@@ -620,6 +633,7 @@ func complete_quest(id: String) -> void:
 			state.set_quest(String(side), "active", 0)
 			ui.toast("New quest: " + String(quest_def(String(side))["name"]), Color("e8b85c"), 4.0, 22)
 			if boss == null and not in_town(): _spawn_encounters(zone_id(), String(side))
+	_restore_quest_items(zone_id())
 	if q.has("epilogue"):
 		ui.show_epilogue(q["epilogue"])
 	quest_dirty = true
@@ -640,6 +654,38 @@ func page_guardian(page: String) -> String:
 			if String(p.get("page", "")) == page: return String(p.get("guardian", ""))
 	return ""
 
+
+func _quest_item_pages(q: Dictionary) -> Array:
+	var pages := []
+	for m in q.get("steps", {}).get("active", {}).get("markers", []):
+		if m.has("page") and m.has("at"):
+			pages.append({"page": String(m.page), "guardian": page_guardian(String(m.page)), "zone": String(m.zone), "at": m.at})
+	return pages
+
+func _restore_quest_items(zid: String) -> void:
+	for q in quests_def:
+		var qid := String(q.id)
+		if state.quest_state(qid) != "active" or not q.has("item_name"): continue
+		var record: Dictionary = state.quest(qid)
+		var pending_pages := QUEST_ITEMS.pending(record, _quest_item_pages(q), state.dead_uniques, int(q.get("count", 0)))
+		state.quests[qid] = record
+		for page in pending_pages:
+			if page.zone != zid: continue
+			var exists := false
+			for l in loot:
+				if is_instance_valid(l) and l.kind == "quest" and String(l.item.get("page", "")) == page.page: exists = true; break
+			if exists: continue
+			var at: Vector3 = lab.zone_px_to_world(float(page.at[0]), float(page.at[1]))
+			if not lab.zone_walkable(at):
+				for radius in [0.8, 1.6, 2.4, 3.2, 4.0]:
+					var found := false
+					for k in 12:
+						var candidate: Vector3 = at + Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0)) * radius
+						if lab.zone_walkable(candidate): at = candidate; found = true; break
+					if found: break
+			if not lab.zone_walkable(at): continue
+			spawn_loot({"kind": "quest", "item": {"name": q.item_name, "page": page.page, "quest": qid}}, at)
+
 ## Quests as the HUD tracker and the map show them: [{id, name, objective, progress, count, done, markers}]
 func quest_view() -> Array:
 	var out := []
@@ -653,7 +699,7 @@ func quest_view() -> Array:
 			if m.has("npc"):
 				for d in NPCS.get(String(m["zone"]), []):
 					if d["id"] == m["npc"]: mm["at"] = d["at"]; mm["label"] = d["name"]
-			if m.has("page") and state.dead_uniques.has(page_guardian(String(m["page"]))): continue
+			if m.has("page") and state.quest(String(q["id"])).get("collected_pages", {}).has(String(m["page"])): continue
 			markers.append(mm)
 		var prog: int = int(state.quest(String(q["id"])).get("progress", 0))
 		out.append({"id": q["id"], "name": q["name"], "objective": step.get("objective", ""), "progress": prog,

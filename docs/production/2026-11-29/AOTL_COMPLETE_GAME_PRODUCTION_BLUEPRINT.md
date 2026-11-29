@@ -648,3 +648,407 @@ This is a gap-check overlay, NOT a replacement for the previous 162-task project
 - [ ] Separate owner visual acceptance and independent technical/release signoff recorded.
 
 **Audit conclusion:** This is a comprehensive production plan, but it cannot pre-decide every implementation choice. Camera projection, final launch class count, campaign size, platform scope, hardware target, optional multiplayer and dates remain explicit decisions at evidence-based gates; they should not become hidden assumptions.
+
+## 34. Copy-paste AI agent prompt library
+
+**35 complete task briefs.** Copy an entire fenced prompt into Claude Code, Codex or another authorized development agent. Each prompt maps to the blueprint section with the same number; Prompt 34 is executive coordination. These are executable instructions, not work claims.
+
+**Continuing reference mandate:** Agents MUST revisit their assigned prompt and matching blueprint section at task intake, each meaningful checkpoint, before changing approach, before merge/review and at handoff. Status updates must cite prompt ID and version, actual source SHA, tests, outputs and next dependent prompt. If facts demand prompt changes, propose tracked amendments for review; never alter owner rules silently.
+
+**Required response template:** accessible environment; verified baseline SHA; changed file paths; steps actually completed; tests/commands and failures; real Godot/Blender captures where needed; licenses/cost/permissions; blockers; branch and rollback; owner approval status; next prompt ID.
+
+### Prompt 00 — Recovery
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 00: Recovery.
+Execute the following specific project assignment: Inspect all actually accessible GitHub branches and PRs, Drive AOTL backups and local Desktop project if mounted. Identify current Godot scene, accepted AOTL visual sources, best Warrior .blend and GLB, LFS, saves and test runners. Compare hashes, preserve snapshots and run real baseline tests. Produce source inventory, protected branch and access blockers.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 0 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 01 — Governance
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 01: Governance.
+Execute the following specific project assignment: Read owner-approved canon, AGENTS, CLAUDE and existing 162-task tracker. Make a decision log with approved/proposed/superseded/rejected states, dependencies and responsible reviewers. Reconcile older 2D proposals with latest 3D character direction. Preserve stable IDs and avoid contradictory plans.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 1 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 02 — Scope
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 02: Scope.
+Execute the following specific project assignment: Define complete gameplay loop and launch content register: classes, act/zone graph, quests, bosses, rare dungeons, loot, controls, hardware, campaign ending and postgame. Differentiate vertical slice, core release and deferred features. Escalate unresolved launch class counts and optional multiplayer to owner.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 2 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 03 — Style
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 03: Style.
+Execute the following specific project assignment: Inspect six accepted character/Crownsfall image references plus UI and ToS inspiration. Establish original AOTL shape, anime proportions, blue/gold buildings, painterly terrain, foliage, camera composition and black/gold HUD. Create material swatches, comparison board, shot specification and visual rejection rules.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 3 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 04 — Camera
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 04: Camera.
+Execute the following specific project assignment: In reversible Godot test scene compare orthographic and long-lens quarter-view camera using real Warrior and unchanged AOTL UI. Implement screen-to-world aim, zoom, grounded slopes/stairs, tree/roof fading, depth, contact shadows and enemy visibility. Capture real in-engine screenshots and FPS logs.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 4 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 05 — World zones
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 05: World zones.
+Execute the following specific project assignment: Author data schema and traversable Crownsfall→forest→ruin graph with winding paths, stairs/bridge, encounter clearing, landmark, secret and optional rare gate. Build original Blender/Godot modular world props, painted foliage/materials, navigation, lighting, minimap and scene transitions. Test return spawn and save.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 5 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 06 — Characters
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 06: Characters.
+Execute the following specific project assignment: Inspect accepted editable Warrior source with Blender bpy for rest pose, bone hierarchy, mesh geometry, weights, materials, silhouette and sockets. Repair on copy, create rig/export conventions, sword/shield and Mage staff/tome attachment. Export GLB, import into Godot, render multi-view poses and gear swaps.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 6 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 07 — Animation
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 07: Animation.
+Execute the following specific project assignment: Create/refine true 3D idle, walk, run, turn, stop, dodge, slash, cast, hit and death animations from the canonical rig. Use realistic weight shifts, foot IK, shoulder and knee joints; preserve grounded slash. Integrate Godot AnimationTree, timing, cancel windows, active events. Capture actual GIFs, foot slide and intersection QA.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 7 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 08 — Combat
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 08: Combat.
+Execute the following specific project assignment: Reconcile current Godot movement, skill resources, hitboxes and input; implement responsive Hades-like movement, directional dodge, five active abilities and correct mouse targeting. Centralize resource/damage/timing/status rules; hit each target only as designed. Make training dummy; run frame-rate, interruption and collision tests.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 8 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 09 — Enemies
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 09: Enemies.
+Execute the following specific project assignment: Implement archetype data and real navigation, perception, attack tells, stagger, damage, death and loot. Create compatible skeleton/revenant/brute plus floating or wildlife rigs as appropriate; author elite/boss phases. Test dense foliage occlusion, bridge/stairs, lost player, zone unload and combat timing.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 9 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 10 — Items
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 10: Items.
+Execute the following specific project assignment: Preserve exact right-docked paper doll and grid: helm 2×2, chest 2×3, 1H sword 1×3 and other canonical footprints. Version item IDs, rarity, affixes, pickup, equip restrictions, vendors and actual equipped appearances. Test full bag, duplicate rewards, transactions and save integrity.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 10 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 11 — Progression
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 11: Progression.
+Execute the following specific project assignment: Design 13 planned base-class registry without inventing unapproved names, preserving Warrior/Mage/Rogue/Druid, five active abilities, STR/DEX/VIT/INT/WIS/CHA, levels 20 specialization and 40 heroic identity. Make Warrior and Mage fully playable with talent/spellbook and XP tests before mass class expansion.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 11 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 12 — Narrative
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 12: Narrative.
+Execute the following specific project assignment: Preserve Chronicle Engine resets, Unwritten, Crownsfall and Lorecasting; build original quest/dialogue/journal state and spoiler-safe gating. Implement royal-guard reveal in ruined cathedral and rare-spawning dungeon entrance, not only rare monsters. Test out-of-order objectives, interruptions and no RNG critical-path softlocks.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 12 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 13 — UI
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 13: UI.
+Execute the following specific project assignment: Preserve ornate black/gold HUD, red HP left, blue mana right, skill tiles, potions, XP, minimap, quests and existing inventory/equipment. Build working menus, class/talent/spellbook, dialogue and settings; test binding to real game data, resolution/ultrawide, remapping, subtitles, flash/shake and keyboard/controller focus where scoped.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 13 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 14 — VFX/audio
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 14: VFX/audio.
+Execute the following specific project assignment: Build original native Godot slash, fire, frost, lightning, healing, Ember Aura, loot beams, portal and violet Lorecasting effects. Tie FX/SFX to actual hit and state events; use legal source textures/materials and audio, sound buses, ambience, voice pilots and subtitle options. QA depth, reduced flash, simultaneous effects and performance.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 14 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 15 — Pipeline
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 15: Pipeline.
+Execute the following specific project assignment: Use editable existing assets before free licensed resources and approved paid generation. Implement Blender audit/procedural kit scripts, UV/texture validations, glTF export/import tests, source manifests, licensing provenance, image and real GIF capture. Verify any Patch asset license and source-code permissions; prove one sample asset end to end.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 15 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 16 — Saves
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 16: Saves.
+Execute the following specific project assignment: Inspect live save schema and migrate responsibly. Save chosen character name/class/stats, gear instance IDs, quests/Lorecasting, zone spawn and rare dungeon flags using stable IDs, atomic writes, checksum/backups and versioned migrations. Test corrupted save, disk full, zone unload, item duplication and prior-version recovery.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 16 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 17 — Performance
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 17: Performance.
+Execute the following specific project assignment: Profile actual Windows Crownsfall, layered forest, many enemies/VFX and transition; track CPU/GPU, stutter, VRAM, draw calls, transparent overdraw and animation time. Optimize only measured bottlenecks through reuse, LOD, pooling and material handling. Produce pinned Godot clean export and reproducible results.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 17 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 18 — QA
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 18: QA.
+Execute the following specific project assignment: Run unit/integration/playtest/visual checks for skill math, grid items, enemy AI, quest flags, saves, height navigation, UI and actual animation/occlusion. Re-run historic tests on current source rather than borrowing pass counts. Record build SHA, command, real screenshots/GIFs, defects and separate art/engineering signoff.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 18 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 19 — Milestones
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 19: Milestones.
+Execute the following specific project assignment: Create dependency graph of baseline→camera/world look→Warrior animation→connected zone→combat/loot/story/save slice→owner visual approval→production scale→alpha/beta/release. Assign owners, acceptance evidence, time assumptions based on real throughput and rollback. Enforce stop/go gates.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 19 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 20 — Agent management
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 20: Agent management.
+Execute the following specific project assignment: Use Claude/Codex/humans for independent Blender, zones, Godot, AI, UI, QA roles according to actual installed tool access. Assign separate worktrees and one integrator; record exact paths, source SHA, outputs, actual tests, license and owner permission requests. Do not overwrite .blend or claim hidden background agents.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 20 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 21 — Tracker
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 21: Tracker.
+Execute the following specific project assignment: Reconcile 162 existing task IDs and 24 workstreams with all blueprint sections, preserved statuses and evidence. Add linked tasks for ToS visuals, real 3D rigs, permissions, agent tooling, content completeness and Windows release. Produce single owner/accountable status tracker.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 21 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 22 — Sprints
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 22: Sprints.
+Execute the following specific project assignment: Sprint A create real AOTL camera/Warrior courtyard with tree/stairs/dummy, IK and genuine GIFs. Sprint B connect original winding forest, bridge, secret, encounter, ruin entrance, minimap, Lorecasting clue and save/return. Use free-first reversible branches, run QA and present owner visual comparison.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 22 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 23 — Budget
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 23: Budget.
+Execute the following specific project assignment: Measure accepted per-asset/clip/zone/quest time after vertical slice. Forecast staff/tools/QA/rework, review license and cost risks, label all numbers estimates. Obtain current exact per-job quote and explicit owner approval for EACH credit or paid operation; continue free alternatives.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 23 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 24 — Final product
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 24: Final product.
+Execute the following specific project assignment: Complete actual scoped campaign with character creation through final boss/ending, all launch classes and levels, gear progression, story, UI, sound, accessibility and localization. Test clean Windows install, saves, performance, update/rollback and licenses; archive build SHA/hashes with distinct owner visual and release engineering approvals.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 24 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 25 — ToS visual proof
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 25: ToS visual proof.
+Execute the following specific project assignment: Create lawful ToS inspiration board and AOTL reference pairs. Render original Crownsfall winding street, lush forest and ruin gate, using approved HUD and real rigged Warrior idle/run/dodge/slash. Provide same-camera images, actual Godot/Blender GIFs and art discrepancy report; iterate until owner approves before mass art generation.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 25 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 26 — AI tooling
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 26: AI tooling.
+Execute the following specific project assignment: Configure Claude Code/Codex subagents and actual Windows Blender bpy/Godot CLI only after verifying installation and permission. Write source-copy rig audit, procedural prop test, GLB exporter and Godot importer; run real tests and produce GIF. Ask owner for required access; do not imply chat-only AI operates local apps.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 26 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 27 — Next session
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 27: Next session.
+Execute the following specific project assignment: Read full blueprint, owner canon and matching prompts, inspect current SHA and select no-credit unblocked tasks on camera/Warrior/forest prototype. Delegate independent subtasks if available, implement and test, update issue prompt IDs, actual artifacts and owner access requests. Handoff exact next dependency, never promise out-of-session activity.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 27 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 28 — Tools/access
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 28: Tools/access.
+Execute the following specific project assignment: Inventory Blender, Godot, Python, image/audio tools, legal 3D libraries and installed connectors. Acquire vetted free/open or already licensed resources where safely authorized; verify origin/license/compatibility and rollback. Ask owner for changes to permissions, admin, OAuth, Drive sharing or paid items; never self-escalate or buy unapproved credits.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 28 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 29 — Contracts
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 29: Contracts.
+Execute the following specific project assignment: Version zone/actor/ability/rig/item/quest/UI/data schemas and asset provenance. Build validator to catch duplicate IDs, invalid weights, missing references, item footprint and export errors. Require editable source, legal rights, real Godot screenshots/GIF, reviewer and rollback; prove second contributor can follow recipe.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 29 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 30 — Release engineering
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 30: Release engineering.
+Execute the following specific project assignment: Build pinned Godot export from clean repository and Git LFS, test actual Windows installation absent developer tools. Verify save migration, patches/rollback, offline, windows and DPI, alt-tab, controllers as supported, GPU driver compatibility and uninstall without save loss. Document license notices, privacy, support, exact artifact hash.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 30 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 31 — Full journey
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 31: Full journey.
+Execute the following specific project assignment: Test first launch→character create→combat→loot→level/talents→Crownsfall/forest/ruins→Lorecasting→rare dungeon→boss/ending. Also validate full inventory, missing quest item, dying during transition, corrupted save, controller loss, enemy stuck, rewards duplication and quest out of order. Log actual complete-playthrough evidence.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 31 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 32 — Cross-agent safety
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 32: Cross-agent safety.
+Execute the following specific project assignment: Enforce least privilege and secure secrets, isolated branches, source-copy .blend work, provenance/license validation, paid-job approval and single integration lead. Write response plans for unlicensed art, accidental secret exposure, unmerged conflicting binary scenes and access blocked. Keep GitHub/Drive/AGENTS/CLAUDE synchronized.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 32 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 33 — Final completeness audit
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 33: Final completeness audit.
+Execute the following specific project assignment: Audit every requirement against actual playable source, art/GIF, class/zone/quest manifest, full campaign, save, release and security tests. Mark verified/partial/blocked/unverified with exact evidence and owner. Require owner visual signoff and independent release technical review; refuse status inflation.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 33 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+### Prompt 34 — Executive coordinator
+
+```text
+You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
+
+TASK 34: Executive coordinator.
+Execute the following specific project assignment: Manage all workstreams and specialist prompts from verified source. Build dependency-managed plan, ensure first ToS-like Crownsfall/forest and real 3D Warrior motion are owner accepted, then systematically complete ARPG systems, campaign, alpha/beta and release. Re-read assigned prompts at every checkpoint/handoff, check actual artifacts, permissions/credits, and maintain living status until session ends.
+DELIVERABLE CONTRACT: Preserve/edit actual project source; provide verifiable source files or reversible PR, screenshots and genuine animation GIFs when visually relevant, actual test commands and logs, defects, licenses, access blockers and next dependency. Read blueprint Section 34 for additional implementation details and acceptance tests.
+REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the start, at every material progress update, before a change of approach, before handing off and before claiming completion. Record the prompt ID, blueprint revision, source SHA and test evidence in the development tracker.
+```
+
+## 35. Prompt library maintenance and continual agent referencing
+
+1. At session start, agents read AGENTS.md, CLAUDE.md when appropriate, owner-approved AOTL reference images, all blueprint sections and latest source/task status. Assign a numbered prompt to each role.
+2. At EACH milestone, re-read the exact assigned prompt and corresponding blueprint section; compare actual outputs and test results to the required work, record completed/partial/blocked/unverified tasks with source SHA and real evidence.
+3. At handoff, include complete prompt ID and canonical text/link, blueprint revision, source commit, edited files, tests, art captures, tool permissions, costs and next dependency. The receiving agent must read instructions again before executing.
+4. If requirements evolve, draft a tracked prompt revision with evidence, dependencies, and affected QA checks. Preserve explicit owner rules, obtain approval for canon/permission/paid changes, and sync GitHub and Drive copies. Never silently edit prompt standards.
+5. Before declaring a phase complete, independent reviewers must check prompt output against actual Blender/Godot scene, animation screenshots/GIF, full-game test and accepted visual direction. Owner visual approval is distinct from engineering signoff.
+6. The 35 prompts cover development Sections 0–33 and one overall coordinator; this Section 35 is the permanent prompt-review process. The prior 162-task tracker still governs finer tasks.
+
+**No prompt grants paid spending or access escalation. Every charge requires explicit owner approval for that exact operation.**

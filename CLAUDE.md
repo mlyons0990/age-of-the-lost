@@ -52,3 +52,8 @@ Model and resource preflight: apply Section 39 and P-AI-01 before every assigned
 ## November 30 developer handoff (blueprint v2.1)
 
 Read the handoff at the top of the master blueprint before beginning work. The 35 numbered prompts plus P-LW-01 and P-AI-01 are active. Resolve historical conflicts using current owner direction, actual verified source, and Sections 36–39. Crownsfall remains the first Living World integration zone; resume unowned unfinished work rather than restart. PR #85 is documentation-only pending integrator review; the live Drive blueprint remains available while the PR is open. No paid charges authorized.
+
+
+## Executive developer directive — blueprint v2.2 (Section 40)
+
+Executive audits and milestone handoffs must follow Section 40, including verified LFS, Phase 11 recovery, dated system gap reports and M1–M5 gates. No restart of accepted work. Read consolidated Prompt 34 before executive work, check #84/#59/#3 and current related PRs, preserve approved Phase 11 Citadel and verify actual local LFS/engine before claiming execution. Report subsystem readiness with source and real test evidence in docs/status/YYYY-MM-DD.md; preserve no-gem/five-active-skill canon. No paid usage or asset changes without owner approval. See [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md).

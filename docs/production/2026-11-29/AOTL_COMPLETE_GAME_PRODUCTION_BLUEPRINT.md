@@ -1,0 +1,423 @@
+# AGE OF THE LOST — COMPLETE GAME PRODUCTION BLUEPRINT
+**Version:** 2.0 · **Date:** 2026-11-29 · **Status:** Project-wide implementation specification and production plan, not evidence of completed development.
+
+**Audience:** Executive technical director, engineering, technical art, character/animation, environment/level design, systems, narrative, UI/UX, VFX, audio, QA, build/release, and Codex specialist agents.
+
+**Read with:** [Owner's Tree of Savior direction](../../AOTL_TREE_OF_SAVIOR_WORLD_ANIMATION_DIRECTION_2026-11-29.md), [prior production blueprint](../2026-11-21/README.md), approved AOTL visual references, playable Godot project documentation, and project AGENTS.md.
+
+> **North star:** AOTL-original painterly anime fantasy; **Tree of Savior-like compact illustrated world zones and expressive, legible animation**, but **fully articulated 3D characters**, **Hades-like responsive ARPG combat**, the approved **Crownsfall atmosphere and black/gold UI**, and the Chronicle Engine / Lorecasting story. Inspiration is not copying. The owner has not approved any additional paid generation.
+
+## 0. Document governance and hard rules
+
+0.1 **Authority hierarchy.** Explicit owner-approved references/decisions override design proposals. Working verified source and current QA override historical status claims. This blueprint specifies a route to production; where a choice remains open, the technical director records the option, evaluation and decision. Do not treat an estimated count, performance target or milestone as an approved promise.
+
+0.2 **Do not destroy existing work.** Protect stable working branches, editable sources, binaries and save files. No overwriting of local uncommitted files. Do not replace the playable Crownsfall scene merely to install a new renderer. Use opt-in scenes, feature flags, reversible branches and migration tests.
+
+0.3 **Higgsfield cost rule — absolute.** **NEVER spend Higgsfield credits or any paid-generation credits without specific, explicit owner approval for that precise operation and its fresh quoted cost.** A phase budget, past approval, free-trial history or unattended job request is NOT authorization. This applies to re-rolls, upgrades, videos, images, rigging, textures, paid third-party APIs, cloud GPU and subscriptions. Read-only research and quotes are allowed. If a spend blocks one task, continue independent free tasks. Keep a ledger with quote, approval evidence, actual charge, provider job ID, result and balance; never infer an actual charge from a quote.
+
+0.4 **Truth in QA.** Distinguish code built, assets imported, runtime executed, human visually approved and release accepted. Do not label unrun tests "passed." Every GIF/video claimed as gameplay or animation must come from the actual Blender/Godot implementation, not an AI-generated imitation.
+
+0.5 **Copyright and licensing.** Use Tree of Savior/Ragnarok Online only as broad art-direction and design references. No copied proprietary maps, animations, sprites, audio, characters or level layouts. Record licenses for any third-party source and preserve attribution; "GitHub public" does not imply a license. Do not include the unlicensed Spine Hero implementation code; independently adapt its general testing ideas. Patch entries are individually licensed.
+
+0.6 **Definition of a decision.** Every unresolved platform, camera, pipeline, content-volume and feature question gets a one-page ADR (architecture decision record) with options, evidence, owner approval if needed, rationale and rollback. Never block free engineering merely to request trivial preferences.
+
+## 1. Reconcile the real baseline — mandatory before major edits
+
+**Input locations:** (a) accessible Windows Desktop AOTL project, checking %USERPROFILE%\Desktop\AOTL and OneDrive Desktop variants; (b) GitHub https://github.com/mlyons0990/age-of-the-lost, including main, PR #66, #68, #73, #74, and newer heads; (c) main Google Drive AOTL folder https://drive.google.com/drive/folders/1idwSs7k1HUOgagQUgg-K7jjy9hMW1UU3 plus historic export subfolders; (d) connected Higgsfield AOTL 3D projects and reference art (read-only).
+
+**Step-by-step:**
+1. Discover each location and mark it ACCESSIBLE, INACCESSIBLE or NOT CHECKED. Never assert local Desktop inspection from a cloud-only session.
+2. Inventory project.godot files, startup scenes, engine/plugin versions, GDScript/scripts, native modules, asset paths, Git LFS pointers, source .blend/.glb, animations, 2D artwork, tests, UI, save format, and known build artifacts.
+3. Compare newest main, active branches and owner-approved visual checkpoints. Record exact Git SHAs, asset hashes, local timestamps *and* test evidence. Newest date alone does not establish superiority.
+4. Review the existing November 21 blueprint and 162-task checklist; map every task to implemented / partial / blocked / obsolete / unverified. Keep the old document; do not duplicate its already-accepted outputs.
+5. Verify that the accepted 2D painted fallback and experimental R50–R52 / newer rigged 3D candidates remain recoverable. Confirm which line actually runs the accepted HUD, inventory, combat and saves.
+6. Create immutable recovery snapshots and a safe integration branch/worktree; record Git LFS handling. Tag or checksum the snapshot. Never force-push shared history.
+7. Install/verify matching Godot 4.6.x and Blender 5.2.x, Python, optional Rust/Node, ffmpeg, Git/LFS. Verify plugins, import caches, platform export templates and shader compatibility before relying on them.
+8. Run existing baseline test suites in their original environment; attach command, date, OS, tool versions, commit and logs. Launch actual game; walk, slash, dodge, open inventory, save/reload and verify audio. Record failures separately.
+9. Build a **decision matrix** for any conflicting painted-actor versus 3D-actor implementations. Current owner direction prioritizes real 3D playable characters; retain painted versions as reference/rollback while testing the new one.
+10. Publish baseline files: docs/AOTL_SOURCE_INVENTORY.md, docs/AOTL_BASELINE_MANIFEST.md, docs/AOTL_DECISION_LOG.md, docs/AOTL_CREDIT_LEDGER.md.
+
+**Gate G0:** reproducible checkout/build on one real developer machine, source inventory, immutable fallback, working test commands, approved reference set and documented unresolved decisions. Do not rebuild the whole game from scratch.
+
+## 2. Product definition and release scope
+
+**Approved pillars:** visually coherent 2.5D quarter-view fantasy zones; responsive PC-first ARPG movement and combat; meaningful gear and deep classes; bespoke AOTL UI; ancient mystery, Lorecasting and rare-spawning dungeon discoveries.
+
+**Scope decisions to record before mass content production:**
+- Windows-first release versus Linux/macOS; mobile is a later adaptation, not a blocker.
+- Single-player initial release versus optional co-op/networking (do not silently assume server architecture). Prefer one-player vertical slice until a funded, tested multiplayer decision.
+- Target hardware, render resolution, FPS and maximum asset budget; establish empirical baseline on representative Windows hardware, then select thresholds. Proposed starting targets, not owner-approved: stable 60 FPS at 1080p on agreed midrange machine, no hard stutters on zone boundaries, bounded startup/save times.
+- Campaign length, number of zones/acts/bosses, available classes at first release, equipment appearance diversity, crafting/trading, achievements and localization. Record MVP versus full-release versus post-release.
+- Input baseline: mouse/keyboard, remappable keybinds and gamepad where practical; decide whether gamepad is release-critical after prototype.
+- Distribution platform, patcher, telemetry/consent, multiplayer data/privacy, storefront requirements, age ratings and legal obligations; schedule these after vertical slice.
+- Scope categories: CORE (required for launch), EXPANSION (post-slice only), DEFERRED (explicit non-goals). Build a playable loop before adding dozens of disconnected systems.
+
+**Core player loop:** explore zone → fight readable encounters → collect loot/lore → compare/equip → gain levels/talents → unlock paths/skills → discover rare content → return to hub/services → save/reload → repeat, culminating in story and progression payoffs.
+
+**Gate G1:** signed-off one-page product pillars, release scope and quality bar; feature acceptance contracts and measurable critical-path dependencies.
+
+## 3. Visual style bible and comparison pipeline
+
+1. Consolidate six approved class/reference sheets, Crownsfall examples, in-game camera/HUD reference and approved character silhouettes into a versioned canon registry. Reference images are specifications, not instructions to generate copyrighted lookalikes.
+2. Define AOTL-only palette and material families: stone ivory/warm sandstone, aged gold/black iron, blue-gold banners, dark midnight blues, deep greens, warm window/torch lighting, violet Unwritten corruption. Establish map-specific variations.
+3. Create **shot specifications**: gameplay viewport, isometric framing, relative actor height in pixels, zoom limits, world-scale measurements, image aspect ratio, lighting/time of day, color grading and HUD anchors. Use existing screenshot measurements rather than guessed universal degrees.
+4. Build reference comparison tooling: standard character anchor, same camera, fixed exposure, neutral and lit render, alpha overlays, edge/silhouette checks, contact sheets and tagged image review. Run at real gameplay size and close-up.
+5. Separate **shape**, **texture**, **lighting** and **compositing**. Avoid the trap of solving a wrong silhouette with a painterly post-process filter. Review character, environment, VFX and UI independently and as a composite.
+6. Create an "art discrepancy" backlog with one screenshot and measured mismatch per task; prioritize the largest visual errors. Treat character chibi proportions, flat cel-shading, tails/furry races and generically modern UI as explicitly wrong.
+7. Define source-asset deliverables: editable Blender scene, textures/maps, shader/material description, approved GLB and provenance; PNG source for 2D art; platform import settings; comparison captures.
+8. Add a release art gate: technical import PASS is insufficient; assigned art reviewer must explicitly approve against the references.
+
+**Gate:** same-frame screenshot comparisons demonstrate fidelity improvement; no false claim of exact match or generated-image substitute.
+
+## 4. Camera, projection and 2.5D rendering architecture
+
+1. Prototype **orthographic**, **near-orthographic long-lens** and limited perspective cameras using an identical real Crownsfall test courtyard and the approved HUD. Test yaw/pitch, zoom, camera tracking, target occlusion and enemy telegraphs. Choose by visual and playability evidence.
+2. Keep quarter-view consistency across hub, field and dungeon, with local composition offsets rather than arbitrary camera rotations. If rotating camera is desired later, author full asset sides and add it as a separately costed feature.
+3. Create one authoritative 3D world coordinate model for actors, attacks, navigation, projectiles, terrain elevations and physics; design a tested screen-to-world raycast for mouse targeting. Avoid mixing uncalibrated pixel coordinates with 3D meters.
+4. Implement height-aware walkable surfaces, ramps, stairs, bridges and multi-level paths. Test collision, ground snapping, navigation links, projectile intercept, flying units and line of sight over obstacles.
+5. Build foliage/tree/roof occlusion system: screen-depth detection, alpha fade/dither/ghost outlines, target silhouette emphasis, indoor roof hide policy, mouse hit testing and accessibility settings. Ensure multiple overlapping fades restore correctly.
+6. Design lighting: authored sun/sky + probes/ambient fill, selective real-time torches/spells, contact shadows, controlled post-processing, outline and painterly surface breakup. Test normal map orientation, tone mapping, shadow filtering and alpha sort.
+7. Decide 3D meshes versus painted cards versus impostors *per asset*, not globally. Characters/primary geometry = 3D; distant skyline/foliage/decals may be cards; rare sprite enemies require convincing contact shadows, depth, scale and hitbox matching.
+8. Profile on target hardware in worst-case combat, rain, VFX and crowded Crownsfall. Budget mesh draws, transparency overdraw, shadow-casting lights, particles, animation bones, shaders and texture residency.
+9. Provide a debug overlay toggling camera/height/occluders/world-ray, plus deterministic screenshot scenes.
+
+**Gate:** camera feels ToS-like at a glance yet matches AOTL art and allows real ARPG targeting; no clipping/hidden threats or HUD drift.
+
+## 5. World structure, zones and level design
+
+1. Author a **world graph** of hubs, fields, ruins, settlements, dungeon discovery sites and story gates. Each node needs stable zone ID, entrances/exits, target level range (if applicable), biome, lighting profile, enemies, NPCs, quest dependencies, secrets and save flags.
+2. For every zone create a one-page design brief: unique palette/landmark; 3–5 distinct view moments; exploration paths and loops; optional rewards; elevation plan; cover/occlusion; hazard tiles; biome kit; navigability.
+3. Whitebox with primitives at chosen camera, then run actual character/controller through every path; validate encounter spacing, dodge width, stairs and enemy movement before costly art.
+4. Sculpt 3D terrain and path corridors with clean gameplay collision. Avoid painting a fake walkable path with no collision. Use modular cliffs, arches, walkways, bridges, root systems, gates and facade kits.
+5. Add ground paint/material blending and authored foliage placement. Distinguish foreground, actor-depth and distant cards; author wind animation without hiding threats. Use low-cost impostors only after visual and depth tests.
+6. Create reusable **zone template** with metadata, world root, nav mesh, spawns, occluder groups, environmental audio, map capture, lighting profile, streaming boundaries and QA markers.
+7. Build transition framework: source/destination spawn anchors, player orientation, fade/load, retain quest state and recover from failed loads; prevent duplicate spawns and infinite transition loops.
+8. Create optional asynchronous/streaming path for large levels, but measure load times first. Separate scene loads may be simpler and more reliable for small detailed zones. Choose through profiling, not fashion.
+9. Implement minimap: generated zone imagery, fog-of-war/discovery, player arrow, objective markers, secrets policy and stable zoom; align with approved upper-right HUD.
+10. Build first **Crownsfall Plaza → Forest/Road Zone → Ancient Ruin Gate** sequence. Include one landmark, water/bridge, branching secret, camp/encounter, Lorecasting clue and return path. Do not force a permanent always-available dungeon if rarity is canon.
+11. Scale production only after the template has survived a second independent contributor adding a new field without editing core loading code.
+12. Create content production manifest for biomes: fields, dense forests, villages, marshlands, coasts, underground vaults, cathedral ruins and late-game Unwritten zones; all are candidates until release scope is approved.
+
+**Gate:** traversable levels look like illustrated zones, have meaningful exploration, deterministic transitions and functional combat navigation. No empty procedural acreage passed as finished design.
+
+## 6. Character modelling, materials, rigging and equipment
+
+1. Select current accepted Warrior/experimental rig sources by hashes. Stage a **canonical humanoid specification**: unit scale, forward/up axes, rest pose, skeleton/joint semantics, origin, skinning conventions, sockets, LOD and naming. Maintain importer compatibility with Blender and Godot.
+2. For each hero build front/side/back/three-quarter turnaround from approved art (locally, without paid generation unless separately approved). Fix proportions, face, eyes, hands, layered clothing, armor outlines and silhouette at gameplay size.
+3. Mesh to deformation requirements: adequate loops at shoulders/knees/elbows/hips, non-intersecting armor clearance, separate rigid plates, purposeful fabric geometry; do not use naive box cutouts or uneditable overtriangulated generations as finished assets.
+4. Prepare UVs, material atlas/texture sheets, PBR maps and painterly roughness/edge highlights; apply lighting correctly, avoid baking directional highlights that contradict moving lights.
+5. Rig with true upper/lower limb articulation, pelvis/spine, clavicle, neck/head, wrists/ankles, finger support when visible, two-handed grip, and cloth/gear controls where needed. Reuse compatible existing ≥48/62-bone rig instead of rebuilding without reason.
+6. Weight paint and correct deformation under extreme slash, block, roll, sprint, kneel and spell poses; audit joint weights and normalization; separate rigid armor weight behavior and cape simulation/baked secondary motion.
+7. Define standardized equipment sockets: weapon main/offhand, shield, staff, tome, helm, back/cape, projectile spawn/FX anchors; ensure swapped meshes inherit motion and do not alter skeleton axes.
+8. Provide gear-variant test: naked/base outfit, armored kit and weapon swap **during** idle/run/slash. Verify collision/IK/hit data and appearance.
+9. Build Mage using its own approved silhouette and robes, not a reskinned rigid Warrior; retarget shared locomotion cautiously, author unique casts and robe/cloth deformation.
+10. Establish enemy skeleton families: humanoid/revenant/skeleton, large brute, quadruped wildlife, floating wraith; retarget only where topology and locomotion match.
+11. Export GLB with named reusable clips and materials; maintain editable .blend as authoritative source; test clean import and save source asset provenance.
+12. Give every approved class/race candidate a design brief; do not silently create tails or furry features contrary to canon. Prioritize release roster, not the entire aspirational design list.
+
+**Gate:** no major armor intersections, natural articulation, approved silhouette, correct gear swaps and actual Godot rendered comparison for each hero/enemy family.
+
+## 7. Animation system and combat motion
+
+1. Write an **animation contract** for each clip: ID, skeleton, length, blend transition, root motion/in-place choice, movement speed, ground contacts, event frames, weapon pose, interrupt/cancel conditions and playback flags.
+2. Capture live baseline GIFs of idle, walk, run, stop, turns, dodge, slash, cast, hit, death; identify shoulder clipping, planted-foot drift, wrong blade orientation, knee snapping, cloth issues and camera-scale readability.
+3. Implement **Blender keyframe authoring** with planted foot IK, pelvis compensation, proper rotation arcs, realistic contact/weight shift, complete elbows/knees, anticipation and follow-through. Maintain existing R50–R52 grounded slash as comparison/rollback candidate.
+4. Use directional locomotion blendspaces or carefully blended 3D runs for 360° movement; handle stop/start, strafing, diagonal contact, reverse movement and turning without feet skating.
+5. Design attacks as wind-up → active hit window → recovery with authored motion cues, sounds, VFX and animation events. Action timing must be controlled by gameplay data, not ad hoc animation frame comparisons.
+6. Integrate responsive dodge (direction, start, duration, invulnerability if designed, stamina, cooldown, input buffer and recovery); never make prettier animation create unfair unresponsive control.
+7. Implement transition-state graph (idle, move, attack, cast, dodge, hit, stagger, dead, interaction) with explicit allowed transitions and interrupt priority. Prevent damage event duplication on rapid state changes.
+8. Support blend-friendly animation retargeting from shared base rigs, but verify hands meet weapons and armor doesn't clip. Large brute/wolf/wraith need unique locomotion families.
+9. Add deterministic **3D motion gate**: heel/sole velocity while planted, floor penetration, knee/elbow hyperextension, animation loop continuity, displaced pelvis range, weapon/hand offsets, mesh/cape intersections and bounding box.
+10. Build independent visual review from fixed 3D camera plus front/side/three-quarter captures, 2× feet/head/shoulder crops and animated GIFs. Capture test and validator must be implemented for our Godot/Blender pipeline; external Spine Hero scripts are not turnkey.
+11. Test render and controller behavior at 30/60/120 FPS, time scale variance, skill cancels, hit-stun, death and respawn, and equipment switches.
+12. Lock only accepted clips; maintain an animation library and QA ledger showing human review status.
+
+**Gate:** seven-plus functional clips per initial hero, full pilot set (idle/walk/run/dodge/slash/cast/death etc.) free of high-severity artifacts, natural gameplay-size readability and responsive input-to-action.
+
+## 8. Gameplay simulation, combat and player controls
+
+1. Audit existing Godot player controller, dodge, damage feedback, attack hitbox, UI, input and save logic; choose an authoritative simulation/data layer rather than duplicating one for each visual candidate.
+2. Implement or preserve buffered input queue, remappable hotkeys/mouse aim, gamepad option, diagonal normalization, dodge direction, interrupts and movement acceleration/deceleration; tune empirically against Hades-like control response.
+3. Define a single **SkillData** schema: immutable ID, class, rank, targeting, resource and cooldown, cast time, windup/active/recovery, damage/heal formula, tags, allowed cancels, animation, VFX/SFX and UI icon.
+4. Build attack resolution independent of rendering frame: physics-tick overlap/sweep, hit confirmation once per target per activation, dodge I-frames, armor/resistance, crit, statuses, knockback, friendly/enemy factions, wall/height collision and reliable death.
+5. Implement click-to-move only if it is an approved control mode; for direct action movement, prioritize reliable directional steering. Avoid tab-targeted combat copied from TOS.
+6. Build health/mana/stamina progression and the approved six attributes STR/DEX/VIT/INT/WIS/CHA; codify scaling/order/caps and tooltip explanations in tested data, not scattered constants.
+7. Implement five active skill slots and class resources; preserve talents and equipment choices as identity drivers. Keep original Warrior, Mage, Rogue, Druid and planned 13-base-class architecture; level 20 specializations and 40 heroic identities are data contracts with staged production.
+8. Add practice arena with reproducible target dummy and damage log to test charge, slash, projectile, AoE, dot/hot, crowd control, LOS and combat status effects.
+9. Balance early encounter pacing: time-to-kill, potion frequency, enemy telegraph readability, dodge risk/reward and skill cooldown synergy; log telemetry locally and avoid external data collection without consent.
+10. Add fail-safe and exploit tests: action spam, duplicate damage, simultaneous death/transition, pause/resume, stuns during cast, loss of focus, device disconnect and time scale.
+
+**Gate:** repeatable actual combat loop with fair telegraphs, working progression feedback, precise hitboxes and no control regressions.
+
+## 9. Enemies, AI, encounters and bosses
+
+1. Define enemy archetypes with reusable behavior-tree/state-machine components: sentry, charger, ranged caster, summoner, support, elite, patrol and boss.
+2. Create data templates for aggro, perception, patrol, leash, target selection, navigation, attack range, telegraph, cooldown, phases, resistances, weaknesses, loot table and experience.
+3. Author animation-to-combat event contracts for every attack; VFX cues must show damage timing before players take damage where telegraphs are expected.
+4. Create enemies in family order: dummy → skeleton/undead basic → revenant knight → brute → wraith → wildlife as appropriate. Use 3D for core combatants; conditional stylized 2D for peripheral creatures only if they pass fidelity/depth QA.
+5. Implement navmesh crowd handling, avoidance, obstacles, ledges, zone doors, offscreen sleep and combat activation distance. Test stair and bridge choke points.
+6. Author boss phases with deterministic state transitions, clear tells, arena geometry, rewards, persistence and encounter resets; separate story bosses from optional rare dungeons.
+7. Add encounter director to budget enemy counts, spawn fairness, elite modifiers, patrol intervals and replay value; keep handcrafted readable composition rather than random clutter.
+8. Test AI edge cases: unreachable target, player leaves zone, simultaneous CC, unloading mid-attack, combat near transitions, death before loot spawn, monster stuck behind foreground props.
+
+**Gate:** first forest has three distinct enemy roles plus one elite/mini-boss and no blocker AI/pathing issue.
+
+## 10. Equipment, loot, inventory, vendors, crafting and economy
+
+1. Reconcile canonical inventory implementation. Preserve paper-doll equipment arrangement and backpack grid; **helm 2×2, chest 2×3, one-handed sword 1×3** are known examples; all others come from canonical item data, not developer guesswork. No automatic gem/sockets system unless reapproved.
+2. Define item schema: stable ID, footprint, slot, category, rarity, requirements, base/derived stats, affix pools, roll seed, value, icon, equipped appearance, drop mesh, tooltip localization, stack/crafting flags, version.
+3. Implement deterministic loot table weights by zone/boss/difficulty, item-level scaling, rarity roll, affixes and anti-duplicate reward rules; test statistical distributions with simulated runs.
+4. Implement pickup, stacking, drag/drop, rotate only if approved, equip/unequip, two-handed restrictions, offhand validation, gear swaps, sorting, compare tooltips and inventory-full recovery.
+5. Build vendor UI and services (buy/sell, repair if designed, stash, quest rewards); ensure transactions are atomic across save/load and cannot duplicate gold.
+6. Decide crafting/salvage/enchanting later via scope ADR; do not create complex systems without a complete item economy.
+7. Build economy sink/faucet budget; prevent runaway inflation and make resource sources visible.
+8. Create item/equipment visual pipeline and link inventory thumbnail, character paper-doll and equipped mesh by stable content IDs.
+9. Test deletion/rollback, stack overflow, duplicate item GUID, save migration, inventory corruption, wrong-footprint insertion, server-free clock dependence and shop exploit.
+
+**Gate:** complete loot→equip→stat change→combat→save/reload loop, no item loss, consistent UI and visual equipment sockets.
+
+## 11. Progression, classes, skills and talents
+
+1. Create a class register of 13 planned selectable base classes, their resource, movement style, weapon proficiency, five initial skills and stat scaling. Treat class names beyond owner-approved entries as provisional.
+2. For each class produce a combat-role brief, base skill progression table, 20-level specialization choices and level-40 heroic identity; verify distinct playstyles without passive identity shortcuts.
+3. Create data-driven skill/talent tree nodes with prerequisites, mutually exclusive branches, validation, respec rules (if approved), ranks, UI icons and tooltips.
+4. Define experience curve, quest XP, level gates, death penalty (if any), skill unlocking, world balance and alternative leveling routes.
+5. Implement save-safe character creation (race/class/appearance/name, validation, preview), including player-defined name; Ixll is development-only.
+6. Prioritize production classes by release scope: Warrior and Mage fully playable first, then Rogue/Druid and additional base classes in measured increments; do not attempt simultaneous full art/skills for thirteen classes before engine architecture is proven.
+7. Simulate balance (burst/sustained DPS, survivability, AoE/control, resource starvation, progression exploits) at representative breakpoints using reproducible encounters.
+8. Test ability unlock/respec, class-specific gear, invalid talent points, save migration and differences between displayed and simulated derived stats.
+
+**Gate:** at least two fully distinct class loops at the chosen vertical-slice milestone and a credible measured plan to author the remainder.
+
+## 12. Lore, narrative, quests, dialogue and rare dungeons
+
+1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.
+2. Build zone-by-zone narrative flow with NPC motives, quest chains, environmental clues, camp interactions and alternate completion pathways. Reserve atmospheric quiet scenes to offset combat.
+3. Define quest state machine: NOT_STARTED → ACTIVE → COMPLETED / FAILED / ABANDONED with objectives, triggers, shared event bus, prerequisite predicates, dialogue/marker references, rewards and save schema.
+4. Implement dialogue: branching choices, conditional lines, subtitles, player name insertion, optional voice, conversations interrupted by combat/zone transfer, quest offer and turn-in.
+5. Build **Lorecasting**: trigger conditions, reveal event, changed scene/material/voice/text, journal/collectible unlock, persistence and quest propagation. Recreate the approved ruined-cathedral royal-guard reveal as an original story milestone, not a generic monster encounter.
+6. Define rare-spawning **dungeon itself** rather than merely random rare enemies: discovery rules, temporary entrance, world hints, uniqueness/seeding, expiration/persistence policy, reset/fail recovery and guaranteed player accessibility within intended rarity.
+7. Design quests that teach movement, equipment, combat, class skills and Lorecasting without excessive tutorials.
+8. Add journal and codex: unlocked memories, quest history, lore snippets, objective tracking, spoiler gating and accessibility.
+9. Validate progression: out-of-order objectives, talking twice, killing before accepting quest, disconnect/exit mid-reveal, save after entrance disappears, missing quest item and completion without target NPC.
+
+**Gate:** a self-contained introductory quest chain from Crownsfall through forest and ruin with one Lorecasting reveal, save/reload and coherent narrative payoff.
+
+## 13. UI, UX, minimap and accessibility
+
+1. Preserve the approved black/gold HUD, top-right minimap/objectives, red health orb bottom left, blue mana orb bottom right, five skill tiles, potion cluster, long XP bar, and ornate right-docked character/equipment/inventory panels.
+2. Inventory paper doll uses no mandatory portrait and matches owner-approved exact equipment-slot arrangement and canonical item footprints; preserve ornate frame proportions.
+3. Build reusable styled Godot controls: panel, button, item tile, cooldown mask, resource orb, tooltip, healthbar, minimap marker, keybind label, dialogue box, quest tracker, settings tabs and modal confirmation.
+4. Implement UI scaling/DPI/ultrawide window layouts, mouse focus, controller focus and keyboard navigation, tooltip clamping, screen edges and overlays.
+5. Separate UI from simulation through typed signals/data adapters. UI must never be the authority for stats, loot or quest completion.
+6. Add accessibility options: subtitles, text scaling, colorblind-friendly status shapes (not only color), photosensitivity/flash reduction, screen shake slider, camera zoom policy, audio mix sliders, configurable hold/toggle interactions and remappable keys.
+7. Build character creation, pause/settings, map/journal, skill/spellbook, talent trees, inventory, merchants, death/respawn, save slots and loading screens; test every one in the integrated scene.
+8. Capture exact reference comparisons across 1080p, 1440p, 16:10, 21:9 and windowed mode, including UI overlap with combat and minimap.
+
+**Gate:** all core interactions operable with chosen supported inputs; UI remains clearly AOTL, not TOS.
+
+## 14. VFX, sound, voice and music
+
+1. Create effect registry with stable ID, trigger, socket, impact location, lifetime, sorting, blend, GPU/CPU particle budget, camera shake strength, light flash, audio cue and optional decal.
+2. Implement base palette/material language for physical impact, fire, frost, lightning, arcane, healing, loot rarities, portal, and violet Unwritten effects.
+3. Build effects natively in Godot particles/shaders and simple Blender geometry; use sprite sheets selectively for detailed painterly impact frames, tested for depth and lighting. Adapt general ChatGPT Pixel Effects timing methods, but do not blindly import pixel-art scenes.
+4. Couple FX to actual skill impact/cast events and never let FX fake hit timing. Create reduced-effects and photosensitivity modes.
+5. Build sound bank of footsteps (surface variants), weapons, blocks, hits, dodges, ambience, UI, spells and cinematic stingers; use legally licensed source/provenance.
+6. Create audio buses: Master, Music, Ambience, Combat/Effects, Voice, UI. Duck properly for dialogue; preserve positional audio readability.
+7. Voice: prioritize selected NPC/enemy dialogue already piloted, subtitles and voice casting; no full-game narration obligation without separate scope.
+8. Compose original zone themes and combat loops consistent with atmospheric fantasy tone; test seamless looping, encounter transitions and mix headroom.
+9. QA with audio off, reduced volume, simultaneous cues, device changes and pause/resume.
+
+**Gate:** coherent mixed soundscape and gameplay event sync without clipping, excessive flashes or missing attribution.
+
+## 15. Tools, pipelines, external resources and costs
+
+**Source hierarchy:** current protected assets → existing Blender/Godot sources → original manual/procedural modelling/animation → individually licensed free assets → specifically approved paid generation.
+
+**Relevance of owner-supplied references:** Spine Hero Skill = process inspiration (no explicit upstream license found, do not copy code); Patch = per-asset license-verified prop discovery; ChatGPT Pixel Effects = MIT, adapt VFX/cleanup principles to painterly Godot; SpriteFusion normals = MIT, optional 2D lit elements; SpriteCook stacking = optional small experiments; Magic Asset Workshop = paid voxel/pixel output generally inconsistent with hero art, no automatic purchase.
+
+**Higgsfield workflow:** quote selected exact model/config; compare against assets already available; prepare written generation brief + reference input and exact credit amount; request owner approval; only after explicit affirmative approval run one approved operation; record result and actual charges; inspect mesh, silhouette, topology, UV, rig, animation, license and import; reject failures or repair locally; any re-roll/new job requires renewed approval. Do not use an empty historical credit plan as standing consent.
+
+**Asset pipeline:** intake request → owner canon/reference → model or handcraft → cleanup/editable source → normalized names/units → export validation → engine import → performance/visual capture → integration PR → provenance/backup/rollback.
+
+**Automation:** Python Blender batch tasks, read-only GLB audits, GLTF import check, Godot headless unit/integration tests, automated screenshots, image contact sheets, normal-map tests, texture atlas generation, static asset dependency checks, credit ledger validation. All scripts need clean usage/help, tests and stable outputs.
+
+## 16. Save games, persistence, content schemas and migrations
+
+1. Map existing save schema and stable player/quest/inventory identifiers; document owned vs derived state and serialization version. Never reset users' game data to simplify new UI.
+2. Use versioned, atomic save writes with temporary file + checksum + backup rotation; recover gracefully from interruption/corruption.
+3. Save player chosen name, class/spec/level, attributes, inventory item instances, gold, skills/talents, world/zone spawn, quest states, Lorecasting discoveries, rare dungeon flags and options where applicable.
+4. Migrate old checkpoint saves across 2D/3D visual branch and item schema changes; do not serialize transient scene node paths as permanent IDs.
+5. Support fresh load, old-version load, invalid fields, missing content, removed quest, duplicate GUID, game version mismatch, power loss and disk full.
+6. Confirm persistence boundaries when moving from hub to field/dungeon; prevent item duplication/quest event replay after reload.
+7. Decide optional cloud sync/account features separately; local saves remain reliable without network.
+
+**Gate:** save/load matrices pass and do not corrupt prior accepted snapshots.
+
+## 17. Performance, platform builds and observability
+
+1. Define performance scenes: calm Crownsfall, dense foliage zone, 20+ combatants, many spell FX, dungeon interiors, inventory/UI open and zone transition; adjust real counts to target hardware.
+2. Instrument frame time (CPU/GPU), spikes, memory/VRAM, draw calls, lights, particles, physics ticks, nav path computations, audio voices, animation evaluation and scene load times.
+3. Optimize in order: remove waste, batch modular geometry, atlas textures when viable, simplify invisible shadows/collision, LOD distant geometry, impostor foliage, material reuse, occlusion/visibility ranges, async resource loads, and pool common VFX.
+4. Test fixed 30/60/120 FPS physics behavior and UI, high refresh, alt-tab, borderless/windowed, multiple monitors, resolution changes, varying DPI, gamepad hotplug and low-memory.
+5. Build Windows exports from known Git SHA with reproducible project files and export templates; retain debug symbols/logs and launch/recovery procedure. Linux/macOS/iOS ports require separate technical gate.
+6. Crash and error capture should respect privacy and opt-in telemetry; scrub personal files and avoid uploading logs without consent.
+7. Keep CI cheap/free where possible; account for blocked GitHub Actions limits with local runner commands and artifact verification. A workflow YAML file is not proof that CI ran.
+8. Benchmark every major rendering change and keep before/after reference; avoid performance regressions disguised by lower-quality settings.
+
+**Gate:** stable measured performance on agreed target hardware and repeatable builds from clean checkout.
+
+## 18. Test matrix and definition of done
+
+**Unit:** formulas, class resource rules, loot RNG distribution, item footprints, action cooldown, save schemas, quest state and UI data formatting.
+
+**Integration:** combat + animation event → hit → reward → equip → stat display; zone transition → quest progression → save/reload; class unlock → spellbook → HUD; enemy death → loot → journal.
+
+**Visual:** actual player/zone screenshot at calibrated camera; 3D Warrior multi-view; deformation; foot IK; gear swaps; shadow/contact/occlusion; visual effects depth; UI against approved layout. Use real gifs/videos from engine.
+
+**Exploratory playtest:** 30–60 minute complete slice, speedrun boundary conditions, intentionally invalid inputs, menu during combat, camera around tall scenery, low-health/quest interruption and game restart.
+
+**Regression:** retain legacy R39/R50/R52 / merged main scenarios and known 994-assertion families where present, but verify by executing on current branch; label old results "historical" until rerun.
+
+**Acceptance levels:**
+- READY_FOR_REVIEW: implemented, self-tested, docs/provenance.
+- TECHNICAL_ACCEPTED: tests, assets/import and safe integrations pass.
+- VISUAL_ACCEPTED: actual capture and reference review accepted.
+- RELEASE_ACCEPTED: feature meets accessibility, performance, balance, save, localization, packaging and product criteria.
+- REJECTED/BLOCKED: explicit defect and recovery instructions.
+
+**Severity:** BLOCKER (save corruption, broken launch/progression, security/rights), CRITICAL (crash, broken core combat, hidden unwinnable encounters), HIGH (visible major art mismatch or broken input), MEDIUM/LOW (polish). Blocker and critical prevent release.
+
+## 19. Production milestones, dependency graph and exit gates
+
+- **M0 — Recovery and scope:** baseline SHA, source manifest, backup, test suite, approved reference registry, scope ADRs. No mass purchases.
+- **M1 — Camera/world-style prototype:** two or three actual Crownsfall angles, material/shader tests, occlusion + input ray, before/after images, selected projection.
+- **M2 — Character animation pilot:** real rigged Warrior, equipment sockets, complete idle/run/dodge/slash/death examples, real rendered GIFs, gameplay controller and deformation QA.
+- **M3 — Zone slice:** Crownsfall → original painterly forest → ruin approach with zone graph, navigation, NPC, enemy camps, transitions, minimap and zone art.
+- **M4 — Combat-content slice:** Warrior and Mage (or one hero plus approved second), training dummy, three enemy roles, distinct skills, elite and loot/equipment loop.
+- **M5 — Narrative/save slice:** short quest chain, Lorecasting reveal, rare dungeon discoverability prototype, dialogue/journal, robust save migrations.
+- **M6 — Vertical slice acceptance:** playable 30–60 minute loop from hub to field/ruin and back, quality screenshots, performance profile, full input and regression checks. The owner evaluates visually, engineering verifies separately.
+- **M7 — Production scaling:** freeze kits/tools and authoring contracts, onboard second contributor, estimate accepted asset throughput; lock reasonable content volume, class release roster and target hardware before producing full campaign.
+- **M8 — Alpha:** all launch-critical systems and progression complete end-to-end with placeholder polish permitted; no major missing feature pathways.
+- **M9 — Beta/content lock:** all launch content implemented, balanced, localized to approved languages, polished; reduce scope changes and concentrate on QA.
+- **M10 — Release candidate:** clean install, executable, saves, accessibility, license notices, performance, crash path, update/rollback, storefront/legal readiness and signed/versioned artifact.
+- **M11 — Post-launch:** crash/support triage, versioned patches, save compatibility, optional new classes/zones and documented future mobile port.
+
+**Dependency caution:** M1 camera decision precedes mass zone art; M2 rig/animation acceptance precedes batch hero/enemy production; M3 zone schema precedes campaign map building; M4 item/skill contracts precede economy/loot scale; M6 validates production methodology before M7 volume. Parallelize independent tasks only.
+
+## 20. Multi-agent structure and operating procedure
+
+**Roles:** producer/integration lead, art director, camera/render engineer, technical character artist, animator, movement/combat programmer, zone/level designer, enemy AI, progression/item designer, narrative/quest writer, UI/UX, VFX/audio, QA automation, build/performance engineer. These are responsibility owners; not all require separate paid people or simultaneously active AI agents.
+
+**Daily autonomous work loop:**
+1. Read AGENTS.md, owner art canon, latest status, decisions and current branch. Inspect actual workspace availability.
+2. Select highest-priority unblocked work item; write acceptance tests and boundaries (files owned, expected outputs and dependency).
+3. Delegate independent tasks to actual subagents/worktrees only if supported. If not, execute in a disciplined sequence; do not claim fabricated parallel activity.
+4. Build real implementation and editable asset, run local focused tests, capture visual proof.
+5. Reviewer independently critiques errors, asset rights, visual fidelity and gameplay integration; author fixes or isolates.
+6. Integrator handles merge conflicts, reruns relevant regressions, documents no-merge condition if blocked and commits to reversible development branch.
+7. Update docs/AUTONOMOUS_DEVELOPMENT_STATUS.md, docs/AOTL_AGENT_TASKS.md, source provenance and credit ledger. Start next useful task.
+8. End execution with exact commit, status, executable test commands and next action. Never claim to continue running asynchronously outside the available session.
+
+**Repository conventions:** docs/production/ for reviewed plans; art/ for editable sources; game/crownsfall_lootslice/ for Godot; tests/ plus game test areas for actual runnable suites; external resource inventory for licenses; branch names with workstream/phase. Adopt existing conventions when they differ; do not reorganize repositories solely to match this outline.
+
+**Pull request evidence template:** goal, approved art reference, changed files, source provenance, before/after screenshots and genuine GIFs, how to run, test logs, performance delta, save impact, cost/approval if any, blockers and rollback.
+
+## 21. Complete subsystem dependency checklist
+
+### Foundation
+- [ ] Owner reference images indexed and assigned canonical IDs.
+- [ ] Main/Desktop/Drive/Higgsfield provenance reconciled.
+- [ ] Engine versions/dependencies reproducible.
+- [ ] Protected stable fallback and recoverable branches.
+- [ ] Test and visual capture scripts runnable.
+- [ ] Scope and render pipeline ADRs recorded.
+
+### Visual / environment
+- [ ] Camera projection, angle, zoom and ground-ray finalized after comparison.
+- [ ] Occlusion fading, shadows and depth sorting tested.
+- [ ] Painterly material atlas and shader toolkit authored.
+- [ ] Modular terrain, foliage, architecture, props and lighting kits.
+- [ ] Zone template, minimap, transitions and multi-height nav.
+- [ ] Crownsfall/forest/ruin vertical slice, then content scaling.
+- [ ] Performance budgets across zones/biomes.
+
+### Characters / animation
+- [ ] Canonical 3D rig, rest pose, sockets and export naming.
+- [ ] Warrior silhouette, materials, weighting, IK and animation pilot.
+- [ ] Mage silhouette, weapon/tome and distinct casts.
+- [ ] All required enemy rig families and AI-compatible animations.
+- [ ] Gear swaps and armor/cloth intersection QA.
+- [ ] Hit events, cancel windows, transitions and animation performance.
+
+### Gameplay / economy
+- [ ] Movement/input/gamepad and dodge stable.
+- [ ] Combat hit/defense/status/resource math centralized.
+- [ ] Five-active-skill and class data contracts.
+- [ ] Talents/specializations/heroic progression.
+- [ ] Enemy AI/encounters/bosses and loot rewards.
+- [ ] Inventory/equipment footprints, affixes, vendors and economy.
+- [ ] Practice arena and balancing telemetry.
+
+### Story / UX / audio
+- [ ] Narrative bible and spoiler/reveal pacing.
+- [ ] Quests, journal, dialogue, Lorecasting.
+- [ ] Rare-spawning dungeon logic and recovery.
+- [ ] HUD, panels, minimap, UI scale, accessibility.
+- [ ] VFX and SFX tied to actual game events.
+- [ ] Zone music/voice integration and subtitle fallbacks.
+
+### Engineering / release
+- [ ] Versioned atomic saves, migrations and corrupt-file recovery.
+- [ ] Tests (unit, integration, play, visual, performance).
+- [ ] Crash logging/privacy, input/resolution/hardware matrix.
+- [ ] Reproducible Windows exports and release archives.
+- [ ] IP/license attribution, accessibility, packaging and store readiness.
+- [ ] Alpha → beta → release candidate → post-launch process.
+
+## 22. Exact first two development sprints (no-cost by default)
+
+**Sprint A — 3D presentation evidence**
+1. Pull current source + Git LFS, locate last accepted playable build and current 3D Warrior; make backups and inventory.
+2. Build one test scene containing Warrior, cobblestone plaza, tree occluder, stairs, statue, torch and two enemy dummies using existing legal assets.
+3. Capture identical view with orthographic, long-lens and fixed perspective alternatives, HUD on; record angle, zoom, actor size and occlusion.
+4. Wire actual input ray/ground target and camera-follow; measure depth correctness and target clicking.
+5. Repair shoulder armor/foot contact from actual rig source, render idle/locomotion/slash/dodge clips, and compare to approved character sheet.
+6. Deliver reversible branch/PR with before/after PNGs, real GIFs, tests, decisions, failures and cost **0** unless an exact separately authorized job was run.
+
+**Sprint B — Connected field production slice**
+1. Define two zone IDs and transition anchors: Crownsfall Plaza ↔ forest path, plus inactive/test gated ruin entrance.
+2. Whitebox forest loops with bridge, elevation, hiding landmark and objective, using scene-template metadata.
+3. Make layered foliage materials, terrain atlas, depth fades and field ambient audio; create collision and nav meshes.
+4. Add training dummy, two enemy archetypes, loot chest/drop and interactive Lorecasting memory marker.
+5. Integrate quest objective, minimap, journal, return transition and save/reload. Test player abilities across zone boundary.
+6. Execute unit/integration/headless plus real playtest and screenshots; document visual fidelity and measurable bottlenecks.
+7. Confirm M1/M2/M3 pilot gates before any large-scale class/zone asset production or mass Higgsfield requests.
+
+## 23. Resourcing, estimation and change control
+
+- **Never promise a delivery date from a concept count.** After the vertical slice, measure accepted time per 3D character, animation clip, prop set, fully populated zone, enemy AI role, quest, ability and QA case. Estimate remaining content with integration/rework/review margins.
+- Track tasks by dependencies and named accountable role. A multi-agent studio cannot bypass serial gates (rig spec before animations, camera before scenery, save schema before quest scale).
+- A proposed feature that increases content exponentially—multiplayer, freely rotating camera, dozens of interchangeable armor sets, all thirteen classes with full heroic trees, large open-world seamless streaming—requires an explicit scope-cost-performance decision.
+- Maintain risks: art-reference mismatch, incomplete local backups, inaccessible cloud/Desktop, licensing ambiguity, missing Blender/Godot runtime, generation costs, fragility of imported 3D rigs, too-large class scope, overdraw from painterly foliage, save corruption, and inaccessible QA hardware.
+- Keep change control proportional: reversible small polish proceeds autonomously; canon changes, large scope shifts, paid operations, protected branch merges, publication and destructive data changes require approval.
+- Report the **difference between source implementation and released playable artifact** in every milestone. The final goal is a build a player can actually install and complete.
+
+## 24. Release acceptance contract
+
+AOTL is a **finished game** only when:
+1. A fresh Windows install launches reliably and supports the selected input modes.
+2. A complete agreed launch-length campaign begins, progresses, reaches an ending and permits normal replay or postgame.
+3. Every launch-critical zone is distinct, navigable, logically connected, well-composed and free of blocker occlusion.
+4. Every launch class is implemented with functional actions, progression, gear and approved animation quality; no placeholder primary character art remains.
+5. Core combat is responsive, readable, stable and tested against representative enemies, bosses and difficulty settings.
+6. Inventory/loot/build progression works end-to-end, including no-loss save/load and older save migration where promised.
+7. Narratives, quests, Lorecasting and rare dungeons behave coherently, including exceptional states.
+8. AOTL's own approved painterly art and black/gold HUD are maintained; TOS influence shows in zone layout and expressive motion, not copied assets.
+9. Sound, VFX, accessibility, error reporting, performance, windowing and localization to declared launch languages are acceptable.
+10. Final QA passes, legal/license records are complete, packaging/update paths are verified, and recoverable release source and binary hashes are archived.
+
+**Stop/go principle:** If visual fidelity is not good enough, do not hide it behind feature counts. If gameplay cannot run, do not call screenshots a playable milestone. If a paid step has no exact owner approval, do not execute it. Keep building free, verifiable, reversible portions.
+
+---
+**This document specifies the full development program, but not every microscopic implementation choice.** Developers are expected to implement, measure, document and review unresolved decisions, prioritize scope and adapt based on actual tests. Preserve the owner's art/cost constraints and exact game identity throughout.

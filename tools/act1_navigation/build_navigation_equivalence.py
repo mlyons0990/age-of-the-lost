@@ -1,0 +1,14 @@
+from pathlib import Path
+import argparse,re
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+s=a.source.read_text();methods=[]
+for name in ['zone_px_to_world','zone_walkable','zone_line_clear','_walk_xz','_build_zone_nav','zone_find_path','_zone_nav_links_for']:
+ match=re.search(r'^func '+name+r'\(.*?(?=^func |\Z)',s,re.M|re.S)
+ if match is None:
+  assert name=='_zone_nav_links_for',name
+  continue
+ methods.append(match.group(0))
+body=''.join(methods).replace('\tif kit_grid != null and zone.has("kit"): return _kit_free(Vector2(at.x, at.z))\n','').replace('\tif kit_grid != null and zone.has("kit"): return _kit_find_path(from, to)\n','').replace('\t',' ')
+a.output.mkdir(parents=True,exist_ok=True)
+(a.output/'project.godot').write_text('config_version=5\n')
+(a.output/"test.gd").write_text('extends SceneTree\nvar zone: Dictionary\nvar zone_nav_nodes := PackedVector2Array()\nvar zone_nav_links_ready: Dictionary = {}\nvar zone_nav_links: Array = []\nvar zone_route := PackedVector2Array()\nvar kit_grid = null\nconst NAV_CLEARANCE := 0.45\nvar ZONE_PPM := 120.0\nvar ZONE_PITCH := 31.0\nvar zone_walk: Array = []\nvar zone_block: Array = []\nvar checks := 0\nvar failures := 0\nvar project := ""\nfunc _initialize():\n var cases := [\n  {"name":"open", "walk":[[[-10,-10],[10,-10],[10,10],[-10,10]]], "block":[],"from":[-8,0],"to":[8,0],"reachable":true},\n  {"name":"wall", "walk":[[[-10,-10],[10,-10],[10,10],[-10,10]]], "block":[[[-1,-9],[1,-9],[1,8],[-1,8]]],"from":[-8,0],"to":[8,0],"reachable":true},\n  {"name":"islands", "walk":[[[-10,-10],[-2,-10],[-2,10],[-10,10]],[[2,-10],[10,-10],[10,10],[2,10]]], "block":[],"from":[-8,0],"to":[8,0],"reachable":false},\n  {"name":"overlap", "walk":[[[-10,-3],[2,-3],[2,3],[-10,3]],[[-2,-10],[3,-10],[3,3],[-2,3]]], "block":[],"from":[-8,0],"to":[0,-8],"reachable":true}\n ]\n for data in cases:\n  zone={};zone_walk=[];zone_block=[]\n  for poly in data.walk:\n   var points:=PackedVector2Array()\n   for p in poly:points.append(Vector2(p[0],p[1]))\n   zone_walk.append(points)\n  for poly in data.block:\n   var points:=PackedVector2Array()\n   for p in poly:points.append(Vector2(p[0],p[1]))\n   zone_block.append(points)\n  _build_zone_nav()\n  var origin:=Vector2(data.from[0],data.from[1]);var target:=Vector2(data.to[0],data.to[1])\n  var path:=zone_find_path(origin,target)\n  assert(not path.is_empty() == data.reachable, data.name)\n  var cursor:=origin;var length:=0.0\n  for point in path:\n   assert(zone_line_clear(cursor,point),data.name)\n   length+=cursor.distance_to(point);cursor=point\n  assert(zone_find_path(origin,target)==path,"repeat route changes")\n  print("RESULT ",data.name," ",path," length=",length)\n print("EQUIVALENCE FIXTURE PASSED")\n quit()\n'+body)

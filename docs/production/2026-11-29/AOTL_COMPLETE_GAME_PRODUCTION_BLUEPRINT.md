@@ -7,6 +7,8 @@
 
 > **North star:** AOTL-original painterly anime fantasy; **Tree of Savior-like compact illustrated world zones and expressive, legible animation**, but **fully articulated 3D characters**, **Hades-like responsive ARPG combat**, the approved **Crownsfall atmosphere and black/gold UI**, and the Chronicle Engine / Lorecasting story. Inspiration is not copying. The owner has not approved any additional paid generation.
 
+> **Owner-approved Living World update (2026-11-29):** Section 38 is mandatory for every playable scene. Read it and P-LW-01 before relevant work. See [issue #84](https://github.com/mlyons0990/age-of-the-lost/issues/84).
+
 ## 0. Document governance and hard rules
 
 0.1 **Authority hierarchy.** Explicit owner-approved references/decisions override design proposals. Working verified source and current QA override historical status claims. This blueprint specifies a route to production; where a choice remains open, the technical director records the option, evaluation and decision. Do not treat an estimated count, performance target or milestone as an approved promise.
@@ -651,6 +653,8 @@ This is a gap-check overlay, NOT a replacement for the previous 162-task project
 
 ## 34. Copy-paste AI agent prompt library
 
+Mandatory Living World overlay: read Section 38 and P-LW-01 before work; apply relevant LW-GATE criteria, seven-act progression and witness-only storytelling. Individual effects are optional; no paid credits authorized.
+
 **35 complete task briefs.** Copy an entire fenced prompt into Claude Code, Codex or another authorized development agent. Each prompt maps to the blueprint section with the same number; Prompt 34 is executive coordination. These are executable instructions, not work claims.
 
 **Continuing reference mandate:** Agents MUST revisit their assigned prompt and matching blueprint section at task intake, each meaningful checkpoint, before changing approach, before merge/review and at handoff. Status updates must cite prompt ID and version, actual source SHA, tests, outputs and next dependent prompt. If facts demand prompt changes, propose tracked amendments for review; never alter owner rules silently.
@@ -715,6 +719,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 05 — World zones
 
 ```text
+Living World task extension: Build each scene's Living World profile before placement; audit existing work, use biome-specific motion, local audio, reactions and optional witness-only events. Crownsfall first; no zone completion before LW-GATE.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 05: World zones.
@@ -792,6 +798,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 12 — Narrative
 
 ```text
+Living World task extension: Map the seven-act emotional evolution (Curiosity, Unease, Wonder, Horror, Impossibility, Instability, Collapse) to scene profiles, narrative-safe triggers and revisits. Keep witness-only events rewardless and separate from quest/Lorecasting state. Invent varied anomalies; reverse rainfall is optional.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 12: Narrative.
@@ -814,6 +822,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 14 — VFX/audio
 
 ```text
+Living World task extension: Implement shared wind/water/light/audio/particle and temporal effect components with localized masks, lifecycle, culling, reduced motion and quality options. Choose effects contextually; preserve combat readability.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 14: VFX/audio.
@@ -847,6 +857,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 17 — Performance
 
 ```text
+Living World task extension: Measure ambience-on/off frame time and memory, culling, pooled emitters, voice counts and cleanup on representative hardware; profile worst-case concurrent effects.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 17: Performance.
@@ -858,6 +870,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 18 — QA
 
 ```text
+Living World task extension: Require LW-GATE evidence for each playable scene: real idle/traversal captures, depth, accessibility, audio, transitions, save/load, temporal trigger and cleanup tests; witness-only events never grant rewards.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 18: QA.
@@ -880,6 +894,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 20 — Agent management
 
 ```text
+Living World task extension: Claim unique LW task and scene ownership before work, coordinate narrative/VFX/audio/QA agents and avoid overlapping paths. Use verified checkpoints, not duplicated cycles.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 20: Agent management.
@@ -891,6 +907,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 21 — Tracker
 
 ```text
+Living World task extension: Track LW-01–10 and per-scene LW-GATE, emotional beat, selected effects, witness-only rationale, ownership, evidence and next action; never equate asset creation with integration.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 21: Tracker.
@@ -902,6 +920,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 22 — Sprints
 
 ```text
+Living World task extension: Start with first unfinished dependency: reusable LW-01 then Crownsfall water/fountain, lights, wind and audio; do not start next zone before gate. Parallel work only on disjoint shared systems.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 22: Sprints.
@@ -924,6 +944,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 24 — Final product
 
 ```text
+Living World task extension: Require LW-GATE across every playable scene and all seven acts, including revisit behavior and witness-only separation. No release signoff on static scenes or untested effects.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 24: Final product.
@@ -957,6 +979,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 27 — Next session
 
 ```text
+Living World task extension: Before checking sources, read §38 and applicable LW prompt; inspect current handoff and active task claims, then continue the earliest unowned incomplete dependency.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 27: Next session.
@@ -1001,6 +1025,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 31 — Full journey
 
 ```text
+Living World task extension: Test the seven-act journey including early subtle anomalies, later complex anomalies and changing familiar locations; witness-only experiences must not affect progression or reward state.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 31: Full journey.
@@ -1023,6 +1049,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 33 — Final completeness audit
 
 ```text
+Living World task extension: Audit each playable scene against §38 and LW-GATE with actual evidence; identify gaps, do not mark unverified scenes complete.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 33: Final completeness audit.
@@ -1034,6 +1062,8 @@ REPEAT CHECKPOINT RULE: Re-read this task prompt and its numbered section at the
 ### Prompt 34 — Executive coordinator
 
 ```text
+Living World task extension: Coordinate LW-01–10 across disciplines; preserve one-zone-at-a-time acceptance, open creative temporal repertoire, seven-act evolution, witness-only experiences, and no paid spend without explicit approval.
+
 You are an authorized AOTL developer in repo mlyons0990/age-of-the-lost. FIRST read AGENTS.md, CLAUDE.md if using Claude, the master AOTL blueprint, owner's Tree of Savior design directive, approved reference art, current source and THIS task prompt. RE-READ the prompt and matching numbered blueprint section at each milestone, design change, handoff and final review; track prompt ID and source SHA. Create original ToS-inspired quarter-view painterly world zones with REAL fully articulated Blender 3D characters, approved mature-anime silhouettes/black-gold HUD, and responsive Hades-like ARPG combat, class/loot and Lorecasting lore. Never copy ToS assets. Work on protected copies and reversible branches, use actually accessible authorized free tools, and ask owner for missing permissions. NEVER spend Higgsfield/AI credits or buy anything without explicit owner approval for EACH exact quoted operation. Do not invent successful tests, access, real GIFs or autonomous background work.
 
 TASK 34: Executive coordinator.
@@ -1118,3 +1148,53 @@ Before accepting a newly initiated development cycle, the reviewer must answer:
 If any answer is **no or unknown**, clarify the handoff/ownership and reconcile source before beginning duplicate implementation. Continue safe independent tasks where possible. Never invent unavailable status.
 
 **Strict guardrails unchanged:** all expanded tool/access permissions require the owner's authorization where needed; **every paid Higgsfield or other credit operation needs its own explicit owner approval before spending**. This section is a protocol for continuity, not permission to access restricted systems or perform background work.
+
+
+## 38. LIVING WORLD — MANDATORY ENVIRONMENTAL AMBIENCE STANDARD (owner approved 2026-11-29)
+
+### 38.1 Scope and release gate LW-GATE
+Every playable environment and scene in all seven acts, including cities, wilderness, dungeons, interiors, arenas, rare dungeons, temporal variants, tutorials and endgame spaces, MUST include purposeful dynamic environmental ambience. A static painting or finished greybox is not a completed zone. Apply the appropriate effects to each scene rather than forcing every effect into every biome. Character selection and other non-playable presentation scenes may use restrained ambience where appropriate. Add LW-GATE to every environment task, zone completion checklist, milestone review and final release gate; retroactively audit accepted zones and reopen missing ambience as a targeted task, not a wholesale rebuild. Preserve approved camera, HUD, gameplay, collision, scene transitions and save identifiers. The following requirements apply in addition to Sections 34, 36 and 37, not in place of them.
+
+### 38.2 Shared Living World architecture
+Implement a reusable data-driven Godot 4.6.x LivingWorldController with a zone-scoped ambience profile, stable emitter IDs, scene/era/weather conditions, deterministic seed where useful, spatial bounds, layer/depth/mask, activation radius, intensity, particle budget, audio bus, reduced-motion behavior and cleanup on unload. Use independent visual, audio and interactive channels. Support painted 2.5D zones via local masked water/cloth/light overlays and depth-correct sprites; support real 3D environments with spatial shaders, GPUParticles3D, AnimationPlayer, materials and AudioStreamPlayer3D. Do not warp a whole baked painting or animate static collision. Use wind fields and per-instance phase offsets, not synchronized global oscillation. Pause/scale distant emitters, pool particles, limit overlapping lights and audio voices, avoid allocations per frame, respect occluders and layer ordering. Keep gameplay-authoritative timing separate from cosmetic randomness. No cosmetics may alter navigation, damage, loot, quest gating or save state unless separately specified and tested. Supply low/medium/high ambience quality, reduced-motion and flashing controls, adjustable ambience volume; avoid rapid flashing, intrusive camera shake or obstructed combat telegraphs. Profile representative target hardware at 1080p and document frame-time and memory deltas against the same scene with ambience off; no invented universal performance numbers.
+
+### 38.3 Required scene profile and biome repertoire
+For every playable scene identify at least one continuous or intermittent visual motion source, one localized audio bed or intentional silence rationale, and at least one contextual environmental reaction or meaningful environmental event where physically/narratively suitable. Document all applicable effects below and justify omissions. Prefer sparse believable layers with rest intervals to constant spectacle.
+Crownsfall: animated waterfall flow with mist/foam, fountain jets and ripples, randomized lantern flame and warm light modulation, banners and market awnings moving in gusts, foliage and drifting leaves, chimney smoke, pigeons, bells and distant rooftop flight, warm windows, rain-wet cobbles/puddles, civilians shopping/sweeping/reading/carrying goods, patrols and quiet conversations. Add positional water, smithing, market, wagon and tavern audio. Pilot waterfalls/fountains and lanterns first without replacing approved plaza.
+Whisperwood and other forests: independently phased canopy/branch sway, occasional falling leaves, shifting sun shafts, stream current and water around rocks, tall grass and footsteps reacting to player, butterflies/fireflies, spores, deer/rabbits/squirrels/birds that flee or pause, moving webs, dust and ancient ruin pulses, drifting ground mist, birdsong and rustling branches. Reuse existing forest kit; no unnecessary new art.
+Marsh/fen: reeds moving with wind, swamp bubbles, ground fog, frogs/dragonflies, floating debris, branch droplets, water ripples and muffled ambience. Coast/harbor: waves, foam/sea spray, boat rocking, ropes and sails, gulls, lighthouse rotation, tide-pool ripples, creaking piers. Farmland/settlements: wheat/grass waves, cart wheels, windmills where appropriate, animals, cloth, insects, NPC routines. Crypts/cathedrals/caves: candle/torch flicker, drips, dust shafts, cobwebs, rats/bats, chains and inscriptions; respect darkness, safe paths and readable encounters. Mountain/desert/snow/war zones: windborne dust/snow, drifting embers, banners, loose grit, distant thunder or battle, appropriate footsteps and footprint fade. Golden Age: moving celestial mechanisms, waterworks, coherent energy conduits, machinery, public life and luminous infrastructure. Cataclysm: localized ash, fractured light, debris and temporal storms with safe visual readability. Unwritten/Chronicle domains: reverse rainfall, suspended debris, shifting shadows, disappearing footprints, historical figures, reflections of other eras and local architecture flicker.
+Interactive details: grass bends around feet, material-aware footstep audio, shallow-water splashes and ripples, leaf scattering, dust on impacts, spell-driven foliage/cloth/candle responses, wildlife reactions, temporary footprints in mud/snow/sand. Cosmetic reactions must be rate-limited, pooled and not mistaken for combat indicators.
+
+### 38.4 Temporal ambience — open creative repertoire and historical echoes
+Design varied, location-specific temporal anomalies that express the history, era and instability of each scene. The following examples are non-exhaustive, optional and interchangeable; no single effect, including reverse rainfall, is required in every temporal scene. Developers are encouraged to invent original phenomena, including moments of silence, accelerated decay, repeating gestures, mismatched echoes, suspended water, drifting architectural fragments and localized changes in seasons. Select effects for narrative purpose, visual readability, variety and performance. If reverse rainfall is selected, implement it as a localized Unwritten or chronal disturbance, not global weather by default. Rain droplets visually rise from wet surfaces toward the sky; subtle reversed ripple/collection cues at ground level and a restrained upward audio texture may accompany it. Use a bounded particle volume with positive vertical velocity and controlled spawn/fade, independent of physics and projectile systems. Respect roof/interior masks, occlusion, camera framing, reduced motion, weather transitions and scene unload. For reverse rainfall, provide a normal-rain comparison; for any chosen anomaly, provide a repeatable activation/deactivation test and deterministic capture where practical. Do not reverse the hero, navigation or damage simulation. Early acts use rare, brief, ambiguous disturbances; later acts increase frequency and coherence as the impending catastrophe approaches. Additional motifs: a fountain briefly restored to Golden Age form with faint historical laughter; erased guards patrolling; restored facades; reflections showing the past; backwards clocks; suspended leaves; unowned footprints; fragments of forgotten conversation. Use narrative-approved triggers, avoid premature reveals, respect the canonical Ser Caldrin Vael cathedral scene and distinguish ambient echoes from quest-authoritative Lorecasting. No changes to established story without coordinated narrative review.
+
+### 38.4.1 Seven-act temporal evolution — owner-approved design direction (2026-11-29)
+Act I — Curiosity: rare, subtle, ambiguous disturbances; teach observation and basic Lorecasting through safe discoveries. A bell rings without a ringer, a leaf hangs motionless, a reflection briefly differs.
+Act II — Unease: increasingly visible local contradictions; teach recognition of temporal anchors and how to investigate unstable spaces. Footprints precede their maker, seasons overlap, echoes repeat.
+Act III — Wonder: coherent Golden Age glimpses and functioning historical spaces; teach sustained exploration, comparison of eras and reconstruction of historical evidence.
+Act IV — Horror: places briefly relive the Cataclysm; teach safe traversal through unstable histories and distinguish ambient reconstruction from authored quest hazards.
+Act V — Impossibility: overlapping erased realities and contradictory physical laws; expand the player's understanding of the Unwritten and the consequences of the Chronicle Engine.
+Act VI — Instability: anomalies increasingly intrude into familiar present-day settlements, including revisited Crownsfall; show the approaching catastrophe through environmental storytelling and world-state changes, not exposition alone.
+Act VII — Collapse: environments struggle to maintain continuity; culminate in narrative-coherent, readable manifestations of the Chronicle crisis and the player's accumulated understanding.
+Use these emotional beats as a progression framework, not fixed quotas or a mandatory list of effects. Individual anomalies are optional, inventive and appropriate to the site. Distinguish ambient phenomena, interactive Lorecasting discoveries and exceptionally rare events; not every anomaly needs a quest, reward or marker. Escalate complexity and narrative meaning, not merely particle density. Preserve accessibility, combat readability, canonical story reveals and save/traversal safety. Avoid spoiling later truths in early acts. Returning locations should reflect campaign state where appropriate; retain deterministic quest logic and regression-test revisits. Include the act's intended emotional beat and temporal discovery level in each relevant scene profile and LW-GATE review. No paid credits authorized.
+
+### 38.4.2 Witness-only environmental storytelling — owner-approved direction (2026-11-29)
+Create optional moments that exist solely to be witnessed: no XP, loot, quest objectives, achievements, collectibles, completion counters, notification, mandatory interaction or progression advantage. The experience itself is the reward. Include both ordinary living-world moments and temporal anomalies, ranging from common subtle details to exceptionally rare spectacles. Illustrative, nonbinding examples: forgotten processions, suspended leaves, lost villages reflected in water, ancient fleets on the horizon, celestial alignments, distant historical choirs and briefly inhabited erased streets. Use location-specific and act-appropriate creative designs; preserve narrative reveals and allow players to observe or simply continue walking. Use varied timing, sensible cooldowns, spatial/era conditions and repeatable QA triggers; avoid intrusive presentation, forced camera control, FOMO, or requiring prolonged waiting. Do not convert witness-only events into collection or reward systems. Keep them separate from interactive Lorecasting discoveries and quest-authoritative events. Every environment profile should consider suitable witness-only storytelling, with justified omissions where the scene calls for quiet. Include representative in-engine evidence and lifecycle/accessibility checks in LW-GATE. No paid credits authorized.
+
+### 38.5 Implementation order and ownership
+LW-01 shared profile/schema, lifecycle, quality controls and test harness; LW-02 Crownsfall water/fountain masks and animation; LW-03 lanterns and lighting; LW-04 wind, banners, foliage; LW-05 positional audio and surface footsteps; LW-06 particles and reactions; LW-07 civilian/wildlife routines; LW-08 weather/day-night where art supports it; LW-09 varied temporal events (reverse rainfall is optional); LW-10 per-zone profile rollout and QA. Work one zone at a time to its acceptance gate, starting Crownsfall, then follow current canonical campaign registry and integrator ownership. Shared systems may be developed in parallel on disjoint paths. Check latest GitHub/Drive and existing asset kits before implementation; reserve task and avoid duplicating another developer's work. Use free procedural shaders, particles, existing assets and properly licensed or original audio first. Any new paid asset generation requires specific fresh quote and explicit owner approval; if blocked, continue independent free tasks. Record all licenses/provenance. Do not spend credits to remake existing suitable assets.
+
+### 38.6 Scene acceptance checklist (required evidence per scene)
+[ ] Profile exists with scene ID, biome/era, effect IDs, placement bounds, applicable requirements and justified omissions.
+[ ] Idle scene visibly alive; movement is subtle, varied, coherent with local wind and lighting; no obvious loops/seams or baked-background distortion.
+[ ] Player can traverse, interact, fight, read HUD and use Lorecasting normally; no new blockers or fake gameplay hazards.
+[ ] Audio fades spatially and respects settings; no abrupt stacking or sound leaks across transitions.
+[ ] Effects remain depth-correct behind foreground objects and within intended masks; no clipping or particle bleed through roofs.
+[ ] Low/high quality and reduced-motion settings work; test pause, scene exit/re-entry, save/reload and temporal/weather transitions; no leaked nodes/voices/particles.
+[ ] Actual Godot run at agreed resolution, representative traversal/combat capture, before/after screenshots and real-engine GIF/video demonstrating motion; performance comparison and exact test commands, commit, hardware, known issues recorded.
+[ ] Reviewer confirms visual quality and all applicable tests; no unrun check marked passed. Publish profile, changed source, asset hashes, evidence and next task to GitHub and Google Drive. A zone is not COMPLETE until LW-GATE passes alongside existing acceptance gates.
+
+### 38.7 Copy-paste agent prompt P-LW-01 (mandatory reading before environment work)
+You are the AOTL environment/technical-art/audio developer. Read AGENTS.md, blueprint Sections 34, 36, 37 and 38 before ordinary source inspection. Locate the newest verified playable source, current zone registry and accepted art, inspect existing ambience implementation and claim one unowned LW task with disjoint paths. Do not restart completed work or overwrite approved paintings. Build or extend a reusable Godot Living World profile for the assigned playable scene, using biome-specific effects and the scene's era, camera, depth, collision and narrative constraints. Start with Crownsfall waterfall/fountain motion, lantern flicker, banner/foliage wind and localized sound. For chronal zones design varied, restrained, location-specific temporal phenomena as specified in 38.4; invent suitable original effects rather than repeating any one motif. Reverse rainfall is optional. Use free procedural methods and approved existing assets; never spend paid credits without fresh specific owner approval. Add quality and reduced-motion options, culling, deterministic test hooks, lifecycle cleanup and performance evidence. Run the actual game and targeted regression for navigation, combat, save/load and transitions; capture authentic screenshots and GIF/video. Report exact changed files, branch/SHA, tests, failures, visual evidence, credit ledger, reviewer and next unfinished task; publish GitHub and Drive handoff. Do not mark the zone complete until LW-GATE and its original gates pass.
+
+Status: approved production requirement, not evidence of implemented ambience.

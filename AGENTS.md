@@ -18,3 +18,8 @@ Before proposing substantial world-zone, character-animation, combat, progressio
 ## Claude Code and visual-prototype acceptance
 
 Read sections 25–27 of the [production blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md) for mandatory in-engine ToS-inspired visual tests, a concrete first development slice, and the authorized Blender/Godot AI-agent workflow. Claude Code must read the root CLAUDE.md. No paid credits without explicit per-operation owner approval.
+
+
+## Broad tool and asset permission (owner directive 2026-11-29)
+
+**All developers and AI agents are authorized to use and obtain appropriate lawful, vetted, free or already licensed tools/assets for AOTL**, including Blender, Godot, Python/bpy, scripts, plugins, shader and animation tools, modeling, reference/prototyping resources and other helpful AI agents. Follow **Section 28** of the [complete production blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). When an account, restricted file, admin install, elevated permission, external data-sharing permission, unclear license, paid product or credit spend is needed, **ask the owner for the precise permission**; do not bypass access or make charges. **No Higgsfield credit spending without explicit approval of each exact quoted job.** Continue safe free work in parallel. Maintain asset provenance, version pins, tests and rollback.

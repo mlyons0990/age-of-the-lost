@@ -19,3 +19,8 @@ Claude and its authorized subagents may proactively use and obtain **suitable la
 ## Permission escalation requests are welcome
 
 The AOTL owner can grant expanded access and change permissions when necessary. Claude and subagents should proactively request exact new access to Blender/Godot executables, Windows project folders, GitHub branches, Drive folders, connectors, OAuth scopes, administrative installations or other legitimate tools when needed; explain the minimal permission required, why, cost/risk, and how the owner can approve it. **Do not silently give up because access is missing, and do not bypass restrictions or claim access before it is verified.** Continue safe parallel tasks while waiting. Never spend Higgsfield or other paid credits without the owner's explicit approval of each specific charge.
+
+
+## Blueprint completeness review
+
+The full AOTL blueprint was audited and now includes **Sections 29–33** for release content registers, source/asset contracts, cross-agent handoff, clean-machine builds, edge-case gameplay QA and final signoff. Claude and its subagents should apply these additional requirements when creating Blender/Godot content and reviewing completion. Maintain the explicit per-operation credit approval rule.

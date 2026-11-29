@@ -438,7 +438,7 @@ func _build_zone(settings: Environment, sun: DirectionalLight3D, shape: BoxShape
 			var wp := zone_px_to_world(float(p[0]), float(p[1]))
 			ep.append(Vector2(wp.x, wp.z)); c += wp
 		c /= float(ex["poly"].size())
-		zone_exits.append({"name": ex["name"], "to": ex["to"], "arrive": ex["arrive"], "poly": ep})
+		zone_exits.append({"name": ex["name"], "to": ex["to"], "arrive": ex["arrive"], "poly": ep, "passage": ex.get("passage", false)})
 		if ex.has("aura"): _build_threshold_portal(decor, ex)
 		else: _build_portal(decor, ep, c, String(ex["name"]))
 	zone_waypoints.clear()
@@ -474,6 +474,7 @@ func _build_threshold_portal(parent: Node3D, ex: Dictionary) -> void:
 		st.set_uv(uv[i]); st.add_vertex(P[i] + Vector3.UP * 0.03)
 	var glow := MeshInstance3D.new(); glow.name = "StepGlow"; glow.mesh = st.commit()
 	var gm := ShaderMaterial.new(); gm.shader = load("res://shaders/threshold_glow.gdshader")
+	gm.set_shader_parameter("strength", 0.42)       # owner 11-29: subtler, the art must stay readable at exits
 	glow.material_override = gm
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(glow)
@@ -484,7 +485,7 @@ func _build_threshold_portal(parent: Node3D, ex: Dictionary) -> void:
 	var width := along.length()
 	var curtain := MeshInstance3D.new(); curtain.name = "Veil"
 	var cq := QuadMesh.new(); cq.size = Vector2(width, 2.3); curtain.mesh = cq
-	var cm := ShaderMaterial.new(); cm.shader = load("res://shaders/portal_aura.gdshader"); cm.set_shader_parameter("strength", 0.85)
+	var cm := ShaderMaterial.new(); cm.shader = load("res://shaders/portal_aura.gdshader"); cm.set_shader_parameter("strength", 0.5)
 	curtain.material_override = cm
 	curtain.position = mid + Vector3.UP * 1.15
 	curtain.rotation.y = -atan2(along.z, along.x)
@@ -510,6 +511,7 @@ func _build_threshold_portal(parent: Node3D, ex: Dictionary) -> void:
 	root.add_child(light)
 	root.add_child(_exit_mist(mid, (P[2] + P[3]) * 0.5, width))
 	root.set_meta("exit_name", label); root.set_meta("exit_at", mid)
+	if ex.get("passage", false): root.set_meta("passage", true); root.add_to_group("zone_passage")
 	var lbl := Label3D.new()
 	lbl.visible = false                     # name plate drawn by the HUD on hover / when near (owner 11-28, PoE style)
 	lbl.text = "▲ " + label
@@ -546,8 +548,8 @@ func _exit_mist(at: Vector3, inward: Vector3, width: float) -> CPUParticles3D:
 	mm.cull_mode = BaseMaterial3D.CULL_DISABLED; mm.no_depth_test = false
 	q.material = mm; mist.mesh = q
 	var ramp := Gradient.new()
-	ramp.set_color(0, Color(0.85, 0.92, 1.0, 0.0)); ramp.add_point(0.25, Color(0.85, 0.92, 1.0, 0.32))
-	ramp.add_point(0.7, Color(0.8, 0.88, 1.0, 0.22)); ramp.set_color(ramp.get_point_count() - 1, Color(0.8, 0.88, 1.0, 0.0))
+	ramp.set_color(0, Color(0.85, 0.92, 1.0, 0.0)); ramp.add_point(0.25, Color(0.85, 0.92, 1.0, 0.2))
+	ramp.add_point(0.7, Color(0.8, 0.88, 1.0, 0.13)); ramp.set_color(ramp.get_point_count() - 1, Color(0.8, 0.88, 1.0, 0.0))
 	mist.color_ramp = ramp
 	mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mist
@@ -1132,6 +1134,9 @@ func travel_to(to: String, arrive: Array) -> void:
 		to = r[0]; arrive = r[1]
 	zone_traveling = true
 	player.stop_moving()
+	if to == painted_zone and not zone.is_empty():
+		await _passage_to(arrive)
+		return
 	var fade_layer := CanvasLayer.new(); fade_layer.layer = 50
 	var fade := ColorRect.new(); fade.color = Color(0, 0, 0, 0)
 	fade.set_anchors_preset(Control.PRESET_FULL_RECT); fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1154,6 +1159,26 @@ func travel_to(to: String, arrive: Array) -> void:
 			targets[i].global_position = Vector3(0, -50, 0); targets[i].visible = false
 	zone_changed.emit(to)
 	var tw2 := create_tween(); tw2.tween_property(fade, "color:a", 0.0, 0.35)
+	await tw2.finished
+	fade_layer.queue_free()
+	zone_traveling = false
+
+## A passage inside the same zone (owner 11-29: a stair or archway between districts that the painting separates,
+## e.g. Crownsfall's fountain terrace down to Bellfound Ward): a short fade, the hero moved, nothing rebuilt.
+func _passage_to(arrive: Array) -> void:
+	var fade_layer := CanvasLayer.new(); fade_layer.layer = 50
+	var fade := ColorRect.new(); fade.color = Color(0, 0, 0, 0)
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT); fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_layer.add_child(fade); add_child(fade_layer)
+	var tw := create_tween(); tw.tween_property(fade, "color:a", 1.0, 0.25)
+	await tw.finished
+	player.global_position = zone_px_to_world(float(arrive[0]), float(arrive[1])) + Vector3.UP * 0.08
+	player.velocity = Vector3.ZERO
+	zone_last_ok = player.global_position
+	zone_cam_focus = Vector3.INF
+	zone_exit_armed = false
+	zone_stream(true)
+	var tw2 := create_tween(); tw2.tween_property(fade, "color:a", 0.0, 0.3)
 	await tw2.finished
 	fade_layer.queue_free()
 	zone_traveling = false

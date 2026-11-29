@@ -36,7 +36,7 @@ func _run() -> void:
 	var a = lab.player
 	var net = lab.waypoint_net
 	check(net.is_unlocked("crownsfall_town") and not net.is_unlocked("whisperwood_shrine"), "Town waypoint open from the start; Whisperwood locked")
-	var portals := get_nodes_in_group("zone_portal")
+	var portals := get_nodes_in_group("zone_portal").filter(func(p): return not p.has_meta("passage"))
 	check(portals.size() == 2 and portals.all(func(p): return p.find_children("*", "CPUParticles3D", true, false).size() == 2 and p.find_child("Mist", true, false) != null and p.find_children("*", "OmniLight3D", true, false).size() == 1), "Both plaza exits have a glowing portal aura (curtain, sparks, mist, light)")
 	await create_timer(0.4).timeout
 	_click_waypoint(lab)

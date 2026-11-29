@@ -582,7 +582,7 @@ def map_outline(walkable, W=13533, H=5808, k=8):
         ap = cv2.approxPolyDP(c, 1.2, True).reshape(-1, 2)
         if len(ap) >= 3: out.append([[int(x * k), int(y * k)] for x, y in ap])
     return out
-def exit_aura(poly, W=13533, H=5808, hw=300, e=170, far=900):
+def exit_aura(poly, W=13533, H=5808, hw=300, e=170, far=650):
     """Threshold portal for a painted exit (rig_lab _build_threshold_portal: [edge_l, edge_r, far_r, far_l]): a veil
     across the road mouth just inside the map edge, its glow and mist fading inward along the road."""
     xs = [q[0] for q in poly]; ys = [q[1] for q in poly]; cx = (min(xs) + max(xs)) / 2; cy = (min(ys) + max(ys)) / 2

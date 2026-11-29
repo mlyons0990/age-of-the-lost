@@ -560,3 +560,91 @@ If blocked, **send an actionable access request**: what tool/file/account, exact
 ### 28.5 Explicit owner offer to approve permission changes (2026-11-29)
 
 The owner has expressly confirmed: **if developers or AI agents need a change to existing permissions in order to advance AOTL, the owner can review and authorize that change.** This includes access to locally installed Blender/Godot programs and project directories, additional approved repositories or GitHub branches, Google Drive folders or sharing, connected services, OAuth permissions, local application installation/elevation and other project-essential software. **Permission changes are not pre-approved automatically.** When access is missing, do not circumvent security controls, request passwords/secrets in chat, or misrepresent access. Instead prepare a targeted owner request specifying (1) agent and task, (2) exact permission/resource needed, (3) minimal scope, (4) why it is necessary and expected deliverable, (5) financial/security implications and alternatives, and (6) how authorization can be confirmed. Wait for the owner's explicit action or confirmation and verify the granted access. Continue independent permitted work while blocked. This access permission is **separate from the absolute rule requiring specific owner approval for each paid Higgsfield/AI credit expenditure**.
+
+## 29. Completeness audit — production contracts and content tracking (2026-11-29)
+
+This addendum closes operational gaps found when rechecking Sections 0–28 and the existing 162-task/24-workstream plan. It does not represent work already implemented.
+
+### 29.1 Authority, synchronization and decisions
+1. GitHub's verified source commit is canonical for code and versioned implementation; approved owner reference images and decisions govern art and scope. Google Docs is the synchronized reading copy. Every handoff must record Git SHA, Godot/Blender version, content manifest version, documentation revision and backup.
+2. Maintain decisions with proposed/approved/superseded/rejected status, owner, evidence, impact, dependencies and rollback. Do not let an older 2D/hybrid proposal override the later owner preference for fully articulated 3D playable characters.
+3. Cross-reference the existing 162-task checklist and assignable tracker. Preserve original task IDs; add linked subtasks for the ToS-inspired zone prototype, animation visual parity, Claude/agent automation, access requests and release gates. Do not create a parallel contradictory checklist.
+4. If a GitHub or Drive update fails, mark the copies out of sync rather than claiming publication. Agent README files are pointers to the canonical blueprint, not competing policies.
+
+### 29.2 Freeze data contracts after vertical-slice tests
+
+| Contract | Required contents | Proof |
+|---|---|---|
+| Zone | Stable zone ID, entrances/spawn anchors, scale/elevation, navmesh and collision, biome/lighting, minimap, NPC/enemy spawns, quests and save state | Crownsfall–forest–ruin travel and reload |
+| Player and enemy | Actor/class/faction ID, transform/facing, health, status, stats, animation, equipment sockets and death state | Respawn, combat, zone and save integrity |
+| Skill | Stable ID, targeting shape, damage/resource, timing/cooldown, cancels/I-frames, VFX/SFX, animation events, icon/localization | Physics-tick and single-hit validation |
+| Item | Footprints, slots, instance IDs, requirements, affixes, inventory/world/equipped art, vendor value, migrations | Loot, equip, save, transaction and duplicate tests |
+| Rig | Rest pose, axes/meters, sockets, bone/clip naming, IK, skin weights, source .blend and GLB metadata | Real multiview pose/GIF and Godot import |
+| Quest/story | Quest and event IDs, prerequisites, dialogue and Lorecasting triggers, rewards, spoiler/state flags | Interrupted reveal and out-of-order completion recovery |
+| UI/input | Action/keybind IDs, anchors, DPI focus, visual and text scaling, localization, accessibility | 1080p/1440p/ultrawide, keyboard and controller as scoped |
+| Provenance | Upstream licenses, commercial rights, creator, hashes, generation approvals, editable source and rollback | Audit of every shipped asset |
+
+Each contract needs schema version, sample content, importer/validator and migration procedure. Fail on duplicate IDs, missing references or incompatible export conventions.
+
+### 29.3 Asset acceptance and production scaling
+1. Every proposed art asset receives brief/reference, permitted usage/licensing record, editable source, engine export, collision/LOD/material/animation metadata as applicable, actual Godot screenshot/GIF, import test, reviewer and rollback SHA.
+2. Distinguish candidate, technically accepted, visually accepted, integrated and release accepted. AI images or generated GLBs are candidates until proven in-game.
+3. Before creating dozens of props, characters, zones or clips, validate one reusable zone kit, one skeleton family, one skill, one enemy AI template, one quest and one item schema; have a second contributor reproduce them from the docs.
+4. Publish content manifest with actual release commitments, owner, milestones, test evidence and status. Counts like 13 classes, 30 props or 960 phases are aspirations until approved and produced.
+5. Lock production content only after measured acceptance rate, authoring effort and performance support the launch scope. Explicitly distinguish a 30–60 minute vertical slice from a full campaign.
+
+## 30. Release engineering, platform, security and legal details
+
+1. Define a Windows clean-machine export: pin Godot/export templates, source Git SHA, asset versions and build flags. A release must launch without Blender, Python, editor installation or a developer workspace.
+2. Test install/portable launch, full-screen/windowed/multimonitor, HiDPI, controls, graphics settings, cold shader cache, offline operation, long play sessions, alt-tab and controllers where supported.
+3. Test update/rollback, interrupted download, failed load, corrupted settings, full disk, missing optional files and old save migrations. Ensure uninstallation does not erase saves without user consent.
+4. Establish crash log location, optional diagnostics consent, privacy policy where needed, support/bug-report method and retention rules. Never upload users' private files by default.
+5. Check licenses and commercial redistribution for all source art, external assets, plugins, AI-generated media, fonts, sound and music. Include required notices and original source/provenance records.
+6. Choose distribution/storefront, ratings/age requirements, localized launch languages, supported minimum hardware and signing requirements through explicit decision gates. Don't claim signing or storefront compliance without real credentials/review.
+7. Archive reproducible release source, exact binaries, checksums, patch/rollback instructions, change notes and support escalation path.
+8. Maintain post-launch critical fixes, versioned patches, save compatibility and security response.
+
+## 31. Full-game journeys and exceptional-state QA
+
+**Critical end-to-end journeys**
+1. Install → settings/controls → character creation/name → introductory combat → quest → loot → equip → first level/skill → save/reload.
+2. Crownsfall → original forest field → multi-height traversal/bridge → secret encounter → ruin approach → return to Crownsfall with orientation, inventory and quest state intact.
+3. Build a Warrior or Mage → select skill/talent → change equipment → real gameplay effect → death/revive → return to hub → reload correct build.
+4. Trigger Lorecasting → scene/audio/journal change → interrupted animation/restart → no duplicate reveal or missed reward.
+5. Discover a rare-spawning dungeon entrance → enter → exit/death/reload → consistent availability, recovery, loot and story access. Main-story critical quests must not become impossible due to pure random chance without a designed guarantee.
+6. Fight a multi-phase boss → die/retry or win → reward and quest completion → story ending / allowed postgame.
+7. Recover from full inventory, unavailable quest item, player death at transition, invalid save, interrupted asset load, UI overlay during attack, controller loss and temporary missing resource.
+
+For every supported class, test representative low/mid/high level combat and economy: time to kill, telegraphs, XP progression, item drop distribution, resistances/status effects, potion supply and resource starvation. Test softlocks, duplication and exploits, occluded enemies, stuck nav agents, unreachable items and erroneous quest prerequisites.
+
+**Release content register:** Before alpha signoff, lock the owner-approved list of launch classes/specs, skills, zones, enemies, bosses, quests, dungeons, items/gear, cutscenes, audio, localization, platform modes and ending conditions. Each entry must have implementer, exact file/ID, status and evidence. A visually polished vertical slice cannot be presented as the finished campaign.
+
+## 32. Cross-agent collaboration, permissions and incident recovery
+
+1. Respect Section 28: agents can use reputable free/open or already licensed tools where available. The owner welcomes requests to expand access, GitHub/Drive sharing, Windows file permission, Blender/Godot installation, connector authorization or required admin scope. Such changes still require specific owner action and verified access.
+2. Every paid call (Higgsfield, other AI credits, cloud GPU, asset purchase, API fee, subscription or license) requires separate explicit owner approval of the exact current quote and job. No phase budget or earlier approval substitutes for this.
+3. Do not install unknown software with repo credentials exposed, add untrusted MCP servers, share proprietary project art with third parties without authorization, commit secrets or override system access restrictions.
+4. One integration lead owns merge acceptance. Give agents source SHA, exact allowed paths, tests, assets and visual target. Branch/worktree isolation for parallel edits; two agents must not overwrite the same .blend.
+5. When blocked: preserve exact errors and partial work, report the minimum access permission or missing dependency and its risks/cost, ask the owner, and continue unrelated safe work. Do not fabricate finished builds, test results or ongoing background execution.
+6. For credentials or unlicensed asset leaks: stop distribution, restrict access and notify the owner; rotate/revoke via authorized account settings; do not rewrite public/shared history without permission.
+7. Sync every substantive GitHub blueprint change to the corresponding Google Doc, and update AGENTS.md / CLAUDE.md pointers if sections or authority change. Keep the existing permission/credit rules consistent.
+
+## 33. Final audit overlay for milestone signoff
+
+This is a gap-check overlay, NOT a replacement for the previous 162-task project tracker.
+
+- [ ] Actual current source reconciled across accessible GitHub, Drive and local files; uninspected locations identified.
+- [ ] Latest owner reference images, camera, Crownsfall, ToS-inspired influence and no-credit rule recognized by every agent.
+- [ ] Camera and rendering pipeline visually approved in-game against canonical AOTL art, with actual Warrior animation GIF.
+- [ ] Stable zone/character/skill/item/quest/UI schemas versioned and validated; source/tool versions pinned.
+- [ ] Every shipping asset has editable source, correct rights/provenance, in-engine integration and visual QA.
+- [ ] Another contributor reproduced core content using the documented pipeline.
+- [ ] Launch content register and start-to-finish progression complete; no missing required systems or placeholder main character.
+- [ ] Critical journeys, edge cases, crashes, softlocks, exploit and save migrations tested with logs.
+- [ ] Performance and accessibility confirmed on specified supported hardware/input modes.
+- [ ] Clean-machine installer/export, update, rollback, license notices and recoverable release archive tested.
+- [ ] Project permissions, credit approvals and tool safety correctly administered; no unapproved spending.
+- [ ] GitHub production blueprint, Claude/agent rules and Google Drive reading copy synchronized.
+- [ ] Separate owner visual acceptance and independent technical/release signoff recorded.
+
+**Audit conclusion:** This is a comprehensive production plan, but it cannot pre-decide every implementation choice. Camera projection, final launch class count, campaign size, platform scope, hardware target, optional multiplayer and dates remain explicit decisions at evidence-based gates; they should not become hidden assumptions.

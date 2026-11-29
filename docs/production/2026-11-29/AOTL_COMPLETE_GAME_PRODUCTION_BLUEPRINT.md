@@ -421,3 +421,97 @@ AOTL is a **finished game** only when:
 
 ---
 **This document specifies the full development program, but not every microscopic implementation choice.** Developers are expected to implement, measure, document and review unresolved decisions, prioritize scope and adapt based on actual tests. Preserve the owner's art/cost constraints and exact game identity throughout.
+## 25. Mandatory Tree of Savior visual-parity proof
+
+A written plan alone cannot guarantee a Tree of Savior-like result. The team must first demonstrate the LOOK and MOTION inside AOTL's actual Godot runtime, with original AOTL assets and the approved UI. ToS is an inspiration for illustrated quarter-view world composition and expressive animation, not a license to use its maps, source art, sprites, music, mechanics or exact movements.
+
+### 25.1 Create a visual benchmark board (no paid generation)
+1. Gather lawful screenshot links or notes for three visual situations: a ToS-like welcoming town street; winding outdoor field/forest; ancient ruin entrance. Add examples of character idle-to-run transitions and a readable combat animation.
+2. Compare these with the owner's APPROVED AOTL gameplay-camera screenshot, six class/Crownsfall references, Warrior/Mage designs and black-gold interface.
+3. For each board, label precisely what to borrow: winding paths, painterly surfaces, rich yet navigable prop groupings, background/foreground layering, warm atmosphere, near/far perspective, clear character silhouettes and readable attacks. Also label what not to borrow: copyrighted maps/art/sprites, chibi proportions, ToS UI and tab-target MMO combat.
+4. Create a side-by-side real screenshot template. Record camera projection, pitch/yaw, distance, zoom limits, apparent actor height, key scene landmarks, density, illumination, shadow response, foliage occlusion, and target readability. Choose these from AOTL comparison evidence, not guessed universal ToS settings.
+5. Separate creative review criteria: (a) illustrated zone composition, (b) surface/material cohesion, (c) 3D character integration, (d) motion personality and foot grounding, (e) ARPG responsiveness and readable combat, (f) existing UI identity, (g) FPS/loading. A passing importer or positive AI critique does not constitute visual approval.
+
+### 25.2 Required first playable demonstration
+Build an isolated feature-branch demo with all of these captured in REAL Godot/Blender files:
+- **Street:** a winding Crownsfall cobblestone street/plaza, blue/gold banners, buildings, market elements, stairs, irregular paths, trees/plants, an architectural focal point, NPCs, occlusion fading and working collisions/navigation.
+- **Field:** a connected original painted-feeling forest path with elevation change, bridge/roots, foreground trees, side route, secret/landmark, ambient depth and one encounter clearing. Not a flat repeating tile field.
+- **Character:** approved 3D Warrior, not a flattened sprite; actual fully articulated idle, walk/run/turn, stop, dodge, slash and death motion with foot IK, arm/shoulder deformation, gear sockets and contact shadows.
+- **Combat:** attack anticipation → active impact → recovery, responsive dodge and cancel windows, enemy telegraphs, damage, VFX, input targeting and steady performance.
+- **Connection:** Crownsfall → field → ruin approach (gate can be discovery-locked) → return. Save/load player position, quest/inventory and appropriate spawn orientation; preserve the minimap and approved UI.
+- **Comparison:** current verified AOTL baseline versus new scene screenshots, multiple character pose views, genuine engine GIFs, actual test logs and measured FPS. Owner must visually approve the prototype BEFORE mass zone and character asset production.
+
+If the comparison falls short, adjust composition, camera/scale, surfaces, lighting, geometry or animation in the small demo first. Do not solve a failed art review by purchasing 30 unrelated props.
+
+### 25.3 Required practical art pipeline
+- Build reproducible 3D modular kits: path sections, stairs, arches, stone wall segments, roofs, banners, market props, two foliage families, rock/cliff elements and ground decals. Track origins, dimensions, textures, material slots, collisions, draw budget and LOD.
+- Author material/shader examples using AOTL-specific palettes and lighting; do not apply a universal blurry watercolor filter. Keep clarity at real gameplay zoom.
+- Author tree/roof/foreground transparency or dither/ghost policy; prove occluded enemies stay readable, targeting traces pass correctly and fading restores reliably.
+- Produce a standard zone scene contract: stable zone ID, connection anchors, navmesh, collisions, height data, environmental lighting/audio, spawns, minimap image/metadata, quest hooks, secrets and save flags.
+- Produce a standard character/animation contract: canonical editable .blend, armature/rest pose, texture maps, sockets, clip IDs, events, export GLB and deformation/foot-contact QA.
+- Treat 2D foliage cards and distant painted impostors as selective optimization, NOT a reason to replace primary 3D characters.
+
+## 26. Claude AI, Codex and other AI agents with Blender, Godot and AOTL
+
+YES: **Claude Code and other execution-enabled AI agents can meaningfully author AOTL assets and code in Blender/Godot.** They must have actual authorized local shell/file access and installed tools. A cloud/chat-only agent cannot open a Windows Desktop .blend that is not shared or mounted, and writing a script does not prove it worked. The project lead must inspect permissions and available capabilities rather than promising full Blender access.
+
+### 26.1 AI-agent setup procedure
+1. On a permitted Windows/local machine, locate the existing AOTL Desktop folder, verify Blender 5.2.x, Godot 4.6.x, Git/LFS and project paths. A cloud team must establish a secure authorized mount or explicitly mark local access unavailable.
+2. Give agents read access to the latest accepted references, root AGENTS.md, root CLAUDE.md, this blueprint, source inventory and task backlog. Do not duplicate inconsistent instructions per model.
+3. Claude Code: define specialized subagents when supported for Blender rig QA, animation, environment, Godot integration, visual QA and build/release. Codex can use its comparable tools/agents if present. Where parallel agents do not exist, execute the same roles sequentially. Never claim nonexistent subagents.
+4. Assign a SINGLE integrator to reconcile branches and merge reviewed work. Each agent gets its own branch/worktree, asset ownership, acceptance tests and resource limits; no competing edits to a canonical .blend or Godot scene.
+5. Use least-privilege shell/network/MCP access, do not leak repo credentials or personal data, do not install arbitrary untrusted Blender scripts/add-ons, and do not run destructive commands in original source directories.
+6. Track AI model/provider/tool use, any third-party licenses, the true cost/approval status, full output provenance and which runtime tests actually completed.
+
+### 26.2 Exact Blender tasks an authorized AI agent can perform
+1. Inspect a COPY of the actual editable .blend file with Blender Python API (bpy): mesh objects, armature hierarchy, rest transforms, bone counts, animation actions, skin weights, UV/material slots, sockets, modifiers and object scale.
+2. Generate audit scripts and JSON: missing textures, weights not summing correctly, rigid armor clipping candidates, loose vertices, invalid transforms, missing clips/sockets and foot contact data.
+3. On a reversible SOURCE COPY, script procedural geometry for original props, modular architecture, material assignments, bevels, UV fixes, correct origins and GLB exports. Use human/visual review for art quality and silhouettes.
+4. Script rig improvements and editable animation keyframe proposals, grounded foot IK, pelvis/arm rotations, heel contact frames and cloth/gear secondary motion. Never use destructive mass edits or overwrite approved Warrior source.
+5. Render real pose contact sheets (front, side, three-quarter, gameplay camera) and GIF sequences; scrutinize weight painting, shoulders, knees, feet, cape, sword grip and armor overlap.
+6. Export GLB and verify Godot imports, character height, forward axis, textures, skeleton naming, action mapping, AnimationTree connections and gear swaps.
+7. Submit exact .blend/.glb paths, render/QA outputs, Git SHA and rollback; art reviewer and engineer independently approve.
+
+Illustrative command for a verified local Windows executable: blender --background approved_source_COPY.blend --python tools/blender/audit_character.py -- --report reports/rig_audit.json
+The audit script is a PROPOSED deliverable, not a claimed existing file; validate executable paths, arguments and installed Blender before running.
+
+### 26.3 Exact Godot tasks
+1. Use GDScript and scene/resource files to implement 3D camera, nav/path systems, zone connections, shadow/foliage materials, skill events, animation state machine, HUD binding and save migrations, preserving the current working project.
+2. Run actual Godot editor import in headless mode using verified installed executable and project path; then run project-specific unit/integration tests. Godot's built-in --test option is for an engine built with tests enabled, not an assumed generic test runner for every AOTL project.
+3. Open an actual renderer-capable Godot session for gameplay screenshots, collision visualization and GIF capture; headless import success does NOT prove graphical quality.
+4. Test movement, diagonal animation and hitboxes across 30/60/120 FPS; test tall-tree occlusion, bridge/stairs, UI overlays, rare entrances and save/reload across zone boundaries.
+5. Preserve old scene/assets until opt-in candidate passes regression, performance and owner visual acceptance.
+
+Illustrative import: godot --headless --path game/crownsfall_lootslice --editor --import --quit
+Actual QA tests must use a discovered project-specific test runner or newly implemented one.
+
+### 26.4 What AI can and cannot replace
+- **Can help:** Blender procedural modelling and python tools, Godot scripts/shaders, documentation, class and item data, animation timing/retargeting scripts, procedural level-kit generation, material/palette tooling, screenshot comparison, asset audits, CI/test scripts, QA review, draft PRs and worktrees.
+- **Cannot guarantee:** correct reference-art match, studio-quality animation, flawless cloth weighting, a finished campaign, local Windows app access from a cloud session, unreviewed model import as production quality, or continuous unattended development beyond an actual execution session.
+- **Must be locally/professionally reviewed:** model silhouettes and faces, extreme animation deformation, weapon contact, gameplay feel, level composition, story pacing, sound mix, release/legal/attribution.
+- **Paid tools:** Higgsfield is connected but connectivity IS NOT permission. No agent, API or MCP tool may spend ANY credit without separate precise explicit user approval of current quoted cost for each job, including re-rolls or conversions. Keep doing free work when one paid step blocks.
+- **External resources:** Spine Hero is useful as independently reimplemented animation QA PROCESS but its published source lacks an explicit verified license; Patch assets have separate individual licenses; MIT tools may be adapted with notices. Audit before embedding.
+
+### 26.5 Required agent handoff record
+For EVERY task record task ID; agent role; actual running environment; source SHA and asset hash; canon target images; files it may change; expected source/output paths; run/test instructions; screenshots/GIFs; pass/fail results; licensing; paid quote and owner approval (or ZERO SPEND); rollback; next dependent task.
+
+## 27. Exact starting execution order (do this before broad content production)
+
+1. All developers read AGENTS.md, CLAUDE.md (if Claude), this blueprint, the 2026-11-29 art-direction notice and the existing 2026-11-21 plan; reconcile conflicts against latest explicit owner decisions.
+2. Inventory current Desktop/GitHub/Drive art sources, last accepted playable scene and all R50/R52/later Warrior lines. Preserve backup before changing any.
+3. Set up a clean Godot/Blender execution environment and run baseline imports/tests; record actual failures.
+4. Prepare ToS-inspiration versus AOTL-approved side-by-side benchmark board with annotated zone/motion characteristics; establish shot list and art acceptance checklist.
+5. Create camera/occlusion/lighting comparative test in an AOTL-original Crownsfall street. Do not switch the approved HUD or main actor identity.
+6. Use Blender/Claude/Codex with real bpy access to audit and refine the Warrior's foot contact, upper-body deformation, natural locomotion, dodge and slash on a source copy; export GLB and render genuine GIF.
+7. Build a short authored forest road zone, transition from Crownsfall and ruin entrance prototype with proper navigation, minimap, enemy, quest hooks and persistent return.
+8. Integrate into a reversible playable slice with real screenshot/video evidence; perform independent animation, rendering and gameplay QA.
+9. Obtain owner VISUAL sign-off on the prototype's ToS-inspired world feel and AOTL-specific fidelity. Owner approval is NOT permission for paid generation.
+10. After acceptance, scale to second class/enemies, additional zones, skill trees, quests, Lorecasting, loot/economy, audio, UI, saves, alpha/beta/release as detailed in Sections 3–24. Preserve release scope and quality gates.
+
+**Success criterion:** the actual playable AOTL world visibly has lush ToS-inspired illustrated quarter-view zones and lively animations, while remaining AOTL in original characters, more realistic anime proportions, black/gold HUD, ARPG combat, and Lorecasting. Verified game footage and owner approval are mandatory; writing a plan is not success.
+
+**Up-to-date technical references:**
+- Blender Python scripting/background mode: https://docs.blender.org/api/main/info_tips_and_tricks.html
+- Godot 4.6 CLI import/headless: https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html
+- Claude Code subagents: https://claude.com/resources/articles/subagents-in-claude-code
+- Claude Code workflow practices: https://www.anthropic.com/research/claude-code-best-practices

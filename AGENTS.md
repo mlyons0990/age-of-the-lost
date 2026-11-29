@@ -33,3 +33,8 @@ If any AOTL agent needs new or expanded permissions (repository/branch access, l
 ## Comprehensive blueprint audit (2026-11-29)
 
 The master blueprint now also includes **Sections 29–33**: canonical content/data contracts, asset acceptance/provenance, production-scale tracking, Windows release and recovery, full-game journey testing and an audit signoff checklist. New agents must read these sections before claiming a project, subsystem or release milestone complete. These additions do **not** grant extra paid-generation permissions or replace the existing 162-task checklist.
+
+
+## Mandatory copy-paste agent prompts and continuous re-review
+
+The production blueprint now contains **Section 34: 35 complete developer prompts (00–34)** and **Section 35: the continuous prompt maintenance protocol**. Each specialist agent must copy/read the matching prompt before executing a task, re-read it and its matching blueprint section at every meaningful progress checkpoint, change in approach, handoff, PR review and completion gate, and record prompt ID, blueprint version, source commit, actual test evidence, owner permission requests and next dependent prompt in updates. The executive agent uses Prompt 34 to coordinate milestones. If prompts must change, propose a reviewed change and synchronize GitHub/Drive; **never** remove AOTL art canon, source protection, permissions or per-operation Higgsfield credit approval rules.

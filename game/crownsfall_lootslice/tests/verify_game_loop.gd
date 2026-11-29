@@ -109,9 +109,13 @@ func _run() -> void:
 	check(g.boss == null, "No boss on the Kingsroad")
 	# monsters fight back: put the hero next to a pack
 	var target = null
+	var spot := Vector3.ZERO
 	for m in g.monsters:
-		if m.type_key == "kingsroad_fields_1" and not m.elite and m.drops_page == "": target = m; break
-	lab.player.global_position = target.global_position + Vector3(1.2, 0.08, 0); lab.zone_last_ok = lab.player.global_position
+		if m.type_key == "kingsroad_fields_1" and not m.elite and m.drops_page == "":
+			for off in [Vector3(1.2, 0, 0), Vector3(-1.2, 0, 0), Vector3(0, 0, 1.2), Vector3(0, 0, -1.2)]:
+				if lab.zone_walkable(m.global_position + off): target = m; spot = m.global_position + off; break
+			if target != null: break
+	lab.player.global_position = spot + Vector3(0, 0.08, 0); lab.zone_last_ok = lab.player.global_position
 	var hp_before: float = lab.player.hp
 	await _wait(3.0)
 	check(target.state in ["chase", "wind", "recover"], "A monster notices the hero and attacks (%s)" % target.state)

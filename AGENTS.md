@@ -51,3 +51,8 @@ The production blueprint now contains **Section 34: 35 complete developer prompt
 ## Mandatory Living World / temporal storytelling (Section 38)
 
 Before environment, narrative, VFX/audio, performance, QA or release work, read the master blueprint §38 and P-LW-01 in addition to the relevant §34 prompt. Inspect current handoff, latest verified source and LW task ownership; resume the first unclaimed incomplete dependency. Crownsfall first; every playable scene must pass LW-GATE before completion. Use biome-appropriate motion, spatial audio, contextual reactions, varied temporal anomalies and seven-act emotional progression. Witness-only moments have no rewards, objectives or counters. Reverse rainfall is one optional example, not a mandatory effect. No paid credits without explicit approval. [Owner directive #84](https://github.com/mlyons0990/age-of-the-lost/issues/84); [live Drive blueprint](https://docs.google.com/document/d/17cyjf6AKcg7fyIgufVXiKeDiARGEg4hctWvIMhq4qus/edit).
+
+
+## AI model and reasoning resource policy (Section 39)
+
+Model and resource preflight: apply Section 39 and P-AI-01 before every assigned task; select eligible model/effort using task matrix, record actual setting, preserve usage and never authorize purchases. See task routing, Claude Code/Codex examples and cost safeguards in the [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). Default medium for routine, high for complex, extra high for difficult architecture, max only bounded critical work. No paid fallback, plan upgrades, credits or limit resets without explicit owner approval.

@@ -152,6 +152,179 @@ def ring(center, width, depth, weights):
 def joint(rig, name):
     return rig.matrix_world @ rig.data.bones[name].head_local
 
+def armhole_perimeter(columns, low, high, first, last):
+    """Counter-clockwise perimeter on the shirt's ring grid."""
+    return ([low*columns + col for col in range(first, last+1)] +
+            [row*columns + last for row in range(low+1, high+1)] +
+            [high*columns + col for col in range(last-1, first-1, -1)] +
+            [row*columns + first for row in range(high-1, low, -1)])
+
+def blend_weights(first, second, amount):
+    return {name: first.get(name, 0) * (1-amount) + second.get(name, 0) * amount
+            for name in dict.fromkeys((*first, *second))}
+
+def build_shirt(rig, material, torso):
+    """Stitch both sleeves into the torso. Geometry crosses the UV seams."""
+    columns = 28
+    low, high = 8, 11
+    openings = {"Left": (4, 9), "Right": (18, 23)}
+    vertices, weights, faces, uvs = [], [], [], []
+    shoulder_blend = {}
+
+    def push(point, influences):
+        index = len(vertices)
+        vertices.append(point)
+        weights.append(influences)
+        return index
+
+    def add_quad(indices, chart, coords):
+        x0, y0, x1, y1 = CHARTS[chart]
+        faces.append(indices)
+        uvs.append([((x0+u*(x1-x0))/ATLAS_SIZE, (y0+v*(y1-y0))/ATLAS_SIZE) for u, v in coords])
+
+    for z, w, d, influences in torso:
+        for col in range(columns):
+            phase = math.tau * col / columns
+            push(Vector((-.004 + w*math.sin(phase), -.08 - d*math.cos(phase), z)), influences)
+    for row in range(len(torso)-1):
+        for col in range(columns):
+            if low <= row < high and any(first <= col < last for first, last in openings.values()):
+                continue
+            a, b = row*columns + col, row*columns + (col+1) % columns
+            u0, u1 = col/columns, (col+1)/columns
+            v0, v1 = row/(len(torso)-1), (row+1)/(len(torso)-1)
+            add_quad((a,b,b+columns,a+columns), "Torso", [(u0,v0),(u1,v0),(u1,v1),(u0,v1)])
+
+    for side, (first, last) in openings.items():
+        port = armhole_perimeter(columns, low, high, first, last)
+        count = len(port)
+        shoulder, upper, forearm, hand = [side + suffix for suffix in ("Shoulder","Arm","ForeArm","Hand")]
+        b, c, d = [joint(rig, name) for name in (upper, forearm, hand)]
+        axis = (d-b).normalized()
+        width = axis.cross(Vector((0,-1,0))).normalized()
+        depth = width.cross(axis).normalized()
+        center = sum((vertices[i] for i in port), Vector()) / count
+
+        # Fit a regular sleeve ring to the ordered armhole in its local plane.
+        # Choose the direction and phase that best preserve edge correspondence.
+        observed = [math.atan2((vertices[i]-center).dot(width), (vertices[i]-center).dot(depth)) for i in port]
+        fits = []
+        for direction in (1,-1):
+            differences = [angle-direction*math.tau*j/count for j, angle in enumerate(observed)]
+            x, y = sum(map(math.cos,differences)), sum(map(math.sin,differences))
+            fits.append((math.hypot(x,y), direction, math.atan2(y,x)))
+        _, direction, phase = max(fits)
+        angles = [phase+direction*math.tau*j/count for j in range(count)]
+        # Retain the upper-arm volume and taper into the elbow and wrist loops.
+        sleeve = [
+            (b + axis*.030, .075, .082, {shoulder: .34, upper: .66}),
+            (b.lerp(c,.46), .071, .068, {upper: 1.0}),
+            (c-axis*.050, .057, .055, {upper: .83, forearm: .17}),
+            (c, .058, .058, {upper: .46, forearm: .54}),
+            (c+axis*.047, .058, .054, {upper: .13, forearm: .87}),
+            (c.lerp(d,.50), .057, .049, {forearm: 1.0}),
+            (d-axis*.025, .044, .042, {forearm: .73, hand: .27}),
+            (d+axis*.015, .042, .040, {forearm: .31, hand: .69}),
+            (d+axis*.037, .041, .039, {forearm: .12, hand: .88}),
+            (d+axis*.048, .040, .038, {hand: 1.0}),
+        ]
+        for index in port:
+            z = vertices[index].z
+            mix = .35 if z > 1.39 else .55
+            weights[index] = blend_weights(weights[index], {shoulder: .70, upper: .30}, mix)
+        first_center, w, t, first_weights = sleeve[0]
+        first_ring = [first_center + width*w*math.sin(a) + depth*t*math.cos(a) for a in angles]
+        bridge = [push(vertices[index].lerp(point, .54), blend_weights(weights[index], first_weights, .54))
+                  for index, point in zip(port, first_ring)]
+        rings = [port, bridge]
+        for location, w, t, influences in sleeve:
+            rings.append([push(location + width*w*math.sin(a) + depth*t*math.cos(a), influences) for a in angles])
+        for seam, strength in [(port, .47), (bridge, .55), (rings[2], .34)]:
+            shoulder_blend.update(dict.fromkeys(seam, strength))
+        # The original atlas rectangles are retained. The
+        # blend rings use the proximal part of the sleeve chart.
+        for row, (a_ring, b_ring) in enumerate(zip(rings, rings[1:])):
+            v0, v1 = row/(len(rings)-1), (row+1)/(len(rings)-1)
+            for col in range(count):
+                next_col = (col+1) % count
+                u0, u1 = col/count, (col+1)/count
+                add_quad((a_ring[col],a_ring[next_col],b_ring[next_col],b_ring[col]), side+"Sleeve",
+                         [(u0,v0),(u1,v0),(u1,v1),(u0,v1)])
+
+    # Soften the angular corners of the grid cutout and carry the clavicle
+    # weights into the neighboring torso quads. The sleeve and torso charts
+    # keep their own UV loops on the welded vertices.
+    neighbors = [set() for _ in vertices]
+    for face in faces:
+        for a, b in zip(face, face[1:] + face[:1]):
+            neighbors[a].add(b)
+            neighbors[b].add(a)
+    for index in list(shoulder_blend):
+        for near in neighbors[index]:
+            shoulder_blend.setdefault(near, .14)
+    for _ in range(4):
+        updated = {}
+        for index, strength in shoulder_blend.items():
+            average = sum((vertices[j] for j in neighbors[index]), Vector()) / len(neighbors[index])
+            updated[index] = vertices[index].lerp(average, strength)
+        for index, position in updated.items():
+            vertices[index] = position
+    for _ in range(4):
+        updated = {}
+        for index, strength in shoulder_blend.items():
+            joint_weights = {}
+            links = neighbors[index]
+            for nearby in links:
+                for bone, weight in weights[nearby].items():
+                    joint_weights[bone] = joint_weights.get(bone, 0) + weight / len(links)
+            mixed = blend_weights(weights[index], joint_weights, .75 * strength)
+            trimmed = sorted(mixed.items(), key=lambda pair: pair[1], reverse=True)[:4]
+            total = sum(weight for _, weight in trimmed)
+            updated[index] = {bone: weight/total for bone, weight in trimmed}
+        for index, influences in updated.items():
+            weights[index] = influences
+
+    # Eliminate the original interior points of the two cut-out torso patches.
+    used = dict.fromkeys(index for face in faces for index in face)
+    remap = {old: new for new, old in enumerate(used)}
+    mesh = bpy.data.meshes.new("Shirt_Connected")
+    mesh.from_pydata([vertices[i] for i in used], [], [[remap[i] for i in face] for face in faces])
+    mesh.update()
+    uv = mesh.uv_layers.new(name="SharedHeroUV")
+    for polygon, coords in zip(mesh.polygons, uvs):
+        polygon.use_smooth = True
+        for index, point in zip(polygon.loop_indices, coords):
+            uv.data[index].uv = point
+    # Explicit topology assures a manifold armhole; mark chart split edges for
+    # paint authoring without splitting their vertices.
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    uv_layer = bm.loops.layers.uv.active
+    for edge in bm.edges:
+        loops = list(edge.link_loops)
+        if len(loops) == 2:
+            a, b_loop = loops
+            seam = (a[uv_layer].uv-b_loop.link_loop_next[uv_layer].uv).length > .001
+            seam = seam or (a.link_loop_next[uv_layer].uv-b_loop[uv_layer].uv).length > .001
+            edge.seam = seam
+    bm.to_mesh(mesh)
+    bm.free()
+    shirt = bpy.data.objects.new("Torso", mesh)
+    bpy.context.collection.objects.link(shirt)
+    shirt.data.materials.append(material)
+    groups = {}
+    for index, old in enumerate(used):
+        for bone, weight in weights[old].items():
+            if weight <= 0:
+                continue
+            if bone not in groups:
+                groups[bone] = shirt.vertex_groups.new(name=bone)
+            groups[bone].add([index], weight, "REPLACE")
+    modifier = shirt.modifiers.new("SharedRigSkin", "ARMATURE")
+    modifier.object = rig
+    return shirt
+
 def build_clothing(rig, material):
     torso = [
         (0.879, 0.170, 0.109, {"Hips": 1.0}),
@@ -171,33 +344,9 @@ def build_clothing(rig, material):
         (1.483, 0.058, 0.052, {"neck": .56, "Head": .44}),
         (1.501, 0.053, 0.045, {"neck": .15, "Head": .85}),
     ]
-    pieces = [make_loft("Torso", [ring((-0.004, -0.080, z), w, d, weights)
-                                 for z, w, d, weights in torso], material, rig, 28)]
+    pieces = [build_shirt(rig, material, torso)]
     for side in ("Left", "Right"):
-        shoulder, upper, forearm, hand = [side + part for part in ("Shoulder", "Arm", "ForeArm", "Hand")]
-        b, c, d = [joint(rig, k) for k in (upper, forearm, hand)]
         outward = 1 if side == "Left" else -1
-        axis = (d - b).normalized()
-        depth = Vector((0, -1, 0))
-        width = axis.cross(depth).normalized()
-        sleeve_data = [
-            (b.lerp(joint(rig, shoulder), .62) + Vector((0, 0, -.038)), .044, .060,
-             {"Spine": .75, shoulder: .25}),
-            (b - axis * .037, .076, .081, {shoulder: .69, upper: .31}),
-            (b + axis * .015, .082, .083, {shoulder: .20, upper: .80}),
-            (b.lerp(c, .46), .071, .068, {upper: 1.0}),
-            (c - axis * .050, .057, .055, {upper: .83, forearm: .17}),
-            (c, .058, .058, {upper: .46, forearm: .54}),
-            (c + axis * .047, .058, .054, {upper: .13, forearm: .87}),
-            (c.lerp(d, .50), .057, .049, {forearm: 1.0}),
-            (d - axis * .025, .044, .042, {forearm: .73, hand: .27}),
-            (d + axis * .015, .042, .040, {forearm: .31, hand: .69}),
-            (d + axis * .037, .041, .039, {forearm: .12, hand: .88}),
-            (d + axis * .048, .040, .038, {hand: 1.0}),
-        ]
-        sleeve = [(p, width*w, depth*t, weights) for p,w,t,weights in sleeve_data]
-        pieces.append(make_loft(side+"Sleeve", sleeve, material, rig, 18))
-
         thigh, shin, foot, toe = [side + part for part in ("UpLeg", "Leg", "Foot", "ToeBase")]
         h, k, a, t = [joint(rig, key) for key in (thigh, shin, foot, toe)]
         leg = [

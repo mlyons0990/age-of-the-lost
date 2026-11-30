@@ -139,3 +139,22 @@ godot --headless --path game/crownsfall_lootslice --script res://tests/verify_sh
 ```
 
 The builder uses Blender's bundled NumPy and leaves the donor file intact.
+
+## Shared body v2 shoulder and sleeve pass
+
+The v1 shirt and sleeves intersected as separate pieces. Under motion they could form ridges, lift away from the shirt or reveal an open armhole. Both sleeves now connect to the torso through 16-edge welded armholes. Rounded transitions and blended chest, clavicle and upper-arm weights smooth the silhouette through the same reference clips.
+
+The final GLB is SHA-256 d53fb491ce39ea8c9f170d1af3916eabb0c0adcc9500ab00c59636dff30dc31f. The 1024 × 1024 albedo retains its exact v1 bytes. The torso and sleeve chart rectangles remain in place. The welded sleeve geometry has updated UV alignment, so use the v2 UV guide for new outfit painting. The face and glove islands use the same art as v1.
+
+### Checks and limits
+
+- The Blender topology check verifies 16 manifold seam edges per shoulder, UV separation at each seam and manifold neighboring loops. It samples 104 edges at 13 positions per clip across all 11 reference actions.
+- In the final pass, the 95th-percentile edge-length ratio is 1.62× for sprint, 1.58× for the reference left slash and 1.97× for the roll. A local roll edge reaches 3.43× rest length. Death contains the tightest compression. These values are local skinning diagnostics and the comparison images remain the visual evidence.
+- The v2 source reopens in Blender 4.3.2 with 4,730 vertices, one packed atlas, normalized weights and at most four joint influences per vertex. Godot 4.6.3 passed all 22 shared-body checks again. The 24-joint bind pose, all 11 sampled clip transforms and four visible equipment mounts resolve as before.
+- The artwork PR holds separate v1 and v2 directories. The current playable class defaults are unchanged. Use v2 when fitting the first painted class outfits. Recheck the extreme poses with each fitted chest piece. [Artwork and comparison](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)
+
+Run the existing neutral body build and importer checks with the updated generator. For the deformation report, reopen the output source with Blender and run the new audit.
+
+```bash
+blender -b --factory-startup --disable-autoexec /tmp/aotl-shared-build/AOTL_Shared_Hero_Neutral.blend --python-exit-code 1 --python art/character_sources/shared_hero/verify_shared_hero_shoulders.py
+```

@@ -508,13 +508,15 @@ class HudDraw extends Control:
 					if cd > 0.6 and slot != "basic" and not active_aura:
 						_text_c(str(int(ceil(cd))), r.get_center() + Vector2(0, 8), 24, Color.WHITE)
 				if active_aura: _text_c("ON",r.get_center()+Vector2(0,8),21,Color("ffc67d"))
-				var no_mana: bool = not active_aura and float(sk["mana"]) > 0.0 and p.mp < float(sk["mana"])
+				var actual_cost: float = p.spell_mana_cost(sk)
+				var no_mana: bool = not active_aura and actual_cost > 0.0 and p.mp < actual_cost
 				draw_rect(r, Color("2a5bd8") if no_mana else BRONZE.darkened(0.25), false, 3.0 if no_mana else 2.0)
 				if hud.char_panel==null and r.has_point(mouse):
 					var meta := "%ss cooldown" % str(sk["cd"])
 					if sk.get("type", "") == "aura": meta = "%.2f mana / %.1fs pulse · toggle off freely" % [sk.pulse_cost,sk.pulse_interval]
-					if float(sk["mana"]) > 0.0:
-						meta = "%d mana · %s" % [int(sk["mana"]), meta]
+					if actual_cost > 0.0:
+						meta = "%.1f mana · %s" % [actual_cost, meta]
+					if sk.has("spell_rank"): meta = "Rank %d · " % int(sk.spell_rank) + meta
 					tip = {"name": sk["name"], "desc": sk["desc"], "meta": meta}
 					tip_rect = r
 			_text_c(SLOTS[i][1],Vector2(r.get_center().x,r.end.y+23*scale),maxi(12,int(17*scale)),Color("d5c9b3"),3)

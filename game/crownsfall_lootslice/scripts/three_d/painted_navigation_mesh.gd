@@ -52,12 +52,26 @@ func is_ready() -> bool:
 	return _map.is_valid() and NavigationServer2D.map_get_iteration_id(_map) > 0
 
 func route(from: Vector2, to: Vector2, line_clear: Callable) -> PackedVector2Array:
-	if not is_ready():
+	if not is_ready() or not line_clear.call(from, from) or not line_clear.call(to, to):
 		return PackedVector2Array()
-	var raw := NavigationServer2D.map_get_path(_map, from * UNITS_PER_METRE, to * UNITS_PER_METRE, true)
-	if raw.is_empty():
-		return raw
 
+	var start := from * UNITS_PER_METRE
+	var goal := to * UNITS_PER_METRE
+	var smoothed := NavigationServer2D.map_get_path(_map, start, goal, true)
+	if smoothed.is_empty():
+		return smoothed
+	var validated := _validate(smoothed, from, to, line_clear)
+	if not validated.is_empty():
+		return validated
+
+	# The funnel can cut closer to a polygon corner than the game's clearance checks allow.
+	# Retry through portal centres and validate those segments against the same rule.
+	var portal_path := NavigationServer2D.map_get_path(_map, start, goal, false)
+	if portal_path.is_empty():
+		return portal_path
+	return _validate(portal_path, from, to, line_clear)
+
+func _validate(raw: PackedVector2Array, from: Vector2, to: Vector2, line_clear: Callable) -> PackedVector2Array:
 	var result := PackedVector2Array()
 	var cursor := from
 	for point in raw:

@@ -58,7 +58,8 @@ func _ready() -> void:
 		add_child(blocker); hud_blockers.append(blocker)
 	# Transparent buttons intercept clicks over the drawn action bar.
 	for i in 6:
-		var b := Button.new()
+		var b := SpellDrop.new()
+		b.ui=self; b.slot_index=i
 		b.flat = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -456,7 +457,7 @@ func _equip(slot: String) -> void:
 	else: _status("Cannot equip: check class, slot, two-hand rules, level and backpack room.")
 
 func _spells_page(box: VBoxContainer) -> void:
-	box.add_child(_label("Exactly five equipped abilities. Reassigning an ability keeps its remaining cooldown.", 17, Color("b3c4dc")))
+	box.add_child(_label("Drag learned spells to a skill slot below. Exactly five abilities; cooldowns follow the spell.", 17, Color("b3c4dc")))
 	var row := _row(box)
 	var scroll := ScrollContainer.new(); scroll.custom_minimum_size = Vector2(490, 610); scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; row.add_child(scroll)
 	var list := VBoxContainer.new(); list.custom_minimum_size.x = 470; scroll.add_child(list)
@@ -464,9 +465,15 @@ func _spells_page(box: VBoxContainer) -> void:
 	for id in spells:
 		var sk: Dictionary = player.known_definition(id)
 		var available := GD.unlocked(player, id)
-		var b := _button(sk.name + ("" if available else "  /  LOCKED"), func() -> void:
-			selected_spell = id
-			open_page("spells"), Vector2(460, 40))
+		var b := SpellDrag.new()
+		b.ui=self; b.spell_id=id; b.learned=available
+		b.text=sk.name+("  · Rank %d" % int(sk.spell_rank) if sk.has("spell_rank") else "")+("" if available else "  /  LOCKED")
+		b.custom_minimum_size=Vector2(460,40)
+		b.add_theme_stylebox_override("normal",_style(BRONZE,DARK))
+		b.add_theme_stylebox_override("hover",_style(GOLD,DARK))
+		b.pressed.connect(func() -> void:
+			selected_spell=id
+			open_page("spells"))
 		b.icon = _icon(String(sk.get("variant",id))); b.expand_icon = true; b.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 		b.add_theme_constant_override("icon_max_width", 32)
 		b.add_theme_color_override("font_color", GOLD if available else Color("8793a5"))
@@ -478,8 +485,19 @@ func _spells_page(box: VBoxContainer) -> void:
 	var art := TextureRect.new(); art.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR; art.texture = _icon(String(sk.get("variant",sk.id))); art.custom_minimum_size = Vector2(128, 128); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	details.add_child(art)
 	details.add_child(_label(sk.name, 28, GOLD))
+	if GD.unlocked(player,sk.id) and sk.has("spell_rank"):
+		var picker := OptionButton.new()
+		picker.add_item("Highest learned rank (automatic)",0)
+		var max_rank: int=preload("res://scripts/mage_spell_ranks.gd").maximum_rank(player.level)
+		for rank in range(1,max_rank+1): picker.add_item("Rank %d" % rank,rank)
+		picker.select(int(player.spell_ranks.get(sk.id,0)))
+		picker.item_selected.connect(func(index: int) -> void:
+			if player.set_spell_rank(sk.id,picker.get_item_id(index)):
+				open_page.call_deferred("spells")
+			else: _status("Rank could not be saved."))
+		details.add_child(picker)
 	var desc := _label(sk.desc, 18); desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; desc.custom_minimum_size.x = 530; details.add_child(desc)
-	var timing := "%d mana / %.2fs cooldown / %.2fs cast" % [sk.mana, sk.cd * (1 - clampf(player.mods().cdr, 0, 0.6)), float(sk.get("cast_time", 0))]
+	var timing := "%.1f mana / %.2fs cooldown / %.2fs cast" % [player.spell_mana_cost(sk), sk.cd * (1 - clampf(player.mods().cdr, 0, 0.6)), float(sk.get("cast_time", 0))]
 	details.add_child(_label(timing, 17, Color("b8c9e2")))
 	var effect_text := _label(Resolver.summary(sk, player.stats(), player.damage_multiplier(sk)), 17)
 	effect_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; effect_text.custom_minimum_size.x = 520; details.add_child(effect_text)
@@ -488,6 +506,19 @@ func _spells_page(box: VBoxContainer) -> void:
 		if GD.SPECS[spec_id].skill.id == sk.id: details.add_child(_label("Requires specialization: " + String(GD.SPECS[spec_id].name), 17, Color("a9b7e8")))
 	if sk.has("discovery"): details.add_child(_label("Requires: recover the plaza stone memory [E].", 17, Color("a9b7e8")))
 	var allowed := GD.unlocked(player, sk.id)
+	var bar := HBoxContainer.new()
+	bar.alignment=BoxContainer.ALIGNMENT_CENTER
+	box.add_child(bar)
+	for i in 5:
+		var drop := SpellDrop.new()
+		drop.ui=self; drop.slot_index=i; drop.custom_minimum_size=Vector2(100,56)
+		var equipped_skill: Dictionary=player.skill_def(["basic","s1","s2","s3","s4"][i])
+		drop.text=["LMB","1 / RMB","2","3","4"][i]+("\nR%d" % int(equipped_skill.spell_rank) if equipped_skill.has("spell_rank") else "")
+		if not equipped_skill.is_empty():
+			drop.icon=_icon(String(equipped_skill.get("variant",equipped_skill.id)))
+			drop.tooltip_text=equipped_skill.name
+		drop.expand_icon=true; drop.add_theme_constant_override("icon_max_width",32)
+		bar.add_child(drop)
 	for i in 5:
 		var equipped: Dictionary = spells.get(player.hotbar[i], {})
 		var b := _button("Equip → %s  [%s]" % [["LMB", "1 / RMB", "2", "3", "4"][i], equipped.get("name", "Empty")], func() -> void:
@@ -749,3 +780,31 @@ func _trial_page(box: VBoxContainer) -> void:
 		var begin := _button("Enter the Cantor trial",func() -> void:
 			close_page(); main.encounter.start())
 		begin.disabled = problem != ""; begin.tooltip_text = problem; box.add_child(begin)
+
+
+## Native Godot GUI drag/drop. Modal-local skill bar mirrors the real five slots
+## because the spellbook's dimmer intentionally intercepts world/HUD input.
+class SpellDrag extends Button:
+	var ui: CanvasLayer
+	var spell_id := ""
+	var learned := false
+	func _get_drag_data(_at: Vector2) -> Variant:
+		if not learned or ui.page!="spells" or not GD.unlocked(ui.player,spell_id): return null
+		var preview := TextureRect.new()
+		preview.texture=icon
+		preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		preview.size=Vector2(48,48)
+		preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		set_drag_preview(preview)
+		return {"kind":"spellbook_spell","id":spell_id}
+
+class SpellDrop extends Button:
+	var ui: CanvasLayer
+	var slot_index := -1
+	func _can_drop_data(_at: Vector2,data: Variant) -> bool:
+		return slot_index>=0 and slot_index<5 and ui.page=="spells" and data is Dictionary and data.get("kind","")=="spellbook_spell" and data.get("id") is String and GD.unlocked(ui.player,data.id)
+	func _drop_data(at: Vector2,data: Variant) -> void:
+		if not _can_drop_data(at,data): return
+		if ui.player.assign_skill(slot_index,data.id):
+			ui.open_page.call_deferred("spells")
+		else: ui._status("Ability assignment could not be saved.")

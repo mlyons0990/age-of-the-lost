@@ -288,7 +288,7 @@ func _play(kind: String) -> void:
 
 
 ## Starts the sword swing animation and schedules the blow to land mid-swing.
-func _swing(on_hit: Callable) -> void:
+func _swing(on_hit: Callable, rate: float = 1.0) -> void:
 	var f: Array = ATTACK_FACINGS[facing]
 	var anim: String = "attack_" + String(f[0])
 	if not sprite.sprite_frames.has_animation(anim):
@@ -296,12 +296,12 @@ func _swing(on_hit: Callable) -> void:
 	if sprite.sprite_frames.has_animation(anim):
 		swinging = 0.0
 		sprite.flip_h = f[1]
-		sprite.play(anim)
+		sprite.play(anim, rate)
 		sprite.frame = 0
-		swinging = ATTACK_TIME
+		swinging = ATTACK_TIME / rate
 		sprite.scale = Vector2.ONE * SPRITE_SCALE
 	pending_hit = on_hit
-	pending_t = HIT_DELAY
+	pending_t = HIT_DELAY / rate
 
 
 # ---------------------------------------------------------------- stats
@@ -571,8 +571,16 @@ func use_skill(slot: String, aim: Vector2) -> bool:
 	mp -= cost
 	main.sound.play_cue(sk.id)
 	var full := float(sk.cd) * (1 - clampf(float(s.m.cdr), 0, 0.6))
+	# Snapshot timing at activation; do not rescale an in-flight hit on gear change.
+	var attack_rate := 1.0
+	if sk.get("scaling", "weapon") == "weapon" and sk.type in ["melee", "arc"]:
+		attack_rate = clampf(1.0 + float(s.get("attack_speed_additive", 0.0)), 1.0, 3.0)
+	# Only the existing repeatable Slash attack gains cooldown acceleration.
+	# Equipped special skills retain their authored cooldown, even in the basic slot.
+	if sk.id == "slash": full /= attack_rate
 	cds[sk.id] = full; cd_full[sk.id] = full
 	var packet := make_packet(sk)
+	packet["attack_rate"] = attack_rate
 	var target_point: Vector2 = validated.at
 	_face(target_point - position)
 	last_world_aim = target_point
@@ -602,10 +610,11 @@ func _execute_skill(sk: Dictionary, aim: Vector2, packet: Dictionary) -> void:
 			ward_amount = 0; ward_time = 0
 			aura.start(sk,packet)
 		"melee", "arc":
-			attack_anim = ATTACK_TIME
+			var attack_rate := float(packet.get("attack_rate", 1.0))
+			attack_anim = ATTACK_TIME / attack_rate
 			_swing(func() -> void:
 				main.fx_ground.slash(position, angle, sk.range, sk.arc, 0.25, c2, 0.65 if sk.type == "arc" else 0.35)
-				if _hit_packet_arc(position, sk.range, sk.arc, angle, packet, {"kb": 0.3 if sk.type == "arc" else 0.15}) > 0: main.shake = maxf(main.shake, 3))
+				if _hit_packet_arc(position, sk.range, sk.arc, angle, packet, {"kb": 0.3 if sk.type == "arc" else 0.15}) > 0: main.shake = maxf(main.shake, 3), attack_rate)
 		"projectile":
 			var projectile := Projectile.new()
 			projectile.setup(self, sk, packet, aim)

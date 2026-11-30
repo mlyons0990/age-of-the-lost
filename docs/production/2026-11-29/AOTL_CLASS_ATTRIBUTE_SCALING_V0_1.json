@@ -1,0 +1,115 @@
+{
+  "version": "0.1-design",
+  "approved_direction": "Every attribute useful to every class; enhanced primary/secondary scaling. Warrior examples STR 0.012 additive AP per point and VIT 6 HP vs universal 0.008 and 4.",
+  "status": "proposed tuning outside owner examples",
+  "attribute_order": [
+    "strength",
+    "dexterity",
+    "vitality",
+    "intelligence",
+    "wisdom",
+    "charisma"
+  ],
+  "base": {
+    "strength": {
+      "physical_attack_power_additive": 0.008
+    },
+    "dexterity": {
+      "crit_chance_fraction": 0.0015,
+      "attack_speed_additive": 0.001
+    },
+    "vitality": {
+      "max_hp": 4,
+      "max_stamina": 0.5
+    },
+    "intelligence": {
+      "spell_power_additive": 0.006,
+      "max_mana": 2
+    },
+    "wisdom": {
+      "mana_regen_per_second": 0.12,
+      "healing_power_additive": 0.005,
+      "max_mana": 1
+    },
+    "charisma": {
+      "summon_power_additive": 0.005,
+      "reputation_gain_additive": 0.0025,
+      "outgoing_buff_strength_additive": 0.0025
+    }
+  },
+  "class_multipliers": {
+    "warrior": [
+      1.5,
+      1,
+      1.5,
+      1,
+      1,
+      1
+    ],
+    "mage": [
+      1,
+      1,
+      1,
+      1.5,
+      1.25,
+      1
+    ],
+    "rogue": [
+      1.25,
+      1.5,
+      1,
+      1,
+      1,
+      1
+    ],
+    "druid": [
+      1,
+      1,
+      1,
+      1.25,
+      1.5,
+      1
+    ],
+    "ranger": [
+      1,
+      1.5,
+      1,
+      1,
+      1,
+      1.25
+    ],
+    "oathkeeper": [
+      1.5,
+      1,
+      1.25,
+      1,
+      1,
+      1
+    ],
+    "occultist": [
+      1,
+      1,
+      1,
+      1.5,
+      1,
+      1.25
+    ],
+    "artificer": [
+      1,
+      1.25,
+      1,
+      1.5,
+      1,
+      1
+    ]
+  },
+  "validation": {
+    "positive_coefficients": true,
+    "runtime": "NOT RUN"
+  },
+  "notes": [
+    "All resource-specific benefits only apply when resource exists; design meaningful equivalents for non-mana classes without introducing additional resource bars. No double counting of attack and spell power for Lorecasting; keep normalized power rules.",
+    "Universal utility benefits need actual gameplay binding. Do not roll inert affixes as live stats. Summon/buff modifiers must not recurse or multiply transferred effects.",
+    "Crit caps, speed caps, resource conversion, merchant discounts, healing and reputation limits pending balance. Preserve saved raw attribute rolls; derive coefficients at runtime."
+  ]
+}

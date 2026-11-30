@@ -31,7 +31,7 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size",27); title.add_theme_color_override("font_color",GOLD)
 	if font!=null: title.add_theme_font_override("font",font)
 	frame.add_child(title)
-	var close:=ui._button("×",ui.close_page,Vector2(36,36))
+	var close: Button=ui._button("×",ui.close_page,Vector2(36,36))
 	close.position=Vector2(625,15); frame.add_child(close)
 	heading=Label.new(); heading.position=Vector2(42,85); heading.size=Vector2(515,34)
 	heading.add_theme_color_override("font_color",GOLD); heading.add_theme_font_size_override("font_size",19)
@@ -90,6 +90,7 @@ func refresh() -> void:
 			if training.id==ui.player.adv and (query.is_empty() or String(training.name).to_lower().contains(query.to_lower())):
 				add_passive(training)
 	status.text="Drag learned square icons onto the actual skill bar.  › opens learned ranks.  Circular icons are passive training."
+	if entries.get_child_count()==0: status.text="No abilities match this filter."
 
 func add_tab(key: String, label: String, id: String) -> void:
 	var b:=Button.new(); b.custom_minimum_size=Vector2(74,74)
@@ -101,13 +102,13 @@ func add_tab(key: String, label: String, id: String) -> void:
 	b.pressed.connect(func() -> void: select_category(key)); tabs.add_child(b)
 
 func add_entry(id: String, sk: Dictionary) -> void:
-	var learned:=GD.unlocked(ui.player,id)
-	var row:=HBoxContainer.new(); row.custom_minimum_size=Vector2(260,78)
+	var learned: bool=GD.unlocked(ui.player,id)
+	var row:=HBoxContainer.new(); row.custom_minimum_size=Vector2(260,78); row.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	entries.add_child(row)
 	var icon:=SpellIcon.new(); icon.book=self; icon.spell_id=id; icon.learned=learned
 	icon.texture=ui._icon(String(sk.get("variant",id))); icon.custom_minimum_size=Vector2(60,60)
 	row.add_child(icon)
-	var body:=VBoxContainer.new(); body.size_flags_horizontal=Control.SIZE_EXPAND_FILL; row.add_child(body)
+	var body:=VBoxContainer.new(); body.custom_minimum_size.x=136; body.size_flags_horizontal=Control.SIZE_EXPAND_FILL; row.add_child(body)
 	var label:=Label.new(); label.text=sk.name; label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_color_override("font_color",GOLD if learned else Color("918c80"))
 	label.add_theme_font_size_override("font_size",16); body.add_child(label)
@@ -122,10 +123,14 @@ func add_entry(id: String, sk: Dictionary) -> void:
 		var arrow:=MenuButton.new(); arrow.text="›"; arrow.custom_minimum_size=Vector2(30,36)
 		row.add_child(arrow)
 		var pop:=arrow.get_popup()
-		pop.add_item("Highest learned rank",0)
+		pop.add_radio_check_item("Highest learned rank",0)
+		var preference: int=int(ui.player.spell_ranks.get(id,0))
+		pop.set_item_checked(0,preference==0)
 		for rank in range(1,Ranks.maximum_rank(ui.player.level)+1):
-			var q:=Ranks.quote(id,ui.player.level,rank)
-			pop.add_item("Rank %d  ·  %d Mana" % [rank,int(q.flat)],rank)
+			var preview: Dictionary=ui.player.preview_spell_rank(id,rank)
+			var cost: float=ui.player.spell_mana_cost(preview)
+			pop.add_radio_check_item("Rank %d  ·  %.1f Mana" % [rank,cost],rank)
+			pop.set_item_checked(pop.get_item_index(rank),preference==rank)
 		pop.id_pressed.connect(func(rank: int) -> void:
 			if ui.player.set_spell_rank(id,rank): refresh.call_deferred()
 			else: status.text="Rank could not be saved.")
@@ -133,6 +138,7 @@ func add_entry(id: String, sk: Dictionary) -> void:
 func add_passive(training: Dictionary) -> void:
 	var row:=HBoxContainer.new(); row.custom_minimum_size=Vector2(260,78); entries.add_child(row)
 	var icon:=SpellIcon.new(); icon.passive=true; icon.learned=true
+	icon.book=self
 	icon.texture=ui._icon(String(training.id)); icon.custom_minimum_size=Vector2(60,60)
 	icon.tooltip_text=training.desc; row.add_child(icon)
 	var label:=Label.new(); label.text=String(training.name)+"\nPassive training"
@@ -159,7 +165,9 @@ class SpellIcon extends Control:
 				for i in range(40):
 					var v:=Vector2.from_angle(TAU*float(i)/40.0)
 					points.append(center+v*radius); uvs.append(Vector2(0.5,0.5)+v*0.5)
-				draw_polygon(points,PackedColorArray([tint]),uvs,texture)
+				var colors:=PackedColorArray()
+				for i in points.size(): colors.append(tint)
+				draw_polygon(points,colors,uvs,texture)
 			draw_arc(center,radius,0.0,TAU,40,Color("a58b5e"),2.0,true)
 		else:
 			draw_rect(rect,Color("111318"))

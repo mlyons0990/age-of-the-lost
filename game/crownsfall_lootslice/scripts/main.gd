@@ -185,7 +185,7 @@ func create_character(class_id: String, chosen_name: String) -> bool:
 	if had_save or save_blocked or not GD.CLASSES.has(class_id): return false
 	player.cancel_casts()
 	player.class_id = class_id
-	player.mastery.clear(); player.crafted_uniques.clear()
+	player.mastery.clear(); player.crafted_uniques.clear(); player.spell_ranks.clear()
 	player.level = 1; player.xp = 0; player.gold = 45; player.potions = 3
 	player.kills = 0; player.elite_kills = 0; player.quest = 0
 	if is_instance_valid(encounter): encounter.finish(false,"Character replaced")
@@ -717,7 +717,7 @@ func capture_save(changes: Dictionary = {}) -> Dictionary:
 	var p := player
 	var data := {"schema": SAVE_SCHEMA, "ground_loot":ground_snapshot(), "buyback_stock":buyback_stock, "encounter_wins":encounter_wins, "mastery":p.mastery,"crafted_uniques":p.crafted_uniques,"class_id": p.class_id, "hp": p.hp, "mp": p.mp, "cooldowns": p.cds, "cooldown_full": p.cd_full, "dead": p.dead, "name": p.hero_name, "level": p.level, "xp": p.xp, "gold": p.gold, "potions": p.potions, "kills": p.kills,
 		"elite_kills": p.elite_kills, "spec": p.spec, "adv": p.adv, "gear": p.gear, "inventory": p.inventory,
-		"stash": p.stash, "hotbar": p.hotbar, "discoveries": p.discoveries, "merchant_stock": merchant_stock,
+		"stash": p.stash, "hotbar": p.hotbar, "spell_ranks": p.spell_ranks, "discoveries": p.discoveries, "merchant_stock": merchant_stock,
 		"opened_rift": p.opened_rift, "quest": p.quest}
 	data.merge(changes,true)
 	if changes.has("gear"):
@@ -780,6 +780,7 @@ func _valid_save(data: Dictionary) -> bool:
 	for key in ["inventory", "stash", "hotbar", "discoveries", "merchant_stock"]:
 		if not data.get(key) is Array: return false
 	if not data.get("gear") is Dictionary: return false
+	if not preload("res://scripts/mage_spell_ranks.gd").valid_preferences(data.get("spell_ranks",{}),class_id,int(data.level)): return false
 	var buyback: Array=[]
 	if int(data.schema)>=5:
 		if not data.get("buyback_stock") is Array or data.buyback_stock.size()>12: return false
@@ -910,6 +911,7 @@ func load_game() -> bool:
 		for raw in data.buyback_stock:
 			var item := Systems.clean_item(raw)
 			if not item.is_empty() and not used.has(item.uid): buyback_stock.append(item); used[item.uid]=true
+	p.spell_ranks = data.get("spell_ranks",{}).duplicate(true)
 	p.hotbar = ["", "", "", "", ""]
 	for i in mini(5, data.hotbar.size()):
 		var id := String(data.hotbar[i])

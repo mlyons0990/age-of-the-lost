@@ -79,10 +79,11 @@ func _run() -> void:
 		_check(lab.player.dodge_t > 0.0, "Space starts a dodge")
 
 	await _verify_mira_dialogue(lab)
+	await _verify_kingsroad_exit(lab)
 	lab.queue_free()
 	for frame in 3:
 		await process_frame
-	print("CROWNSFALL INPUT RESULT: %d checks, %d failures" % [checks, failures])
+	print("ACT 1 ENTRY RESULT: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 
@@ -132,3 +133,28 @@ func _verify_mira_dialogue(lab: Node3D) -> void:
 		game.state.quest_state("Q_A01_02") == "active", "Clicking the response completes the quest and unlocks Kingsroad")
 	_check(game.state.gold == previous_gold + int(game.quest_def("Q_A01_01").reward.gold),
 		"Dialogue turn-in grants the expected gold once")
+
+func _verify_kingsroad_exit(lab: Node3D) -> void:
+	var game = lab.get("game")
+	if game.state.quest_state("Q_A01_02") != "active":
+		_check(false, "The first quest must unlock Kingsroad before the gate check")
+		return
+	while lab.get("player").dodge_t > 0.0:
+		await physics_frame
+	var approach: Vector3 = lab.call("zone_px_to_world", 6800.0, 5300.0)
+	var threshold: Vector3 = lab.call("zone_px_to_world", 6825.0, 5724.0)
+	var player = lab.get("player")
+	# Begin on the authored return landing. Movement through the gate uses the real click path.
+	player.global_position = approach + Vector3.UP * 0.08
+	lab.set("zone_last_ok", player.global_position)
+	lab.set("zone_cam_focus", Vector3.INF)
+	await process_frame
+	await physics_frame
+	var camera: Camera3D = lab.get("camera")
+	_click(camera.unproject_position(threshold))
+	for frame in 360:
+		await physics_frame
+		if game.zone_id() == "kingsroad_fields" and not lab.get("zone_traveling"):
+			break
+	_check(game.zone_id() == "kingsroad_fields", "Clicking the gate walks the hero into Kingsroad")
+	_check(game.state.quest_state("Q_A01_02") == "active", "Crossing the gate preserves the active quest")

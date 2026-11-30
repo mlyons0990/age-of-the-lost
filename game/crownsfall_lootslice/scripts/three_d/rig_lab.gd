@@ -347,6 +347,7 @@ func zone_px_to_world(u: float, v: float) -> Vector3:
 	return Vector3((u - float(size[0]) * 0.5) / ZONE_PPM, 0.0, (v - float(size[1]) * 0.5) / ZONE_PPM / sin(deg_to_rad(ZONE_PITCH)))
 
 func _build_zone(settings: Environment, sun: DirectionalLight3D, shape: BoxShape3D) -> void:
+	_release_zone_tile_requests()
 	for n in ["ZonePainting", "ZoneShadowCatcher", "ZoneDecor"]:
 		var old := get_node_or_null(n)
 		if old != null:
@@ -719,6 +720,20 @@ func teleport_to_waypoint(id: String) -> void:
 func zone_world_to_px(at: Vector3) -> Vector2:
 	var size: Array = zone["size"]
 	return Vector2(at.x * ZONE_PPM + float(size[0]) * 0.5, at.z * ZONE_PPM * sin(deg_to_rad(ZONE_PITCH)) + float(size[1]) * 0.5)
+
+func _exit_tree() -> void:
+	_release_zone_tile_requests()
+
+# Godot retains threaded load requests until the caller retrieves their result.
+func _release_zone_tile_requests() -> void:
+	for tile in zone_tiles:
+		if tile["state"] != 1:
+			continue
+		for key in ["image", "depth"]:
+			var path: String = tile[key]
+			if path != "" and ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				ResourceLoader.load_threaded_get(path)
+		tile["state"] = 0
 
 ## Tile streaming (D4-style seamless region): tiles near the camera are loaded on a worker thread and shown; tiles far
 ## away drop their textures. `sync` loads the near ones immediately (zone entry, so the first frame is never blank).

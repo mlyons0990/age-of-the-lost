@@ -208,6 +208,10 @@ Read [v0.5 design contract](AOTL_ITEM_LEVEL_TIER_CONTRACT_V0_5.md) and [structur
 ### 10.4 Dynamic modifier tier weighting (owner direction)
 Read [v0.5a contract](AOTL_DYNAMIC_TIER_WEIGHTS_V0_5A.md) and [JSON](AOTL_DYNAMIC_TIER_WEIGHTS_V0_5A.json). Item level shifts probability as well as eligibility; at ilvl70 middle tiers most common, weak tiers collectively more common than top tiers. Supersedes static tier weights in v0.5; exact probabilities provisional. All 70 levels checked for monotonic expected tier, normalization and locked-tier exclusion. Fixed unique/set unchanged; full registry migration and runtime pending.
 
+
+### 10.5 Approved endgame T1 target and additive workbench
+Read [v0.6 design](AOTL_WORKBENCH_AND_TIER_TARGET_V0_6.md) and [JSON](AOTL_WORKBENCH_AND_TIER_TARGET_V0_6.json). Owner approves 20% T1 probability per eligible modifier at ilvl70 and workbench filling empty prefix/suffix capacity, max 3/3 rare. No replacing or rerolling existing mods; uniques/sets fixed. Other weights, cost, random versus targeted choice and magic/normal scope provisional. Atomic save-safe transaction, same slot/tier rules. Supersedes v0.5a T1 target. No runtime tested.
+
 ## 11. Progression, classes, skills and talents
 
 1. Create a class register of eight approved selectable base classes, their resource, movement style, weapon proficiency, five initial skills and stat scaling. Treat class names beyond owner-approved entries as provisional.

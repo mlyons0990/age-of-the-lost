@@ -204,6 +204,10 @@ Normal, magic and rare equipment are generated instances from reusable base item
 ### 10.3 Item levels and ten-tier modifier pools (owner direction)
 Read [v0.5 design contract](AOTL_ITEM_LEVEL_TIER_CONTRACT_V0_5.md) and [structured example](AOTL_ITEM_LEVEL_TIER_CONTRACT_V0_5.json). Every ordinary prefix/suffix family has ten tiers, T1 strongest; ilvl gates eligibility cumulatively, not guaranteed strength. Zone and monster levels control bounded drop ilvl; required character level separate; high-level monsters can drop gear requiring further leveling. Normal/magic/rare only; unique/set fixed. Numerical bands, weights, example health and required-level formula are proposals. Full v0.4 migration and runtime pending. No paid credits.
 
+
+### 10.4 Dynamic modifier tier weighting (owner direction)
+Read [v0.5a contract](AOTL_DYNAMIC_TIER_WEIGHTS_V0_5A.md) and [JSON](AOTL_DYNAMIC_TIER_WEIGHTS_V0_5A.json). Item level shifts probability as well as eligibility; at ilvl70 middle tiers most common, weak tiers collectively more common than top tiers. Supersedes static tier weights in v0.5; exact probabilities provisional. All 70 levels checked for monotonic expected tier, normalization and locked-tier exclusion. Fixed unique/set unchanged; full registry migration and runtime pending.
+
 ## 11. Progression, classes, skills and talents
 
 1. Create a class register of eight approved selectable base classes, their resource, movement style, weapon proficiency, five initial skills and stat scaling. Treat class names beyond owner-approved entries as provisional.

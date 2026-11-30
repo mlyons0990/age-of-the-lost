@@ -232,6 +232,10 @@ Read [remaining heroic design delta](AOTL_REMAINING_HEROIC_REFINEMENT_V1_2.md) a
 ### 11.6 Specialization talents v1.3
 Read [specialization talent delta](AOTL_SPECIALIZATION_TALENTS_V1_3.md) and [structured delta](AOTL_SPECIALIZATION_TALENTS_V1_3.json) with v1.0–1.2. Replaces 144 generic candidate L20/L40 nodes across 48 specializations with named skill-specific candidates. All draft skill aliases resolve in v1.0 registry; actual runtime IDs, ordinary point economy, full trees, exact five-slot path dependencies and combat tests remain pending. Total authored candidate nodes: 456 including 312 heroic. No new runtime IDs or paid credits authorized.
 
+
+### 11.7 Five-slot audit v1.4 and remediation v1.4a
+Read [audit](AOTL_FIVE_SLOT_AUDIT_V1_4.md) and [remediation](AOTL_FIVE_SLOT_REMEDIATION_V1_4A.md) with matching JSON. 216 paths audited; original core presence fit 124, alternate loadout fit 213, three blocked. Proposed contextual same-slot adapters conditionally resolve the three under modified static rules. All group constraints are design interpretations; exact event sequences, resources, capstones, weapons, actual skill IDs and Godot runtime remain unverified. No sixth slot or automatic extra cast. No paid credits.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

@@ -3,6 +3,7 @@ extends Control
 const GD := preload("res://scripts/game_data.gd")
 const Ranks := preload("res://scripts/mage_spell_ranks.gd")
 const Resolver := preload("res://scripts/effect_resolver.gd")
+const SpellTooltip := preload("res://scripts/spell_tooltip.gd")
 const InventoryPanel := preload("res://scripts/inventory_panel.gd")
 const BASE := InventoryPanel.BASE
 const GOLD := Color("d5c09a")
@@ -140,7 +141,7 @@ func add_passive(training: Dictionary) -> void:
 	var icon:=SpellIcon.new(); icon.passive=true; icon.learned=true
 	icon.book=self
 	icon.texture=ui._icon(String(training.id)); icon.custom_minimum_size=Vector2(60,60)
-	icon.tooltip_text=training.desc; row.add_child(icon)
+	icon.passive_definition=training.duplicate(true); icon.tooltip_text=training.desc; row.add_child(icon)
 	var label:=Label.new(); label.text=String(training.name)+"\nPassive training"
 	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("font_size",15); label.add_theme_color_override("font_color",GOLD); row.add_child(label)
@@ -151,6 +152,11 @@ class SpellIcon extends Control:
 	var learned := false
 	var passive := false
 	var texture: Texture2D
+	var passive_definition := {}
+	func _make_custom_tooltip(_text: String) -> Object:
+		if not is_instance_valid(book): return null
+		var sk: Dictionary = passive_definition if passive else book.ui.player.known_definition(spell_id)
+		return SpellTooltip.for_player(book.ui.player,sk,learned,texture,passive)
 	func _ready() -> void:
 		mouse_filter=Control.MOUSE_FILTER_STOP
 	func _draw() -> void:

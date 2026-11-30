@@ -1,0 +1,5541 @@
+{
+  "version": "1.2-design-delta",
+  "source_blob": "fddb0edd10e8d5eac88e5ffcf1f5af264c591203",
+  "trees": [
+    {
+      "base": "Rogue",
+      "heroic": "Phantomblade",
+      "nodes": [
+        {
+          "id": "rogue.phantomblade.entry",
+          "name": "Shadow Covenant",
+          "effect": "Execution or Rift Cut records a shadow at the cast origin for 5s; next manual finisher commands it to mirror at 35% attack power; one shadow.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.a1",
+          "name": "Twin Fang",
+          "effect": "Quick Strike shifts the shadow toward its marked target once.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.a2",
+          "name": "Crossed Blades",
+          "effect": "Fan of Knives commands shadow to fire a second fan, split mirror damage across targets.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.b1",
+          "name": "Silent Crossing",
+          "effect": "Shadow Step relocates shadow to previous location, replacing original.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.b2",
+          "name": "False Opening",
+          "effect": "Evasion during shadow lifetime lets next Parry command a mirror counter.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.c1",
+          "name": "Night Tether",
+          "effect": "Tripwire trigger directs the next manual shadow command to the trap origin.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.c2",
+          "name": "Perfect Decoy",
+          "effect": "Shadow remains for 7s, cannot be targeted or draw aggro.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.ab",
+          "name": "Black Thread",
+          "effect": "Poison Blade marks a target for shadow delivery; mirror carries one poison tick from its own damage budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.a1",
+            "rogue.phantomblade.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.ac",
+          "name": "Afterimage",
+          "effect": "Rift Cut through shadow consumes it to move mirror origin along the legal path.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.a1",
+            "rogue.phantomblade.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.bc",
+          "name": "Measured Strike",
+          "effect": "Manual mirror command refunds 5 Energy once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.b1",
+            "rogue.phantomblade.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.util",
+          "name": "Unseen Exit",
+          "effect": "Invalid shadow destination uses original legal cast origin; no duplicate.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.cap1",
+          "name": "Twin Execution",
+          "effect": "Execution and shadow strike from opposite sides, sharing mirror budget; no boss execute.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.phantomblade.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.phantomblade.cap2",
+          "name": "Spectral Fan",
+          "effect": "Fan of Knives consumes shadow to create a crossfire from two origins, shared damage cap.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.phantomblade.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.phantomblade.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "heroic": "Deathwhisper",
+      "nodes": [
+        {
+          "id": "rogue.deathwhisper.entry",
+          "name": "Final Mark",
+          "effect": "Quick Strike or Poison Blade applies one Death Mark; Execution consumes it, executes normal foes below 8% health; bosses take capped bonus hit.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.a1",
+          "name": "Toxic Verdict",
+          "effect": "Poison Blade adds one transferable toxin tick to marked target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.a2",
+          "name": "Quietus",
+          "effect": "Execution on marked kill transfers one remaining toxin payload to nearest valid target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.b1",
+          "name": "Hidden Sentence",
+          "effect": "Tripwire marks its first target, one mark per trap.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.b2",
+          "name": "Mercyless Trap",
+          "effect": "Toxic Flask consumes mark to deliver its remaining poison payload in area, split.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.c1",
+          "name": "Patient Hunter",
+          "effect": "Parry success marks attacker; once per 4s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.c2",
+          "name": "Last Breath",
+          "effect": "Death Mark lasts 8s rather than 5s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.ab",
+          "name": "Fading Footsteps",
+          "effect": "Shadow Step to marked target refunds 5 Energy once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.a1",
+            "rogue.deathwhisper.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.ac",
+          "name": "Venom Seal",
+          "effect": "Fan of Knives transfers one existing toxin tick to up to 2 marked targets, split.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.a1",
+            "rogue.deathwhisper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.bc",
+          "name": "Final Witness",
+          "effect": "Rift Cut hitting marked boss consumes mark for 0.35 attack power instead of execute.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.b1",
+            "rogue.deathwhisper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.util",
+          "name": "Clean Hands",
+          "effect": "Death Mark cleanup on target death, no automatic chain.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.cap1",
+          "name": "Silent Epidemic",
+          "effect": "Manual Execution consumes mark and distributes remaining poison to up to 3 enemies; no recursive kills.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.deathwhisper.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.deathwhisper.cap2",
+          "name": "Single Sentence",
+          "effect": "Execution consumes all remaining poison on one marked enemy as capped hit; no AoE.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.deathwhisper.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.deathwhisper.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "heroic": "Voidstrider",
+      "nodes": [
+        {
+          "id": "rogue.voidstrider.entry",
+          "name": "Return Point",
+          "effect": "Shadow Step or Rift Cut leaves one legal origin anchor for 4s; same slot recast returns and strikes once along validated path.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.a1",
+          "name": "Rift Needle",
+          "effect": "Quick Strike through return path applies one execution mark.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.a2",
+          "name": "Dimensional Cut",
+          "effect": "Rift Cut return leaves one short line hit at 35% attack power.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.b1",
+          "name": "Ghost Circuit",
+          "effect": "Tripwire within anchor radius can be relocated to origin by manual recast, not duplicated.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.b2",
+          "name": "Between Worlds",
+          "effect": "Return after Evasion preserves unused dodge charge only if original dodge not spent.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.c1",
+          "name": "Poison Corridor",
+          "effect": "Poison Blade before return adds one toxin tick to return hit, budgeted.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.c2",
+          "name": "Stable Rift",
+          "effect": "Anchor lasts 6s; one anchor only.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.ab",
+          "name": "Ambush Gate",
+          "effect": "Execution on anchor-marked target allows return to original position after commit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.a1",
+            "rogue.voidstrider.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.ac",
+          "name": "Rift Trap",
+          "effect": "Fan of Knives crossing anchor triggers one armed trap if equipped, shared trap cooldown.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.a1",
+            "rogue.voidstrider.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.bc",
+          "name": "Counter Portal",
+          "effect": "Parry on return endpoint refunds 5 Energy once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.b1",
+            "rogue.voidstrider.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.util",
+          "name": "Safe Passage",
+          "effect": "No anchor across blocked terrain or zone boundaries; invalid return consumes no charge before commit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.cap1",
+          "name": "Severed Space",
+          "effect": "Rift Cut return draws two line segments sharing original hit budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.voidstrider.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "rogue.voidstrider.cap2",
+          "name": "Homeward Blade",
+          "effect": "Shadow Step return targets one marked enemy along legal route, then returns to anchor without extra hits.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.voidstrider.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "rogue.voidstrider.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "heroic": "Wildheart",
+      "nodes": [
+        {
+          "id": "druid.wildheart.entry",
+          "name": "Primal Memory",
+          "effect": "Wild Shape stores one discipline payload from seed, primal combo or storm; next Primal Strike spends it at 35% power.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.a1",
+          "name": "Claw of Thorns",
+          "effect": "Bramble Lash before shift carries one root tick into Primal Strike.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.a2",
+          "name": "Rending Pounce",
+          "effect": "Pounce consumes stored payload at legal landing point, no extra auto attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.b1",
+          "name": "Stormhide",
+          "effect": "Gust before shift stores one lightning-ready charge.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.b2",
+          "name": "Thunder Claw",
+          "effect": "Lightning Call after Primal Strike discharges stored charge as line hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.c1",
+          "name": "Living Hide",
+          "effect": "Renew consumes stored payload to heal instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.c2",
+          "name": "Predator Rhythm",
+          "effect": "Alternating manual Primal Strike and Pounce restores 5 Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.ab",
+          "name": "Rooted Beast",
+          "effect": "Grove Seed consumed by Wild Shape places one seed at origin, not duplicate.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.a1",
+            "druid.wildheart.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.ac",
+          "name": "Storm Leap",
+          "effect": "Pounce through Cyclone moves its center once.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.a1",
+            "druid.wildheart.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.bc",
+          "name": "Flexible Form",
+          "effect": "Wild Shape recast exits form without adding skill slots; retains unused payload until expiry.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.b1",
+            "druid.wildheart.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.util",
+          "name": "Natural Limits",
+          "effect": "Form ends on death or zone change; no persistent model swap across saves.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.cap1",
+          "name": "Ancient Predator",
+          "effect": "Pounce consumes memory for directional claw wave, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.wildheart.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.wildheart.cap2",
+          "name": "Primal Communion",
+          "effect": "Primal Strike spends stored seed or storm effect as local area reaction, one target hit per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.wildheart.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.wildheart.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "heroic": "Elderbloom",
+      "nodes": [
+        {
+          "id": "druid.elderbloom.entry",
+          "name": "Living Seed",
+          "effect": "Manual discipline reaction plants one living seed for 8s; Bloom or Bramble Lash consumes it; max 2.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.a1",
+          "name": "Thorn Nursery",
+          "effect": "Bramble Lash hitting seed shifts its growth toward target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.a2",
+          "name": "Crown of Roots",
+          "effect": "Bloom creates a short root zone from consumed seed; boss poise.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.b1",
+          "name": "Wild Pollination",
+          "effect": "Gust moves a seed to legal target position.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.b2",
+          "name": "Storm Germination",
+          "effect": "Lightning Call consumes seed for a single lightning bloom.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.c1",
+          "name": "Restorative Sap",
+          "effect": "Renew consumes seed for healing instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.c2",
+          "name": "Ancient Soil",
+          "effect": "Seed lasts 10s; max remains 2.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.ab",
+          "name": "Predator's Garden",
+          "effect": "Primal Strike against seeded target activates one seed, no automatic summon.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.a1",
+            "druid.elderbloom.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.ac",
+          "name": "Windborne Grove",
+          "effect": "Cyclone carries one seed along path, releasing only on manual Bloom.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.a1",
+            "druid.elderbloom.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.bc",
+          "name": "Seasonal Return",
+          "effect": "Manual Bloom restores 5 Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.b1",
+            "druid.elderbloom.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.util",
+          "name": "Dormant Seed",
+          "effect": "Seeds expire without damage if no manual release.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.cap1",
+          "name": "Forest Awakening",
+          "effect": "Bloom consumes up to 2 seeds in overlapping areas, shared per-target cap.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.elderbloom.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.elderbloom.cap2",
+          "name": "Heartwood",
+          "effect": "Renew consumes one seed to create a short protective growth zone instead of offensive bloom.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.elderbloom.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.elderbloom.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "heroic": "Stormborn",
+      "nodes": [
+        {
+          "id": "druid.stormborn.entry",
+          "name": "Storm Convergence",
+          "effect": "Two distinct manual wind, lightning or discipline effects create one storm for 5s; Cyclone or Lightning Call releases it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.a1",
+          "name": "Gale Thread",
+          "effect": "Gust redirects storm toward aim once per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.a2",
+          "name": "Thunderhead",
+          "effect": "Lightning Call concentrates storm into one line hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.b1",
+          "name": "Rain of Seeds",
+          "effect": "Grove Seed inside storm adds one seed payload, no new seed on secondary hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.b2",
+          "name": "Primal Thunder",
+          "effect": "Primal Strike consumes storm charge to deliver lightning at melee range.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.c1",
+          "name": "Sheltering Wind",
+          "effect": "Renew consumes storm charge to create short barrier.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.c2",
+          "name": "Atmospheric Pressure",
+          "effect": "Storm duration 7s; one active storm.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.ab",
+          "name": "Rooted Tempest",
+          "effect": "Bramble Lash redirects storm to rooted target, no extra immobilize.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.a1",
+            "druid.stormborn.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.ac",
+          "name": "Eye of the Storm",
+          "effect": "Pounce through storm shifts center to legal landing.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.a1",
+            "druid.stormborn.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.bc",
+          "name": "Storm Cycle",
+          "effect": "Manual release refunds 5 Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.b1",
+            "druid.stormborn.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.util",
+          "name": "Calm Horizon",
+          "effect": "Storm clears on zone exit; no offscreen persistent damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.cap1",
+          "name": "Tempest Crown",
+          "effect": "Cyclone releases storm as moving area with one damage budget across ticks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.stormborn.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "druid.stormborn.cap2",
+          "name": "Skybreak",
+          "effect": "Lightning Call collapses storm into focused impact at legal point.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.stormborn.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "druid.stormborn.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "heroic": "Worldstalker",
+      "nodes": [
+        {
+          "id": "ranger.worldstalker.entry",
+          "name": "Hunter's Trail",
+          "effect": "Quick Shot or Hunting Mark applies track for 6s; Aimed Shot or Piercing Arrow consumes track for 35% attack power follow-up.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.a1",
+          "name": "Long Sight",
+          "effect": "Aimed Shot through track increases legal targeting range by 15% seed.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.a2",
+          "name": "Piercing Trail",
+          "effect": "Piercing Arrow passes through tracked target once to second legal target, split follow-up.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.b1",
+          "name": "Trap Survey",
+          "effect": "Snare first hit applies track.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.b2",
+          "name": "Marked Territory",
+          "effect": "Scatter Trap moves track to first unmarked enemy entering field.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.c1",
+          "name": "Companion Scout",
+          "effect": "Manual Call Companion command marks its legal target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.c2",
+          "name": "Measured Breath",
+          "effect": "Manual track spend restores 5 Focus once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.ab",
+          "name": "Trail Volley",
+          "effect": "Volley consumes track at target center for bounded area follow-up.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.a1",
+            "ranger.worldstalker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.ac",
+          "name": "Predator's Angle",
+          "effect": "Evade repositions next tracked shot origin to legal endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.a1",
+            "ranger.worldstalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.bc",
+          "name": "Guided Pounce",
+          "effect": "Pounce Command consumes track for companion follow-up instead of projectile.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.b1",
+            "ranger.worldstalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.util",
+          "name": "Lost Trail",
+          "effect": "Track expires on target death without auto-transfer.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.cap1",
+          "name": "Far Horizon",
+          "effect": "Piercing Arrow consumes track for directional line, shared budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.worldstalker.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.worldstalker.cap2",
+          "name": "Unerring Pursuit",
+          "effect": "Aimed Shot consumes track for single-target follow-up; no extra crit roll.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.worldstalker.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.worldstalker.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "heroic": "Primal Huntsman",
+      "nodes": [
+        {
+          "id": "ranger.primal_huntsman.entry",
+          "name": "Bonded Command",
+          "effect": "Manual companion command stores one earlier discipline action; next compatible manual shot commands one mirror at 35% power.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.a1",
+          "name": "Synchronized Aim",
+          "effect": "Aimed Shot directs companion to tracked target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.a2",
+          "name": "Twin Hunt",
+          "effect": "Pounce Command and Piercing Arrow share target; companion mirror does not grant Focus.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.b1",
+          "name": "Trap Keeper",
+          "effect": "Call Companion command relocates one Snare to legal point.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.b2",
+          "name": "Coordinated Ambush",
+          "effect": "Scatter Trap first manual trigger primes companion mirror.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.c1",
+          "name": "Swift Bond",
+          "effect": "Evade commands companion to follow legal player endpoint, no attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.c2",
+          "name": "Hunter's Rhythm",
+          "effect": "Manual mirror release refunds 5 Focus once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.ab",
+          "name": "Pack Signal",
+          "effect": "Hunting Mark stores track as companion payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.a1",
+            "ranger.primal_huntsman.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.ac",
+          "name": "Arrow Partner",
+          "effect": "Volley directs companion mirror to center, shared damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.a1",
+            "ranger.primal_huntsman.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.bc",
+          "name": "Guarded Retreat",
+          "effect": "Quick Shot after Evade calls companion back without additional cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.b1",
+            "ranger.primal_huntsman.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.util",
+          "name": "Loyal Return",
+          "effect": "Companion despawns on zone transition and restores via valid summon command.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.cap1",
+          "name": "Alpha Pounce",
+          "effect": "Pounce Command consumes stored payload for area pounce; no extra summon.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.primal_huntsman.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.primal_huntsman.cap2",
+          "name": "Twin Arrows",
+          "effect": "Aimed Shot consumes payload for synchronized single-target shot.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.primal_huntsman.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.primal_huntsman.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "heroic": "Thornwarden",
+      "nodes": [
+        {
+          "id": "ranger.thornwarden.entry",
+          "name": "Living Territory",
+          "effect": "Manual mark, trap or companion command places one ward zone for 6s; Volley or manual Snare activation releases it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.a1",
+          "name": "Bramble Snare",
+          "effect": "Snare inside ward adds one capped root tick, boss poise.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.a2",
+          "name": "Thorn Volley",
+          "effect": "Volley consumes ward to release radial arrow pattern, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.b1",
+          "name": "Hunting Ground",
+          "effect": "Hunting Mark centers ward on legal target location.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.b2",
+          "name": "Companion Patrol",
+          "effect": "Call Companion commands patrol within ward; one intercept per command.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.c1",
+          "name": "Safe Retreat",
+          "effect": "Evade shifts ward center to legal origin.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.c2",
+          "name": "Territory Reserve",
+          "effect": "Ward lasts 8s; one zone only.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.ab",
+          "name": "Piercing Boundary",
+          "effect": "Piercing Arrow crossing ward consumes one stored payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.a1",
+            "ranger.thornwarden.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.ac",
+          "name": "Linked Traps",
+          "effect": "Scatter Trap moves ward to next armed trap, no duplicate trigger.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.a1",
+            "ranger.thornwarden.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.bc",
+          "name": "Patient Keeper",
+          "effect": "Manual ward release refunds 5 Focus once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.b1",
+            "ranger.thornwarden.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.util",
+          "name": "Fading Thorns",
+          "effect": "Ward expiration deals no automatic damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.cap1",
+          "name": "Wild Bastion",
+          "effect": "Snare consumes ward for persistent control field, damage split across ticks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.thornwarden.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "ranger.thornwarden.cap2",
+          "name": "Briar Burst",
+          "effect": "Volley collapses ward into targeted burst.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.thornwarden.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "ranger.thornwarden.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "heroic": "Dawnbreaker",
+      "nodes": [
+        {
+          "id": "oathkeeper.dawnbreaker.entry",
+          "name": "Dawn Charge",
+          "effect": "Manual judgment or guard reaction stores one radiant charge for 6s; Radiant Strike or Spear releases wave at 35% power.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.a1",
+          "name": "Light Path",
+          "effect": "Radiant Spear directs wave along aim.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.a2",
+          "name": "Sunrise",
+          "effect": "Radiant Strike releases charge as short cone.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.b1",
+          "name": "Sacred Passage",
+          "effect": "Shield Charge relocates wave origin to legal endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.b2",
+          "name": "Hallowed Road",
+          "effect": "Consecrate shifts wave along zone axis.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.c1",
+          "name": "Merciful Dawn",
+          "effect": "Sanctuary spends charge on healing instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.c2",
+          "name": "Faithful Rhythm",
+          "effect": "Manual wave refunds 5 Conviction once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.ab",
+          "name": "Judgment Light",
+          "effect": "Judgment consumes verdict to prime one radiant charge.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.a1",
+            "oathkeeper.dawnbreaker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.ac",
+          "name": "Shielded Sun",
+          "effect": "Aegis absorbs charge as barrier rather than attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.a1",
+            "oathkeeper.dawnbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.bc",
+          "name": "Condemnation",
+          "effect": "Condemn spends charge at target, one hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.b1",
+            "oathkeeper.dawnbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.util",
+          "name": "Fading Radiance",
+          "effect": "Charge expires without damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.cap1",
+          "name": "Solar Cleave",
+          "effect": "Radiant Strike releases circular wave, shared budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.dawnbreaker.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.dawnbreaker.cap2",
+          "name": "First Light",
+          "effect": "Radiant Spear releases long directional wave, no extra hit on overlapping targets.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.dawnbreaker.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.dawnbreaker.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "heroic": "Eternal Sentinel",
+      "nodes": [
+        {
+          "id": "oathkeeper.eternal_sentinel.entry",
+          "name": "Sanctified Guard",
+          "effect": "Aegis or Vow of Steel stores 1 charge from actual absorbed hit, max 3, 6s; manual Judgment or Radiant Strike spends charge.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.a1",
+          "name": "Shield Memory",
+          "effect": "Shield Charge spends one charge for counter at endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.a2",
+          "name": "Retaliatory Light",
+          "effect": "Radiant Strike spends all charges for capped cone counter.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.b1",
+          "name": "Sacred Ground",
+          "effect": "Consecrate grants one timed guard window per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.b2",
+          "name": "Measured Shelter",
+          "effect": "Sanctuary consumes one charge to heal, not attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.c1",
+          "name": "Steel Vow",
+          "effect": "Vow of Steel success restores 5 Conviction once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.c2",
+          "name": "Lasting Oath",
+          "effect": "Stored charges last 8s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.ab",
+          "name": "Judging Shield",
+          "effect": "Judgment directs counter to marked target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.a1",
+            "oathkeeper.eternal_sentinel.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.ac",
+          "name": "Hallowed Return",
+          "effect": "Hallowed Step shifts guard position to legal endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.a1",
+            "oathkeeper.eternal_sentinel.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.bc",
+          "name": "Faith in Steel",
+          "effect": "Aegis consumes charge for barrier, cannot generate charge from same barrier payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.b1",
+            "oathkeeper.eternal_sentinel.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.util",
+          "name": "Guard Break",
+          "effect": "Dodge cancels active guard without deleting stored charges.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.cap1",
+          "name": "Eternal Rampart",
+          "effect": "Judgment spends charges to form short protective zone and capped hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.eternal_sentinel.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.eternal_sentinel.cap2",
+          "name": "Unyielding Light",
+          "effect": "Radiant Strike spends charges for single-target counter.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.eternal_sentinel.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.eternal_sentinel.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "heroic": "Judicator",
+      "nodes": [
+        {
+          "id": "oathkeeper.judicator.entry",
+          "name": "Final Verdict",
+          "effect": "Two distinct manual judgment or protection tags form verdict for 6s; Judgment or Condemn consumes it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.a1",
+          "name": "Witness Mark",
+          "effect": "Radiant Strike applies one verdict component.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.a2",
+          "name": "Sentence",
+          "effect": "Condemn consumes verdict for 0.5 attack power targeted hit; no execute boss.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.b1",
+          "name": "Sacred Evidence",
+          "effect": "Consecrate supplies second component once per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.b2",
+          "name": "Guarded Testimony",
+          "effect": "Vow of Steel successful guard supplies component.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.c1",
+          "name": "Mercy Clause",
+          "effect": "Sanctuary spends verdict for healing instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.c2",
+          "name": "Order of Faith",
+          "effect": "Manual verdict spend refunds 5 Conviction once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.ab",
+          "name": "Spear of Law",
+          "effect": "Radiant Spear carries component to first legal target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.a1",
+            "oathkeeper.judicator.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.ac",
+          "name": "Hallowed Witness",
+          "effect": "Hallowed Step moves consecration component to endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.a1",
+            "oathkeeper.judicator.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.bc",
+          "name": "Aegis Seal",
+          "effect": "Aegis absorption supplies component once per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.b1",
+            "oathkeeper.judicator.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.util",
+          "name": "Fair Trial",
+          "effect": "Verdict expires without automatic sentence.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.cap1",
+          "name": "Final Judgment",
+          "effect": "Condemn spends verdict in area, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.judicator.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "oathkeeper.judicator.cap2",
+          "name": "Absolute Law",
+          "effect": "Judgment spends verdict on one target, no recursive marks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.judicator.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "oathkeeper.judicator.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "heroic": "Soulreaper",
+      "nodes": [
+        {
+          "id": "occultist.soulreaper.entry",
+          "name": "Soul Vessel",
+          "effect": "Manual curse, servant command or soul spend stores one capped soul payload for 6s; Soul Bolt or Drain spends it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.a1",
+          "name": "Soul Needle",
+          "effect": "Soul Bolt directs stored payload to first hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.a2",
+          "name": "Reaping Arc",
+          "effect": "Bone Lance spends payload in line, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.b1",
+          "name": "Cursed Harvest",
+          "effect": "Wither expiration primes vessel only after next manual Curse.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.b2",
+          "name": "Grave Tribute",
+          "effect": "Manual Grave Command directs one stored payload from servant location.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.c1",
+          "name": "Life Exchange",
+          "effect": "Drain spends payload for capped heal instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.c2",
+          "name": "Measured Harvest",
+          "effect": "Manual release restores 5 Soul Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.ab",
+          "name": "Soul Reserve",
+          "effect": "Vessel lasts 8s; one stored payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.a1",
+            "occultist.soulreaper.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.ac",
+          "name": "Void Passage",
+          "effect": "Void Step relocates release origin to prior legal point.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.a1",
+            "occultist.soulreaper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.bc",
+          "name": "Harvest Seal",
+          "effect": "Soul Harvest primes vessel from up to 3 marks, no extra resource.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.b1",
+            "occultist.soulreaper.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.util",
+          "name": "Empty Vessel",
+          "effect": "Death/zone clears vessel.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.cap1",
+          "name": "Final Harvest",
+          "effect": "Soul Bolt releases payload in cone, shared cap.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.soulreaper.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.soulreaper.cap2",
+          "name": "Soul Crucible",
+          "effect": "Drain converts payload into bounded single-target channel ticks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.soulreaper.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.soulreaper.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "heroic": "Gravelord",
+      "nodes": [
+        {
+          "id": "occultist.gravelord.entry",
+          "name": "Elite Servant",
+          "effect": "Raise Servant or Grave Command selects one existing servant to carry one discipline payload; next manual command releases it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.a1",
+          "name": "Bone Guard",
+          "effect": "Raise Servant command positions elite at legal point.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.a2",
+          "name": "Grave Lunge",
+          "effect": "Grave Command releases payload as line strike.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.b1",
+          "name": "Cursed Banner",
+          "effect": "Curse on elite target supplies one curse tick.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.b2",
+          "name": "Withered Legion",
+          "effect": "Wither stores a single curse payload in elite, not duplicate.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.c1",
+          "name": "Grave Renewal",
+          "effect": "Drain spends payload to heal elite instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.c2",
+          "name": "Command Rhythm",
+          "effect": "Manual release refunds 5 Soul Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.ab",
+          "name": "Soul Tribute",
+          "effect": "Soul Harvest primes elite from capped marks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.a1",
+            "occultist.gravelord.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.ac",
+          "name": "Bone Messenger",
+          "effect": "Bone Lance directs elite command at hit target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.a1",
+            "occultist.gravelord.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.bc",
+          "name": "Void Escort",
+          "effect": "Void Step relocates elite only to legal follow point.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.b1",
+            "occultist.gravelord.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.util",
+          "name": "Finite Legion",
+          "effect": "Elite replaces one servant; summon cap unchanged.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.cap1",
+          "name": "Grave Marshal",
+          "effect": "Grave Command releases area strike from elite, shared budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.gravelord.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.gravelord.cap2",
+          "name": "Death's Champion",
+          "effect": "Grave Command releases focused single-target strike from elite.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.gravelord.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.gravelord.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "heroic": "Abysswalker",
+      "nodes": [
+        {
+          "id": "occultist.abysswalker.entry",
+          "name": "Void Anchor",
+          "effect": "Manual curse, servant dismissal or soul expenditure creates one legal void anchor for 6s; Void Collapse or Soul Bolt spends it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.a1",
+          "name": "Hollow Path",
+          "effect": "Soul Bolt through anchor bends once toward aim.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.a2",
+          "name": "Abyssal Rupture",
+          "effect": "Void Collapse spends anchor at target location.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.b1",
+          "name": "Cursed Horizon",
+          "effect": "Curse transfers one existing curse tick into anchor.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.b2",
+          "name": "Withering Space",
+          "effect": "Wither moves anchor toward target once.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.c1",
+          "name": "Void Shelter",
+          "effect": "Void Step consumes anchor for legal movement instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.c2",
+          "name": "Dark Economy",
+          "effect": "Manual collapse refunds 5 Soul Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.ab",
+          "name": "Grave Rift",
+          "effect": "Raise Servant dismissal stores one bounded payload, no on-death recursion.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.a1",
+            "occultist.abysswalker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.ac",
+          "name": "Bone Horizon",
+          "effect": "Bone Lance directs anchor release along line.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.a1",
+            "occultist.abysswalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.bc",
+          "name": "Soul Gate",
+          "effect": "Soul Harvest primes anchor from capped marks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.b1",
+            "occultist.abysswalker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.util",
+          "name": "Closed Rift",
+          "effect": "Anchor expires without automatic damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.cap1",
+          "name": "Event Horizon",
+          "effect": "Void Collapse consumes anchor for brief bounded area damage; boss poise.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.abysswalker.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "occultist.abysswalker.cap2",
+          "name": "Null Lance",
+          "effect": "Soul Bolt spends anchor for focused line hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.abysswalker.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "occultist.abysswalker.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "heroic": "Forge Architect",
+      "nodes": [
+        {
+          "id": "artificer.forge_architect.entry",
+          "name": "Assembly Network",
+          "effect": "Manual device or reagent reaction links up to 3 placed nodes; Overload routes one payload along legal links.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.a1",
+          "name": "Relay Circuit",
+          "effect": "Relay Beacon redirects one pulse between connected devices.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.a2",
+          "name": "Master Blueprint",
+          "effect": "Circuit Burst consumes network payload along ordered line, shared cap.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.b1",
+          "name": "Ballistic Link",
+          "effect": "Bolt Launcher hit designates network endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.b2",
+          "name": "Chemical Relay",
+          "effect": "Catalyst Flask supplies one reagent payload to network.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.c1",
+          "name": "Field Repair",
+          "effect": "Reconfigure replaces one device mode without duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.c2",
+          "name": "Efficient Assembly",
+          "effect": "Manual routed release refunds 5 Charge once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.ab",
+          "name": "Rune Junction",
+          "effect": "Rune Plate connects one existing node within range.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.a1",
+            "artificer.forge_architect.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.ac",
+          "name": "Mobile Workshop",
+          "effect": "Deploy Construct commands movement of one node, validates links.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.a1",
+            "artificer.forge_architect.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.bc",
+          "name": "Signal Bounce",
+          "effect": "Ricochet Bolt directs one routed pulse toward marked target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.b1",
+            "artificer.forge_architect.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.util",
+          "name": "Safe Shutdown",
+          "effect": "Unlinked devices expire without automatic attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.cap1",
+          "name": "Grand Circuit",
+          "effect": "Overload releases one pulse through three nodes, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.forge_architect.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.forge_architect.cap2",
+          "name": "Focused Array",
+          "effect": "Circuit Burst converges all network payload on one target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.forge_architect.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.forge_architect.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "heroic": "Aetherforged",
+      "nodes": [
+        {
+          "id": "artificer.aetherforged.entry",
+          "name": "Infusion Core",
+          "effect": "Manual Charge spend primes one compatible active with discipline modifier for 6s; next distinct manual cast consumes it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.a1",
+          "name": "Ballistic Infusion",
+          "effect": "Bolt Launcher gains one trajectory change.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.a2",
+          "name": "Arcane Ammunition",
+          "effect": "Ricochet Bolt consumes infusion for one bounded bounce.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.b1",
+          "name": "Catalytic Infusion",
+          "effect": "Catalyst Flask carries one stored reagent reaction.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.b2",
+          "name": "Rune Infusion",
+          "effect": "Rune Plate stores modifier until manual activation.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.c1",
+          "name": "Adaptive Tool",
+          "effect": "Reconfigure changes infusion recipient once, no extra cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.c2",
+          "name": "Energy Recovery",
+          "effect": "Manual infusion spend refunds 5 Charge once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.ab",
+          "name": "Construct Infusion",
+          "effect": "Deploy Construct command consumes infusion for one volley.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.a1",
+            "artificer.aetherforged.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.ac",
+          "name": "Relay Infusion",
+          "effect": "Relay Beacon relocates infusion release origin.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.a1",
+            "artificer.aetherforged.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.bc",
+          "name": "Volatile Infusion",
+          "effect": "Volatile Flask consumes modifier for split area hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.b1",
+            "artificer.aetherforged.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.util",
+          "name": "Insulated Core",
+          "effect": "Invalid recipient preserves infusion before commit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.cap1",
+          "name": "Perfect Instrument",
+          "effect": "Overload fuses one discipline modifier into direct cast, capped 0.5 power.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.aetherforged.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.aetherforged.cap2",
+          "name": "Arcane Machine",
+          "effect": "Circuit Burst consumes infusion to route one altered pulse across legal devices.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.aetherforged.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.aetherforged.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "heroic": "Cataclysmist",
+      "nodes": [
+        {
+          "id": "artificer.cataclysmist.entry",
+          "name": "Reaction Chamber",
+          "effect": "Two distinct manual device or reagent actions store one reaction for 6s; Overload detonates it.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.a1",
+          "name": "Catalyst Mix",
+          "effect": "Catalyst Flask adds first reagent tag.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.a2",
+          "name": "Volatile Cascade",
+          "effect": "Volatile Flask releases stored reaction at legal point, split budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.b1",
+          "name": "Ballistic Trigger",
+          "effect": "Bolt Launcher manually detonates one prepared device.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.b2",
+          "name": "Rune Detonator",
+          "effect": "Rune Plate stores reaction at device origin.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.c1",
+          "name": "Controlled Blast",
+          "effect": "Reconfigure swaps detonation shape from circle to cone before commit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.c2",
+          "name": "Reaction Recovery",
+          "effect": "Manual detonation refunds 5 Charge once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.ab",
+          "name": "Relay Blast",
+          "effect": "Relay Beacon moves reaction origin to connected device.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.a1",
+            "artificer.cataclysmist.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.ac",
+          "name": "Construct Trigger",
+          "effect": "Deploy Construct command releases payload once, no autonomous trigger.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.a1",
+            "artificer.cataclysmist.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.bc",
+          "name": "Ricochet Fuse",
+          "effect": "Ricochet Bolt redirects reaction to first legal target.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.b1",
+            "artificer.cataclysmist.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.util",
+          "name": "Safety Valve",
+          "effect": "Expiry or unequip clears reaction, no auto detonation.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.cap1",
+          "name": "Grand Cataclysm",
+          "effect": "Overload consumes reaction in three timed pulses, shared per-target budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.cataclysmist.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "artificer.cataclysmist.cap2",
+          "name": "Critical Mass",
+          "effect": "Overload concentrates reaction in one impact, no secondary chain.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.cataclysmist.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "artificer.cataclysmist.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "rogue.assassin.riftblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Riftblade",
+      "l60": "Phantomblade",
+      "interaction": "Marked targets open a short-lived rift; next dash strike exits beside them. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.riftblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Riftblade",
+      "l60": "Deathwhisper",
+      "interaction": "Marked targets open a short-lived rift; next dash strike exits beside them. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.riftblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Riftblade",
+      "l60": "Voidstrider",
+      "interaction": "Marked targets open a short-lived rift; next dash strike exits beside them. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.nightblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Nightblade",
+      "l60": "Phantomblade",
+      "interaction": "A marked target's defeat creates one shadow that attacks another mark. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.nightblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Nightblade",
+      "l60": "Deathwhisper",
+      "interaction": "A marked target's defeat creates one shadow that attacks another mark. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.nightblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Nightblade",
+      "l60": "Voidstrider",
+      "interaction": "A marked target's defeat creates one shadow that attacks another mark. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.venomancer.phantomblade",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Venomancer",
+      "l60": "Phantomblade",
+      "interaction": "Execution marks concentrate existing poison into a single burst. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.venomancer.deathwhisper",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Venomancer",
+      "l60": "Deathwhisper",
+      "interaction": "Execution marks concentrate existing poison into a single burst. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.assassin.venomancer.voidstrider",
+      "base": "Rogue",
+      "l20": "Assassin",
+      "l40": "Venomancer",
+      "l60": "Voidstrider",
+      "interaction": "Execution marks concentrate existing poison into a single burst. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Strike",
+        "Execution",
+        "Shadow Step",
+        "Poison Blade",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.riftblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Riftblade",
+      "l60": "Phantomblade",
+      "interaction": "Remote trap triggers open a rift to a second armed trap. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.riftblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Riftblade",
+      "l60": "Deathwhisper",
+      "interaction": "Remote trap triggers open a rift to a second armed trap. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.riftblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Riftblade",
+      "l60": "Voidstrider",
+      "interaction": "Remote trap triggers open a rift to a second armed trap. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.nightblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Nightblade",
+      "l60": "Phantomblade",
+      "interaction": "Shadow Step leaves a decoy that can trigger one trap. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.nightblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Nightblade",
+      "l60": "Deathwhisper",
+      "interaction": "Shadow Step leaves a decoy that can trigger one trap. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.nightblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Nightblade",
+      "l60": "Voidstrider",
+      "interaction": "Shadow Step leaves a decoy that can trigger one trap. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.venomancer.phantomblade",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Venomancer",
+      "l60": "Phantomblade",
+      "interaction": "Traps spread one poison stack to targets hit by a manual strike. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.venomancer.deathwhisper",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Venomancer",
+      "l60": "Deathwhisper",
+      "interaction": "Traps spread one poison stack to targets hit by a manual strike. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.saboteur.venomancer.voidstrider",
+      "base": "Rogue",
+      "l20": "Saboteur",
+      "l40": "Venomancer",
+      "l60": "Voidstrider",
+      "interaction": "Traps spread one poison stack to targets hit by a manual strike. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Tripwire",
+        "Toxic Flask",
+        "Shadow Step",
+        "Fan of Knives",
+        "Quick Strike"
+      ]
+    },
+    {
+      "id": "rogue.duelist.riftblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Riftblade",
+      "l60": "Phantomblade",
+      "interaction": "Parry opens a rift behind the attacker for a finisher. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.riftblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Riftblade",
+      "l60": "Deathwhisper",
+      "interaction": "Parry opens a rift behind the attacker for a finisher. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.riftblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Riftblade",
+      "l60": "Voidstrider",
+      "interaction": "Parry opens a rift behind the attacker for a finisher. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.nightblade.phantomblade",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Nightblade",
+      "l60": "Phantomblade",
+      "interaction": "A successful parry creates a shadow that mirrors the next finisher. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.nightblade.deathwhisper",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Nightblade",
+      "l60": "Deathwhisper",
+      "interaction": "A successful parry creates a shadow that mirrors the next finisher. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.nightblade.voidstrider",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Nightblade",
+      "l60": "Voidstrider",
+      "interaction": "A successful parry creates a shadow that mirrors the next finisher. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.venomancer.phantomblade",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Venomancer",
+      "l60": "Phantomblade",
+      "interaction": "Alternating combo attacks apply complementary toxins; finisher consumes them. Heroic payoff: Manual finishers command one shadow echo from a saved position.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.venomancer.deathwhisper",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Venomancer",
+      "l60": "Deathwhisper",
+      "interaction": "Alternating combo attacks apply complementary toxins; finisher consumes them. Heroic payoff: Execute a marked low-health enemy to transfer a bounded poison or mark payload; bosses use a capped damage reaction.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "rogue.duelist.venomancer.voidstrider",
+      "base": "Rogue",
+      "l20": "Duelist",
+      "l40": "Venomancer",
+      "l60": "Voidstrider",
+      "interaction": "Alternating combo attacks apply complementary toxins; finisher consumes them. Heroic payoff: Place a return anchor on mobility use; recast via the same slot to return and strike along the path.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Parry",
+        "Quick Strike",
+        "Rift Cut",
+        "Execution",
+        "Evasion"
+      ]
+    },
+    {
+      "id": "druid.verdant.grove_warden.wildheart",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Grove Warden",
+      "l60": "Wildheart",
+      "interaction": "Seeds mature into rooted sentries that repeat one growth reaction. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.grove_warden.elderbloom",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Grove Warden",
+      "l60": "Elderbloom",
+      "interaction": "Seeds mature into rooted sentries that repeat one growth reaction. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.grove_warden.stormborn",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Grove Warden",
+      "l60": "Stormborn",
+      "interaction": "Seeds mature into rooted sentries that repeat one growth reaction. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.primal_avatar.wildheart",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Primal Avatar",
+      "l60": "Wildheart",
+      "interaction": "Transforming consumes a seed to add a root strike to the next melee attack. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.primal_avatar.elderbloom",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Primal Avatar",
+      "l60": "Elderbloom",
+      "interaction": "Transforming consumes a seed to add a root strike to the next melee attack. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.primal_avatar.stormborn",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Primal Avatar",
+      "l60": "Stormborn",
+      "interaction": "Transforming consumes a seed to add a root strike to the next melee attack. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.stormcaller.wildheart",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Stormcaller",
+      "l60": "Wildheart",
+      "interaction": "Wind moves seed spores; lightning germinates one planted seed. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.stormcaller.elderbloom",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Stormcaller",
+      "l60": "Elderbloom",
+      "interaction": "Wind moves seed spores; lightning germinates one planted seed. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.verdant.stormcaller.stormborn",
+      "base": "Druid",
+      "l20": "Verdant",
+      "l40": "Stormcaller",
+      "l60": "Stormborn",
+      "interaction": "Wind moves seed spores; lightning germinates one planted seed. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bramble Lash",
+        "Grove Seed",
+        "Bloom",
+        "Wild Shape",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.grove_warden.wildheart",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Grove Warden",
+      "l60": "Wildheart",
+      "interaction": "Primal strikes plant seeds that bloom on a finishing hit. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.grove_warden.elderbloom",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Grove Warden",
+      "l60": "Elderbloom",
+      "interaction": "Primal strikes plant seeds that bloom on a finishing hit. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.grove_warden.stormborn",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Grove Warden",
+      "l60": "Stormborn",
+      "interaction": "Primal strikes plant seeds that bloom on a finishing hit. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.primal_avatar.wildheart",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Primal Avatar",
+      "l60": "Wildheart",
+      "interaction": "Alternate form attacks to build a temporary empowered form. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.primal_avatar.elderbloom",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Primal Avatar",
+      "l60": "Elderbloom",
+      "interaction": "Alternate form attacks to build a temporary empowered form. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.primal_avatar.stormborn",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Primal Avatar",
+      "l60": "Stormborn",
+      "interaction": "Alternate form attacks to build a temporary empowered form. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.stormcaller.wildheart",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Stormcaller",
+      "l60": "Wildheart",
+      "interaction": "Primal finishing strikes discharge stored lightning along the attack path. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.stormcaller.elderbloom",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Stormcaller",
+      "l60": "Elderbloom",
+      "interaction": "Primal finishing strikes discharge stored lightning along the attack path. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.feral.stormcaller.stormborn",
+      "base": "Druid",
+      "l20": "Feral",
+      "l40": "Stormcaller",
+      "l60": "Stormborn",
+      "interaction": "Primal finishing strikes discharge stored lightning along the attack path. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Primal Strike",
+        "Wild Shape",
+        "Pounce",
+        "Grove Seed",
+        "Renew"
+      ]
+    },
+    {
+      "id": "druid.tempest.grove_warden.wildheart",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Grove Warden",
+      "l60": "Wildheart",
+      "interaction": "Gust carries grove spores and roots enemies at the landing point. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.grove_warden.elderbloom",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Grove Warden",
+      "l60": "Elderbloom",
+      "interaction": "Gust carries grove spores and roots enemies at the landing point. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.grove_warden.stormborn",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Grove Warden",
+      "l60": "Stormborn",
+      "interaction": "Gust carries grove spores and roots enemies at the landing point. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.primal_avatar.wildheart",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Primal Avatar",
+      "l60": "Wildheart",
+      "interaction": "A storm cast charges the next form attack with lightning. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.primal_avatar.elderbloom",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Primal Avatar",
+      "l60": "Elderbloom",
+      "interaction": "A storm cast charges the next form attack with lightning. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.primal_avatar.stormborn",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Primal Avatar",
+      "l60": "Stormborn",
+      "interaction": "A storm cast charges the next form attack with lightning. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.stormcaller.wildheart",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Stormcaller",
+      "l60": "Wildheart",
+      "interaction": "Alternate wind and lightning to steer a persistent storm zone. Heroic payoff: Transform or stance-swap to carry one selected discipline effect into a primal strike.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.stormcaller.elderbloom",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Stormcaller",
+      "l60": "Elderbloom",
+      "interaction": "Alternate wind and lightning to steer a persistent storm zone. Heroic payoff: Create a living seed from a discipline reaction; manually trigger its bloom with an active skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "druid.tempest.stormcaller.stormborn",
+      "base": "Druid",
+      "l20": "Tempest",
+      "l40": "Stormcaller",
+      "l60": "Stormborn",
+      "interaction": "Alternate wind and lightning to steer a persistent storm zone. Heroic payoff: Converge two distinct weather or discipline effects into a bounded moving storm.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Gust",
+        "Lightning Call",
+        "Cyclone",
+        "Wild Shape",
+        "Primal Strike"
+      ]
+    },
+    {
+      "id": "ranger.marksman.deadeye.worldstalker",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Deadeye",
+      "l60": "Worldstalker",
+      "interaction": "Consecutive precision hits expose a weak point for a piercing shot. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.deadeye.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Deadeye",
+      "l60": "Primal Huntsman",
+      "interaction": "Consecutive precision hits expose a weak point for a piercing shot. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.deadeye.thornwarden",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Deadeye",
+      "l60": "Thornwarden",
+      "interaction": "Consecutive precision hits expose a weak point for a piercing shot. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.beastmaster.worldstalker",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Beastmaster",
+      "l60": "Worldstalker",
+      "interaction": "Companion attacks designate a weak point that your next aimed shot consumes. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.beastmaster.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Beastmaster",
+      "l60": "Primal Huntsman",
+      "interaction": "Companion attacks designate a weak point that your next aimed shot consumes. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.beastmaster.thornwarden",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Beastmaster",
+      "l60": "Thornwarden",
+      "interaction": "Companion attacks designate a weak point that your next aimed shot consumes. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.warden.worldstalker",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Warden",
+      "l60": "Worldstalker",
+      "interaction": "A precision mark anchors a snare field at the target. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.warden.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Warden",
+      "l60": "Primal Huntsman",
+      "interaction": "A precision mark anchors a snare field at the target. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.marksman.warden.thornwarden",
+      "base": "Ranger",
+      "l20": "Marksman",
+      "l40": "Warden",
+      "l60": "Thornwarden",
+      "interaction": "A precision mark anchors a snare field at the target. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Quick Shot",
+        "Aimed Shot",
+        "Piercing Arrow",
+        "Hunting Mark",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.deadeye.worldstalker",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Deadeye",
+      "l60": "Worldstalker",
+      "interaction": "Shots into trap-marked targets ricochet toward an armed trap. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.deadeye.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Deadeye",
+      "l60": "Primal Huntsman",
+      "interaction": "Shots into trap-marked targets ricochet toward an armed trap. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.deadeye.thornwarden",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Deadeye",
+      "l60": "Thornwarden",
+      "interaction": "Shots into trap-marked targets ricochet toward an armed trap. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.beastmaster.worldstalker",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Beastmaster",
+      "l60": "Worldstalker",
+      "interaction": "Companion commands move or trigger one armed trap. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.beastmaster.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Beastmaster",
+      "l60": "Primal Huntsman",
+      "interaction": "Companion commands move or trigger one armed trap. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.beastmaster.thornwarden",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Beastmaster",
+      "l60": "Thornwarden",
+      "interaction": "Companion commands move or trigger one armed trap. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.warden.worldstalker",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Warden",
+      "l60": "Worldstalker",
+      "interaction": "Overlapping traps form a bounded linked territory with a manual trigger. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.warden.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Warden",
+      "l60": "Primal Huntsman",
+      "interaction": "Overlapping traps form a bounded linked territory with a manual trigger. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.tracker.warden.thornwarden",
+      "base": "Ranger",
+      "l20": "Tracker",
+      "l40": "Warden",
+      "l60": "Thornwarden",
+      "interaction": "Overlapping traps form a bounded linked territory with a manual trigger. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Snare",
+        "Scatter Trap",
+        "Volley",
+        "Quick Shot",
+        "Call Companion"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.deadeye.worldstalker",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Deadeye",
+      "l60": "Worldstalker",
+      "interaction": "Companion commands designate a target for a piercing follow-up shot. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.deadeye.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Deadeye",
+      "l60": "Primal Huntsman",
+      "interaction": "Companion commands designate a target for a piercing follow-up shot. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.deadeye.thornwarden",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Deadeye",
+      "l60": "Thornwarden",
+      "interaction": "Companion commands designate a target for a piercing follow-up shot. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.beastmaster.worldstalker",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Beastmaster",
+      "l60": "Worldstalker",
+      "interaction": "Alternate companion and ranged attacks to unlock a coordinated pounce. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.beastmaster.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Beastmaster",
+      "l60": "Primal Huntsman",
+      "interaction": "Alternate companion and ranged attacks to unlock a coordinated pounce. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.beastmaster.thornwarden",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Beastmaster",
+      "l60": "Thornwarden",
+      "interaction": "Alternate companion and ranged attacks to unlock a coordinated pounce. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.warden.worldstalker",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Warden",
+      "l60": "Worldstalker",
+      "interaction": "Companion patrols a designated snare zone and intercepts enemies entering it. Heroic payoff: Track a target through manual attacks; consume the track with a piercing follow-up.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.warden.primal_huntsman",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Warden",
+      "l60": "Primal Huntsman",
+      "interaction": "Companion patrols a designated snare zone and intercepts enemies entering it. Heroic payoff: Command the companion to mirror one compatible discipline action, with a shared cooldown.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "ranger.beastkeeper.warden.thornwarden",
+      "base": "Ranger",
+      "l20": "Beastkeeper",
+      "l40": "Warden",
+      "l60": "Thornwarden",
+      "interaction": "Companion patrols a designated snare zone and intercepts enemies entering it. Heroic payoff: Turn a selected mark, trap or companion location into a temporary ward zone; manually detonate it.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Call Companion",
+        "Pounce Command",
+        "Aimed Shot",
+        "Hunting Mark",
+        "Snare"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.templar.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Templar",
+      "l60": "Dawnbreaker",
+      "interaction": "Radiant strikes carry judgment into a consecrated lane. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.templar.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Templar",
+      "l60": "Eternal Sentinel",
+      "interaction": "Radiant strikes carry judgment into a consecrated lane. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.templar.judicator",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Templar",
+      "l60": "Judicator",
+      "interaction": "Radiant strikes carry judgment into a consecrated lane. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.inquisitor.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Inquisitor",
+      "l60": "Dawnbreaker",
+      "interaction": "Apply escalating verdict marks; a manual finisher consumes them. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.inquisitor.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Inquisitor",
+      "l60": "Eternal Sentinel",
+      "interaction": "Apply escalating verdict marks; a manual finisher consumes them. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.inquisitor.judicator",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Inquisitor",
+      "l60": "Judicator",
+      "interaction": "Apply escalating verdict marks; a manual finisher consumes them. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.fallen_oath.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Fallen Oath",
+      "l60": "Dawnbreaker",
+      "interaction": "Spend a verdict mark to convert a radiant strike into a dark-radiant cleave. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.fallen_oath.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Fallen Oath",
+      "l60": "Eternal Sentinel",
+      "interaction": "Spend a verdict mark to convert a radiant strike into a dark-radiant cleave. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.retribution.fallen_oath.judicator",
+      "base": "Oathkeeper",
+      "l20": "Retribution",
+      "l40": "Fallen Oath",
+      "l60": "Judicator",
+      "interaction": "Spend a verdict mark to convert a radiant strike into a dark-radiant cleave. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Radiant Strike",
+        "Judgment",
+        "Condemn",
+        "Aegis",
+        "Consecrate"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.templar.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Templar",
+      "l60": "Dawnbreaker",
+      "interaction": "Blocks create a radiant charge for the next shield attack. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.templar.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Templar",
+      "l60": "Eternal Sentinel",
+      "interaction": "Blocks create a radiant charge for the next shield attack. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.templar.judicator",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Templar",
+      "l60": "Judicator",
+      "interaction": "Blocks create a radiant charge for the next shield attack. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.inquisitor.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Inquisitor",
+      "l60": "Dawnbreaker",
+      "interaction": "Retaliation applies a verdict mark to the attacker. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.inquisitor.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Inquisitor",
+      "l60": "Eternal Sentinel",
+      "interaction": "Retaliation applies a verdict mark to the attacker. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.inquisitor.judicator",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Inquisitor",
+      "l60": "Judicator",
+      "interaction": "Retaliation applies a verdict mark to the attacker. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.fallen_oath.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Fallen Oath",
+      "l60": "Dawnbreaker",
+      "interaction": "Sacrifice a portion of an active barrier to power a shield counter. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.fallen_oath.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Fallen Oath",
+      "l60": "Eternal Sentinel",
+      "interaction": "Sacrifice a portion of an active barrier to power a shield counter. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.bulwark.fallen_oath.judicator",
+      "base": "Oathkeeper",
+      "l20": "Bulwark",
+      "l40": "Fallen Oath",
+      "l60": "Judicator",
+      "interaction": "Sacrifice a portion of an active barrier to power a shield counter. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Aegis",
+        "Vow of Steel",
+        "Judgment",
+        "Radiant Strike",
+        "Shield Charge"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.templar.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Templar",
+      "l60": "Dawnbreaker",
+      "interaction": "Consecration follows the next Shield Charge for a short duration. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.templar.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Templar",
+      "l60": "Eternal Sentinel",
+      "interaction": "Consecration follows the next Shield Charge for a short duration. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.templar.judicator",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Templar",
+      "l60": "Judicator",
+      "interaction": "Consecration follows the next Shield Charge for a short duration. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.inquisitor.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Inquisitor",
+      "l60": "Dawnbreaker",
+      "interaction": "Enemies entering consecration gain a verdict mark once. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.inquisitor.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Inquisitor",
+      "l60": "Eternal Sentinel",
+      "interaction": "Enemies entering consecration gain a verdict mark once. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.inquisitor.judicator",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Inquisitor",
+      "l60": "Judicator",
+      "interaction": "Enemies entering consecration gain a verdict mark once. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.fallen_oath.dawnbreaker",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Fallen Oath",
+      "l60": "Dawnbreaker",
+      "interaction": "Consume a consecrated zone to create a temporary dark-radiant pulse. Heroic payoff: Convert a manually triggered judgment or protection reaction into a directional radiant wave.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.fallen_oath.eternal_sentinel",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Fallen Oath",
+      "l60": "Eternal Sentinel",
+      "interaction": "Consume a consecrated zone to create a temporary dark-radiant pulse. Heroic payoff: Store a capped portion of blocked or absorbed damage and release it with a manual counter.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "oathkeeper.sanctuary.fallen_oath.judicator",
+      "base": "Oathkeeper",
+      "l20": "Sanctuary",
+      "l40": "Fallen Oath",
+      "l60": "Judicator",
+      "interaction": "Consume a consecrated zone to create a temporary dark-radiant pulse. Heroic payoff: Combine two distinct discipline marks into a verdict; consume on a selected offensive skill.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Consecrate",
+        "Sanctuary",
+        "Hallowed Step",
+        "Judgment",
+        "Aegis"
+      ]
+    },
+    {
+      "id": "occultist.malediction.hexbinder.soulreaper",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Hexbinder",
+      "l60": "Soulreaper",
+      "interaction": "Alternate curses to bind an enemy; manual curse cast detonates the oldest. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.hexbinder.gravelord",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Hexbinder",
+      "l60": "Gravelord",
+      "interaction": "Alternate curses to bind an enemy; manual curse cast detonates the oldest. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.hexbinder.abysswalker",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Hexbinder",
+      "l60": "Abysswalker",
+      "interaction": "Alternate curses to bind an enemy; manual curse cast detonates the oldest. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.necromancer.soulreaper",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Necromancer",
+      "l60": "Soulreaper",
+      "interaction": "Cursed defeats empower one servant command. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.necromancer.gravelord",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Necromancer",
+      "l60": "Gravelord",
+      "interaction": "Cursed defeats empower one servant command. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.necromancer.abysswalker",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Necromancer",
+      "l60": "Abysswalker",
+      "interaction": "Cursed defeats empower one servant command. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.voidcaller.soulreaper",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Voidcaller",
+      "l60": "Soulreaper",
+      "interaction": "Expired curses create a void seed consumed by Soul Bolt. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.voidcaller.gravelord",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Voidcaller",
+      "l60": "Gravelord",
+      "interaction": "Expired curses create a void seed consumed by Soul Bolt. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.malediction.voidcaller.abysswalker",
+      "base": "Occultist",
+      "l20": "Malediction",
+      "l40": "Voidcaller",
+      "l60": "Abysswalker",
+      "interaction": "Expired curses create a void seed consumed by Soul Bolt. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Curse",
+        "Wither",
+        "Soul Bolt",
+        "Raise Servant",
+        "Void Step"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.hexbinder.soulreaper",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Hexbinder",
+      "l60": "Soulreaper",
+      "interaction": "Servant attacks apply a minor curse; manual curse consumes it for a command. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.hexbinder.gravelord",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Hexbinder",
+      "l60": "Gravelord",
+      "interaction": "Servant attacks apply a minor curse; manual curse consumes it for a command. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.hexbinder.abysswalker",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Hexbinder",
+      "l60": "Abysswalker",
+      "interaction": "Servant attacks apply a minor curse; manual curse consumes it for a command. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.necromancer.soulreaper",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Necromancer",
+      "l60": "Soulreaper",
+      "interaction": "Consume remains to upgrade one servant temporarily, within summon cap. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.necromancer.gravelord",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Necromancer",
+      "l60": "Gravelord",
+      "interaction": "Consume remains to upgrade one servant temporarily, within summon cap. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.necromancer.abysswalker",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Necromancer",
+      "l60": "Abysswalker",
+      "interaction": "Consume remains to upgrade one servant temporarily, within summon cap. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.voidcaller.soulreaper",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Voidcaller",
+      "l60": "Soulreaper",
+      "interaction": "Servant dismissal opens a brief void field that a manual spell can collapse. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.voidcaller.gravelord",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Voidcaller",
+      "l60": "Gravelord",
+      "interaction": "Servant dismissal opens a brief void field that a manual spell can collapse. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.gravecraft.voidcaller.abysswalker",
+      "base": "Occultist",
+      "l20": "Gravecraft",
+      "l40": "Voidcaller",
+      "l60": "Abysswalker",
+      "interaction": "Servant dismissal opens a brief void field that a manual spell can collapse. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Raise Servant",
+        "Grave Command",
+        "Bone Lance",
+        "Soul Bolt",
+        "Curse"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.hexbinder.soulreaper",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Hexbinder",
+      "l60": "Soulreaper",
+      "interaction": "Soul expenditure transfers a selected curse to a nearby target. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.hexbinder.gravelord",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Hexbinder",
+      "l60": "Gravelord",
+      "interaction": "Soul expenditure transfers a selected curse to a nearby target. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.hexbinder.abysswalker",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Hexbinder",
+      "l60": "Abysswalker",
+      "interaction": "Soul expenditure transfers a selected curse to a nearby target. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.necromancer.soulreaper",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Necromancer",
+      "l60": "Soulreaper",
+      "interaction": "Spend stored souls to command servants to focus a target. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.necromancer.gravelord",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Necromancer",
+      "l60": "Gravelord",
+      "interaction": "Spend stored souls to command servants to focus a target. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.necromancer.abysswalker",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Necromancer",
+      "l60": "Abysswalker",
+      "interaction": "Spend stored souls to command servants to focus a target. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.voidcaller.soulreaper",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Voidcaller",
+      "l60": "Soulreaper",
+      "interaction": "Soul expenditure charges a void anchor; next manual spell releases it. Heroic payoff: Harvest capped souls from discipline reactions; spend them to transform the next manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.voidcaller.gravelord",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Voidcaller",
+      "l60": "Gravelord",
+      "interaction": "Soul expenditure charges a void anchor; next manual spell releases it. Heroic payoff: Assign one elite servant role and command it to carry a selected discipline effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "occultist.soulbinding.voidcaller.abysswalker",
+      "base": "Occultist",
+      "l20": "Soulbinding",
+      "l40": "Voidcaller",
+      "l60": "Abysswalker",
+      "interaction": "Soul expenditure charges a void anchor; next manual spell releases it. Heroic payoff: Create a void anchor from a curse, servant or soul reaction; collapse it with a manual spell.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Soul Bolt",
+        "Soul Harvest",
+        "Drain",
+        "Void Collapse",
+        "Raise Servant"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.machinist.forge_architect",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Machinist",
+      "l60": "Forge Architect",
+      "interaction": "Manual shots designate targets for a construct's single synchronized volley. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.machinist.aetherforged",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Machinist",
+      "l60": "Aetherforged",
+      "interaction": "Manual shots designate targets for a construct's single synchronized volley. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.machinist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Machinist",
+      "l60": "Cataclysmist",
+      "interaction": "Manual shots designate targets for a construct's single synchronized volley. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.alchemist.forge_architect",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Alchemist",
+      "l60": "Forge Architect",
+      "interaction": "A projectile striking a catalyst carries its reagent to the next target. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.alchemist.aetherforged",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Alchemist",
+      "l60": "Aetherforged",
+      "interaction": "A projectile striking a catalyst carries its reagent to the next target. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.alchemist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Alchemist",
+      "l60": "Cataclysmist",
+      "interaction": "A projectile striking a catalyst carries its reagent to the next target. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.runeforger.forge_architect",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Runeforger",
+      "l60": "Forge Architect",
+      "interaction": "Shots passing through a rune gain one compatible trajectory modifier. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.runeforger.aetherforged",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Runeforger",
+      "l60": "Aetherforged",
+      "interaction": "Shots passing through a rune gain one compatible trajectory modifier. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.ballistics.runeforger.cataclysmist",
+      "base": "Artificer",
+      "l20": "Ballistics",
+      "l40": "Runeforger",
+      "l60": "Cataclysmist",
+      "interaction": "Shots passing through a rune gain one compatible trajectory modifier. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Bolt Launcher",
+        "Ricochet Bolt",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.machinist.forge_architect",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Machinist",
+      "l60": "Forge Architect",
+      "interaction": "Construct commands distribute one reagent to a designated area. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.machinist.aetherforged",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Machinist",
+      "l60": "Aetherforged",
+      "interaction": "Construct commands distribute one reagent to a designated area. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.machinist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Machinist",
+      "l60": "Cataclysmist",
+      "interaction": "Construct commands distribute one reagent to a designated area. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.alchemist.forge_architect",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Alchemist",
+      "l60": "Forge Architect",
+      "interaction": "Combine two distinct reagents into a timed reaction; Overload detonates it. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.alchemist.aetherforged",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Alchemist",
+      "l60": "Aetherforged",
+      "interaction": "Combine two distinct reagents into a timed reaction; Overload detonates it. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.alchemist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Alchemist",
+      "l60": "Cataclysmist",
+      "interaction": "Combine two distinct reagents into a timed reaction; Overload detonates it. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.runeforger.forge_architect",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Runeforger",
+      "l60": "Forge Architect",
+      "interaction": "A placed rune stores one reagent reaction and releases it on manual activation. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.runeforger.aetherforged",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Runeforger",
+      "l60": "Aetherforged",
+      "interaction": "A placed rune stores one reagent reaction and releases it on manual activation. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.chemistry.runeforger.cataclysmist",
+      "base": "Artificer",
+      "l20": "Chemistry",
+      "l40": "Runeforger",
+      "l60": "Cataclysmist",
+      "interaction": "A placed rune stores one reagent reaction and releases it on manual activation. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Catalyst Flask",
+        "Volatile Flask",
+        "Deploy Construct",
+        "Rune Plate",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.machinist.forge_architect",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Machinist",
+      "l60": "Forge Architect",
+      "interaction": "Connect two placed runes via a construct to route one pulse. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.machinist.aetherforged",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Machinist",
+      "l60": "Aetherforged",
+      "interaction": "Connect two placed runes via a construct to route one pulse. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.machinist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Machinist",
+      "l60": "Cataclysmist",
+      "interaction": "Connect two placed runes via a construct to route one pulse. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.alchemist.forge_architect",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Alchemist",
+      "l60": "Forge Architect",
+      "interaction": "Reagents change the next rune pulse's element without copying its trigger. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.alchemist.aetherforged",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Alchemist",
+      "l60": "Aetherforged",
+      "interaction": "Reagents change the next rune pulse's element without copying its trigger. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.alchemist.cataclysmist",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Alchemist",
+      "l60": "Cataclysmist",
+      "interaction": "Reagents change the next rune pulse's element without copying its trigger. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.runeforger.forge_architect",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Runeforger",
+      "l60": "Forge Architect",
+      "interaction": "Adjacent runes form a circuit; manual Overload sends one pulse along its route. Heroic payoff: Build a bounded network of constructs or rune anchors; manually command one routed effect.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.runeforger.aetherforged",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Runeforger",
+      "l60": "Aetherforged",
+      "interaction": "Adjacent runes form a circuit; manual Overload sends one pulse along its route. Heroic payoff: Infuse one equipped active with a selected discipline modifier after a Charge spend.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    },
+    {
+      "id": "artificer.runecraft.runeforger.cataclysmist",
+      "base": "Artificer",
+      "l20": "Runecraft",
+      "l40": "Runeforger",
+      "l60": "Cataclysmist",
+      "interaction": "Adjacent runes form a circuit; manual Overload sends one pulse along its route. Heroic payoff: Store one reaction payload from distinct devices or reagents; manually detonate it with Overload.",
+      "status": "design_draft_requires_skill_dependency_check",
+      "example_loadout": [
+        "Rune Plate",
+        "Relay Beacon",
+        "Circuit Burst",
+        "Deploy Construct",
+        "Overload"
+      ]
+    }
+  ],
+  "validation": {
+    "trees": 18,
+    "nodes": 234,
+    "paths": 162,
+    "legal_allocations": 36,
+    "runtime": "NOT RUN"
+  }
+}

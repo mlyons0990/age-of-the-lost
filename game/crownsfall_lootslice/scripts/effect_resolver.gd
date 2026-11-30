@@ -5,7 +5,12 @@ static func snapshot(skill: Dictionary, stats: Dictionary, damage_mult := 1.0) -
 	var power: float = float(stats.get("spell_power", 0.0) if skill.get("scaling", "weapon") == "spell" else stats.get("dmg", 0.0))
 	var duration: float = float(skill.get("burn_duration", 3.0))
 	var burn_mult: float = float(stats.get("m", {}).get("burn_mult", 1.0))
+	var added := {}
+	if skill.get("scaling","weapon") == "weapon" and float(skill.get("dmg",0.0))>0.0:
+		for school in stats.get("added_damage",{}):
+			added[school]=float(stats.added_damage[school])*float(skill.get("dmg",0.0))*damage_mult
 	return {"ability_id": String(skill.get("id", "")), "school": String(skill.get("school", "physical")),
+		"added_damage":added,"penetration":stats.get("penetration",{}).duplicate(true),
 		"power": power, "direct": power * float(skill.get("dmg", 0.0)) * damage_mult,
 		"burn_dps": power * float(skill.get("burn", 0.0)) * burn_mult * damage_mult / maxf(0.1, duration),
 		"burn_duration": duration, "crit_chance": clampf(float(stats.get("crit", 0.0)), 0, 0.6),

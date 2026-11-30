@@ -11,7 +11,6 @@ const WATER_LOOP := preload("res://scripts/living_world/water_loop.gd")
 var preview_enabled := false
 var quality := 2
 var reduced_motion := false
-var ambience_volume := 0.65
 var _rig: Node3D
 var _emitters: Dictionary = {}
 var _loops: Dictionary = {}
@@ -24,7 +23,6 @@ func _ready() -> void:
 	var config := SAVE.open()
 	configure(int(config.get_value("settings", "ambience_quality", 2)),
 		bool(config.get_value("settings", "ambience_reduced_motion", false)))
-	set_ambience_volume(float(config.get_value("settings", "ambience_volume", 0.65)))
 	_rig = get_parent()
 	_rig.connect("zone_changed", _enter_zone)
 	_rig.ready.connect(_initial_zone, CONNECT_ONE_SHOT)
@@ -126,9 +124,6 @@ func configure(quality_level: int, reduce_motion: bool) -> void:
 	reduced_motion = reduce_motion
 	_refresh_emitters(0.0)
 
-func set_ambience_volume(level: float) -> void:
-	ambience_volume = clampf(level, 0.0, 1.0)
-
 func _process(delta: float) -> void:
 	_refresh_emitters(delta)
 
@@ -183,7 +178,9 @@ func _update_audio(record: Dictionary, distance: float, radius: float, active: b
 		return
 	var target := 0.0
 	if active:
-		target = ambience_volume * (1.0 - smoothstep(radius * 0.28, radius, distance)) * 0.40
+		var bus := AudioServer.get_bus_index(voice.bus)
+		if bus >= 0 and not AudioServer.is_bus_mute(bus):
+			target = (1.0 - smoothstep(radius * 0.28, radius, distance)) * 0.25
 	var current := db_to_linear(voice.volume_db)
 	var gain := lerpf(current, target, 1.0 - exp(-delta * 5.0))
 	voice.volume_db = linear_to_db(maxf(gain, 0.0001))
@@ -245,6 +242,7 @@ func _add_water_audio(node: Node3D, is_falls: bool, extent: float) -> AudioStrea
 		_loops[is_falls] = WATER_LOOP.make(is_falls)
 	var voice := AudioStreamPlayer3D.new()
 	voice.name = "WaterAudio"
+	voice.bus = &"AOTL Ambience"
 	voice.stream = _loops[is_falls]
 	voice.unit_size = 5.0 if is_falls else 2.6
 	voice.max_distance = extent + 1.0

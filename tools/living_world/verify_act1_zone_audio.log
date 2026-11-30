@@ -1,0 +1,74 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS kingsroad_fields has a distinct ambience loop
+PASS kingsroad_fields has a distinct music loop
+PASS bramblewatch has a distinct ambience loop
+PASS bramblewatch has a distinct music loop
+PASS mossbell_hamlet has a distinct ambience loop
+PASS mossbell_hamlet has a distinct music loop
+PASS silverroot_grove has a distinct ambience loop
+PASS silverroot_grove has a distinct music loop
+PASS ashen_tollway has a distinct ambience loop
+PASS ashen_tollway has a distinct music loop
+PASS bellwater_mills has a distinct ambience loop
+PASS bellwater_mills has a distinct music loop
+PASS highward_steps has a distinct ambience loop
+PASS highward_steps has a distinct music loop
+PASS sablemarket_vaults has a distinct ambience loop
+PASS sablemarket_vaults has a distinct music loop
+PASS old_crown_cistern has a distinct ambience loop
+PASS old_crown_cistern has a distinct music loop
+PASS undercroft has a distinct ambience loop
+PASS undercroft has a distinct music loop
+PASS cathedral_of_the_nameless has a distinct ambience loop
+PASS cathedral_of_the_nameless has a distinct music loop
+PASS first_anchor_chamber has a distinct ambience loop
+PASS first_anchor_chamber has a distinct music loop
+PASS crownsfall_citadel has a distinct ambience loop
+PASS crownsfall_citadel has a distinct music loop
+PASS crownsfall has a distinct ambience loop
+PASS crownsfall has a distinct music loop
+PASS whisperwood_forest has a distinct ambience loop
+PASS whisperwood_forest has a distinct music loop
+PASS mossbarrow_crypts has a distinct ambience loop
+PASS mossbarrow_crypts has a distinct music loop
+PASS hollowmere has a distinct ambience loop
+PASS hollowmere has a distinct music loop
+PASS sunken_chapel has a distinct ambience loop
+PASS sunken_chapel has a distinct music loop
+PASS greyfen_causeway has a distinct ambience loop
+PASS greyfen_causeway has a distinct music loop
+PASS saltmarrow has a distinct ambience loop
+PASS saltmarrow has a distinct music loop
+PASS wreckers_strand has a distinct ambience loop
+PASS wreckers_strand has a distinct music loop
+PASS smugglers_grotto has a distinct ambience loop
+PASS smugglers_grotto has a distinct music loop
+PASS lanternfall_cliffs has a distinct ambience loop
+PASS lanternfall_cliffs has a distinct music loop
+PASS riftscar_moor has a distinct ambience loop
+PASS riftscar_moor has a distinct music loop
+PASS oldwatch has a distinct ambience loop
+PASS oldwatch has a distinct music loop
+PASS brackwater_ruins has a distinct ambience loop
+PASS brackwater_ruins has a distinct music loop
+PASS shattered_observatory has a distinct ambience loop
+PASS shattered_observatory has a distinct music loop
+PASS first_rift has a distinct ambience loop
+PASS first_rift has a distinct music loop
+PASS All 28 Act 1 zones have both loops
+PASS Crownsfall starts music and ambience together
+PASS Both layers remain looped
+PASS Existing player and combat effects use their own bus
+PASS Default mixer puts effects first and music slightly above ambience
+PASS Audio Options has Master, Effects, Music and Ambience sliders
+PASS Muting music leaves ambience audible
+PASS Audio sliders persist independently
+PASS Actual zone travel selects the Kingsroad pair
+PASS Both layers crossfade with outgoing and incoming voices
+PASS Completed fades stop the outgoing voices
+PASS Entering the same zone ID keeps the score playing
+PASS Rapid changes do not leave stacked voices
+PASS A zone without an Act 1 profile fades both layers out
+PASS Freeing the scene retires the active loop players
+ACT 1 ZONE AUDIO: 71 checks, 0 failures

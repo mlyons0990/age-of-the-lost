@@ -1,8 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/three_d/rig_lab.gd" id="1_game"]
 
 [ext_resource type="Script" path="res://scripts/living_world/living_world_controller.gd" id="2_living_world"]
+
+[ext_resource type="Script" path="res://scripts/living_world/zone_audio.gd" id="3_zone_audio"]
 
 [node name="AgeOfTheLost" type="Node3D"]
 script = ExtResource("1_game")
@@ -14,3 +16,6 @@ game_mode = true
 
 [node name="LivingWorldController" type="Node3D" parent="."]
 script = ExtResource("2_living_world")
+
+[node name="ZoneAudio" type="Node" parent="."]
+script = ExtResource("3_zone_audio")

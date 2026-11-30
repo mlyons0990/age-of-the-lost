@@ -998,8 +998,8 @@ func open_options(tab := "game") -> void:
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 6)
-	for t in [["game", "Game"], ["display", "Display"], ["controls", "Controls"], ["profile", "Profile"]]:
-		var b := SKIN.tab(t[1], tab == t[0], 160.0)
+	for t in [["game", "Game"], ["audio", "Audio"], ["display", "Display"], ["controls", "Controls"], ["profile", "Profile"]]:
+		var b := SKIN.tab(t[1], tab == t[0], 130.0)
 		var id: String = t[0]
 		b.pressed.connect(func(): dir.play("click", -10.0); open_options(id))
 		tabs.add_child(b)
@@ -1011,13 +1011,8 @@ func open_options(tab := "game") -> void:
 	var cf: ConfigFile = SAVE.open()
 	match tab:
 		"game":
-			body.add_child(_setting_slider("Master volume", db_to_linear(AudioServer.get_bus_volume_db(0)), 0.0, 1.0, func(x):
-				AudioServer.set_bus_volume_db(0, linear_to_db(maxf(x, 0.0001))); _save_settings(), func(x): return "%d%%" % int(round(x * 100))))
 			var living_world = dir.lab.get_node_or_null("LivingWorldController")
 			if living_world != null and living_world.preview_enabled:
-				body.add_child(_setting_slider("Ambience volume", living_world.ambience_volume, 0.0, 1.0, func(x):
-					living_world.set_ambience_volume(x)
-					_set_setting("ambience_volume", x), func(x): return "%d%%" % roundi(x * 100)))
 				body.add_child(_setting_slider("Ambience quality", living_world.quality, 0.0, 3.0, func(x):
 					living_world.configure(int(x), living_world.reduced_motion)
 					_set_setting("ambience_quality", int(x)), func(x): return ["Off", "Low", "Medium", "High"][int(x)], 1.0))
@@ -1035,6 +1030,15 @@ func open_options(tab := "game") -> void:
 			auto.button_pressed = bool(cf.get_value("settings", "auto_gold", true))
 			auto.toggled.connect(func(on): dir.auto_gold = on; _set_setting("auto_gold", on))
 			body.add_child(auto)
+		"audio":
+			body.add_child(_setting_slider("Master volume", db_to_linear(AudioServer.get_bus_volume_db(0)), 0.0, 1.0, func(x):
+				AudioServer.set_bus_volume_db(0, linear_to_db(maxf(x, 0.0001))); _save_settings(), func(x): return "%d%%" % int(round(x * 100))))
+			var mixer = dir.lab.get_node_or_null("ZoneAudio")
+			if mixer != null:
+				for channel in [["Effects and combat", &"AOTL Effects"], ["Music", &"AOTL Music"], ["Ambience", &"AOTL Ambience"]]:
+					var bus: StringName = channel[1]
+					body.add_child(_setting_slider(channel[0], mixer.get_channel(bus), 0.0, 1.0,
+						func(x): mixer.save_channel(bus, x), func(x): return "%d%%" % roundi(x * 100), 0.01))
 		"display":
 			var fs := SKIN.checkbox("Fullscreen")
 			fs.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN

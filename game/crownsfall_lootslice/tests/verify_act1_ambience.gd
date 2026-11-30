@@ -24,6 +24,7 @@ func _run() -> void:
 	for frame in 6:
 		await physics_frame
 	var controller = lab.get_node("LivingWorldController")
+	var mixer = lab.get_node("ZoneAudio")
 	_check(controller.get_child_count() == 12, "Crownsfall builds twelve authored effects")
 	var falls := controller.get_node_or_null("citadel_falls_water") as MeshInstance3D
 	var mist := controller.get_node_or_null("citadel_falls_drift") as CPUParticles3D
@@ -47,10 +48,10 @@ func _run() -> void:
 	await create_timer(0.12).timeout
 	_check(not falls.visible and float(material.get_shader_parameter("phase")) == phase, "Reduced motion stops water movement")
 	_check(voice.playing, "Reduced motion preserves ambient audio")
-	controller.set_ambience_volume(0.0)
+	mixer.set_channel(&"AOTL Ambience", 0.0)
 	await create_timer(1.4).timeout
 	_check(not voice.playing, "Muting ambience fades and stops the voice")
-	controller.set_ambience_volume(0.65)
+	mixer.set_channel(&"AOTL Ambience", 0.65)
 	await create_timer(0.36).timeout
 	_check(voice.playing, "Restoring ambience volume restarts the nearby stream")
 	_focus(lab, falls.global_position + Vector3.RIGHT * 30.0)
@@ -72,20 +73,18 @@ func _run() -> void:
 	lab.game.ui.open_options("game")
 	var panel: Control = lab.game.ui.panel
 	var sliders := panel.find_children("*", "Slider", true, false)
-	_check(sliders.size() >= 3, "Game options exposes the ambience volume and quality sliders")
-	if sliders.size() >= 3:
-		sliders[1].value = 0.4
-		sliders[2].value = 2
+	_check(sliders.size() == 1, "Game options exposes the ambience quality slider")
+	if sliders.size() == 1:
+		sliders[0].value = 2
 	for checkbox in panel.find_children("*", "CheckBox", true, false):
 		if checkbox.text == "Reduce environmental motion":
 			checkbox.button_pressed = true
 			break
 	lab.game.ui.close_panel()
 	var save = load("res://scripts/three_d/aotl_save.gd").open()
-	_check(save.get_value("settings", "ambience_reduced_motion", false) and controller.reduced_motion and
-		is_equal_approx(float(save.get_value("settings", "ambience_volume", 0.0)), 0.4),
-		"Ambience volume and reduced motion persist through the existing settings store")
-	_check(is_equal_approx(controller.ambience_volume, 0.4) and controller.quality == 2, "Changing the options applies ambience settings")
+	_check(save.get_value("settings", "ambience_reduced_motion", false) and controller.reduced_motion,
+		"Environmental reduced motion persists through the existing settings store")
+	_check(controller.quality == 2, "Changing the options applies ambience settings")
 	_check(not paused, "Closing options resumes the game")
 	await lab.travel_to("highward_steps", [6700, 5300])
 	await process_frame
@@ -99,8 +98,8 @@ func _run() -> void:
 	await process_frame
 	_check(controller.get_child_count() == 12, "Returning rebuilds each authored effect once")
 	lab.queue_free()
-	for frame in 3:
-		await process_frame
+	# Let the audio mixer process voice stops after freeing the scene.
+	await create_timer(0.4).timeout
 	print("CROWNSFALL AMBIENCE: ", checks, " checks, ", failures, " failures")
 	quit(1 if failures else 0)
 

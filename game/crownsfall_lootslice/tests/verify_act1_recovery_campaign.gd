@@ -4,10 +4,14 @@ extends SceneTree
 ## zones use to enter it is walkable, its exits lead to zones that exist; every quest (Q_A0n_01..15) is played through
 ## its mechanic (talk / collect from guardians / boss / arrive) and handed in to its NPC; lorecast sites wake echoes
 ## and teach their skills once Lorecasting is unlocked; act finale epilogue.  --act=1 (default)  --out=<dir>
+# Optional isolation mode for quest-state regressions. The default run keeps enemy AI active.
+const MONSTER := preload("res://scripts/game/monster.gd")
+
 var checks := 0
 var failures := 0
 var out := ""
 var act := 1
+var disable_enemy_physics := false
 func check(ok: bool, why: String) -> void:
 	checks += 1
 	if not ok: failures += 1
@@ -16,7 +20,15 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.substr(6)
 		if a.begins_with("--act="): act = int(a.substr(6))
+		if a == "--disable-enemy-physics": disable_enemy_physics = true
+	if disable_enemy_physics:
+		node_added.connect(_freeze_enemy_physics)
 	call_deferred("_run")
+
+func _freeze_enemy_physics(node: Node) -> void:
+	if node.get_script() == MONSTER:
+		node.set_physics_process.call_deferred(false)
+
 func _shot(name: String) -> void:
 	if DisplayServer.get_name() == "headless": return
 	await RenderingServer.frame_post_draw
@@ -92,6 +104,7 @@ func _do_lorecasts(zone: String) -> void:
 		check(echo != null and st.skills.has(skill), "%s: lorecast %s learned from %s" % [zone, skill, ls["site"]["figure"]])
 
 func _run() -> void:
+	print("Campaign mode: assisted quest checks with enemy physics disabled" if disable_enemy_physics else "Campaign mode: assisted quest checks with enemy physics enabled")
 	root.size = Vector2i(1920, 1080)
 	built = _json("res://data/campaign_built.json")
 	# campaign order (quests.json lists the main route first, in order, then the act's side quests)
@@ -114,6 +127,7 @@ func _run() -> void:
 	var seen := {}
 	for q in quests:
 		var qid := String(q["id"])
+		print("[%0.1fs] %s" % [Time.get_ticks_msec() / 1000.0, qid])
 		check(st.quest_state(qid) in ["active", "ready"], "%s unlocked by normal quest transitions" % qid)
 		if st.quest_state(qid) not in ["active", "ready"]: continue
 		var zid := String(q["zone_id"])

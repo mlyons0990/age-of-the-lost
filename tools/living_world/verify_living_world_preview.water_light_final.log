@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Crownsfall binds its authored effects
+PASS Nearby mist uses the high-quality particle budget
+PASS Low quality uses the lower particle budget
+PASS Reduced motion hides the cosmetic effect
+PASS Turning ambience off disables emission
+PASS Distant emitters stay inactive
+PASS Leaving the zone frees its emitter
+PASS Returning recreates the profile once
+PASS The cosmetic lifecycle preserves the opening quest
+LIVING WORLD PREVIEW: 9 checks, 0 failures
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)

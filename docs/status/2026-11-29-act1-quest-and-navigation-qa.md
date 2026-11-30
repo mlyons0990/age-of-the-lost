@@ -31,3 +31,7 @@ godot --headless --path /tmp/aotl-chase --script test.gd
 ```
 
 The next diagnostic is an AI-enabled run with the updated PR #86. Profile failed and successful route calls on painted zones if it still stalls. Keep the Citadel recovery, HUD art, and class refinement work on their assigned branches.
+
+The earlier run with enemy physics active timed out after 900 seconds with 145 passing assertions and zero logged assertion failures. The updated run started with the chase retry and artwork cleanup changes in PR #86. Its result remains pending.
+
+[Verified Drive QA bundle](https://drive.google.com/file/d/11u9TgwVBKbwBa7F5LY6vL9uYAo5nq8yO/view)

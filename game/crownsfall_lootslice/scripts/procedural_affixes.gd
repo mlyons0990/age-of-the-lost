@@ -3,6 +3,7 @@ extends RefCounted
 const T := preload("res://scripts/procedural_tiers.gd")
 const E := preload("res://scripts/elemental_affixes.gd")
 const U := preload("res://scripts/utility_affixes.gd")
+const O := preload("res://scripts/offensive_affixes.gd")
 const FAMILIES := [
 	{"id":"flat_physical","side":"prefix","stat":"dmg","slots":["weapon","gloves","ring","amulet"],"low":1,"high":100,"weight":100},
 	{"id":"flat_spell","side":"prefix","stat":"spell_power","slots":["staff","wand","focus","wraps","ring","amulet"],"low":1,"high":100,"weight":100},
@@ -23,7 +24,7 @@ static func eligible(slot: String, side: String, existing: Array) -> Array[Dicti
 		if mod is Dictionary:
 			used[String(mod.get("id",""))]=true
 	var out: Array[Dictionary] = []
-	for family in FAMILIES + E.families() + U.FAMILIES:
+	for family in FAMILIES + E.families() + U.FAMILIES + O.families():
 		if family.side==side and slot in family.slots and not used.has(family.id):
 			out.append(family)
 	return out

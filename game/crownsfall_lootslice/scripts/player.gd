@@ -500,7 +500,8 @@ func make_packet(sk: Dictionary) -> Dictionary:
 func apply_packet(enemy: Node2D, packet: Dictionary, options: Dictionary = {}) -> float:
 	if not is_instance_valid(enemy) or enemy.dead_t >= 0 or dead or int(packet.get("epoch", -1)) != combat_epoch: return 0.0
 	var was_burning: bool = enemy.burn > 0
-	var result := Resolver.resolve(packet, randf_range(0.9, 1.1), randf())
+	var variance := randf_range(0.9, 1.1)
+	var result := Resolver.resolve(packet, variance, randf())
 	var opt := {"kb": packet.kb, "stun": packet.stun, "colors": fx_colors()}
 	opt.merge(options, true)
 	if OS.get_cmdline_user_args().has("--elemental-combat-v01"):
@@ -508,7 +509,9 @@ func apply_packet(enemy: Node2D, packet: Dictionary, options: Dictionary = {}) -
 		defenses["armor"] = enemy.t.get("armor",0.0)
 		var school := String(result.school)
 		var pen: Dictionary = packet.get("penetration",{})
-		result.damage = roundi(Schools.mitigate(float(result.damage),school,defenses,pen,level))
+		var mixed := Schools.hit_components(packet,variance,result.crit,defenses,level)
+		result.damage = mixed.damage
+		opt["damage_components"] = mixed.components
 		result.burn_dps = Schools.mitigate(float(result.burn_dps),"fire",defenses,pen,level)
 		opt["damage_school"] = school
 	var actual: float = enemy.take_hit(result.damage, result.crit, position, opt)

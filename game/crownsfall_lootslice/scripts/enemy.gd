@@ -80,7 +80,15 @@ func take_hit(amount: int, crit: bool, from: Vector2, opt: Dictionary) -> float:
 		stun = maxf(stun, float(opt["stun"]) * (0.5 if elite else 1.0))
 	var text_color := Color("ffd84a") if crit else Color.WHITE
 	if opt.has("damage_school"): text_color = Schools.color_for(String(opt.damage_school))
-	main.fx_text.text(position, str(amount), text_color, crit)
+	if opt.has("damage_components"):
+		var shown := 0
+		for school in Schools.SCHOOLS:
+			var component := int(opt.damage_components.get(school,0))
+			if component<=0: continue
+			main.fx_text.text(position+Vector2(0,-24*shown),str(component),Schools.color_for(school),crit)
+			shown+=1
+	else:
+		main.fx_text.text(position, str(amount), text_color, crit)
 	var cols: Array = opt.get("colors", [Color.WHITE, Color("ffd2a0")])
 	main.fx_parts.burst(position, 10 if crit else 5, cols, 3.0, 70.0)
 	if crit:

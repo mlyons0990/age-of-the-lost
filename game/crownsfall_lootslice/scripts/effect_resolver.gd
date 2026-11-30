@@ -9,7 +9,7 @@ static func snapshot(skill: Dictionary, stats: Dictionary, damage_mult := 1.0) -
 		"power": power, "direct": power * float(skill.get("dmg", 0.0)) * damage_mult,
 		"burn_dps": power * float(skill.get("burn", 0.0)) * burn_mult * damage_mult / maxf(0.1, duration),
 		"burn_duration": duration, "crit_chance": clampf(float(stats.get("crit", 0.0)), 0, 0.6),
-		"crit_multiplier": 1.75, "mana_gain": float(skill.get("gain_on_hit", 0.0)), "rewarded": false,
+		"crit_multiplier": clampf(1.75 + float(stats.get("critical_damage_additive", 0.0)), 1.0, 5.0), "mana_gain": float(skill.get("gain_on_hit", 0.0)), "rewarded": false,
 		"slow": float(skill.get("slow", 0.0)), "slow_duration": float(skill.get("slow_duration", 0.0)),
 		"stun": float(skill.get("stun", 0.0)), "kb": float(skill.get("kb", 0.15)),
 		"is_frost_stitch": skill.get("id", "") == "glacial_stitch"}

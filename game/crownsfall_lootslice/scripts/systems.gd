@@ -132,11 +132,14 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 		var ap: float = (10 + 3 * (level - 1) + g.dmg) * (1 + float(ab.physical_attack_power_additive) + float(modifiers.get("dmg",0)))
 		var sp: float = (10 + 2.5 * (level - 1) + g.spell_power) * (1 + float(ab.spell_power_additive) + float(modifiers.get("spell_dmg",0)))
 		return {"max_hp":round((60 + (8 if class_id=="mage" else 12)*(level-1)+float(ab.max_hp)+g.hp)*(1+float(modifiers.get("hp",0)))),
-			"max_mp":round(30+3*(level-1)+float(ab.max_mana)),
+			"max_mp":round(30+3*(level-1)+float(ab.max_resource)), # legacy prototype alias
+			"max_resource":round(30+3*(level-1)+float(ab.max_resource)),
+			"resource_id":preload("res://scripts/attribute_scaling.gd").resource_id(class_id),
 			"dmg":ap,"spell_power":sp,
 			"armor":(5+2*level+g.armor)*(1+float(modifiers.get("armor",0))),
 			"crit":clampf(0.03+float(ab.crit_chance_fraction)+g.crit+float(modifiers.get("crit",0)),0,0.6),
-			"mana_regen":2+float(ab.mana_regen_per_second),
+			"mana_regen":2+float(ab.resource_regen_per_second), # legacy prototype alias
+			"resource_regen_per_second":2+float(ab.resource_regen_per_second),
 			"attack_speed_additive":float(ab.attack_speed_additive)+float(modifiers.get("attack_speed_additive",0.0)),
 			"cast_speed_additive":float(modifiers.get("cast_speed_additive",0.0)),
 			"critical_damage_additive":float(modifiers.get("critical_damage_additive",0.0)),

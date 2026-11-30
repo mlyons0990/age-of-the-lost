@@ -140,6 +140,7 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 			"attack_speed_additive":float(ab.attack_speed_additive)+float(modifiers.get("attack_speed_additive",0.0)),
 			"cast_speed_additive":float(modifiers.get("cast_speed_additive",0.0)),
 			"critical_damage_additive":float(modifiers.get("critical_damage_additive",0.0)),
+			"base_critical_damage":preload("res://scripts/attribute_scaling.gd").base_critical_damage(class_id),
 			"attribute_bonuses":ab,"attributes":a,"m":modifiers}
 	var power: float = (10 + 3 * (level - 1) + g.dmg) * (1 + 0.008 * a.strength + float(modifiers.get("dmg", 0)))
 	var spell: float = power * (1 + 0.006 * a.intelligence) + g.spell_power

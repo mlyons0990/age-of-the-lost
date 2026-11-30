@@ -118,6 +118,7 @@ static func gear_valid(gear: Dictionary, class_id: String, level: int) -> bool:
 	return true
 
 static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id := "warrior") -> Dictionary:
+	var offensive := preload("res://scripts/offensive_affixes.gd").collect(gear) if OS.get_cmdline_user_args().has("--utility-affixes-v01") and OS.get_cmdline_user_args().has("--attribute-scaling-v04") else {}
 	var utility := preload("res://scripts/utility_affixes.gd").collect(gear) if OS.get_cmdline_user_args().has("--utility-affixes-v01") else {}
 	var elemental := preload("res://scripts/elemental_affixes.gd").collect(gear) if OS.get_cmdline_user_args().has("--elemental-combat-v01") else {"added_damage":{},"resistances":{},"penetration":{}}
 	var a := {"strength": 10.0 + 2 * (level - 1), "dexterity": 8.0 + level - 1, "vitality": 10.0 + 2 * (level - 1), "intelligence": 6.0 + level - 1, "wisdom": 7.0 + level - 1, "charisma": 5.0 + floor((level - 1) / 2.0)}
@@ -142,11 +143,11 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 			"crit":clampf(0.03+float(ab.crit_chance_fraction)+g.crit+float(modifiers.get("crit",0)),0,0.6),
 			"mana_regen":2+float(ab.resource_regen_per_second), # legacy prototype alias
 			"resource_regen_per_second":2+float(ab.resource_regen_per_second),
-			"attack_speed_additive":float(ab.attack_speed_additive)+float(modifiers.get("attack_speed_additive",0.0)),
-			"cast_speed_additive":float(modifiers.get("cast_speed_additive",0.0)),
-			"critical_damage_additive":float(modifiers.get("critical_damage_additive",0.0)),
+			"attack_speed_additive":float(ab.attack_speed_additive)+float(modifiers.get("attack_speed_additive",0.0))+float(offensive.get("attack_speed_additive",0.0)),
+			"cast_speed_additive":float(modifiers.get("cast_speed_additive",0.0))+float(offensive.get("cast_speed_additive",0.0)),
+			"critical_damage_additive":float(modifiers.get("critical_damage_additive",0.0))+float(offensive.get("critical_damage_additive",0.0)),
 			"base_critical_damage":preload("res://scripts/attribute_scaling.gd").base_critical_damage(class_id),
-			"attribute_bonuses":ab,"attributes":a,"m":modifiers,"added_damage":elemental.added_damage,"resistances":elemental.resistances,"penetration":elemental.penetration,"utility":utility}
+			"attribute_bonuses":ab,"attributes":a,"m":modifiers,"added_damage":elemental.added_damage,"resistances":elemental.resistances,"penetration":elemental.penetration,"utility":utility,"offensive":offensive}
 	var power: float = (10 + 3 * (level - 1) + g.dmg) * (1 + 0.008 * a.strength + float(modifiers.get("dmg", 0)))
 	var spell: float = power * (1 + 0.006 * a.intelligence) + g.spell_power
 	if class_id == "mage": spell = (10 + 2.5 * (level - 1) + g.spell_power) * (1 + 0.018 * a.intelligence + float(modifiers.get("spell_dmg", 0)))
@@ -155,7 +156,7 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 		"dmg": power, "spell_power": spell,
 		"armor": (5 + 2 * level + g.armor) * (1 + float(modifiers.get("armor", 0))),
 		"crit": clampf(0.03 + 0.0015 * a.dexterity + g.crit + float(modifiers.get("crit", 0)), 0, 0.6),
-		"mana_regen": 2 + 0.12 * a.wisdom, "attributes": a, "m": modifiers,"added_damage":elemental.added_damage,"resistances":elemental.resistances,"penetration":elemental.penetration,"utility":utility}
+		"mana_regen": 2 + 0.12 * a.wisdom, "attributes": a, "m": modifiers,"added_damage":elemental.added_damage,"resistances":elemental.resistances,"penetration":elemental.penetration,"utility":utility,"offensive":offensive}
 
 static func clean_item(raw: Variant) -> Dictionary:
 	if not raw is Dictionary or not NAMES.has(String(raw.get("slot", ""))): return {}

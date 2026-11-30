@@ -9,10 +9,16 @@ static func snapshot(skill: Dictionary, stats: Dictionary, damage_mult := 1.0) -
 	if skill.get("scaling","weapon") == "weapon" and float(skill.get("dmg",0.0))>0.0:
 		for school in stats.get("added_damage",{}):
 			added[school]=float(stats.added_damage[school])*float(skill.get("dmg",0.0))*damage_mult
+	var offense: Dictionary = stats.get("offensive",{})
+	var school := String(skill.get("school","physical"))
+	var spell_bonus := float(offense.get("spell_damage_additive",0.0)) if skill.get("scaling","weapon")=="spell" else 0.0
+	var direct_bonus := spell_bonus+float(offense.get(school+"_damage_additive",0.0))
+	for element in added:
+		added[element]*=1.0+float(offense.get(element+"_damage_additive",0.0))
 	return {"ability_id": String(skill.get("id", "")), "school": String(skill.get("school", "physical")),
 		"added_damage":added,"penetration":stats.get("penetration",{}).duplicate(true),
-		"power": power, "direct": power * float(skill.get("dmg", 0.0)) * damage_mult,
-		"burn_dps": power * float(skill.get("burn", 0.0)) * burn_mult * damage_mult / maxf(0.1, duration),
+		"power": power, "direct": power * float(skill.get("dmg", 0.0)) * damage_mult * (1.0+direct_bonus),
+		"burn_dps": power * float(skill.get("burn", 0.0)) * burn_mult * damage_mult * (1.0+spell_bonus+float(offense.get("fire_damage_additive",0.0))) / maxf(0.1, duration),
 		"burn_duration": duration, "crit_chance": clampf(float(stats.get("crit", 0.0)), 0, 0.6),
 		"crit_multiplier": clampf(float(stats.get("base_critical_damage",1.75)) + float(stats.get("critical_damage_additive", 0.0)), 1.0, 5.0), "mana_gain": float(skill.get("gain_on_hit", 0.0)), "rewarded": false,
 		"slow": float(skill.get("slow", 0.0)), "slow_duration": float(skill.get("slow_duration", 0.0)),

@@ -584,9 +584,14 @@ func use_skill(slot: String, aim: Vector2) -> bool:
 	var target_point: Vector2 = validated.at
 	_face(target_point - position)
 	last_world_aim = target_point
-	attack_anim = float(sk.get("recovery", 0.22))
+	# Spell timing is independent of attack speed and authored cooldowns.
+	var cast_rate := 1.0
+	if sk.get("scaling", "weapon") == "spell":
+		cast_rate = clampf(1.0 + float(s.get("cast_speed_additive", 0.0)), 1.0, 3.0)
+	packet["cast_rate"] = cast_rate
+	attack_anim = float(sk.get("recovery", 0.22)) / cast_rate
 	path = PackedVector2Array()
-	var windup := float(sk.get("cast_time", 0))
+	var windup := float(sk.get("cast_time", 0)) / cast_rate
 	_show_cast(windup)
 	if windup > 0:
 		cast_remaining = windup

@@ -137,7 +137,9 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 			"armor":(5+2*level+g.armor)*(1+float(modifiers.get("armor",0))),
 			"crit":clampf(0.03+float(ab.crit_chance_fraction)+g.crit+float(modifiers.get("crit",0)),0,0.6),
 			"mana_regen":2+float(ab.mana_regen_per_second),
-			"attack_speed_additive":float(ab.attack_speed_additive),
+			"attack_speed_additive":float(ab.attack_speed_additive)+float(modifiers.get("attack_speed_additive",0.0)),
+			"cast_speed_additive":float(modifiers.get("cast_speed_additive",0.0)),
+			"critical_damage_additive":float(modifiers.get("critical_damage_additive",0.0)),
 			"attribute_bonuses":ab,"attributes":a,"m":modifiers}
 	var power: float = (10 + 3 * (level - 1) + g.dmg) * (1 + 0.008 * a.strength + float(modifiers.get("dmg", 0)))
 	var spell: float = power * (1 + 0.006 * a.intelligence) + g.spell_power

@@ -70,7 +70,7 @@ func setup(owner_lab, st) -> void:
 	quests_def = JSON.parse_string(FileAccess.get_file_as_string("res://data/quests.json"))["quests"]
 	encounters = JSON.parse_string(FileAccess.get_file_as_string("res://data/encounters.json"))
 	for i in 6:
-		var p := AudioStreamPlayer.new(); p.bus = "Master"; add_child(p); sfx.append(p)
+		var p := AudioStreamPlayer.new(); p.bus = &"AOTL Effects" if AudioServer.get_bus_index(&"AOTL Effects") >= 0 else &"Master"; add_child(p); sfx.append(p)
 	ui = UI.new()
 	ui.name = "GameUI"
 	lab.add_child(ui)
@@ -817,7 +817,7 @@ func _apply_hits(hits: Array, d: Dictionary, id: String, dir: Vector3, centre :=
 			m.apply_status(float(d.get("slow", 0.0)), float(d.get("slow_t", 0.0)), float(d.get("stun", 0.0)), float(h["amount"]) * float(d.get("burn", 0.0)), away * float(d.get("knock", 0.0)))
 		if d.has("gain") and not gained: lab.player.mana = minf(lab.player.max_mana, lab.player.mana + float(d["gain"])); gained = true
 		if d.has("heal_hit"): lab.player.restore(lab.player.max_hp * float(d["heal_hit"]), 0.0)
-	if not hits.is_empty(): play("hit", -14.0)
+	if not hits.is_empty(): play("hit", -8.0)
 
 func _blink(d: Dictionary, aim: Vector3) -> bool:
 	var p = lab.player

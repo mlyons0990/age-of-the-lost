@@ -1,6 +1,6 @@
 {
-  "version": "0.6-design",
-  "approved_direction": "Every attribute useful to every class; two enhanced attributes under a uniform class-independent multiplier rule, no class exceptions. Warrior example STR 0.012 additive AP and VIT 6 HP versus universal 0.008 and 4.",
+  "version": "0.7-design",
+  "approved_direction": "Every attribute useful to every class. Primary coefficient 1.5, secondary 1.25, all others 1.0, uniform across classes. Latest owner rule supersedes earlier Warrior VIT +6 example; Warrior secondary VIT now +5.",
   "status": "owner-approved class attribute pairs and uniform scaling rule; remaining unspecified effect tuning provisional",
   "attribute_order": [
     "strength",
@@ -41,7 +41,7 @@
     "warrior": [
       1.5,
       1,
-      1.5,
+      1.25,
       1,
       1,
       1
@@ -51,11 +51,11 @@
       1,
       1,
       1.5,
-      1.5,
+      1.25,
       1
     ],
     "rogue": [
-      1.5,
+      1.25,
       1.5,
       1,
       1,
@@ -68,7 +68,7 @@
       1,
       1,
       1.5,
-      1.5
+      1.25
     ],
     "ranger": [
       1,
@@ -76,14 +76,14 @@
       1,
       1,
       1,
-      1.5
+      1.25
     ],
     "oathkeeper": [
       1.5,
       1,
       1,
       1,
-      1.5,
+      1.25,
       1
     ],
     "occultist": [
@@ -92,11 +92,11 @@
       1,
       1.5,
       1,
-      1.5
+      1.25
     ],
     "artificer": [
       1,
-      1.5,
+      1.25,
       1,
       1.5,
       1,
@@ -107,21 +107,18 @@
     "eight_classes": 8,
     "two_enhanced_per_class": true,
     "runtime": "NOT RUN",
-    "unique_unordered_pairs": true
+    "unique_unordered_pairs": true,
+    "uniform_priority_coefficients": true
   },
   "notes": [
     "All resource-specific benefits only apply when resource exists; design meaningful equivalents for non-mana classes without introducing additional resource bars. No double counting of attack and spell power for Lorecasting; keep normalized power rules.",
     "Universal utility benefits need actual gameplay binding. Do not roll inert affixes as live stats. Summon/buff modifiers must not recurse or multiply transferred effects.",
     "Crit caps, speed caps, resource conversion, merchant discounts, healing and reputation limits pending balance. Preserve saved raw attribute rolls; derive coefficients at runtime.",
-    "Owner-approved DEX attack speed 0.0025 standard / 0.00375 enhanced per point; INT maximum mana 3 standard / 5 enhanced per point. Enhanced INT mana uses explicit effect override consistently across classes, not a class exception. Stamina is planned for dodge/mobility, exact role, costs and regeneration not locked; player.gd inspected on main has no stamina/dodge/sprint references. Do not activate stamina affixes before functional binding.",
+    "Owner-approved DEX attack speed 0.0025 standard / 0.003125 secondary / 0.00375 primary per point; INT maximum mana 3 standard / 5 primary per point. Primary INT mana uses explicit effect override consistently across classes, not a class exception. Stamina is planned for dodge/mobility, exact role, costs and regeneration not locked; player.gd inspected on main has no stamina/dodge/sprint references. Do not activate stamina affixes before functional binding.",
     "Owner-approved base critical damage 150%, 175% for primary DEX classes Rogue and Ranger. Additive bonus applies to base; secondary DEX Artificer remains 150%.",
-    "Owner-approved unique pairs: Druid WIS/CHA, Oathkeeper STR/WIS. Oathkeeper is Paladin/Templar-style plate/Conviction melee, divine magic, healing and protection. Preserve all class advancement names and resource identities."
+    "Owner-approved unique pairs: Druid WIS/CHA, Oathkeeper STR/WIS. Oathkeeper is Paladin/Templar-style plate/Conviction melee, divine magic, healing and protection. Preserve all class advancement names and resource identities.",
+    "Latest owner rule: 1.50 primary and 1.25 secondary; all classes share coefficients. If a future class has secondary INT, use standard x1.25 = 3.75 mana per point provisionally; no current class has secondary INT. Aggregate mana rounding remains in derived stats. Critical base 150/175 unchanged."
   ],
-  "enhanced_effect_overrides": {
-    "intelligence": {
-      "max_mana": 5
-    }
-  },
   "base_critical_damage": {
     "standard": 1.5,
     "primary_dexterity": 1.75,
@@ -164,5 +161,15 @@
       "intelligence",
       "dexterity"
     ]
+  },
+  "priority_multipliers": {
+    "primary": 1.5,
+    "secondary": 1.25,
+    "standard": 1
+  },
+  "primary_effect_overrides": {
+    "intelligence": {
+      "max_mana": 5
+    }
   }
 }

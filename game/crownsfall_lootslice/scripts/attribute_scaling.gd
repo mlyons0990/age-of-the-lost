@@ -31,3 +31,7 @@ static func bonuses(raw: Dictionary, class_id: String) -> Dictionary:
 		"reputation_gain_additive":c*0.0025,
 		"outgoing_buff_strength_additive":c*0.0025
 	}
+
+## Owner-approved base critical damage; primary DEX only.
+static func base_critical_damage(class_id: String) -> float:
+	return 1.75 if class_id in ["rogue","ranger"] else 1.5

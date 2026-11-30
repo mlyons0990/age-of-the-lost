@@ -11,6 +11,8 @@ const Projectile := preload("res://scripts/projectile.gd")
 const GD := preload("res://scripts/game_data.gd")
 const Mastery := preload("res://scripts/mastery_data.gd")
 const Aura := preload("res://scripts/aura_controller.gd")
+const MageRanks := preload("res://scripts/mage_spell_ranks.gd")
+const Resources := preload("res://scripts/class_resources.gd")
 
 const SPEED := 340.0          # pixels per second across the screen
 const DEPTH_SQUASH := 0.72    # moving "into" the screen covers less ground
@@ -328,8 +330,22 @@ func mods() -> Dictionary:
 	return m
 
 
+func mage_rank_pilot() -> bool:
+	return class_id=="mage" and OS.get_cmdline_user_args().has("--mage-spell-ranks-v01")
+
 func stats() -> Dictionary:
-	return Systems.derive(level, gear, mods(), class_id)
+	var s := Systems.derive(level, gear, mods(), class_id)
+	if mage_rank_pilot():
+		var ab := preload("res://scripts/attribute_scaling.gd").bonuses(s.attributes,class_id)
+		var native := Resources.derive(class_id,lerpf(77.5,946.0,clampf(float(level-1)/69.0,0.0,1.0)),8.0,ab,s.get("utility",{}))
+		if not native.is_empty():
+			s["max_mp"]=native.maximum
+			s["max_resource"]=native.maximum
+			s["mana_regen"]=native.regeneration
+			s["resource_regen_per_second"]=native.regeneration
+			s["resource_id"]="mana"
+			s["native_cost_reduction"]=native.cost_reduction
+	return s
 
 func skill_def(slot: String) -> Dictionary:
 	var index := ["basic", "s1", "s2", "s3", "s4"].find(slot)
@@ -341,7 +357,10 @@ func has_circlet() -> bool:
 	return gear.helm is Dictionary and gear.helm.get("unique_id", "") == Systems.UNIQUE_ID
 
 func known_definition(id: String) -> Dictionary:
-	return Mastery.definition(GD.spells().get(id, {}), mastery, has_circlet())
+	var definition := Mastery.definition(GD.spells().get(id, {}), mastery, has_circlet())
+	if mage_rank_pilot() and MageRanks.BASE.has(id):
+		return MageRanks.apply(definition,level,MageRanks.maximum_rank(level))
+	return definition
 
 func change_mastery(id: String, refund := false) -> Dictionary:
 	if dead or main.combat_active(): return {"ok":false,"reason":"Change mastery in town outside combat."}
@@ -589,6 +608,8 @@ func use_skill(slot: String, aim: Vector2) -> bool:
 		return false
 	var s := stats()
 	var cost := maxf(0, float(sk.mana))
+	if mage_rank_pilot():
+		cost *= 1.0-clampf(float(s.get("native_cost_reduction",0.0)),0.0,0.5)
 	if mp < cost:
 		if mana_warn <= 0:
 			mana_warn = 1.0; main.hud.toast("Not enough mana", Color("8fb0ff"), true)

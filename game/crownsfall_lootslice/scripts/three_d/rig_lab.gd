@@ -83,6 +83,11 @@ var zone_nav_nodes := PackedVector2Array()  # pathfinding: corner points (world 
 var zone_nav_links_ready: Dictionary = {}
 var zone_nav_links: Array = []        # per node: Array of [neighbour index, distance] with a clear straight line
 var zone_route := PackedVector2Array() # remaining corners of the current click-to-move route
+const PAINTED_NAV_MESH := preload("res://scripts/three_d/painted_navigation_mesh.gd")
+var painted_navigation_mesh = null
+var mesh_route_requests := 0
+var mesh_route_successes := 0
+var mesh_route_failures := 0
 const NAV_CLEARANCE := 0.45           # metres kept between the hero's path and walls / pillars / water
 var xray_enabled := true             # occluded-actor silhouette (hero stays visible behind pillars, trees, railings)
 var xray_mat: ShaderMaterial
@@ -723,6 +728,9 @@ func zone_world_to_px(at: Vector3) -> Vector2:
 
 func _exit_tree() -> void:
 	_release_zone_tile_requests()
+	if painted_navigation_mesh != null:
+		painted_navigation_mesh.clear()
+		print("PAINTED NAV MESH: requests=", mesh_route_requests, " accepted=", mesh_route_successes, " rejected=", mesh_route_failures)
 
 # Godot retains threaded load requests until the caller retrieves their result.
 func _release_zone_tile_requests() -> void:
@@ -1027,8 +1035,16 @@ func _walk_xz(p: Vector2, clearance := 0.0) -> bool:
 
 func _build_zone_nav() -> void:
 	zone_nav_nodes = PackedVector2Array(); zone_nav_links.clear(); zone_nav_links_ready.clear(); zone_route = PackedVector2Array()
+	if painted_navigation_mesh != null:
+		painted_navigation_mesh.clear()
 	if zone.has("kit"): return             # kit zones use the grid (_build_kit_nav)
 	kit_grid = null
+	if "--painted-navigation-mesh" in OS.get_cmdline_user_args():
+		if painted_navigation_mesh == null:
+			painted_navigation_mesh = PAINTED_NAV_MESH.new()
+		painted_navigation_mesh.rebuild(zone_walk, zone_block, NAV_CLEARANCE * 0.8)
+		if painted_navigation_mesh.is_ready():
+			return
 	var polys: Array = []
 	polys.append_array(zone_walk); polys.append_array(zone_block)
 	for poly in polys:
@@ -1084,7 +1100,17 @@ func zone_find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 			var q := from.lerp(to, t)
 			if _walk_xz(q): to = q; found = true; break
 		if not found: return PackedVector2Array()
-	if zone_line_clear(from, to) or zone_nav_nodes.is_empty():
+	if zone_line_clear(from, to):
+		return PackedVector2Array([to])
+	if painted_navigation_mesh != null and painted_navigation_mesh.is_ready():
+		mesh_route_requests += 1
+		var path: PackedVector2Array = painted_navigation_mesh.route(from, to, zone_line_clear)
+		if path.is_empty():
+			mesh_route_failures += 1
+		else:
+			mesh_route_successes += 1
+		return path
+	if zone_nav_nodes.is_empty():
 		return PackedVector2Array([to])
 	var n := zone_nav_nodes.size()
 	var S := n; var G := n + 1              # start / goal as extra nodes

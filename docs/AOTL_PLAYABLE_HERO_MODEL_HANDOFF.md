@@ -53,3 +53,25 @@ godot --path . --script res://tests/capture_hero_model_motion.gd -- --out=/tmp/a
 ```
 
 The gameplay equipment fixture also accepts `--screenshots=<existing absolute directory>` when run with a display. The tests change saves, so use isolated user data on every run.
+
+## Hand grip and prop alignment
+
+**Baseline.** PR #94 at `997373e7356a4a5b5a2b56aede55ec70af3c3fae`. Blueprint v2.2 Prompts 06 and 07, §§6–7. This pass applies to the pinned Warrior and Mage exports in this handoff.
+
+The equipped main hand now uses a localized glove curl in the existing mesh. Unarmed hands restore the imported shape, and a replacement prop keeps the carry pose active. The correction affects 450 Warrior vertices and 534 Mage vertices, with maximum movements of 5.8 cm and 6.9 cm. The test verifies triangle order, UVs, skin joints and imported LOD buffers. Materials, arm motion, clip timing and the authored model binaries are preserved.
+
+- **Warrior.** Seat the sword handle lower in the palm. Derive its sweep points from the corrected guard and tip. Equipment state suppresses the original sword sample when the sword is hidden.
+- **Mage.** Place the staff grip farther down the right hand while retaining the animated shaft orientation. Bring the tome down and toward the left palm.
+- **Both.** Replacement props and local offsets use metres even on the centimetre-scale skeletons. The tests mount a replacement with a 20 cm offset and check world-space scale and distance.
+
+Godot 4.6.3 passed 24 grip checks, 29 Warrior checks, 83 Mage checks, 12 socket checks, 24 sweep checks, and 36 real-game inventory checks. The visual evidence uses the named Idle clip and the actual GLBs under matched lighting and camera framing. Automated motion coverage includes Warrior Slash, roll and the four Mage casts.
+
+The carry shape is a pose correction for this rig pair. Independent finger and thumb articulation, left-hand shield hold detail, and source-level shoulder and cloth work remain open. Compare grip clearance across replacement variants and extreme motion in the compatible Blender version before visual signoff. No paid tools or new licensed assets were used.
+
+Run from `game/crownsfall_lootslice` with isolated Godot user data.
+
+```bash
+godot --headless --path . --script res://tests/verify_pilot_hand_grips.gd
+godot --path . --script res://tests/capture_pilot_hand_grips.gd -- --out=/tmp/aotl-grip-original --original
+godot --path . --script res://tests/capture_pilot_hand_grips.gd -- --out=/tmp/aotl-grip-corrected
+```

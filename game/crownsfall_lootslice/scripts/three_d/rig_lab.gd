@@ -1352,10 +1352,12 @@ func _physics_body() -> void:
 		contact_samples.clear()
 		sweep_hit_instances.clear()
 	var sample: Dictionary = player.blade_segment()
-	if sample.is_empty():
+	if sample.is_empty() and not player.is_pilot_hero():
 		var socket: BoneAttachment3D = player.equipment_sockets.get_socket("weapon")
 		sample = WEAPON_SWEEP.blade_from_socket(socket)
 	if sample.is_empty():
+		contact_samples.clear()
+		_draw_sword_sweep()
 		return
 	contact_samples.append(sample)
 	if contact_samples.size() > contact_sample_limit:

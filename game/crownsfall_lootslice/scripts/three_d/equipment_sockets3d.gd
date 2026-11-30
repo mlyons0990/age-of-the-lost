@@ -15,6 +15,8 @@ var equipped: Dictionary = {}
 var built_in: Dictionary = {}
 var original_visibility: Dictionary = {}
 var available: bool = false
+var mount_frames: Dictionary = {}
+var hand_grips: Node
 var inventory_equipped: Dictionary = {}
 
 static func belongs_to_slot(mesh_name: String, slot: String) -> bool:
@@ -25,7 +27,7 @@ static func belongs_to_slot(mesh_name: String, slot: String) -> bool:
 		return s.contains("shield_") or s.begins_with("mage_tome")
 	return false
 
-func configure(imported_model: Node3D) -> bool:
+func configure(imported_model: Node3D, grip_origins: Dictionary = {}) -> bool:
 	model_root = imported_model
 	var candidates := model_root.find_children("*", "Skeleton3D", true, false)
 	if candidates.is_empty():
@@ -33,6 +35,16 @@ func configure(imported_model: Node3D) -> bool:
 	skeleton = candidates[0] as Skeleton3D
 	if skeleton == null:
 		return false
+	# Replacement meshes and offsets are authored in metres. The two pilot
+	# skeletons have imported centimetre units below the model root.
+	var model_to_skeleton := Transform3D.IDENTITY
+	var ancestor: Node = skeleton
+	while ancestor != model_root:
+		if ancestor is Node3D:
+			model_to_skeleton = ancestor.transform * model_to_skeleton
+		ancestor = ancestor.get_parent()
+	var skeleton_scale := model_to_skeleton.basis.get_scale().abs()
+	var mount_basis := Basis.from_scale(Vector3.ONE / skeleton_scale)
 	for slot in ["weapon", "offhand"]:
 		var bone_name := ""
 		for option in SLOT_BONES[slot]:
@@ -48,6 +60,7 @@ func configure(imported_model: Node3D) -> bool:
 		skeleton.add_child(socket)
 		sockets[slot] = socket
 		equipped[slot] = null
+		mount_frames[slot] = Transform3D(mount_basis, grip_origins.get(slot, Vector3.ZERO))
 		built_in[slot] = []
 	for candidate in model_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh := candidate as MeshInstance3D
@@ -83,7 +96,7 @@ func equip_node(slot: String, item: Node3D, local_offset: Transform3D = Transfor
 	unequip(slot)
 	var socket := get_socket(slot)
 	socket.add_child(item)
-	item.transform = local_offset
+	item.transform = mount_frames[slot] * local_offset
 	equipped[slot] = item
 	_sync_builtin_visibility(slot)
 	return true
@@ -109,7 +122,10 @@ func set_builtin_equipped(slot: String, present: bool) -> void:
 	_sync_builtin_visibility(slot)
 
 func _sync_builtin_visibility(slot: String) -> void:
-	var show := bool(inventory_equipped.get(slot, true)) and not is_instance_valid(equipped.get(slot))
+	var attached := is_instance_valid(equipped.get(slot))
+	var show := bool(inventory_equipped.get(slot, true)) and not attached
+	if slot == "weapon" and is_instance_valid(hand_grips):
+		hand_grips.set_weapon_held(attached or show)
 	for mesh in built_in.get(slot, []):
 		if not is_instance_valid(mesh):
 			continue

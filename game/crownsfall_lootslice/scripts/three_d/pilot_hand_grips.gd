@@ -1,0 +1,156 @@
+extends SkeletonModifier3D
+## Grip corrections for the current centimetre-scale Warrior and Mage exports.
+## The host animations and source GLBs are shared resources. Keep corrections
+## on this model instance and retain the animated staff orientation.
+
+const STAFF_BONE := &"MAGE_Staff_Grip"
+const STAFF_PALM := Vector3(0.5, 22.0, 2.0)
+const SWORD_SHIFT := Vector3(0.0, 2.0, -2.5)
+const TOME_SHIFT := Vector3(3.0, 11.0, 6.0)
+
+var staff_bone := -1
+## The exports bind individual fingers to the palm. Bend only the distal
+## glove geometry into a carry pose, leaving the hand joint, cuff and
+## retargeted arm animation intact. An empty hand uses the authored mesh.
+var hand_mesh: MeshInstance3D
+var open_hand: ArrayMesh
+var closed_hand: ArrayMesh
+static var carry_meshes: Dictionary = {}
+
+## Returns socket offsets in bone units for the supported bundled props.
+func configure(model: Node3D, skeleton: Skeleton3D, mage: bool) -> Dictionary:
+	_prepare_hand(model, skeleton, mage)
+	if mage:
+		staff_bone = skeleton.find_bone(STAFF_BONE)
+		var anchors := {}
+		var tome := model.find_child("MAGE_Tome", true, false) as MeshInstance3D
+		_shift_prop(tome, skeleton, &"LeftHand", TOME_SHIFT)
+		var cover_center := contact_point(tome, skeleton, &"LeftHand")
+		if cover_center.is_finite():
+			anchors["offhand"] = cover_center
+		return anchors
+
+	var handle := model.find_child("WEAPON_Handle", true, false) as MeshInstance3D
+	if handle == null:
+		return {}
+	for prop in model.find_children("WEAPON_*", "MeshInstance3D", true, false):
+		_shift_prop(prop, skeleton, &"RightHand", SWORD_SHIFT)
+	var grip := contact_point(handle, skeleton, &"RightHand")
+	return {"weapon": grip} if grip.is_finite() else {}
+
+func _process_modification() -> void:
+	if staff_bone >= 0:
+		get_skeleton().set_bone_pose_position(staff_bone, STAFF_PALM)
+
+static func _bind_index(mesh: MeshInstance3D, skeleton: Skeleton3D, joint: StringName) -> int:
+	if mesh == null or mesh.skin == null:
+		return -1
+	var bone := skeleton.find_bone(joint)
+	if bone < 0:
+		return -1
+	for index in mesh.skin.get_bind_count():
+		var name := mesh.skin.get_bind_name(index)
+		if name == joint or (name == &"" and mesh.skin.get_bind_bone(index) == bone):
+			return index
+	return -1
+
+static func contact_point(mesh: MeshInstance3D, skeleton: Skeleton3D, joint: StringName) -> Vector3:
+	var index := _bind_index(mesh, skeleton, joint)
+	if index < 0:
+		return Vector3.INF
+	return mesh.skin.get_bind_pose(index) * mesh.mesh.get_aabb().get_center()
+
+static func _shift_prop(mesh: MeshInstance3D, skeleton: Skeleton3D, joint: StringName, offset: Vector3) -> void:
+	var index := _bind_index(mesh, skeleton, joint)
+	if index < 0:
+		return
+	var skin := mesh.skin.duplicate() as Skin
+	var bind := skin.get_bind_pose(index)
+	bind.origin += offset
+	skin.set_bind_pose(index, bind)
+	mesh.skin = skin
+
+func set_weapon_held(held: bool) -> void:
+	if hand_mesh != null and closed_hand != null:
+		hand_mesh.mesh = closed_hand if held else open_hand
+
+func _prepare_hand(model: Node3D, skeleton: Skeleton3D, mage: bool) -> void:
+	hand_mesh = model.find_child("char1", true, false) as MeshInstance3D
+	var index := _bind_index(hand_mesh, skeleton, &"RightHand")
+	if index < 0:
+		return
+	open_hand = hand_mesh.mesh as ArrayMesh
+	if open_hand == null or open_hand.get_blend_shape_count() > 0:
+		return
+	if not carry_meshes.has(open_hand):
+		var knuckle := Vector2(0.0, 26.0) if mage else Vector2(1.4, 10.5)
+		var radius := 4.6 if mage else 5.1
+		var bind := hand_mesh.skin.get_bind_pose(index)
+		carry_meshes[open_hand] = _make_carry_mesh(open_hand, bind, index, knuckle, radius)
+	closed_hand = carry_meshes[open_hand]
+	set_weapon_held(true)
+
+static func _make_carry_mesh(source: ArrayMesh, bind: Transform3D, hand_index: int, knuckle: Vector2, radius: float) -> ArrayMesh:
+	var result := ArrayMesh.new()
+	var inverse := bind.affine_inverse()
+	var rotation := bind.basis.orthonormalized()
+	var inverse_rotation := rotation.inverse()
+	for surface in source.get_surface_count():
+		var arrays := source.surface_get_arrays(surface)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var tangents: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT]
+		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var influences := int(bones.size() / vertices.size())
+		for vertex in vertices.size():
+			var hand_weight := 0.0
+			for joint in influences:
+				var flat_index := vertex * influences + joint
+				if bones[flat_index] == hand_index:
+					hand_weight += weights[flat_index]
+			if hand_weight < 0.8:
+				continue
+			var point := bind * vertices[vertex]
+			var distance := point.y - knuckle.y
+			if distance <= 0.0:
+				continue
+			var angle := minf(distance / radius, 1.65)
+			var local_x := point.x - knuckle.x
+			point.x = knuckle.x + radius * (1.0 - cos(angle)) + local_x * cos(angle)
+			point.y = knuckle.y + (radius - local_x) * sin(angle)
+			vertices[vertex] = inverse * point
+			var curl := inverse_rotation * Basis(Vector3.FORWARD, angle) * rotation
+			if vertex < normals.size():
+				normals[vertex] = (curl * normals[vertex]).normalized()
+			var tangent_index := vertex * 4
+			if tangent_index + 3 < tangents.size():
+				var tangent := curl * Vector3(tangents[tangent_index], tangents[tangent_index + 1], tangents[tangent_index + 2])
+				tangents[tangent_index] = tangent.x
+				tangents[tangent_index + 1] = tangent.y
+				tangents[tangent_index + 2] = tangent.z
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_TANGENT] = tangents
+		var flags := source.surface_get_format(surface) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+		result.add_surface_from_arrays(source.surface_get_primitive_type(surface), arrays, [], _surface_lods(source, surface, vertices.size()), flags)
+		result.surface_set_material(surface, source.surface_get_material(surface))
+		result.surface_set_name(surface, source.surface_get_name(surface))
+	return result
+
+## Preserve the importer's LOD thresholds and packed index order.
+static func _surface_lods(source: ArrayMesh, surface: int, vertex_count: int) -> Dictionary:
+	var data := RenderingServer.mesh_get_surface(source.get_rid(), surface)
+	var packed: Array = data.get("lods", [])
+	var result := {}
+	for lod in packed:
+		var bytes: PackedByteArray = lod["index_data"]
+		if vertex_count > 65536:
+			result[lod["edge_length"]] = bytes.to_int32_array()
+		else:
+			var indices := PackedInt32Array()
+			indices.resize(bytes.size() >> 1)
+			for index in indices.size():
+				indices[index] = bytes.decode_u16(index * 2)
+			result[lod["edge_length"]] = indices
+	return result

@@ -27,3 +27,38 @@ static func resolve_components(components: Dictionary, defenses: Dictionary, pen
 		dealt[school]=value
 		total+=value
 	return {"components":dealt,"total":total}
+
+## One hit, one variance/crit roll, one integer total. Round by largest remainder.
+static func hit_components(packet: Dictionary, variance: float, critical: bool, defenses: Dictionary, source_level: int) -> Dictionary:
+	var components := {}
+	var school := String(packet.get("school","physical"))
+	var multiplier := clampf(variance,0.9,1.1)
+	if critical: multiplier *= float(packet.get("crit_multiplier",1.75))
+	components[school] = maxf(0.0,float(packet.get("direct",0.0)))*multiplier
+	var extra: Dictionary = packet.get("added_damage",{})
+	for key in SCHOOLS:
+		var amount := float(extra.get(key,0.0))
+		if is_finite(amount) and amount>0.0:
+			components[key] = float(components.get(key,0.0))+amount*multiplier
+	var resolved := resolve_components(components,defenses,packet.get("penetration",{}),source_level)
+	var integers := {}
+	var fractions := {}
+	var used := 0
+	for key in SCHOOLS:
+		if not resolved.components.has(key): continue
+		var value := float(resolved.components[key])
+		integers[key] = floori(value)
+		fractions[key] = value-floorf(value)
+		used += int(integers[key])
+	var total := roundi(float(resolved.total))
+	while used<total and not fractions.is_empty():
+		var best := ""
+		var largest := -1.0
+		for key in SCHOOLS:
+			if fractions.has(key) and float(fractions[key])>largest:
+				best=key
+				largest=float(fractions[key])
+		integers[best]+=1
+		fractions.erase(best)
+		used+=1
+	return {"damage":total,"components":integers}

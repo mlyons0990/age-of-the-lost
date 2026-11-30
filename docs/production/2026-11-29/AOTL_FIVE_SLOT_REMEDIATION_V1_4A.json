@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "path": "ranger.tracker.beastmaster.worldstalker",
+      "remove": "Pounce Command",
+      "replacement": "Call Companion",
+      "contract": "When a companion is active and a coordinated pounce is primed, manual Call Companion recast consumes the payload and commands the pounce; same cooldown group as Pounce Command, no independent extra charge.",
+      "loadout": [
+        "Aimed Shot",
+        "Quick Shot",
+        "Snare",
+        "Call Companion",
+        "Scatter Trap"
+      ],
+      "groups": [
+        [
+          "Snare"
+        ],
+        [
+          "Scatter Trap"
+        ],
+        [
+          "Call Companion"
+        ],
+        [
+          "Call Companion"
+        ],
+        [
+          "Quick Shot",
+          "Hunting Mark"
+        ],
+        [
+          "Aimed Shot",
+          "Piercing Arrow"
+        ]
+      ],
+      "static_fit": true,
+      "tests": [
+        "valid manual cast consumes exactly one payload",
+        "shared cooldown prevents duplicate activation",
+        "invalid target does not commit",
+        "secondary hit cannot trigger another command",
+        "death/zone/respec clears payload",
+        "missing required equipped skill disables adapter"
+      ],
+      "runtime": "NOT RUN"
+    },
+    {
+      "path": "ranger.beastkeeper.warden.worldstalker",
+      "remove": "Volley",
+      "replacement": "Aimed Shot",
+      "contract": "Aimed Shot on a marked target in a prepared territory consumes the territory payload once on manual hit; shares territory activation cooldown with Volley and cannot recursively activate traps.",
+      "loadout": [
+        "Aimed Shot",
+        "Quick Shot",
+        "Snare",
+        "Call Companion",
+        "Pounce Command"
+      ],
+      "groups": [
+        [
+          "Call Companion"
+        ],
+        [
+          "Aimed Shot"
+        ],
+        [
+          "Pounce Command"
+        ],
+        [
+          "Snare"
+        ],
+        [
+          "Aimed Shot"
+        ],
+        [
+          "Quick Shot",
+          "Hunting Mark"
+        ],
+        [
+          "Aimed Shot",
+          "Piercing Arrow"
+        ]
+      ],
+      "static_fit": true,
+      "tests": [
+        "valid manual cast consumes exactly one payload",
+        "shared cooldown prevents duplicate activation",
+        "invalid target does not commit",
+        "secondary hit cannot trigger another command",
+        "death/zone/respec clears payload",
+        "missing required equipped skill disables adapter"
+      ],
+      "runtime": "NOT RUN"
+    },
+    {
+      "path": "occultist.soulbinding.hexbinder.gravelord",
+      "remove": "Grave Command",
+      "replacement": "Raise Servant",
+      "contract": "Manual Raise Servant recast while elite servant exists issues its stored command instead of summoning; shares command cooldown with Grave Command; invalid target preserves payload before commit.",
+      "loadout": [
+        "Soul Bolt",
+        "Curse",
+        "Raise Servant",
+        "Drain",
+        "Soul Harvest"
+      ],
+      "groups": [
+        [
+          "Soul Bolt"
+        ],
+        [
+          "Soul Harvest"
+        ],
+        [
+          "Drain",
+          "Void Collapse"
+        ],
+        [
+          "Curse"
+        ],
+        [
+          "Soul Bolt"
+        ],
+        [
+          "Raise Servant"
+        ],
+        [
+          "Raise Servant"
+        ]
+      ],
+      "static_fit": true,
+      "tests": [
+        "valid manual cast consumes exactly one payload",
+        "shared cooldown prevents duplicate activation",
+        "invalid target does not commit",
+        "secondary hit cannot trigger another command",
+        "death/zone/respec clears payload",
+        "missing required equipped skill disables adapter"
+      ],
+      "runtime": "NOT RUN"
+    }
+  ],
+  "conditional_fit": 216,
+  "runtime": "NOT RUN"
+}

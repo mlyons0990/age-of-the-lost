@@ -103,7 +103,9 @@ func _crossfade(layer: String, incoming: AudioStreamOggVorbis) -> void:
 		if not voice.playing:
 			continue
 		var target := 1.0 if index == next else 0.0
-		tween.tween_method(_apply_gain.bind(voice), db_to_linear(voice.volume_db), target, FADE_SECONDS)
+		# Blend power so two unrelated loops do not dip at the midpoint.
+		var initial_gain := db_to_linear(voice.volume_db)
+		tween.tween_method(_apply_power.bind(voice), initial_gain * initial_gain, target, FADE_SECONDS)
 	tween.chain().tween_callback(_finish_transition.bind(layer, next))
 
 func _finish_transition(layer: String, active: int) -> void:
@@ -115,8 +117,8 @@ func _finish_transition(layer: String, active: int) -> void:
 			voices[index].stream = null
 	channel.transition = null
 
-func _apply_gain(gain: float, voice: AudioStreamPlayer) -> void:
-	voice.volume_db = linear_to_db(maxf(gain, 0.0001))
+func _apply_power(power: float, voice: AudioStreamPlayer) -> void:
+	voice.volume_db = linear_to_db(maxf(sqrt(power), 0.0001))
 
 func _exit_tree() -> void:
 	for channel in _channels.values():

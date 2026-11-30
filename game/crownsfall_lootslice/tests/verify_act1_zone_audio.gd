@@ -24,6 +24,14 @@ func _playing(mixer: Node, bus: StringName) -> int:
 			total += 1
 	return total
 
+func _voice_power(mixer: Node, bus: StringName) -> float:
+	var power := 0.0
+	for voice in mixer.get_children():
+		if voice is AudioStreamPlayer and voice.bus == bus and voice.playing:
+			var gain := db_to_linear(voice.volume_db)
+			power += gain * gain
+	return power
+
 func _run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var built: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign_built.json"))
@@ -83,6 +91,9 @@ func _run() -> void:
 		"Actual zone travel selects the Kingsroad pair")
 	_check(_playing(mixer, &"AOTL Music") == 2 and _playing(mixer, &"AOTL Ambience") == 2,
 		"Both layers crossfade with outgoing and incoming voices")
+	for bus in [&"AOTL Music", &"AOTL Ambience"]:
+		var power := _voice_power(mixer, bus)
+		_check(absf(power - 1.0) < 0.05, "%s stays within 5%% of its settled power during travel (%.3f)" % [bus, power])
 	await create_timer(1.0).timeout
 	_check(_playing(mixer, &"AOTL Music") == 1 and _playing(mixer, &"AOTL Ambience") == 1,
 		"Completed fades stop the outgoing voices")

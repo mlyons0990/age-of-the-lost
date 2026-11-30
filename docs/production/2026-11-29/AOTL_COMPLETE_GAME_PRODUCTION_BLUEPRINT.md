@@ -266,6 +266,9 @@ Owner-approved critical damage: base 150% for all classes except primary Dexteri
 
 Owner-approved final primary/secondary pairs (unique even unordered): Warrior STR/VIT; Mage INT/WIS; Rogue DEX/STR; Druid WIS/CHA; Ranger DEX/CHA; Oathkeeper STR/WIS; Occultist INT/CHA; Artificer INT/DEX. Oathkeeper follows Paladin/Templar identity: plate, Conviction, melee combat, divine magic, healing and protection. Both enhanced attributes retain ×1.5 scaling (INT mana explicit +3/+5); Rogue/Ranger retain 175% base critical damage. No other class changes.
 
+### 11.10 Class damage and resistance affinities
+Owner direction: Oathkeeper physical/radiant; Druid frost alongside Mage; Artificer radiant via ancient technology countering holy powers. Every damage type must have at least two typical classes. Gear supplements resistances across all classes, with talent and skill defenses focusing on preferred affinities. Proposed full mapping: physical Warrior/Rogue/Ranger/Oathkeeper; fire Mage/Artificer; frost Mage/Druid; lightning Mage/Druid/Artificer; nature Druid/Ranger; arcane Mage/Occultist/Artificer; shadow Rogue/Occultist; radiant Oathkeeper/Artificer. See [affinity registry](AOTL_DAMAGE_RESISTANCE_AFFINITIES_V0_1.json). Affinities do not grant automatic passives, restrict gear access, or imply new offensive skill access. Physical armor remains distinct; no defensive weapon affixes. Exact skill/talent changes, resistance caps and tuning pending. Runtime not implemented.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

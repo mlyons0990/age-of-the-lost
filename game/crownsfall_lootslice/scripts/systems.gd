@@ -126,6 +126,19 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 		if it is Dictionary:
 			for k in a: a[k] += float(it.get(k, 0.0))
 			for k in g: g[k] += float(it.get(k, 0.0))
+	# Keep the legacy path as default until engine regression and balance acceptance.
+	if OS.get_cmdline_user_args().has("--attribute-scaling-v04"):
+		var ab := preload("res://scripts/attribute_scaling.gd").bonuses(a,class_id)
+		var ap: float = (10 + 3 * (level - 1) + g.dmg) * (1 + float(ab.physical_attack_power_additive) + float(modifiers.get("dmg",0)))
+		var sp: float = (10 + 2.5 * (level - 1) + g.spell_power) * (1 + float(ab.spell_power_additive) + float(modifiers.get("spell_dmg",0)))
+		return {"max_hp":round((60 + (8 if class_id=="mage" else 12)*(level-1)+float(ab.max_hp)+g.hp)*(1+float(modifiers.get("hp",0)))),
+			"max_mp":round(30+3*(level-1)+float(ab.max_mana)),
+			"dmg":ap,"spell_power":sp,
+			"armor":(5+2*level+g.armor)*(1+float(modifiers.get("armor",0))),
+			"crit":clampf(0.03+float(ab.crit_chance_fraction)+g.crit+float(modifiers.get("crit",0)),0,0.6),
+			"mana_regen":2+float(ab.mana_regen_per_second),
+			"attack_speed_additive":float(ab.attack_speed_additive),
+			"attribute_bonuses":ab,"attributes":a,"m":modifiers}
 	var power: float = (10 + 3 * (level - 1) + g.dmg) * (1 + 0.008 * a.strength + float(modifiers.get("dmg", 0)))
 	var spell: float = power * (1 + 0.006 * a.intelligence) + g.spell_power
 	if class_id == "mage": spell = (10 + 2.5 * (level - 1) + g.spell_power) * (1 + 0.018 * a.intelligence + float(modifiers.get("spell_dmg", 0)))

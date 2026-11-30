@@ -14,6 +14,7 @@ var save_message: Label
 var save_retry: Button
 
 const Resolver := preload("res://scripts/effect_resolver.gd")
+const SpellTooltip := preload("res://scripts/spell_tooltip.gd")
 const Systems := preload("res://scripts/systems.gd")
 const Mastery := preload("res://scripts/mastery_data.gd")
 var inventory_shell: Control
@@ -83,6 +84,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	for i in mini(5,overlay_buttons.size()):
+		var sk: Dictionary=player.skill_def(["basic","s1","s2","s3","s4"][i])
+		overlay_buttons[i].tooltip_text=String(sk.get("name","")) if char_panel==null or page=="spells" else ""
 	if is_instance_valid(loot_hint):
 		var count: int=main.nearby_loot(false).size()
 		loot_hint.visible=count>0 and char_panel==null and start_panel==null and choice_panel==null and death_panel==null
@@ -721,6 +725,11 @@ func _trial_page(box: VBoxContainer) -> void:
 class SpellDrop extends Button:
 	var ui: CanvasLayer
 	var slot_index := -1
+	func _make_custom_tooltip(_text: String) -> Object:
+		if slot_index<0 or slot_index>=5: return null
+		var sk: Dictionary=ui.player.skill_def(["basic","s1","s2","s3","s4"][slot_index])
+		if sk.is_empty(): return null
+		return SpellTooltip.for_player(ui.player,sk,true,ui._icon(String(sk.get("variant",sk.id))))
 	func _can_drop_data(_at: Vector2,data: Variant) -> bool:
 		return slot_index>=0 and slot_index<5 and ui.page=="spells" and data is Dictionary and data.get("kind","")=="spellbook_spell" and data.get("id") is String and GD.unlocked(ui.player,data.id)
 	func _drop_data(at: Vector2,data: Variant) -> void:

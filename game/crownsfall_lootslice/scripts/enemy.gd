@@ -85,7 +85,7 @@ func take_hit(amount: int, crit: bool, from: Vector2, opt: Dictionary) -> float:
 		for school in Schools.SCHOOLS:
 			var component := int(opt.damage_components.get(school,0))
 			if component<=0: continue
-			main.fx_text.text(position+Vector2(0,-24*shown),str(component),Schools.color_for(school),crit)
+			main.fx_text.damage_text(position,str(component),Schools.color_for(school),crit)
 			shown+=1
 	else:
 		main.fx_text.text(position, str(amount), text_color, crit)
@@ -112,7 +112,10 @@ func _advance_burn(delta: float) -> bool:
 	while burn_tick >= 0.5 - 0.00001:
 		burn_tick = maxf(0, burn_tick - 0.5)
 		if not invulnerable: hp -= burn_dps * 0.5
-		main.fx_text.text(position, "%.1f" % (burn_dps * 0.5), Color("ff9a4a"))
+		if OS.get_cmdline_user_args().has("--elemental-combat-v01"):
+			if not invulnerable: main.fx_text.damage_text(position,"%.1f" % (burn_dps * 0.5),Schools.color_for("fire"),false)
+		else:
+			main.fx_text.text(position, "%.1f" % (burn_dps * 0.5), Color("ff9a4a"))
 		if hp <= 0:
 			main.kill_enemy(self,{"origin":"burn","proc_depth":0,"was_burning":true}); return true
 	if burn <= 0.00001:

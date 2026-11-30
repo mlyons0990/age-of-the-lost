@@ -465,6 +465,10 @@ func hurt(amount: float, src_level: int, school: String = "physical", penetratio
 	if OS.get_cmdline_user_args().has("--utility-affixes-v01") and OS.get_cmdline_user_args().has("--elemental-combat-v01") and school == "physical":
 		var utility: Dictionary = s.get("utility",{})
 		incoming = round(Utility.physical_after_armor(incoming,float(utility.get("physical_mitigation",0.0))))
+		# Current prototype offhand type is Kite Shield; focus is a separate slot type.
+		var shield: bool = gear.offhand is Dictionary and gear.offhand.get("slot","") == "offhand"
+		if shield and float(utility.get("block_chance",0.0)) > 0.0:
+			incoming = round(Utility.after_block(incoming,float(utility.get("block_chance",0.0)),float(utility.get("block_effectiveness",0.0)),randf(),true))
 	var absorbed := minf(ward_amount, incoming) if ward_time > 0 else 0.0
 	ward_amount -= absorbed
 	incoming -= absorbed
@@ -919,7 +923,7 @@ func _physics_process(delta: float) -> void:
 
 	idle_time = 0.0
 	sprite.scale = Vector2.ONE * SPRITE_SCALE
-	var remaining := SPEED * delta
+	var remaining := SPEED * delta * (1.0+clampf(float(s.get("utility",{}).get("movement_speed",0.0)),0.0,0.5))
 	while remaining > 0.0 and path_index < path.size():
 		var to: Vector2 = path[path_index] - global_position
 		# Convert the on-screen offset into "ground" distance.

@@ -7,17 +7,21 @@ extends Node
 const ARMOR_SHADER := preload("res://shaders/hero_armor.gdshader")
 var body: Node3D
 var class_data: Resource
+var equipment_sockets: Node
+var original_visibility := {}
 var originals := {}              # mesh instance id -> [original material per surface]
 var applied := {}                # slot -> visual id (for tests)
 
-func setup(hero_body: Node3D, cd: Resource) -> void:
+func setup(hero_body: Node3D, cd: Resource, sockets: Node = null) -> void:
 	body = hero_body
 	class_data = cd
+	equipment_sockets = sockets
 	for mi in body.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		var mats := []
 		for i in m.mesh.get_surface_count(): mats.append(m.mesh.surface_get_material(i))
 		originals[m.get_instance_id()] = mats
+		original_visibility[m.get_instance_id()] = m.visible
 
 func _meshes(prefix: String) -> Array:
 	var out := []
@@ -33,12 +37,21 @@ func _visual(list: Array, item) -> Resource:
 ## Apply the whole gear set (slot -> item dictionary, as in game_state.gd).
 func apply(gear: Dictionary) -> void:
 	if body == null or class_data == null: return
-	_style(_visual(class_data.weapon_visuals, gear.get("weapon")), "weapon", class_data.weapon_visuals[0].mesh_prefix if not class_data.weapon_visuals.is_empty() else "")
-	var off = gear.get("offhand")
-	var off_prefix: String = class_data.offhand_visuals[0].mesh_prefix if not class_data.offhand_visuals.is_empty() else ""
-	for m in _meshes(off_prefix): m.visible = off != null
-	_style(_visual(class_data.offhand_visuals, off), "offhand", off_prefix)
+	_apply_hand_item(gear, "weapon", class_data.weapon_visuals)
+	_apply_hand_item(gear, "offhand", class_data.offhand_visuals)
 	_armor(_visual(class_data.armor_visuals, gear.get("armor")))
+
+func _apply_hand_item(gear: Dictionary, slot: String, visuals: Array) -> void:
+	var item = gear.get(slot)
+	var prefix: String = visuals[0].mesh_prefix if not visuals.is_empty() else ""
+	var socket_meshes: Array = []
+	if is_instance_valid(equipment_sockets):
+		equipment_sockets.set_builtin_equipped(slot, item != null)
+		socket_meshes = equipment_sockets.built_in.get(slot, [])
+	for mesh in _meshes(prefix):
+		if mesh not in socket_meshes:
+			mesh.visible = item != null and bool(original_visibility.get(mesh.get_instance_id(), true))
+	_style(_visual(visuals, item), slot, prefix)
 
 func _style(v: Resource, slot: String, prefix: String) -> void:
 	applied[slot] = v.id if v != null else ""

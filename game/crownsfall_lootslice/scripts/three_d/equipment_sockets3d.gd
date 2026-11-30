@@ -1,10 +1,10 @@
 extends Node
-## Non-destructive 3D equipment sockets for AOTL's articulated Warrior.
+## Non-destructive 3D equipment sockets for AOTL's articulated heroes.
 ## Actual inventory systems can call equip_scene()/unequip() without modifying
 ## any baked animation, imported GLB, or skinned mesh. Runtime-only attachment.
 
 const SLOT_BONES := {
-	"weapon": ["WeaponRoot", "HandR", "RightHand"],    # RightHand: pilot knight (right-handed, sword)
+	"weapon": ["WeaponRoot", "MAGE_Staff_Grip", "HandR", "RightHand"],    # RightHand: pilot knight (right-handed, sword)
 	"offhand": ["ShieldRoot", "HandL", "LeftHand"]     # LeftHand: pilot knight (shield)
 }
 
@@ -15,13 +15,14 @@ var equipped: Dictionary = {}
 var built_in: Dictionary = {}
 var original_visibility: Dictionary = {}
 var available: bool = false
+var inventory_equipped: Dictionary = {}
 
 static func belongs_to_slot(mesh_name: String, slot: String) -> bool:
 	var s := mesh_name.to_lower()
 	if slot == "weapon":
-		return s.contains("weapon_")
+		return s.contains("weapon_") or s.begins_with("mage_staff")
 	if slot == "offhand":
-		return s.contains("shield_")
+		return s.contains("shield_") or s.begins_with("mage_tome")
 	return false
 
 func configure(imported_model: Node3D) -> bool:
@@ -84,7 +85,7 @@ func equip_node(slot: String, item: Node3D, local_offset: Transform3D = Transfor
 	socket.add_child(item)
 	item.transform = local_offset
 	equipped[slot] = item
-	_set_builtin_visibility(slot, false)
+	_sync_builtin_visibility(slot)
 	return true
 
 func unequip(slot: String) -> void:
@@ -92,20 +93,28 @@ func unequip(slot: String) -> void:
 		return
 	var item: Node3D = equipped.get(slot) as Node3D
 	if is_instance_valid(item):
+		item.hide()
 		item.queue_free()
 	equipped[slot] = null
-	_set_builtin_visibility(slot, true)
+	_sync_builtin_visibility(slot)
 
 func unequip_all() -> void:
 	for slot in sockets:
 		unequip(slot)
 
-func _set_builtin_visibility(slot: String, restore: bool) -> void:
+## Inventory controls whether the model's baked item is eligible to show.
+## A socket attachment takes precedence until it is removed.
+func set_builtin_equipped(slot: String, present: bool) -> void:
+	inventory_equipped[slot] = present
+	_sync_builtin_visibility(slot)
+
+func _sync_builtin_visibility(slot: String) -> void:
+	var show := bool(inventory_equipped.get(slot, true)) and not is_instance_valid(equipped.get(slot))
 	for mesh in built_in.get(slot, []):
 		if not is_instance_valid(mesh):
 			continue
 		var original := bool(original_visibility.get(mesh.get_instance_id(), true))
-		mesh.visible = original if restore else false
+		mesh.visible = original and show
 
 func status() -> Dictionary:
 	var out := {}

@@ -4,13 +4,13 @@
 
 This pass polishes Act 1's zone audio and makes the active Warrior and Mage rigs respect inventory equipment. It preserves the painterly anime styling, blue-and-gold Crownsfall palette, existing camera and class silhouettes. The Warrior reads through plate, cape, sword and shield. The Mage reads through layered robes and the tall crystal staff. The current playable assets remain the baseline for art and deformation work. This is a production candidate for integration review.
 
-Use the production blueprint v2.2 §§6–7 and §18, the class bible, and the approved camera reference. Treat the owner gameplay-scale visual review as a release gate. The adjacent procedural loot and class UI branches are separate work.
+This work follows the production blueprint v2.2 Prompts 06, 07 and 18, §§6–7 and §18, the class bible, and the approved camera reference. Treat the owner gameplay-scale visual review as a release gate. The adjacent procedural loot and class UI branches are separate work.
 
 - Gameplay baseline commit `1a0ec51db55b8863d400a5f3065852ec6879eb00` on `art/higgsfield-phase1-heroes-2026-11-20`.
 - Warrior source `art/higgsfield_2026-11/pilot/knight_pilot_armed_source.blend` (Git blob `fc3ed6352322e1a90c51d074c72869380f158e35`). Runtime GLB `game/crownsfall_lootslice/models/higgsfield_pilot/knight_pilot_armed.glb` (LFS SHA-256 `8e2e2bbdb9ded63ba0c0a59559420abb303bbb8fa1fe8075789ef1a23096fcc6`).
 - Mage source `art/higgsfield_2026-11/mage/mage_pilot_armed_source.blend` (Git blob `a43afa7f51ab4041ba2bdae8154b14c92eb46aa2`). Runtime GLB `game/crownsfall_lootslice/models/higgsfield_mage/mage_pilot_armed.glb` (LFS SHA-256 `7e983469cfa8e92343a9235fbe460bb89ee189ef558ea343ae9fcc760e46af66`).
 
-Blender 4.3.2 opened both runtime exports and the local checksums match Git LFS. Source .blend references were verified in the Git tree. Source re-export and the blueprint's Blender 5.2.x round trip still require verification.
+Blender 4.3.2 opened both runtime exports and the local checksums match Git LFS. Source .blend references were verified in the Git tree. The checksum-verified Warrior source has a Blender 5.2 file header. The installed Blender 4.3.2 rejected that source, while the runtime GLB reads correctly. Re-export and source-level deformation editing require the compatible Blender version.
 
 ## This pass
 
@@ -20,9 +20,9 @@ Act 1 music and ambience now use equal-power crossfades. Travel between unrelate
 
 ## Evidence
 
-- Godot 4.6.3 ran 36/36 equipment checks headless and 36/36 in rendered Crownsfall. The new fixture boots the actual game scene with isolated user data. It checks starter props, real inventory unequip and re-equip, Mage staff and tome socket binding, replacing both hand props, and restoring only eligible baked meshes.
+- Godot 4.6.3 ran 36/36 equipment checks headless on the standalone PR code and 36/36 in rendered Crownsfall on the combined review build. The new fixture boots the actual game scene with isolated user data. It checks starter props, real inventory unequip and re-equip, Mage staff and tome socket binding, replacing both hand props, and restoring only eligible baked meshes.
 - Existing pilot checks passed 29/29 for the Warrior and 83/83 for the Mage. The Warrior tested the standard roll, actual sword sweep, locomotion speed calibration, feet and gameplay size. The Mage tested foot IK, grip and toe constraints, four separate cast clips, release timing, damage and cooldown. The existing equipment socket fixture passed 12/12.
-- Real Godot screenshots show Crownsfall with the starter gear and empty main hand for both classes. The separate neutral-light idle capture shows front, side, back and three-quarter views of the actual armed GLBs, including the Mage test tome in the staged model. The tome is absent in the Mage's starter loadout.
+- Real Godot screenshots show Crownsfall with the starter gear and empty main hand for both classes. The separate neutral-light idle capture shows front, side, back and three-quarter views of the actual armed GLBs, including the Mage test tome in the staged model. The tome is absent in the Mage's starter loadout. A 24-frame side-by-side GIF shows the actual controller playing Warrior Slash and Mage Bolt in the rig lab.
 - Act 1 audio passed 73/73 checks in the integrated review, including both layers at 1.000 combined relative power during tested travel. Opening checks passed 15/15. Assisted campaign regression with enemy physics enabled passed 322/322 on the combined recovery, navigation and Living World review build, with one ObjectDB shutdown warning. A full manual playthrough and target hardware signoff remain open.
 
 ## Blueprint coverage and next production gates
@@ -35,7 +35,7 @@ Act 1 music and ambience now use equal-power crossfades. Travel between unrelate
 | §6.5–6.6 · Articulation and deformation | Baseline Warrior has 24 bones. Mage has 25 with a separate staff grip. Both animate pelvis, spine and limb joints. | Author and verify finger/grip controls where the weapon meets the hand. Cape, robe and fingers lack independent bones in these exports. Choose the smallest compatible rig extension that preserves retargeting. Check normalized weights, hard plate clearances and cloth overlap during slash, block, roll, sprint, kneel and cast. |
 | §6.7–6.8 · Equipment and anchors | Four main/offhand bindings validated across the two classes. Existing attachments take precedence over baked props. | Author calibrated helm, back/cape and projectile/FX anchors. Hook approved replacement mesh variants to inventory, including light/base and armored sets, then test collision, grounded motion, prop alignment and visibility in idle, run, slash and cast. Test an older save and inventory-full failure on the final integration branch. |
 | §7.1–7.8 · Clip contracts and gameplay states | Locomotion, roll timing, Warrior slash/contact, four Mage cast release phases, and cooldowns tested on the existing runtime. | Record each released clip's blends, stamina/mana, cancel window, speed, foot contacts, hit and FX/SFX events and start/end pose. Finish hit, stagger and interaction states, stopping, turning and diagonal transitions. Test retargets and directional blending at normal and stressed frame rates. |
-| §7.9–7.12, §18 · Deformation and release QA | Fixed-camera stills, live scene screenshots and test logs. Measured gates cover Mage toe height and staff drift and Warrior sweep contact and stride. | Record live GIFs and close crops of contact, hands, elbows, head and cloth through transitions. Measure planted foot drift, hyperextension, loop closure, cape intersections and gear clearance. Run 30/60/120 FPS input/cancel/respawn tests and profile peak encounter load. Archive owner-approved clip and art review decisions. |
+| §7.9–7.12, §18 · Deformation and release QA | Fixed-camera stills, live scene screenshots, a real Slash/Bolt rig-lab GIF and test logs. Measured gates cover Mage toe height and staff drift and Warrior sweep contact and stride. | Record live GIFs and close crops of contact, hands, elbows, head and cloth through transitions. Measure planted foot drift, hyperextension, loop closure, cape intersections and gear clearance. Run 30/60/120 FPS input/cancel/respawn tests and profile peak encounter load. Archive owner-approved clip and art review decisions. |
 | §6.10 · Enemy rigs | Separate from this playable hero patch. | Track humanoid/revenant, brute, quadruped and wraith skeleton families independently. Approve each family and its gait before applying shared animation. |
 
 The first art task should use the pinned Warrior and Mage source scenes to address palm-to-prop grip and shoulder/cloth clearance on the existing silhouettes. The same neutral framing plus the Crownsfall camera makes it possible to compare pose and material changes directly. Start with idle, carry/run, Warrior slash and Mage cast, then extend to roll and hit reaction. Keep the working pilot exports as rollback while collecting motion evidence.
@@ -49,6 +49,7 @@ godot --headless --path . --script res://tests/verify_hero_equipment_visibility.
 godot --headless --path . --script res://tests/verify_pilot_knight_lab.gd
 godot --headless --path . --script res://tests/verify_pilot_mage.gd
 godot --path . --script res://tests/capture_hero_model_turnarounds.gd -- --out=/tmp/aotl-turnarounds
+godot --path . --script res://tests/capture_hero_model_motion.gd -- --out=/tmp/aotl-motion
 ```
 
 The gameplay equipment fixture also accepts `--screenshots=<existing absolute directory>` when run with a display. The tests change saves, so use isolated user data on every run.

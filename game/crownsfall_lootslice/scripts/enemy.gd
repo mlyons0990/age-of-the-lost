@@ -3,6 +3,7 @@ extends Node2D
 ## Chases the knight, winds up (red warning wedge), then strikes.
 
 const GD := preload("res://scripts/game_data.gd")
+const Schools := preload("res://scripts/damage_schools.gd")
 const TEX := {
 	"slime": preload("res://assets/enemies/slime.png"),
 	"revenant": preload("res://assets/enemies/revenant.png"),
@@ -77,7 +78,9 @@ func take_hit(amount: int, crit: bool, from: Vector2, opt: Dictionary) -> float:
 	kb += dir * k * 10.0
 	if opt.has("stun"):
 		stun = maxf(stun, float(opt["stun"]) * (0.5 if elite else 1.0))
-	main.fx_text.text(position, str(amount), Color("ffd84a") if crit else Color.WHITE, crit)
+	var text_color := Color("ffd84a") if crit else Color.WHITE
+	if opt.has("damage_school"): text_color = Schools.color_for(String(opt.damage_school))
+	main.fx_text.text(position, str(amount), text_color, crit)
 	var cols: Array = opt.get("colors", [Color.WHITE, Color("ffd2a0")])
 	main.fx_parts.burst(position, 10 if crit else 5, cols, 3.0, 70.0)
 	if crit:
@@ -147,7 +150,7 @@ func _process(delta: float) -> void:
 			atk_cd = t["atk_cd"]
 			struck = 0.18
 			if d_p <= float(t["range"]) + 0.45:
-				player.hurt(dmg, level)
+				player.hurt(dmg, level, String(t.get("damage_school","physical")), t.get("penetration",{}))
 	elif d_p <= float(t["range"]) + 0.2:
 		if atk_cd <= 0.0:
 			state = "windup"

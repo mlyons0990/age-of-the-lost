@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "zone": "sunken_chapel",
+  "biome": "flooded_crypt",
+  "era": "act_1",
+  "emitters": [
+    {
+      "id": "chapel_bridge_fall",
+      "kind": "fall_water",
+      "polygon_px": [
+        [
+          4424,
+          1634
+        ],
+        [
+          4601,
+          1613
+        ],
+        [
+          4643,
+          1957
+        ],
+        [
+          4601,
+          2071
+        ],
+        [
+          4476,
+          2071
+        ],
+        [
+          4445,
+          1915
+        ]
+      ],
+      "radius_m": 22,
+      "audio": true
+    },
+    {
+      "id": "chapel_basin",
+      "kind": "fountain_water",
+      "polygon_px": [
+        [
+          8474,
+          4444
+        ],
+        [
+          8713,
+          4330
+        ],
+        [
+          8984,
+          4288
+        ],
+        [
+          9275,
+          4320
+        ],
+        [
+          9567,
+          4444
+        ],
+        [
+          9671,
+          4663
+        ],
+        [
+          9556,
+          4840
+        ],
+        [
+          9275,
+          4954
+        ],
+        [
+          8901,
+          4944
+        ],
+        [
+          8609,
+          4830
+        ],
+        [
+          8474,
+          4653
+        ]
+      ],
+      "radius_m": 22,
+      "audio": false
+    },
+    {
+      "id": "upper_bridge_lamp",
+      "kind": "sconce",
+      "at_px": [
+        4508,
+        1228
+      ],
+      "base_px": [
+        4508,
+        1364
+      ],
+      "height_m": 1.32,
+      "radius_m": 12.5,
+      "seed": 7317
+    },
+    {
+      "id": "western_arch_lamp",
+      "kind": "sconce",
+      "at_px": [
+        5632,
+        739
+      ],
+      "base_px": [
+        5632,
+        874
+      ],
+      "height_m": 1.32,
+      "radius_m": 12.5,
+      "seed": 7550
+    },
+    {
+      "id": "basin_west_lantern",
+      "kind": "lamp",
+      "at_px": [
+        8536,
+        4913
+      ],
+      "base_px": [
+        8536,
+        5069
+      ],
+      "height_m": 1.52,
+      "radius_m": 12.5,
+      "seed": 7783
+    },
+    {
+      "id": "basin_east_lantern",
+      "kind": "lamp",
+      "at_px": [
+        9515,
+        4923
+      ],
+      "base_px": [
+        9515,
+        5069
+      ],
+      "height_m": 1.42,
+      "radius_m": 12.5,
+      "seed": 8016
+    },
+    {
+      "id": "altar_brazier",
+      "kind": "brazier",
+      "at_px": [
+        10066,
+        989
+      ],
+      "base_px": [
+        10066,
+        1207
+      ],
+      "height_m": 2.13,
+      "radius_m": 12.5,
+      "seed": 8249
+    }
+  ]
+}

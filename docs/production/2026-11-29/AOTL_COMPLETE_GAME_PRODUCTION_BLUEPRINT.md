@@ -262,6 +262,8 @@ Owner direction: all six attributes useful to every class; primary and secondary
 
 Owner tuning update: INT grants +3 max mana standard / +5 enhanced per point (explicit universal effect override); DEX grants +0.25% additive attack speed standard / +0.375% enhanced. All classes use identical rules. Stamina remains planned, not implemented in inspected player script; exact costs, regeneration and use cases not yet approved.
 
+Owner-approved critical damage: base 150% for all classes except primary Dexterity Rogue and Ranger, which have 175%. Secondary Dexterity Artificer remains 150%. Additive critical damage stacks on base; opt-in implementation committed, runtime pending.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

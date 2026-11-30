@@ -6,6 +6,7 @@ extends Node2D
 const Systems := preload("res://scripts/systems.gd")
 const Resolver := preload("res://scripts/effect_resolver.gd")
 const Schools := preload("res://scripts/damage_schools.gd")
+const Utility := preload("res://scripts/utility_affixes.gd")
 const Projectile := preload("res://scripts/projectile.gd")
 const GD := preload("res://scripts/game_data.gd")
 const Mastery := preload("res://scripts/mastery_data.gd")
@@ -461,6 +462,9 @@ func hurt(amount: float, src_level: int, school: String = "physical", penetratio
 		defenses["armor"] = s.armor
 		incoming = maxf(0.0,round(Schools.mitigate(amount,school,defenses,penetration,src_level)*randf_range(0.9,1.1)))
 		if incoming <= 0.0: return
+	if OS.get_cmdline_user_args().has("--utility-affixes-v01") and OS.get_cmdline_user_args().has("--elemental-combat-v01") and school == "physical":
+		var utility: Dictionary = s.get("utility",{})
+		incoming = round(Utility.physical_after_armor(incoming,float(utility.get("physical_mitigation",0.0))))
 	var absorbed := minf(ward_amount, incoming) if ward_time > 0 else 0.0
 	ward_amount -= absorbed
 	incoming -= absorbed
@@ -710,7 +714,8 @@ func drink_potion() -> void:
 		return
 	potions -= 1
 	main.sound.play_cue("potion")
-	heal(max_hp * 0.45)
+	var bonus := clampf(float(stats().get("utility",{}).get("potion_effectiveness",0.0)),0.0,1.0)
+	heal(max_hp * 0.45 * (1.0+bonus))
 	main.fx_parts.burst(position, 14, [Color("ff8a8a"), Color.WHITE], 2.0, 80.0)
 
 

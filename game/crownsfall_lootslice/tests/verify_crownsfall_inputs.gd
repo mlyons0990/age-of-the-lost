@@ -78,8 +78,57 @@ func _run() -> void:
 		_key(KEY_SPACE)
 		_check(lab.player.dodge_t > 0.0, "Space starts a dodge")
 
+	await _verify_mira_dialogue(lab)
 	lab.queue_free()
 	for frame in 3:
 		await process_frame
 	print("CROWNSFALL INPUT RESULT: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+
+func _verify_mira_dialogue(lab: Node3D) -> void:
+	var game = lab.get("game")
+	var mira: Dictionary = {}
+	for npc in game.npcs:
+		if npc.id == "mira":
+			mira = npc
+			break
+	_check(not mira.is_empty(), "Mira is present at the opening quest")
+	if mira.is_empty():
+		return
+
+	# Start this interaction inside talk range to isolate dialogue input from navigation.
+	var spot: Vector3 = mira.pos + Vector3.UP * 0.08
+	lab.get("player").global_position = spot
+	lab.set("zone_last_ok", spot)
+	lab.set("zone_cam_focus", Vector3.INF)
+	await process_frame
+	var camera: Camera3D = lab.get("camera")
+	_click(camera.unproject_position(mira.pos + Vector3.UP * 1.1))
+	_check(game.ui.panel_kind == "dialogue" and game.talking_npc == "mira",
+		"Clicking Mira opens her dialogue")
+	if game.ui.panel_kind != "dialogue":
+		return
+
+	for frame in 3:
+		await process_frame
+	var response: Button = null
+	for button in game.ui.panel.find_children("*", "Button", true, false):
+		if button.text == "I'll find out.":
+			response = button
+			break
+	_check(response != null, "Opening quest dialogue offers its response")
+	if response == null:
+		return
+	var previous_gold: int = game.state.gold
+	var button_centre := response.get_global_rect().get_center()
+	var motion := InputEventMouseMotion.new()
+	motion.position = button_centre
+	motion.global_position = button_centre
+	root.push_input(motion, true)
+	_click(button_centre)
+	await process_frame
+	_check(game.state.quest_state("Q_A01_01") == "done" and
+		game.state.quest_state("Q_A01_02") == "active", "Clicking the response completes the quest and unlocks Kingsroad")
+	_check(game.state.gold == previous_gold + int(game.quest_def("Q_A01_01").reward.gold),
+		"Dialogue turn-in grants the expected gold once")

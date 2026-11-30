@@ -7,10 +7,258 @@
     {
       "id": "citadel_falls_drift",
       "kind": "fall_mist",
-      "landmark": "Citadel Falls",
       "radius_m": 17.0,
       "height_m": 0.35,
-      "seed": 1847
+      "seed": 1847,
+      "at_px": [
+        11390,
+        1448
+      ]
+    },
+    {
+      "id": "citadel_falls_water",
+      "kind": "fall_water",
+      "polygon_px": [
+        [
+          11480,
+          923
+        ],
+        [
+          12086,
+          932
+        ],
+        [
+          12021,
+          1240
+        ],
+        [
+          12124,
+          1342
+        ],
+        [
+          11704,
+          1370
+        ],
+        [
+          11480,
+          1296
+        ]
+      ],
+      "radius_m": 24,
+      "audio": true
+    },
+    {
+      "id": "westgarden_cascade",
+      "kind": "fall_water",
+      "polygon_px": [
+        [
+          2539,
+          2666
+        ],
+        [
+          2744,
+          2704
+        ],
+        [
+          2772,
+          2881
+        ],
+        [
+          2697,
+          2927
+        ],
+        [
+          2567,
+          2853
+        ]
+      ],
+      "radius_m": 24,
+      "audio": true
+    },
+    {
+      "id": "pilgrim_fountain",
+      "kind": "fountain_water",
+      "polygon_px": [
+        [
+          2669,
+          1529
+        ],
+        [
+          2781,
+          1510
+        ],
+        [
+          2949,
+          1510
+        ],
+        [
+          3080,
+          1538
+        ],
+        [
+          3052,
+          1585
+        ],
+        [
+          2912,
+          1613
+        ],
+        [
+          2753,
+          1603
+        ],
+        [
+          2679,
+          1566
+        ]
+      ],
+      "radius_m": 24,
+      "audio": true
+    },
+    {
+      "id": "market_fountain",
+      "kind": "fountain_water",
+      "polygon_px": [
+        [
+          7737,
+          2396
+        ],
+        [
+          7802,
+          2368
+        ],
+        [
+          7924,
+          2368
+        ],
+        [
+          8073,
+          2396
+        ],
+        [
+          8064,
+          2433
+        ],
+        [
+          7970,
+          2461
+        ],
+        [
+          7830,
+          2461
+        ],
+        [
+          7746,
+          2443
+        ]
+      ],
+      "radius_m": 24,
+      "audio": true
+    },
+    {
+      "id": "bluebanner_lamp_1",
+      "kind": "lamp",
+      "at_px": [
+        6244,
+        3515
+      ],
+      "base_px": [
+        6244,
+        3692
+      ],
+      "height_m": 1.72,
+      "radius_m": 14,
+      "seed": 1880
+    },
+    {
+      "id": "bluebanner_lamp_2",
+      "kind": "lamp",
+      "at_px": [
+        8418,
+        3300
+      ],
+      "base_px": [
+        8418,
+        3403
+      ],
+      "height_m": 1.0,
+      "radius_m": 14,
+      "seed": 2103
+    },
+    {
+      "id": "bluebanner_lamp_3",
+      "kind": "lamp",
+      "at_px": [
+        9053,
+        3039
+      ],
+      "base_px": [
+        9053,
+        3188
+      ],
+      "height_m": 1.45,
+      "radius_m": 14,
+      "seed": 2326
+    },
+    {
+      "id": "bluebanner_lamp_4",
+      "kind": "lamp",
+      "at_px": [
+        5283,
+        2881
+      ],
+      "base_px": [
+        5283,
+        3076
+      ],
+      "height_m": 1.9,
+      "radius_m": 14,
+      "seed": 2549
+    },
+    {
+      "id": "city_gate_sconce_west",
+      "kind": "sconce",
+      "at_px": [
+        6347,
+        4717
+      ],
+      "base_px": [
+        6347,
+        4969
+      ],
+      "height_m": 2.45,
+      "radius_m": 10.0,
+      "seed": 7130
+    },
+    {
+      "id": "city_gate_sconce_east",
+      "kind": "sconce",
+      "at_px": [
+        7140,
+        4708
+      ],
+      "base_px": [
+        7140,
+        4960
+      ],
+      "height_m": 2.45,
+      "radius_m": 10.0,
+      "seed": 7233
+    },
+    {
+      "id": "lantern_quay_basin",
+      "kind": "canal_lantern",
+      "at_px": [
+        11060,
+        5109
+      ],
+      "base_px": [
+        11060,
+        5407
+      ],
+      "height_m": 2.9,
+      "radius_m": 10.0,
+      "seed": 7336
     }
   ]
 }

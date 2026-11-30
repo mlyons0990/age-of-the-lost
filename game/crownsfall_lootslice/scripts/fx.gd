@@ -122,13 +122,19 @@ func damage_text(at: Vector2, amount: String, color: Color, critical: bool) -> v
 		if not blocked:
 			found=true
 			break
-	# Keep density bounded; discard oldest noncritical damage text before overflow.
+	# Never evict a visible normal hit merely to discard the incoming hit.
+	# Critical feedback takes precedence only when a lane cannot be found.
 	if not found:
+		if not critical: return
+		var victim := -1
 		for i in range(items.size()):
 			if items[i].get("damage_only",false) and not items[i].get("big",false):
-				items.remove_at(i)
+				victim=i
 				break
-		return
+		if victim<0: return
+		var previous: Dictionary = items[victim]
+		chosen=previous.pos-Vector2(0,previous.z)
+		items.remove_at(victim)
 	items.append({"pos":chosen+Vector2(0,130.0),"z":130.0,"str":amount,"color":color,"big":critical,"life":1.1 if critical else 0.9,"t":0.0,"damage_only":true,"text_width":width,"text_height":height})
 
 

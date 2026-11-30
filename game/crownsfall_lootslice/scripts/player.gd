@@ -358,9 +358,12 @@ func has_circlet() -> bool:
 	return gear.helm is Dictionary and gear.helm.get("unique_id", "") == Systems.UNIQUE_ID
 
 func known_definition(id: String) -> Dictionary:
+	return preview_spell_rank(id,selected_spell_rank(id))
+
+func preview_spell_rank(id: String, rank: int) -> Dictionary:
 	var definition := Mastery.definition(GD.spells().get(id, {}), mastery, has_circlet())
 	if mage_rank_pilot() and MageRanks.BASE.has(id):
-		return MageRanks.apply(definition,level,selected_spell_rank(id))
+		return MageRanks.apply(definition,level,rank)
 	return definition
 
 func selected_spell_rank(id: String) -> int:

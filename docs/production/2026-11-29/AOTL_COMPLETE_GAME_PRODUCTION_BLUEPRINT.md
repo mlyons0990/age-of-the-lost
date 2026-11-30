@@ -220,6 +220,10 @@ Read [class interaction design](AOTL_CLASS_INTERACTIONS_V0_1.md) and [machine-re
 ### 11.3 Mandatory Class & Skill Compendium Bible v1.0 (P-CLASS-01)
 Before any class, spell, talent, resource, advancement, combat-effect, class equipment or associated UI work, read [Class & Skill Compendium Bible](AOTL_CLASS_SKILL_COMPENDIUM_V1.md), [structured design registry](AOTL_CLASS_SKILL_COMPENDIUM_V1.json), and Prompt 11. Google Drive mirror: https://docs.google.com/document/d/1Ep0o81ph6DyUQiJAABgbjOL37ZTbi74rKWZsZaORKzQ/edit. This is the common working implementation reference, with 80 proposed skill records, 72 L20/L40 interactions, 216 composed paths, 24 heroic trees with 312 draft nodes and 144 candidate L20/L40 nodes. Canonical names, eight-class structure, five active slots, ten heroic points, no gems and approved slot affixes are binding; all new skill IDs, tuning and node mechanics are draft and must be reconciled with actual source and tested. Do not treat this as balanced or playable. Use P-CLASS-01 at every milestone, preserve existing IDs/saves, and prioritize Warrior/Mage. No paid credits.
 
+
+### 11.4 Warrior/Mage refinement v1.1
+Read [design delta](AOTL_WARRIOR_MAGE_REFINEMENT_V1_1.md) and [structured delta](AOTL_WARRIOR_MAGE_REFINEMENT_V1_1.json) alongside v1.0. These supersede generic heroic node descriptions for Warrior/Mage only, retaining 78 stable draft node IDs and approved names. 54 example path loadouts and 12 statically legal ten-point builds; all mechanics and numbers are playtest seeds, runtime NOT RUN. Google compendium contains appended refinement. Remaining 18 heroic trees retain v1.0 pending refinement. Follow P-CLASS-01 and reconcile actual engine source before implementation.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

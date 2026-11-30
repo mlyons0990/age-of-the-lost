@@ -5,6 +5,7 @@ extends Node2D
 
 const Systems := preload("res://scripts/systems.gd")
 const Resolver := preload("res://scripts/effect_resolver.gd")
+const Schools := preload("res://scripts/damage_schools.gd")
 const Projectile := preload("res://scripts/projectile.gd")
 const GD := preload("res://scripts/game_data.gd")
 const Mastery := preload("res://scripts/mastery_data.gd")
@@ -450,11 +451,16 @@ func heal(v: float, quiet := false) -> void:
 	if not quiet and hp - before >= 1:
 		main.fx_text.text(position, "+%d" % int(round(hp - before)), Color("7dff8a"))
 
-func hurt(amount: float, src_level: int) -> void:
+func hurt(amount: float, src_level: int, school: String = "physical", penetration: Dictionary = {}) -> void:
 	if invuln > 0 or dead: return
 	var s := stats()
 	var reduction: float = s.armor / (s.armor + 40.0 + 12.0 * src_level)
 	var incoming := maxf(1, round(amount * (1 - reduction) * randf_range(0.9, 1.1)))
+	if OS.get_cmdline_user_args().has("--elemental-combat-v01"):
+		var defenses: Dictionary = s.get("resistances",{}).duplicate(true)
+		defenses["armor"] = s.armor
+		incoming = maxf(0.0,round(Schools.mitigate(amount,school,defenses,penetration,src_level)*randf_range(0.9,1.1)))
+		if incoming <= 0.0: return
 	var absorbed := minf(ward_amount, incoming) if ward_time > 0 else 0.0
 	ward_amount -= absorbed
 	incoming -= absorbed
@@ -497,6 +503,14 @@ func apply_packet(enemy: Node2D, packet: Dictionary, options: Dictionary = {}) -
 	var result := Resolver.resolve(packet, randf_range(0.9, 1.1), randf())
 	var opt := {"kb": packet.kb, "stun": packet.stun, "colors": fx_colors()}
 	opt.merge(options, true)
+	if OS.get_cmdline_user_args().has("--elemental-combat-v01"):
+		var defenses: Dictionary = enemy.t.get("resistances",{}).duplicate(true)
+		defenses["armor"] = enemy.t.get("armor",0.0)
+		var school := String(result.school)
+		var pen: Dictionary = packet.get("penetration",{})
+		result.damage = roundi(Schools.mitigate(float(result.damage),school,defenses,pen,level))
+		result.burn_dps = Schools.mitigate(float(result.burn_dps),"fire",defenses,pen,level)
+		opt["damage_school"] = school
 	var actual: float = enemy.take_hit(result.damage, result.crit, position, opt)
 	if actual <= 0: return 0.0
 	aura.on_damage(enemy,actual,packet)

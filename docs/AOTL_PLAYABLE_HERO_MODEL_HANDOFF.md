@@ -108,3 +108,34 @@ godot --path . --script res://tests/capture_hero_appearance.gd -- --out=/tmp/aot
 ```
 
 Asset generator `tools/build_pilot_headgear.gd` creates the two original headgear meshes as native Godot scenes. The wand reuses the project-owned Mage artwork. No paid generation or external art dependencies.
+
+## Neutral shared body v1
+
+The first editable shared-body candidate retains the approved Warrior face, gloves, rig and reference motion. Newly modeled neutral clothing replaces the old class armor. The body has one material surface and one UV layout. Helmet, chest plate, cloak, weapon and offhand meshes are absent from the base. [Editable assets and Godot review](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)
+
+The runtime donor is SHA-256 8e2e2bbdb9ded63ba0c0a59559420abb303bbb8fa1fe8075789ef1a23096fcc6. The v1 GLB is b4686b776e4ae6b718069fb6b971a094c3e29517bb43c1b55fcefe9d255f7bf2.
+
+### UV and rig contract
+
+- Preserve the packed lower-left face and glove islands. The atlas contains the retained donor texels plus mip padding. The upper-left quadrant is spare.
+- Paint class body art using the torso, sleeve, leg and base shoe charts on the right. Equipped leg gear, boots, gloves, rings, amulets and belts remain stats-only. Body armor, helmet, main hand and offhand continue to use the four-slot appearance contract.
+- Author chest textures on the common UVs or skin a deforming torso overlay to the common armature. Check joints and equipment in motion before enabling any new chest variants by default.
+- The v1 preserves 24 named joints and the inherited 0.01 skeleton scale. Blender is Z-up with −Y forward. Godot is Y-up with +Z forward. Item scene offsets remain in metres. The Blender file contains editable reference actions. The generator copies the runtime GLB's exact reference sampler bytes and bind transforms by joint name.
+
+### Verification
+
+Blender 4.3.2 reopened the source with 4,826 vertices, 4,981 faces, 1,480 quads, one material and a packed 1024 × 1024 atlas. All vertices have weights, with up to four joint influences and weight sums within 0.005 of 1. Godot 4.6.3 passed 22 checks, including 11 clip samples per joint, all four equipment mounts and headgear from all four class profiles on the same candidate body.
+
+The shoulder and sleeve joins need close deformation review before production outfit fitting. The first class atlases and non-Warrior animation retargets remain open. The existing docked inventory and class selection retain their production models and behavior during this review.
+
+### Reproduce
+
+Use the pinned Warrior GLB from the game repository and a writable output directory.
+
+```bash
+blender -b --factory-startup --python-exit-code 1 --python art/character_sources/shared_hero/build_shared_hero.py -- game/crownsfall_lootslice/models/higgsfield_pilot/knight_pilot_armed.glb /tmp/aotl-shared-build
+blender -b --factory-startup --disable-autoexec /tmp/aotl-shared-build/AOTL_Shared_Hero_Neutral.blend --python-exit-code 1 --python art/character_sources/shared_hero/verify_shared_hero_source.py
+godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_hero_body.gd -- /tmp/aotl-shared-build/shared_hero_neutral.glb
+```
+
+The builder uses Blender's bundled NumPy and leaves the donor file intact.

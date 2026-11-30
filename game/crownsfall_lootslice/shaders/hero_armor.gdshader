@@ -6,6 +6,8 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform vec4 cloth : source_color = vec4(0.0);
 uniform vec4 metal : source_color = vec4(0.0);
 uniform float roughness_v = 0.75;
+uniform sampler2D metallic_roughness : filter_linear_mipmap_anisotropic;
+uniform bool use_metallic_roughness = false;
 vec3 rgb2hsv(vec3 c) {
 	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
 	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
@@ -34,4 +36,9 @@ void fragment() {
 	}
 	ALBEDO = c;
 	ROUGHNESS = roughness_v;
+	if (use_metallic_roughness) {
+		vec2 finish = texture(metallic_roughness, UV).gb;
+		ROUGHNESS = finish.x;
+		METALLIC = finish.y;
+	}
 }

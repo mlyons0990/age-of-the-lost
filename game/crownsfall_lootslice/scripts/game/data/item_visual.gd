@@ -11,6 +11,7 @@ extends Resource
 @export var glow := Color(0, 0, 0, 0)          ## emissive rim; alpha = strength
 @export_group("Body armour tier")
 @export var albedo: Texture2D                ## replacement atlas on the shared body UVs
+@export var metallic_roughness: Texture2D    ## glTF packing: roughness in green, metallic in blue
 @export var cloth := Color(0, 0, 0, 0)         ## recolours the cape / robe (alpha 0 = keep)
 @export var metal := Color(0, 0, 0, 0)         ## tints the plate / trim (alpha 0 = keep)
 @export_group("Attached model")

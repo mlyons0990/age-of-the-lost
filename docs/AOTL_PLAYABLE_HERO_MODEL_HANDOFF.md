@@ -158,3 +158,24 @@ Run the existing neutral body build and importer checks with the updated generat
 ```bash
 blender -b --factory-startup --disable-autoexec /tmp/aotl-shared-build/AOTL_Shared_Hero_Neutral.blend --python-exit-code 1 --python art/character_sources/shared_hero/verify_shared_hero_shoulders.py
 ```
+
+## Shared body class outfits v1
+
+The Warrior and Mage looks are the first painted class atlases for the welded neutral v2 body. Warrior uses a navy tabard, steel panels, brass trim and a crown-and-sword badge. Mage uses violet cloth, parchment wraps and gold orrery embroidery. Both use the same body mesh, skin, UV layout and skeleton. The original face and glove pixels and reserved UV space match the neutral atlas byte for byte.
+
+Each outfit provides a 1024 × 1024 sRGB albedo and a matching linear metallic/roughness PNG. The maps use glTF channels with green for roughness and blue for metallic. Red is unused. Set the maps together on the shared hero's ItemVisual resource. A class outfit provides the base pair. Armor styles that tint the base outfit retain its metallic/roughness map. An armor appearance that replaces the atlas uses its matching map when provided. Imported class materials and rarity behavior remain available when the new field is empty.
+
+The Godot review applies each ItemVisual through GearVisuals to a single v2 body. It checks the protected pixels, slot mounts, the class texture swap, PBR channel bindings, headgear and rare chest overlays, and the stats-only slots. Godot 4.6.3 passed 18 checks. The existing 87-check player skeleton suite, 28-check shared appearance suite and 22-check shared body suite passed as well. Art previews use front, back, three-quarter, and reference motion renders. The gameplay-scale reference captures use Crownsfall's 31° pitch and 110-pixel height at 1080p on a neutral stage.
+
+The outfits are a review pass for class readability. The production selector uses the current models until the common rig's remaining class-specific animations and gear fits are ready. Raised plate, cape and robe silhouettes require fitted pieces rather than an additional painted atlas. Revisit extreme motion poses after fitting those pieces. [Atlases and Godot captures](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)
+
+### Reproduce
+
+The paint script uses Pillow and NumPy. Pass the original neutral atlas PNG from the art repository and a new output directory.
+
+```bash
+python art/character_sources/shared_hero/paint_shared_outfits.py /path/to/AOTL_Shared_Hero_Albedo.png /tmp/aotl-outfits
+godot --headless --path game/crownsfall_lootslice --script res://tests/review_shared_class_outfits.gd -- /path/to/shared_hero_neutral_v2.glb /tmp/aotl-outfits
+```
+
+For the visual review, use a graphical Godot run and add a writable capture directory after the atlas directory. The renderer takes close, gameplay-scale, and equipped armor views. It samples the existing reference animations.

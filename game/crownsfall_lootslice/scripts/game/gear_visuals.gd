@@ -104,6 +104,11 @@ func _armor(v: Resource) -> void:
 	var outfit := class_data.outfit as ItemVisual
 	var cloth: Color = v.cloth if v != null and v.cloth.a > 0.0 else outfit.cloth if outfit != null else Color.TRANSPARENT
 	var metal: Color = v.metal if v != null and v.metal.a > 0.0 else outfit.metal if outfit != null else Color.TRANSPARENT
+	var finish: Texture2D
+	if outfit != null:
+		finish = outfit.metallic_roughness
+	if v != null and (v.albedo != null or v.metallic_roughness != null):
+		finish = v.metallic_roughness
 	for mi in _meshes("char"):
 		var m := mi as MeshInstance3D
 		var mats: Array = originals.get(m.get_instance_id(), [])
@@ -124,9 +129,19 @@ func _armor(v: Resource) -> void:
 				painted.set_shader_parameter("cloth", cloth)
 				painted.set_shader_parameter("metal", metal)
 				painted.set_shader_parameter("roughness_v", src.roughness)
+				if finish != null:
+					painted.set_shader_parameter("metallic_roughness", finish)
+					painted.set_shader_parameter("use_metallic_roughness", true)
 				material = painted
-			elif atlas != src.albedo_texture:
+			elif atlas != src.albedo_texture or finish != null:
 				var reskin := src.duplicate() as BaseMaterial3D
 				reskin.albedo_texture = atlas
+				if finish != null:
+					reskin.roughness_texture = finish
+					reskin.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+					reskin.roughness = 1.0
+					reskin.metallic_texture = finish
+					reskin.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+					reskin.metallic = 1.0
 				material = reskin
 			m.set_surface_override_material(surface, material)

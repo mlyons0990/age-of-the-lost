@@ -228,6 +228,10 @@ Read [design delta](AOTL_WARRIOR_MAGE_REFINEMENT_V1_1.md) and [structured delta]
 ### 11.5 Remaining heroic refinement v1.2
 Read [remaining heroic design delta](AOTL_REMAINING_HEROIC_REFINEMENT_V1_2.md) and [structured delta](AOTL_REMAINING_HEROIC_REFINEMENT_V1_2.json) alongside v1.0 and Warrior/Mage v1.1. Supersedes generic heroic nodes for Rogue, Druid, Ranger, Oathkeeper, Occultist and Artificer, preserving 234 draft node IDs. All 24 trees now have authored nodes; 162 additional example path loadouts and 36 statically legal ten-point allocations checked. No claim of complete path compatibility or gameplay implementation. Skill binding, exact per-path trigger checks, bespoke earlier-stage talents, runtime and balance remain pending. No paid credits.
 
+
+### 11.6 Specialization talents v1.3
+Read [specialization talent delta](AOTL_SPECIALIZATION_TALENTS_V1_3.md) and [structured delta](AOTL_SPECIALIZATION_TALENTS_V1_3.json) with v1.0–1.2. Replaces 144 generic candidate L20/L40 nodes across 48 specializations with named skill-specific candidates. All draft skill aliases resolve in v1.0 registry; actual runtime IDs, ordinary point economy, full trees, exact five-slot path dependencies and combat tests remain pending. Total authored candidate nodes: 456 including 312 heroic. No new runtime IDs or paid credits authorized.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

@@ -82,6 +82,7 @@ var heroic := ""
 var gear := {"weapon": null, "offhand": null, "armor": null, "helm": null, "gloves": null, "belt": null, "boots": null, "amulet": null, "ring1": null, "ring2": null}
 var inventory: Array = []
 var stash: Array = []
+var spell_ranks: Dictionary = {} # absent entry = highest unlocked rank
 var hotbar: Array = ["slash", "cleave", "charge", "rally", ""]
 var discoveries: Array = []
 var opened_rift := false
@@ -359,8 +360,29 @@ func has_circlet() -> bool:
 func known_definition(id: String) -> Dictionary:
 	var definition := Mastery.definition(GD.spells().get(id, {}), mastery, has_circlet())
 	if mage_rank_pilot() and MageRanks.BASE.has(id):
-		return MageRanks.apply(definition,level,MageRanks.maximum_rank(level))
+		return MageRanks.apply(definition,level,selected_spell_rank(id))
 	return definition
+
+func selected_spell_rank(id: String) -> int:
+	return clampi(int(spell_ranks.get(id,MageRanks.maximum_rank(level))),1,maxi(1,MageRanks.maximum_rank(level)))
+
+func set_spell_rank(id: String, rank: int) -> bool:
+	if not mage_rank_pilot() or dead or not GD.unlocked(self,id) or not MageRanks.BASE.has(id): return false
+	if rank<0 or rank>MageRanks.maximum_rank(level): return false
+	var definition := Mastery.definition(GD.spells().get(id,{}),mastery,has_circlet())
+	if definition.get("type","")=="aura": return false
+	var next := spell_ranks.duplicate(true)
+	if rank==0: next.erase(id)
+	else: next[id]=rank
+	if not main.persist_changes({"spell_ranks":next}): return false
+	spell_ranks=next
+	return true
+
+func spell_mana_cost(skill: Dictionary) -> float:
+	var cost := maxf(0.0,float(skill.get("mana",0.0)))
+	if mage_rank_pilot():
+		cost *= 1.0-clampf(float(stats().get("native_cost_reduction",0.0)),0.0,0.5)
+	return cost
 
 func change_mastery(id: String, refund := false) -> Dictionary:
 	if dead or main.combat_active(): return {"ok":false,"reason":"Change mastery in town outside combat."}
@@ -607,9 +629,7 @@ func use_skill(slot: String, aim: Vector2) -> bool:
 		main.hud.toast("Choose a valid point on the floor.", Color("b3c4dc"), true)
 		return false
 	var s := stats()
-	var cost := maxf(0, float(sk.mana))
-	if mage_rank_pilot():
-		cost *= 1.0-clampf(float(s.get("native_cost_reduction",0.0)),0.0,0.5)
+	var cost := spell_mana_cost(sk)
 	if mp < cost:
 		if mana_warn <= 0:
 			mana_warn = 1.0; main.hud.toast("Not enough mana", Color("8fb0ff"), true)

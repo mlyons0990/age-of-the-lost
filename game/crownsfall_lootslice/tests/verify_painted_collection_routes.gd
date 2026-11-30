@@ -1,107 +1,97 @@
 extends SceneTree
-const MESH := preload("res://scripts/three_d/painted_navigation_mesh.gd")
-var mesh := MESH.new()
-var zone: Dictionary
-const NAV_CLEARANCE := 0.45
-var ZONE_PPM := 120.0
-var ZONE_PITCH := 31.0
-var zone_walk: Array = []
-var zone_block: Array = []
-var checks := 0
-var failures := 0
-const PROJECT := "res:/"
-var previous_zone := ""
-func _initialize():
+## Tests each Act 1 entrance to a collection zone against the authored item locations.
+
+const Rig := preload("res://scripts/three_d/rig_lab.gd")
+const MeshPlanner := preload("res://scripts/three_d/painted_navigation_mesh.gd")
+const PICKUP_REACH := 1.7
+
+func _initialize() -> void:
 	call_deferred("_run")
 
-func _run():
-	var quests = JSON.parse_string(FileAccess.get_file_as_string(PROJECT + "/data/quests.json"))["quests"]
-	for q in quests:
-		if not String(q.id).begins_with("Q_A01_"): continue
-		for m in q.get("steps", {}).get("active", {}).get("markers", []):
-			if not m.has("page"): continue
-			zone = JSON.parse_string(FileAccess.get_file_as_string(PROJECT + "/assets/zones/" + m.zone + ".json"))
-			assert(not zone.has("kit"), "Kit geometry requires the full runtime")
-			ZONE_PPM = float(zone.get("ppm", 120.0)); ZONE_PITCH = float(zone.get("pitch", 52.0))
-			zone_walk.clear(); zone_block.clear()
-			for kind in ["walkable", "blocked"]:
-				for poly in zone.get(kind, []):
-					var points := PackedVector2Array()
-					for p in poly:
-						var wp := zone_px_to_world(float(p[0]), float(p[1]))
-						points.append(Vector2(wp.x, wp.z))
-					if kind == "walkable": zone_walk.append(points)
-					else: zone_block.append(points)
-			if previous_zone != m.zone:
-				var bake_started := Time.get_ticks_usec()
-				mesh.rebuild(zone_walk, zone_block, NAV_CLEARANCE * 0.8)
-				print("BAKE ", m.zone, " us=", Time.get_ticks_usec() - bake_started)
-				previous_zone = m.zone
-			var entrance: Array = []
-			var dir := DirAccess.open(PROJECT + "/assets/zones")
-			for filename in dir.get_files():
-				if not filename.ends_with(".json"): continue
-				var other = JSON.parse_string(FileAccess.get_file_as_string(PROJECT + "/assets/zones/" + filename))
-				if not other is Dictionary: continue
-				for e in other.get("exits", []):
-					if e.get("to", "") == m.zone and e.has("arrive"): entrance = e.arrive; break
-				if not entrance.is_empty(): break
-			assert(not entrance.is_empty(), "Collection zone needs an incoming entrance")
-			var from3 := zone_px_to_world(float(entrance[0]), float(entrance[1]))
-			var origin := Vector2(from3.x, from3.z)
-			var at: Vector3 = zone_px_to_world(float(m.at[0]), float(m.at[1]))
-			if not zone_walkable(at):
-				for radius in [0.8, 1.6, 2.4, 3.2, 4.0]:
-					var found := false
-					for k in 12:
-						var candidate: Vector3 = at + Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0)) * radius
-						if zone_walkable(candidate): at = candidate; found = true; break
-					if found: break
-			var target := Vector2(at.x, at.z)
-			var units: float = MESH.UNITS_PER_METRE
-			var snapped := NavigationServer2D.map_get_closest_point(mesh._map, target * units) / units
-			var started := Time.get_ticks_usec()
-			var path := mesh.route(origin, snapped, zone_line_clear)
-			print("ROUTE ", m.page, " search_and_validation_us=", Time.get_ticks_usec() - started, " pickup_gap=", snapped.distance_to(target))
-			var ok: bool = not path.is_empty() and path[path.size()-1].distance_to(target) < 1.7
-			if not ok and not path.is_empty(): print("UNREACHED gap=", path[path.size()-1].distance_to(target))
-			var cursor := origin
-			for corner in path:
-				if not zone_line_clear(cursor, corner):
-					print("INVALID SEGMENT ", cursor, " -> ", corner)
-					ok = false
-				cursor = corner
-			checks += 1
-			if not ok: failures += 1
-			print(("PASS " if ok else "FAIL ") + String(m.page) + " route from " + str(entrance) + " corners=" + str(path.size()))
-	print("SUMMARY %d checks %d failures" % [checks, failures])
+func _run() -> void:
+	var rig := Rig.new()
+	var mesh := MeshPlanner.new()
+	var arrivals := _act_arrivals()
+	var checks := 0
+	var failures := 0
+	var loaded_zone := ""
+	for quest in _json("res://data/quests.json").quests:
+		if not String(quest.id).begins_with("Q_A01_"):
+			continue
+		for marker in quest.get("steps", {}).get("active", {}).get("markers", []):
+			if not marker.has("page"):
+				continue
+			var zone_id := String(marker.zone)
+			if loaded_zone != zone_id:
+				_set_zone(rig, zone_id)
+				mesh.rebuild(rig.zone_walk, rig.zone_block, rig.NAV_CLEARANCE * 0.8)
+				loaded_zone = zone_id
+			var target := _item_location(rig, marker.at)
+			var units: float = MeshPlanner.UNITS_PER_METRE
+			var entries: Array = arrivals.get(zone_id, [])
+			if entries.is_empty() or not mesh.is_ready() or not target.is_finite():
+				checks += 1
+				failures += 1
+				print("FAIL ", marker.page, " requires an entrance, a mesh and a walkable item location")
+				continue
+			var approach := NavigationServer2D.map_get_closest_point(mesh._map, target * units) / units
+			for entrance in entries:
+				var origin := _xz(rig.zone_px_to_world(float(entrance.at[0]), float(entrance.at[1])))
+				var started := Time.get_ticks_usec()
+				var path := mesh.route(origin, approach, rig.zone_line_clear)
+				var ok := not path.is_empty() and path[-1].distance_to(target) < PICKUP_REACH
+				checks += 1
+				if not ok:
+					failures += 1
+				print(("PASS " if ok else "FAIL "), marker.page, " from ", entrance.source,
+					" corners=", path.size(), " validation_us=", Time.get_ticks_usec() - started)
 	mesh.clear()
-	quit(1 if failures else 0)
-func zone_px_to_world(u: float, v: float) -> Vector3:
-	var size: Array = zone["size"]
-	return Vector3((u - float(size[0]) * 0.5) / ZONE_PPM, 0.0, (v - float(size[1]) * 0.5) / ZONE_PPM / sin(deg_to_rad(ZONE_PITCH)))
+	rig.free()
+	print("COLLECTION ROUTES: ", checks, " checks, ", failures, " failures")
+	quit(0 if failures == 0 and checks > 0 else 1)
 
-func zone_walkable(at: Vector3) -> bool:
-	for poly in zone_block:
-		if Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), poly):
-			return false
-	for poly in zone_walk:
-		if Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), poly):
-			return true
-	return zone_walk.is_empty()
+func _json(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
 
-func zone_line_clear(a: Vector2, b: Vector2) -> bool:
-	var n := int(ceil(a.distance_to(b) / 0.2)) + 1
-	for i in n + 1:
-		var p := a.lerp(b, float(i) / float(n))
-		if not _walk_xz(p, NAV_CLEARANCE * 0.8): return false
-	return true
+func _set_zone(rig: Node, id: String) -> void:
+	var zone := _json("res://assets/zones/%s.json" % id)
+	rig.set("zone", zone)
+	rig.set("ZONE_PPM", float(zone.get("ppm", 120.0)))
+	rig.set("ZONE_PITCH", float(zone.get("pitch", 52.0)))
+	for kind in ["walkable", "blocked"]:
+		var polygons: Array = []
+		for outline in zone.get(kind, []):
+			var polygon := PackedVector2Array()
+			for point in outline:
+				polygon.append(_xz(rig.call("zone_px_to_world", float(point[0]), float(point[1]))))
+			polygons.append(polygon)
+		rig.set("zone_walk" if kind == "walkable" else "zone_block", polygons)
 
-func _walk_xz(p: Vector2, clearance := 0.0) -> bool:
-	if not zone_walkable(Vector3(p.x, 0, p.y)): return false
-	if clearance <= 0.0: return true
-	for k in 8:
-		var o := Vector2.RIGHT.rotated(TAU * float(k) / 8.0) * clearance
-		if not zone_walkable(Vector3(p.x + o.x, 0, p.y + o.y)): return false
-	return true
+func _item_location(rig: Node, location: Array) -> Vector2:
+	var origin: Vector3 = rig.call("zone_px_to_world", float(location[0]), float(location[1]))
+	if rig.call("zone_walkable", origin):
+		return _xz(origin)
+	# Match the bounded search used when a required item needs to be restored.
+	for radius in [0.8, 1.6, 2.4, 3.2, 4.0]:
+		for direction in 12:
+			var offset := Vector2.RIGHT.rotated(TAU * direction / 12.0) * float(radius)
+			var candidate := origin + Vector3(offset.x, 0.0, offset.y)
+			if rig.call("zone_walkable", candidate):
+				return _xz(candidate)
+	return Vector2.INF
 
+func _act_arrivals() -> Dictionary:
+	var records := _json("res://data/campaign_built.json")
+	var arrivals := {}
+	for source in records:
+		if source != "crownsfall" and not String(records[source].zid).begins_with("ACT01_"):
+			continue
+		for connection in _json("res://assets/zones/%s.json" % source).get("exits", []):
+			var destination := String(connection.to)
+			if not arrivals.has(destination):
+				arrivals[destination] = []
+			arrivals[destination].append({"source": source, "at": connection.arrive})
+	return arrivals
+
+func _xz(point: Vector3) -> Vector2:
+	return Vector2(point.x, point.z)

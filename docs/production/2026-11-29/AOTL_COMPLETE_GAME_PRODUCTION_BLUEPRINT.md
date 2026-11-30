@@ -254,6 +254,10 @@ Read [v1.5 design](AOTL_SPELLBOOK_TALENTS_V1_5.md) and [structured registry](AOT
 
 **Gate:** a self-contained introductory quest chain from Crownsfall through forest and ruin with one Lorecasting reveal, save/reload and coherent narrative payoff.
 
+
+### 12.1 Universal Lorecasting spell compendium v0.1
+Read [Lorecasting design](AOTL_LORECASTING_SPELL_COMPENDIUM_V0_1.md) and [structured registry](AOTL_LORECASTING_SPELL_COMPENDIUM_V0_1.json); Drive mirror https://docs.google.com/document/d/1-14OMyberdGAsjOOxE0c7oMAPJOUruV131qOIcLSJFQ/edit. Owner requested historical discovery abilities for every class. 26 proposed spells across seven acts, one of five active slots, cooldown-only cost and scaling are proposed. Preserve witness-only ambience (§38.4.2), story revelation order and rare dungeon optionality; never invent historical facts or runtime tests. Bind actual quest/item IDs after source reconciliation; prototype Vael's Last Stand first. No paid credits.
+
 ## 13. UI, UX, minimap and accessibility
 
 1. Preserve the approved black/gold HUD, top-right minimap/objectives, red health orb bottom left, blue mana orb bottom right, five skill tiles, potion cluster, long XP bar, and ornate right-docked character/equipment/inventory panels.

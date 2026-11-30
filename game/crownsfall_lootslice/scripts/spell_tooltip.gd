@@ -87,32 +87,96 @@ func line(text: String, size_px: int, color: Color, font: Font=LATO) -> Label:
 	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; l.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return l
 
+## Original vector ornamentation: no borrowed game textures.
+class Ornament extends Control:
+	func _ready() -> void:
+		mouse_filter=Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+	func _draw() -> void:
+		if size.x<50 or size.y<50: return
+		var bronze:=Color("695437")
+		var gold:=Color("b69a65")
+		var glint:=Color("e0c28a")
+		draw_rect(Rect2(Vector2(5,5),size-Vector2(10,10)),bronze,false,1.0)
+		draw_rect(Rect2(Vector2(8,8),size-Vector2(16,16)),Color("30291f"),false,1.0)
+		for corner in [Vector2(7,7),Vector2(size.x-7,7),Vector2(7,size.y-7),size-Vector2(7,7)]:
+			var dx:=1.0 if corner.x<size.x/2.0 else -1.0
+			var dy:=1.0 if corner.y<size.y/2.0 else -1.0
+			var x:=Vector2(dx,0); var y:=Vector2(0,dy)
+			draw_polyline(PackedVector2Array([corner+y*29,corner+y*9+x*3,corner+x*9+y*3,corner+x*29]),gold,2.0,true)
+			draw_polyline(PackedVector2Array([corner+y*20,corner+y*8+x*8,corner+x*20]),bronze,1.0,true)
+			var c: Vector2=corner+(x+y)*5
+			draw_colored_polygon(PackedVector2Array([c-Vector2(0,4),c+Vector2(4,0),c+Vector2(0,4),c-Vector2(4,0)]),glint)
+		for yy in [5.0,size.y-5.0]:
+			var c:=Vector2(size.x/2.0,yy)
+			draw_colored_polygon(PackedVector2Array([c-Vector2(10,0),c-Vector2(0,3),c+Vector2(10,0),c+Vector2(0,3)]),gold)
+
+class Rule extends Control:
+	func _ready() -> void:
+		mouse_filter=Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size.y=10
+		resized.connect(queue_redraw)
+	func _draw() -> void:
+		var y:=size.y/2.0
+		var c:=Vector2(size.x/2.0,y)
+		draw_line(Vector2(0,y),c-Vector2(7,0),Color("6d593b"),1.0)
+		draw_line(c+Vector2(7,0),Vector2(size.x,y),Color("6d593b"),1.0)
+		draw_colored_polygon(PackedVector2Array([c-Vector2(4,0),c-Vector2(0,3),c+Vector2(4,0),c+Vector2(0,3)]),Color("b69a65"))
+
 func build(m: Dictionary, icon: Texture2D) -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var style:=StyleBoxFlat.new(); style.bg_color=Color("111217"); style.border_color=Color("a38a62")
-	style.set_border_width_all(2); style.set_content_margin_all(15)
-	style.shadow_color=Color(0,0,0,0.7); style.shadow_size=5
+	var style:=StyleBoxFlat.new()
+	style.bg_color=Color("111217"); style.border_color=Color("a38a62")
+	style.set_border_width_all(2); style.set_content_margin_all(19)
+	style.shadow_color=Color(0,0,0,0.78); style.shadow_size=8
 	add_theme_stylebox_override("panel",style)
-	custom_minimum_size.x=360
-	body=VBoxContainer.new(); body.add_theme_constant_override("separation",6); add_child(body)
-	var header:=HBoxContainer.new(); body.add_child(header)
+	custom_minimum_size.x=390
+	body=VBoxContainer.new(); body.add_theme_constant_override("separation",5)
+	add_child(body)
+	var header:=HBoxContainer.new(); header.add_theme_constant_override("separation",12); body.add_child(header)
 	if icon!=null:
-		var art:=TextureRect.new(); art.texture=icon; art.custom_minimum_size=Vector2(48,48)
+		var socket:=PanelContainer.new()
+		var bezel:=StyleBoxFlat.new(); bezel.bg_color=Color("08090c")
+		bezel.border_color=Color("b69a65"); bezel.set_border_width_all(2); bezel.set_content_margin_all(3)
+		socket.add_theme_stylebox_override("panel",bezel)
+		var art:=TextureRect.new(); art.texture=icon; art.custom_minimum_size=Vector2(52,52)
 		art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		header.add_child(art)
-	var heading:=VBoxContainer.new(); heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL; header.add_child(heading)
-	heading.add_child(line(m.name,22,GOLD,CINZEL))
-	heading.add_child(line(m.classification,13,Schools.color_for(m.school),CINZEL))
-	if m.rank>0: heading.add_child(line("Rank %d" % m.rank,13,MUTED,CINZEL))
-	body.add_child(HSeparator.new())
+		art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		socket.add_child(art); header.add_child(socket)
+	var heading:=VBoxContainer.new(); heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	heading.add_theme_constant_override("separation",2); header.add_child(heading)
+	var title_face:=FontVariation.new(); title_face.base_font=CINZEL; title_face.variation_embolden=0.35
+	var title:=line(m.name,23,GOLD,title_face); title.add_theme_color_override("font_shadow_color",Color("08090c"))
+	title.add_theme_constant_override("shadow_offset_y",1); heading.add_child(title)
+	heading.add_child(line(m.classification,12,Schools.color_for(m.school),CINZEL))
+	var italic_face:=FontVariation.new(); italic_face.base_font=CINZEL
+	italic_face.variation_transform=Transform2D(Vector2(1,0),Vector2(-0.16,1),Vector2.ZERO)
+	if m.rank>0: heading.add_child(line("Rank %d" % m.rank,12,MUTED,italic_face))
+	body.add_child(Rule.new())
+	var has_damage:=false
 	for row in m.rows:
-		var h:=HBoxContainer.new(); body.add_child(h)
-		var label:=line(row[0],14,MUTED); label.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(label)
-		h.add_child(line(row[1],15,row[2],CINZEL))
-	if not m.rows.is_empty():
-		body.add_child(line("Damage before target mitigation; non-critical.",12,MUTED))
-		body.add_child(HSeparator.new())
-	if not String(m.description).is_empty(): body.add_child(line(m.description,15,BODY))
+		var key:=String(row[0])
+		if key.contains("damage") or key.begins_with("Burn ·") or key.begins_with("Added "): has_damage=true
+		var h:=HBoxContainer.new(); h.add_theme_constant_override("separation",12); body.add_child(h)
+		var label:=line(key,13,MUTED,CINZEL)
+		label.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(label)
+		var value:=line(row[1],15,row[2],CINZEL); value.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		value.custom_minimum_size.x=96; h.add_child(value)
+	if has_damage: body.add_child(line("Before target mitigation; non-critical.",12,MUTED,LATO))
+	if not m.rows.is_empty(): body.add_child(Rule.new())
+	if not String(m.description).is_empty(): body.add_child(line(m.description,15,BODY,LATO))
 	if not m.requirements.is_empty():
-		body.add_child(HSeparator.new())
-		for requirement in m.requirements: body.add_child(line(requirement,14,Color("d99386")))
+		body.add_child(Rule.new())
+		for requirement in m.requirements: body.add_child(line(requirement,13,Color("d99386"),LATO))
+	# The overlay belongs to a plain Control nested in the content, so the
+	# PanelContainer cannot stretch it as a competing content child.
+	var overlay:=Control.new(); overlay.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	body.add_child(overlay)
+	var ornament:=Ornament.new(); overlay.add_child(ornament)
+	var sync:=func() -> void:
+		ornament.position=-body.position-overlay.position
+		ornament.size=size
+	resized.connect(sync)
+	body.resized.connect(sync)
+	overlay.item_rect_changed.connect(sync)
+	sync.call_deferred()

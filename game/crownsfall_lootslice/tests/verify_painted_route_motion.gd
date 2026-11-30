@@ -18,6 +18,9 @@ func _run() -> void:
 
 	var origin_px := Vector2(6687, 5108)
 	var goal_px := Vector2(2209, 3488)
+	if "--crownsfall-arrival" in OS.get_cmdline_user_args():
+		origin_px = Vector2(760, 1527)
+		goal_px = Vector2(12116, 4408)
 	lab.travel_to("kingsroad_fields", [origin_px.x, origin_px.y])
 	await create_timer(1.6).timeout
 	for monster in lab.game.monsters:
@@ -41,7 +44,7 @@ func _run() -> void:
 
 	var walked := 0.0
 	var previous := begin
-	for frame in 2400:
+	for frame in 3600:
 		await physics_frame
 		var position: Vector3 = lab.player.global_position
 		if not lab.zone_walkable(position):

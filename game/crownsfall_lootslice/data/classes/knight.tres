@@ -24,10 +24,12 @@
 [ext_resource type="Resource" path="res://data/item_visuals/warrior_weapon_magic.tres" id="22_7l03c"]
 [ext_resource type="Resource" path="res://data/item_visuals/warrior_weapon_rare.tres" id="23_0cs54"]
 [ext_resource type="Resource" path="res://data/item_visuals/warrior_weapon_legendary.tres" id="24_y3eux"]
+[ext_resource type="Resource" path="res://data/item_visuals/crownsfall_sallet.tres" id="crownsfall_sallet"]
 
 [resource]
 script = ExtResource("13_eri10")
 description = "Sword and shield. Close-quarters strikes, a sweeping cleave and a charging dash. Plate armour and a deep well of life."
+gear_appearances = Dictionary[String, ExtResource("1_j0roa")]({"helm": ExtResource("crownsfall_sallet")})
 hero_model = ExtResource("6_xqn0e")
 portrait = ExtResource("12_n5l6i")
 idle_sprite = ExtResource("7_146si")

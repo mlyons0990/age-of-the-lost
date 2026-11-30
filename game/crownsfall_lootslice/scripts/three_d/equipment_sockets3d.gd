@@ -3,9 +3,12 @@ extends Node
 ## Actual inventory systems can call equip_scene()/unequip() without modifying
 ## any baked animation, imported GLB, or skinned mesh. Runtime-only attachment.
 
+const VISIBLE_SLOTS := ["armor", "helm", "weapon", "offhand"]
 const SLOT_BONES := {
 	"weapon": ["WeaponRoot", "MAGE_Staff_Grip", "HandR", "RightHand"],    # RightHand: pilot knight (right-handed, sword)
-	"offhand": ["ShieldRoot", "HandL", "LeftHand"]     # LeftHand: pilot knight (shield)
+	"offhand": ["ShieldRoot", "HandL", "LeftHand"],     # LeftHand: pilot knight (shield)
+	"helm": ["HelmetRoot", "Head", "head"],
+	"armor": ["ArmorRoot", "UpperChest", "Chest", "Spine"]
 }
 
 var skeleton: Skeleton3D
@@ -18,6 +21,7 @@ var available: bool = false
 var mount_frames: Dictionary = {}
 var hand_grips: Node
 var inventory_equipped: Dictionary = {}
+var inventory_models: Dictionary = {}
 
 static func belongs_to_slot(mesh_name: String, slot: String) -> bool:
 	var s := mesh_name.to_lower()
@@ -45,7 +49,7 @@ func configure(imported_model: Node3D, grip_origins: Dictionary = {}) -> bool:
 		ancestor = ancestor.get_parent()
 	var skeleton_scale := model_to_skeleton.basis.get_scale().abs()
 	var mount_basis := Basis.from_scale(Vector3.ONE / skeleton_scale)
-	for slot in ["weapon", "offhand"]:
+	for slot in VISIBLE_SLOTS:
 		var bone_name := ""
 		for option in SLOT_BONES[slot]:
 			if skeleton.find_bone(option) >= 0:
@@ -60,7 +64,13 @@ func configure(imported_model: Node3D, grip_origins: Dictionary = {}) -> bool:
 		skeleton.add_child(socket)
 		sockets[slot] = socket
 		equipped[slot] = null
-		mount_frames[slot] = Transform3D(mount_basis, grip_origins.get(slot, Vector3.ZERO))
+		var basis := mount_basis
+		if slot == "helm" or slot == "armor":
+			# Gear shells use model axes in the bind pose. They still follow
+			# live bone motion, independent of the source bone roll.
+			var bind := model_to_skeleton * skeleton.get_bone_global_rest(skeleton.find_bone(bone_name))
+			basis = mount_basis * bind.basis.orthonormalized().inverse()
+		mount_frames[slot] = Transform3D(basis, grip_origins.get(slot, Vector3.ZERO))
 		built_in[slot] = []
 	for candidate in model_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh := candidate as MeshInstance3D
@@ -121,11 +131,38 @@ func set_builtin_equipped(slot: String, present: bool) -> void:
 	inventory_equipped[slot] = present
 	_sync_builtin_visibility(slot)
 
+## Inventory owns this layer. Debug/API attachments may temporarily cover
+## it and removing them reveals the same inventory model again.
+func apply_inventory(slot: String, present: bool, scene: PackedScene, offset: Transform3D) -> void:
+	if not has_slot(slot):
+		return
+	var current: Dictionary = inventory_models.get(slot, {})
+	var desired := scene if present else null
+	if current.get("scene") != desired or (desired != null and current.get("offset") != offset):
+		var previous := current.get("node") as Node3D
+		if is_instance_valid(previous):
+			previous.hide()
+			previous.queue_free()
+		inventory_models.erase(slot)
+		if desired != null:
+			var node := desired.instantiate()
+			if node is Node3D:
+				get_socket(slot).add_child(node)
+				node.transform = mount_frames[slot] * offset
+				inventory_models[slot] = {"scene": desired, "offset": offset, "node": node}
+			else:
+				node.free()
+	set_builtin_equipped(slot, present)
+
 func _sync_builtin_visibility(slot: String) -> void:
 	var attached := is_instance_valid(equipped.get(slot))
-	var show := bool(inventory_equipped.get(slot, true)) and not attached
+	var present := bool(inventory_equipped.get(slot, true))
+	var model := inventory_models.get(slot, {}).get("node") as Node3D
+	if is_instance_valid(model):
+		model.visible = present and not attached
+	var show := present and not attached and not is_instance_valid(model)
 	if slot == "weapon" and is_instance_valid(hand_grips):
-		hand_grips.set_weapon_held(attached or show)
+		hand_grips.set_weapon_held(attached or present)
 	for mesh in built_in.get(slot, []):
 		if not is_instance_valid(mesh):
 			continue
@@ -134,7 +171,7 @@ func _sync_builtin_visibility(slot: String) -> void:
 
 func status() -> Dictionary:
 	var out := {}
-	for slot in ["weapon", "offhand"]:
+	for slot in VISIBLE_SLOTS:
 		out[slot] = {
 			"socket": get_socket(slot).bone_name if has_slot(slot) else "",
 			"equipped": is_instance_valid(equipped.get(slot)),

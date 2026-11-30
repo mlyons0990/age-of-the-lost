@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemVisual" format=3]
+
+[ext_resource type="Script" path="res://scripts/game/data/item_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/hero_gear/crownsfall_sallet.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "crownsfall_sallet"
+slot = "helm"
+model = ExtResource("2")

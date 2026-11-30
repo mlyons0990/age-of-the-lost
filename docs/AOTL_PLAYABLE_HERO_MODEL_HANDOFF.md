@@ -75,3 +75,36 @@ godot --headless --path . --script res://tests/verify_pilot_hand_grips.gd
 godot --path . --script res://tests/capture_pilot_hand_grips.gd -- --out=/tmp/aotl-grip-original --original
 godot --path . --script res://tests/capture_pilot_hand_grips.gd -- --out=/tmp/aotl-grip-corrected
 ```
+
+## Shared body and equipment artwork
+
+The owner direction is one 3D body and rig across the playable classes. Class identity comes from artwork aligned to the shared body UVs. Equipping different gear may change its chest armor, helmet, main hand or offhand. Leg gear, boots, gloves, rings, amulets and belts affect inventory and stats only. This direction supersedes the older requirement to use separate Warrior and Mage body meshes.
+
+### Runtime contract
+
+- `ClassData.outfit` is an optional `ItemVisual` for the class base atlas or palette. The shared body retains its mesh, skin, skeleton and clips. Gear can supply a new atlas or palette for the chest using the same UV layout. Removing armor restores the class outfit. The compatibility fallback uses the imported GLB texture and the existing rarity visuals.
+- `ClassData.gear_appearances` maps stable unique IDs, base IDs where available, or legacy item families to an `ItemVisual`. The resolved resource must match the destination slot. Legacy families still resolve after save/load, including hood → helmet, robe → armor, staff/wand → main hand and focus → offhand. No save migration is required. Import paths and transforms come from authored resources.
+- `ItemVisual.model` is an optional standalone Node3D scene at one of the four standard sockets. Headgear and rigid chest shells use +Y up and +Z forward in the common body bind pose. Their origins are the Head and Chest/Spine pivots. Main/offhand pieces use the class-compatible grip frames. Local offsets and art scene dimensions are in metres. The composer compensates for existing centimetre-scale rigs.
+- A mounted item replaces stock props only in its own slot. Repeat stat refreshes reuse the current node. Removing gear hides the retired model immediately. Temporary rig-lab attachments can cover the inventory model and return it intact on removal.
+- Initial in-game examples are the Sallet, Scholar Hood and a shorter Mage wand made from the existing staff artwork. Existing chest tiers remain visible and the shield/tome retain their legacy fallback. These are the first item mappings. Further items need their own authored mappings and review.
+- The QA fixture applies different class appearance profiles to one model and verifies that its body geometry and skeleton are reused. The production class selections still load their previous body assets. Their painted atlases use different UVs and their motion libraries depend on the existing rigs.
+
+### Verification
+
+Godot 4.6.3 passed 28 appearance checks on one body and skeleton across four current class profiles, 48 inventory checks in the actual Warrior and Mage game scene and 87 existing player skeleton checks. The inventory test equipped and removed headgear on both classes and swapped staff → wand → staff on Mage. The grip, socket, Warrior and Mage motion and sweep fixtures also passed. See the [Godot gear comparison](https://drive.google.com/file/d/1kaC3L4vaIf26fi5VhdEfg4QsIp4J9va3/view) for the rendered samples on the current production bodies.
+
+### Next source milestone
+
+Pin a neutral shared body with detachable gear and a stable UV layout before changing the default class model paths. Paint each class outfit against that layout and author chest variants over it. A deforming robe or loose coat needs skinning to the shared skeleton. The rigid chest mount is for fitted pieces. Retarget and verify the existing Mage, Rogue and Cleric combat moves on the common rig alongside Warrior Slash. Refit the headgear samples, test hair clearance and inspect the outfits in the approved Crownsfall camera and at close range. Ship the default switch only after gear changes, casts, foot contact and representative older saves pass.
+
+### Reproduce
+
+Run with a disposable Godot user data directory from `game/crownsfall_lootslice`.
+
+```bash
+godot --headless --path . --script res://tests/verify_shared_hero_appearance.gd
+godot --headless --path . --script res://tests/verify_hero_equipment_visibility.gd
+godot --path . --script res://tests/capture_hero_appearance.gd -- --out=/tmp/aotl-appearances
+```
+
+Asset generator `tools/build_pilot_headgear.gd` creates the two original headgear meshes as native Godot scenes. The wand reuses the project-owned Mage artwork. No paid generation or external art dependencies.

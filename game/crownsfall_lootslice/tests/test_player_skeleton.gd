@@ -87,10 +87,11 @@ func _initialize() -> void:
 		check(gv._meshes(off_prefix).all(func(m): return m.visible), "%s: off-hand equipped -> shown" % label)
 		check(gv._meshes(w_prefix).all(func(m): return range(m.mesh.get_surface_count()).all(func(i): return m.get_surface_override_material(i) is BaseMaterial3D and m.get_surface_override_material(i).emission_enabled)), "%s: legendary weapon glows (every surface keeps its own material)" % label)
 		var body_mesh: MeshInstance3D = body.find_child("char1", true, false)
-		check(body_mesh != null and body_mesh.material_override is ShaderMaterial and body_mesh.material_override.get_shader_parameter("cloth").a > 0.0, "%s: rare armour recolours the body (armour tier)" % label)
+		var tier_material := body_mesh.get_surface_override_material(0) as ShaderMaterial if body_mesh != null else null
+		check(tier_material != null and tier_material.get_shader_parameter("cloth").a > 0.0, "%s: rare armour recolours the body (armour tier)" % label)
 		check(gv.applied["weapon"].ends_with("legendary") and gv.applied["armor"].ends_with("rare"), "%s: visuals chosen by rarity (%s, %s)" % [label, gv.applied["weapon"], gv.applied["armor"]])
 		gv.apply({})
-		check(body_mesh.material_override == null, "%s: unequipping restores the hero" % label)
+		check(body_mesh.get_surface_override_material(0) == null, "%s: unequipping restores the hero" % label)
 		body.queue_free(); gv.queue_free()
 	# a new Knight starts with sword and shield, a new Mage with staff
 	var k = STATE.new_character("warrior")

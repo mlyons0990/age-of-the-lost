@@ -24,6 +24,8 @@
 [ext_resource type="Resource" path="res://data/item_visuals/mage_weapon_magic.tres" id="22_rl1lr"]
 [ext_resource type="Resource" path="res://data/item_visuals/mage_weapon_rare.tres" id="23_3r2cx"]
 [ext_resource type="Resource" path="res://data/item_visuals/mage_weapon_legendary.tres" id="24_cy8ga"]
+[ext_resource type="Resource" path="res://data/item_visuals/scholar_hood.tres" id="scholar_hood"]
+[ext_resource type="Resource" path="res://data/item_visuals/mage_wand.tres" id="mage_wand"]
 
 [resource]
 script = ExtResource("13_ju3hq")
@@ -31,6 +33,7 @@ id = "mage"
 display_name = "Mage"
 hero_name = "Maren"
 description = "Staff and spellbook. Fire and frost from afar, a blink, a ward and a falling star. Fragile, but devastating from range."
+gear_appearances = Dictionary[String, ExtResource("1_7pgy1")]({"hood": ExtResource("scholar_hood"), "wand": ExtResource("mage_wand")})
 hero_model = ExtResource("6_bcgfw")
 portrait = ExtResource("12_6m1k4")
 idle_sprite = ExtResource("7_sw8na")

@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/item_visuals/rogue_weapon_magic.tres" id="21_o48wn"]
 [ext_resource type="Resource" path="res://data/item_visuals/rogue_weapon_rare.tres" id="22_d2uyi"]
 [ext_resource type="Resource" path="res://data/item_visuals/rogue_weapon_legendary.tres" id="23_ss458"]
+[ext_resource type="Resource" path="res://data/item_visuals/crownsfall_sallet.tres" id="crownsfall_sallet"]
 
 [resource]
 script = ExtResource("12_25oyl")
@@ -30,6 +31,7 @@ id = "rogue"
 display_name = "Rogue"
 hero_name = "Aldric"
 description = "Twin daggers and a hooded cloak. Fast cuts, thrown knives, a shadowstep and a storm of blades. Light leather, quick to kill and quick to vanish."
+gear_appearances = Dictionary[String, ExtResource("1_0emij")]({"helm": ExtResource("crownsfall_sallet")})
 hero_model = ExtResource("6_uoua5")
 portrait = ExtResource("7_sk7uj")
 idle_sprite = ExtResource("7_sk7uj")

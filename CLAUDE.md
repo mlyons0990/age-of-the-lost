@@ -37,3 +37,8 @@ Claude and every Claude Code subagent MUST read and use the **35 copy-paste prom
 ## Required Claude continuation and cycle ownership (Section 37)
 
 Claude and all Claude subagents must **read prompt first**, then inspect the previous developer's exact handoff, latest verified branch/commit, current issue/task/cycle owners and binary Blender asset locks. **Pick up unfinished work at the previous checkpoint; do not restart cycles already active or accepted.** Assign unique task IDs, isolated worktrees and disjoint file ownership for concurrent agents; only the designated integrator merges after QA. Verify claims from actual source/tests, maintain a living status and handoff with the next executable step, and ask owner when access is missing. Read [Section 37 of the master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). Each Higgsfield/other paid generation requires its own explicit owner-approved fresh quote.
+
+
+## Prompt 27 revision 27.1 and developer ledgers (proposed amendment, PR #88)
+
+Claude and subagents also read [PROMPT_27_1_AMENDMENT.md](docs/production/2026-11-29/PROMPT_27_1_AMENDMENT.md) (D0-D4 order, issue #59 baseline gate, PASS / FAIL / NOT RUN labels, per-prompt addenda) and keep [docs/AUTONOMOUS_DEVELOPMENT_STATUS.md](docs/AUTONOMOUS_DEVELOPMENT_STATUS.md), [docs/AOTL_AGENT_TASKS.md](docs/AOTL_AGENT_TASKS.md), [docs/AOTL_DEV_HANDOFF.md](docs/AOTL_DEV_HANDOFF.md) and [docs/AOTL_ASSET_OWNERSHIP.md](docs/AOTL_ASSET_OWNERSHIP.md) current. This only adds to existing rules. No paid credits without per-charge owner approval.

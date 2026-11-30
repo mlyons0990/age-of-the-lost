@@ -1013,6 +1013,20 @@ func open_options(tab := "game") -> void:
 		"game":
 			body.add_child(_setting_slider("Master volume", db_to_linear(AudioServer.get_bus_volume_db(0)), 0.0, 1.0, func(x):
 				AudioServer.set_bus_volume_db(0, linear_to_db(maxf(x, 0.0001))); _save_settings(), func(x): return "%d%%" % int(round(x * 100))))
+			var living_world = dir.lab.get_node_or_null("LivingWorldController")
+			if living_world != null and living_world.preview_enabled:
+				body.add_child(_setting_slider("Ambience volume", living_world.ambience_volume, 0.0, 1.0, func(x):
+					living_world.set_ambience_volume(x)
+					_set_setting("ambience_volume", x), func(x): return "%d%%" % roundi(x * 100)))
+				body.add_child(_setting_slider("Ambience quality", living_world.quality, 0.0, 3.0, func(x):
+					living_world.configure(int(x), living_world.reduced_motion)
+					_set_setting("ambience_quality", int(x)), func(x): return ["Off", "Low", "Medium", "High"][int(x)], 1.0))
+				var reduced := SKIN.checkbox("Reduce environmental motion")
+				reduced.button_pressed = living_world.reduced_motion
+				reduced.toggled.connect(func(on):
+					living_world.configure(living_world.quality, on)
+					_set_setting("ambience_reduced_motion", on))
+				body.add_child(reduced)
 			var combine := SKIN.checkbox("Combine move, interact and primary attack on the left mouse button")
 			combine.button_pressed = dir.lab.hud.kb.combine_move_attack
 			combine.toggled.connect(func(on): dir.lab.hud.kb.combine_move_attack = on; dir.lab.hud.kb.save_to_disk())

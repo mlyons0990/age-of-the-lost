@@ -224,6 +224,10 @@ Before any class, spell, talent, resource, advancement, combat-effect, class equ
 ### 11.4 Warrior/Mage refinement v1.1
 Read [design delta](AOTL_WARRIOR_MAGE_REFINEMENT_V1_1.md) and [structured delta](AOTL_WARRIOR_MAGE_REFINEMENT_V1_1.json) alongside v1.0. These supersede generic heroic node descriptions for Warrior/Mage only, retaining 78 stable draft node IDs and approved names. 54 example path loadouts and 12 statically legal ten-point builds; all mechanics and numbers are playtest seeds, runtime NOT RUN. Google compendium contains appended refinement. Remaining 18 heroic trees retain v1.0 pending refinement. Follow P-CLASS-01 and reconcile actual engine source before implementation.
 
+
+### 11.5 Remaining heroic refinement v1.2
+Read [remaining heroic design delta](AOTL_REMAINING_HEROIC_REFINEMENT_V1_2.md) and [structured delta](AOTL_REMAINING_HEROIC_REFINEMENT_V1_2.json) alongside v1.0 and Warrior/Mage v1.1. Supersedes generic heroic nodes for Rogue, Druid, Ranger, Oathkeeper, Occultist and Artificer, preserving 234 draft node IDs. All 24 trees now have authored nodes; 162 additional example path loadouts and 36 statically legal ten-point allocations checked. No claim of complete path compatibility or gameplay implementation. Skill binding, exact per-path trigger checks, bespoke earlier-stage talents, runtime and balance remain pending. No paid credits.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

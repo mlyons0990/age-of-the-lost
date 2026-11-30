@@ -41,3 +41,13 @@ static func apply(skill: Dictionary, level: int, rank: int) -> Dictionary:
 		result["gain_on_hit"]=float(skill.get("gain_on_hit",3.0))+2.0*index
 	result["spell_rank"]=rank
 	return result
+
+static func valid_preferences(raw: Variant, class_id: String, level: int) -> bool:
+	if not raw is Dictionary or raw.size()>BASE.size(): return false
+	if class_id!="mage": return raw.is_empty()
+	for id in raw:
+		if not BASE.has(id): return false
+		var value: Variant = raw[id]
+		if not value is int and not value is float: return false
+		if not is_finite(float(value)) or float(value)!=floor(float(value)) or value<1 or value>maximum_rank(level): return false
+	return true

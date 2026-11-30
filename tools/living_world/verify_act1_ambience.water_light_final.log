@@ -1,0 +1,25 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Crownsfall builds twelve authored effects
+PASS The animated water uses a triangulated artwork mask
+PASS The falls use a looping positional stream
+PASS Nearby water animates
+PASS Nearby water audio fades in
+PASS High quality uses the full mist particle budget
+PASS Reduced motion stops water movement
+PASS Reduced motion preserves ambient audio
+PASS Muting ambience fades and stops the voice
+PASS Restoring ambience volume restarts the nearby stream
+PASS Distant water stops drawing and the voice fades out
+PASS The nearby lamp varies its warm actor light
+PASS Reduced motion keeps lamp light steady
+PASS Low quality retains the painted glow and omits local actor lighting
+PASS Game options exposes the ambience volume and quality sliders
+PASS Ambience volume and reduced motion persist through the existing settings store
+PASS Changing the options applies ambience settings
+PASS Closing options resumes the game
+PASS Leaving Crownsfall frees its water audio and effects
+PASS Sunken Chapel loads its own flooded-scene profile
+PASS The chapel altar brazier has its own light range
+PASS Returning rebuilds each authored effect once
+CROWNSFALL AMBIENCE: 22 checks, 0 failures

@@ -1,6 +1,6 @@
 {
-  "version": "1.0-design",
-  "status": "owner-approved palette and combat text behavior; typography preview subject to exact font verification",
+  "version": "1.1-design",
+  "status": "owner-approved typography hierarchy and palette; exact runtime font assets pending verification",
   "colors": {
     "physical": "#E4E1DA",
     "fire": "#FF7628",
@@ -17,7 +17,7 @@
     "critical_scale_initial": 1.35,
     "element_symbols": false,
     "exclamation_marks": false,
-    "typography": "Existing AOTL Cinzel/Lato and Diablo-inspired combat numeral treatment; verify against approved typography asset before selecting exact numeral font. Do not use generated mockup to replace HUD or typography assets.",
+    "typography": "Cinzel Numeric for all floating damage values; normal and critical use same typeface and exact elemental fill. Diablo-inspired refined serif reserved for primary titles, major headers, spell/item names and window titles; Cinzel for subheaders, labels, rarity, classifications; Lato for body descriptions, tooltips, quest objectives; Cinzel Italic for secondary metadata. Approved refined Flame Lash and Crownsfall Longsword tooltips take precedence. Exact font assets require verification.",
     "hud": "Preserve approved Option B HUD and isometric camera; dictionary is a reference chart, not a permanent HUD panel."
   },
   "runtime": "NOT IMPLEMENTED"

@@ -200,6 +200,10 @@ No arbitrary cross-slot modifiers or unique exceptions without explicit owner ap
 ### 10.2 Procedural ordinary loot (owner direction 2026-11-29)
 Normal, magic and rare equipment are generated instances from reusable base items and slot-specific weighted prefix/suffix pools, not separately authored copies for each modifier combination or item level. Unique and set equipment use fixed authored stats and mechanics, no ordinary random affix roll. v0.4 foundation consolidates 2,590 ordinary level records into 37 archetypes with exact level curves and 2,590 legacy aliases, retaining 714 fixed equipment candidates and 74 non-equipment items. No claim of identical artwork (assets unresolved). Proposed normal 0, magic 1–2 (1/side), rare 3–6 (3/side); actual rarity weights and tiers open. 27,750 prototype rolls checked for slot eligibility, determinism, duplicate groups and side caps; Godot NOT RUN. Fixed modifiers remain unassigned and fixed drops gated; preserve original saves and exact rolled values. Leg slot remains gated. Add meaningful distinct art/stat bases later, not copies for random affixes. v0.3 archive retained. No paid credits.
 
+
+### 10.3 Item levels and ten-tier modifier pools (owner direction)
+Read [v0.5 design contract](AOTL_ITEM_LEVEL_TIER_CONTRACT_V0_5.md) and [structured example](AOTL_ITEM_LEVEL_TIER_CONTRACT_V0_5.json). Every ordinary prefix/suffix family has ten tiers, T1 strongest; ilvl gates eligibility cumulatively, not guaranteed strength. Zone and monster levels control bounded drop ilvl; required character level separate; high-level monsters can drop gear requiring further leveling. Normal/magic/rare only; unique/set fixed. Numerical bands, weights, example health and required-level formula are proposals. Full v0.4 migration and runtime pending. No paid credits.
+
 ## 11. Progression, classes, skills and talents
 
 1. Create a class register of eight approved selectable base classes, their resource, movement style, weapon proficiency, five initial skills and stat scaling. Treat class names beyond owner-approved entries as provisional.

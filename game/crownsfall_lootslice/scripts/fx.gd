@@ -13,6 +13,14 @@ var main: Node2D
 
 
 func _ready() -> void:
+	if mode == TEXT:
+		var path := "res://assets/fonts/Cinzel-Regular.ttf"
+		if ResourceLoader.exists(path):
+			var candidate := load(path) as Font
+			if candidate != null and candidate.get_font_name().to_lower().contains("cinzel"):
+				damage_font = candidate
+		if damage_font == null and OS.get_cmdline_user_args().has("--elemental-combat-v01"):
+			push_warning("AOTL combat text: verified Cinzel asset missing; development fallback only")
 	if mode != TEXT:
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -99,6 +107,7 @@ func damage_text(at: Vector2, amount: String, color: Color, critical: bool) -> v
 	var origin := at-Vector2(0,130.0)
 	# Bounded lane search, using active projected text bounds, not random offsets.
 	var chosen := origin
+	var found := false
 	for lane in range(16):
 		chosen=origin-Vector2(0,lane*height)
 		var rect := Rect2(chosen-Vector2(width/2.0,height),Vector2(width,height))
@@ -110,7 +119,16 @@ func damage_text(at: Vector2, amount: String, color: Color, critical: bool) -> v
 			if rect.grow(3.0*scale).intersects(other):
 				blocked=true
 				break
-		if not blocked: break
+		if not blocked:
+			found=true
+			break
+	# Keep density bounded; discard oldest noncritical damage text before overflow.
+	if not found:
+		for i in range(items.size()):
+			if items[i].get("damage_only",false) and not items[i].get("big",false):
+				items.remove_at(i)
+				break
+		return
 	items.append({"pos":chosen+Vector2(0,130.0),"z":130.0,"str":amount,"color":color,"big":critical,"life":1.1 if critical else 0.9,"t":0.0,"damage_only":true,"text_width":width,"text_height":height})
 
 

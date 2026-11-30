@@ -13,13 +13,18 @@ var body: VBoxContainer
 static func model(sk: Dictionary, stats: Dictionary, multiplier: float, cost: float, learned: bool, spec_name := "", passive := false) -> Dictionary:
 	var kind := String(sk.get("type","passive" if passive else "ability"))
 	var school := String(sk.get("school","physical"))
-	var m := {"name":String(sk.get("name","Unknown ability")),"description":String(sk.get("desc","")),"classification":"Passive training" if passive else school.capitalize()+" · "+kind.capitalize(),"rank":int(sk.get("spell_rank",0)),"school":school,"learned":learned,"rows":[],"requirements":[]}
+	var id := String(sk.get("id",""))
+	var kinds := {"arc":"Melee sweep","melee":"Melee strike","dash":"Charge","buff":"Battle cry","nova":"Area spell","cone":"Cone attack","ground":"Ground targeted","projectile":"Projectile","blink":"Mobility","ward":"Protection","aura":"Toggle aura"}
+	var m := {"name":String(sk.get("name","Unknown ability")),"description":String(sk.get("desc","")),"classification":"Passive training" if passive else school.capitalize()+" · "+String(kinds.get(kind,kind.capitalize())),"rank":int(sk.get("spell_rank",0)),"school":school,"learned":learned,"rows":[],"requirements":[]}
 	if not learned:
 		m.requirements.append("Requires level %d" % int(sk.get("level",1)))
 		if not spec_name.is_empty(): m.requirements.append("Specialization: "+spec_name)
 		if sk.has("discovery"): m.requirements.append("Recover the plaza stone memory")
 	if passive: return m
 	var rows: Array=m.rows
+	# Descriptions describe behavior, not stale base values duplicated in rows.
+	var descriptions := {"cinder_thread":"Launch a narrow fire projectile. Restore Mana on the first successful hit per cast.","slash":"Strike swiftly and restore Mana on the first successful hit.","glacial_stitch":"Pierce enemies and slow them. Two successful hits within six seconds briefly freeze the target; elites resist the duration.","rally":"Restore life and temporarily increase damage.","starfall_script":"Mark a circle with arcane energy that strikes after a delay. Damage snapshots at activation.","harvest":"Repel enemies and recover life for each target hit.","winter_crown":"Release a freezing nova. Elites resist the stun duration."}
+	if descriptions.has(id): m.description=descriptions[id]
 	var packet:=Resolver.snapshot(sk,stats,multiplier)
 	if cost>0.0: rows.append(["Mana cost","%.1f" % cost,Color("8cafff")])
 	elif kind!="aura": rows.append(["Mana cost","Free",Color("8cafff")])
@@ -29,10 +34,11 @@ static func model(sk: Dictionary, stats: Dictionary, multiplier: float, cost: fl
 	var cast:=float(sk.get("cast_time",0.0))
 	if sk.get("scaling","weapon")=="spell": cast/=clampf(1.0+float(stats.get("cast_speed_additive",0.0)),1.0,3.0)
 	rows.append(["Cast time","Instant" if cast<=0.0 else "%.2f s" % cast,BODY])
-	if float(sk.get("range",0.0))>0.0: rows.append(["Range","%.1f units" % float(sk.range),BODY])
-	if float(sk.get("radius",0.0))>0.0: rows.append(["Base radius","%.1f units" % float(sk.radius),BODY])
+	var reach:=float(sk.get("range",7.0 if kind=="ground" else 0.0))
+	if reach>0.0: rows.append(["Range","%.1f units" % reach,BODY])
+	if float(sk.get("radius",0.0))>0.0: rows.append(["Radius","%.1f units" % float(sk.radius),BODY])
 	if float(packet.direct)>0.0:
-		rows.append(["Pulse damage" if kind=="aura" else "Direct damage","%.0f–%.0f" % [packet.direct*0.9,packet.direct*1.1],Schools.color_for(school)])
+		rows.append(["Pulse damage" if kind=="aura" else "Damage (non-crit)","%.0f–%.0f" % [packet.direct*0.9,packet.direct*1.1],Schools.color_for(school)])
 	for element in packet.added_damage:
 		var amount:=float(packet.added_damage[element])
 		if amount>0: rows.append(["Added "+String(element),"%.0f–%.0f" % [amount*0.9,amount*1.1],Schools.color_for(element)])
@@ -42,13 +48,16 @@ static func model(sk: Dictionary, stats: Dictionary, multiplier: float, cost: fl
 	if kind=="aura":
 		rows.append(["Upkeep","%.2f Mana/s" % (float(sk.pulse_cost)/maxf(0.01,float(sk.pulse_interval))),Color("8cafff")])
 		rows.append(["Pulse interval","%.2f s" % float(sk.pulse_interval),BODY])
-		rows.append(["Natural Mana regen","25%",MUTED])
+		rows.append(["Natural Mana regen","%.0f%%" % (100.0*float(sk.get("regen_multiplier",1.0))),MUTED])
+		if float(sk.get("burn_extension",0.0))>0.0: rows.append(["Burn extension","+%.2fs (cap 4s)" % float(sk.burn_extension),GOLD])
 	if kind=="buff":
 		rows.append(["Life restored","%.0f%%" % (100.0*(float(sk.get("heal",0))+float(stats.get("m",{}).get("rally_heal",0)))),Color("a9cb94")])
 		rows.append(["Damage buff · %.1fs" % float(sk.duration),"+%.0f%%" % (100.0*float(sk.get("dmg_buff",0))),GOLD])
 	if sk.has("heal_per_hit"): rows.append(["Life per target hit","%.0f%%" % (100.0*float(sk.heal_per_hit)),Color("a9cb94")])
 	if packet.slow>0.0: rows.append(["Slow · %.1fs" % packet.slow_duration,"%.0f%%" % (packet.slow*100),Schools.color_for("frost")])
 	if packet.stun>0.0: rows.append(["Base stun","%.1f s" % packet.stun,BODY])
+	if id=="glacial_stitch": rows.append(["Freeze on second hit","0.75s / 0.35s elite",Schools.color_for("frost")])
+	if kind=="dash": rows.append(["Invulnerability","0.35 s",BODY])
 	if sk.has("pierce"): rows.append(["Targets pierced",str(sk.pierce),BODY])
 	if float(sk.get("delay",0.0))>0.0: rows.append(["Impact delay","%.2f s" % float(sk.delay),BODY])
 	return m
@@ -59,7 +68,15 @@ static func for_player(player: Node, sk: Dictionary, learned: bool, icon: Textur
 		if GD.SPECS[key].skill.id==sk.get("id",""): spec_name=GD.SPECS[key].name
 	var m: Dictionary
 	if passive: m=model(sk,{},1.0,0.0,learned,spec_name,true)
-	else: m=model(sk,player.stats(),player.damage_multiplier(sk),player.spell_mana_cost(sk),learned,spec_name)
+	else:
+		var display:=sk.duplicate(true)
+		var stats: Dictionary=player.stats()
+		if display.get("type","")=="nova" and GD.SPECS.has(player.spec) and GD.SPECS[player.spec].skill.id==display.id:
+			display.radius=float(display.radius)*(1.0+float(stats.get("m",{}).get("spec_radius",0.0)))
+		m=model(display,stats,player.damage_multiplier(sk),player.spell_mana_cost(sk),learned,spec_name)
+		if display.get("type","")=="aura":
+			if player.mastery.has("siphon_embers"): m.rows.append(["Aura healing","2% dealt (3% life/s cap)",Color("a9cb94")])
+			if player.mastery.has("cinder_bloom"): m.rows.append(["Burning kills","Create bounded fire patches",GOLD])
 	var result:=new()
 	result.build(m,icon)
 	return result
@@ -92,7 +109,9 @@ func build(m: Dictionary, icon: Texture2D) -> void:
 		var h:=HBoxContainer.new(); body.add_child(h)
 		var label:=line(row[0],14,MUTED); label.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(label)
 		h.add_child(line(row[1],15,row[2],CINZEL))
-	if not m.rows.is_empty(): body.add_child(HSeparator.new())
+	if not m.rows.is_empty():
+		body.add_child(line("Damage before target mitigation; non-critical.",12,MUTED))
+		body.add_child(HSeparator.new())
 	if not String(m.description).is_empty(): body.add_child(line(m.description,15,BODY))
 	if not m.requirements.is_empty():
 		body.add_child(HSeparator.new())

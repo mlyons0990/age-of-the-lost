@@ -1,5 +1,5 @@
 {
-  "version": "0.3-design",
+  "version": "0.4-design",
   "approved_direction": "Every attribute useful to every class; two enhanced attributes under a uniform class-independent multiplier rule, no class exceptions. Warrior example STR 0.012 additive AP and VIT 6 HP versus universal 0.008 and 4.",
   "status": "uniform rule owner-directed; equal 1.5 multipliers and attribute pair assignments proposed initial tuning",
   "attribute_order": [
@@ -16,7 +16,7 @@
     },
     "dexterity": {
       "crit_chance_fraction": 0.0015,
-      "attack_speed_additive": 0.002
+      "attack_speed_additive": 0.0025
     },
     "vitality": {
       "max_hp": 4,
@@ -112,7 +112,7 @@
     "All resource-specific benefits only apply when resource exists; design meaningful equivalents for non-mana classes without introducing additional resource bars. No double counting of attack and spell power for Lorecasting; keep normalized power rules.",
     "Universal utility benefits need actual gameplay binding. Do not roll inert affixes as live stats. Summon/buff modifiers must not recurse or multiply transferred effects.",
     "Crit caps, speed caps, resource conversion, merchant discounts, healing and reputation limits pending balance. Preserve saved raw attribute rolls; derive coefficients at runtime.",
-    "Owner-approved DEX attack speed 0.002 standard / 0.003 enhanced per point; INT maximum mana 3 standard / 5 enhanced per point. Enhanced INT mana uses explicit effect override consistently across classes, not a class exception. Stamina is planned for dodge/mobility, exact role, costs and regeneration not locked; player.gd inspected on main has no stamina/dodge/sprint references. Do not activate stamina affixes before functional binding."
+    "Owner-approved DEX attack speed 0.0025 standard / 0.00375 enhanced per point; INT maximum mana 3 standard / 5 enhanced per point. Enhanced INT mana uses explicit effect override consistently across classes, not a class exception. Stamina is planned for dodge/mobility, exact role, costs and regeneration not locked; player.gd inspected on main has no stamina/dodge/sprint references. Do not activate stamina affixes before functional binding."
   ],
   "enhanced_effect_overrides": {
     "intelligence": {

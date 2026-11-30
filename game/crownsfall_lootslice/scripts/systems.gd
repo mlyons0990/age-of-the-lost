@@ -61,7 +61,7 @@ static func uid() -> String:
 	return "%x-%x-%x" % [Time.get_ticks_usec(), randi(), randi()]
 
 static func make_item(level: int, boost := 0.0, forced := "", class_id := "warrior") -> Dictionary:
-	level = clampi(level,1,60)
+	level = clampi(level,1,preload("res://scripts/game_data.gd").MAX_LEVEL)
 	var keys := drop_pool(class_id)
 	var slot: String = forced if NAMES.has(forced) else keys[randi() % keys.size()]
 	var roll := randf() + boost
@@ -160,7 +160,7 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 
 static func clean_item(raw: Variant) -> Dictionary:
 	if not raw is Dictionary or not NAMES.has(String(raw.get("slot", ""))): return {}
-	var out := {"uid": (String(raw.uid) if raw.has("uid") else uid()), "slot": String(raw.slot), "name": String(raw.get("name", "Recovered gear")).left(64), "rarity": clampi(int(raw.get("rarity", 0)), 0, 3), "level": clampi(int(raw.get("level", 1)), 1, 60)}
+	var out := {"uid": (String(raw.uid) if raw.has("uid") else uid()), "slot": String(raw.slot), "name": String(raw.get("name", "Recovered gear")).left(64), "rarity": clampi(int(raw.get("rarity", 0)), 0, 3), "level": clampi(int(raw.get("level", 1)), 1, preload("res://scripts/game_data.gd").MAX_LEVEL)}
 	for k in ATTRS + ["dmg", "armor", "hp", "crit", "spell_power"]:
 		var value: float = float(raw.get(k, 0))
 		out[k] = clampf(value, 0, 0.2 if k == "crit" else 10000) if is_finite(value) else 0.0

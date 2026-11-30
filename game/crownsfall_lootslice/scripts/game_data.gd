@@ -19,7 +19,7 @@ const SQ := 0.72   # vertical squash of the painted camera (same as DEPTH_SQUASH
 
 const SPEC_LEVEL := 20
 const ADVANCED_LEVEL := 40
-const MAX_LEVEL := 60
+const MAX_LEVEL := 70
 
 const CLASSES := {
 	"warrior": {"name": "Warrior", "armor": "Plate", "desc": "Measured sword strikes, sweeping control and an active rally.", "starting": ["slash", "cleave", "charge", "rally", ""], "paths": "Weaponmaster → Bladestorm Paragon / Bastion Guard → Citadel Sentinel / Berserker → Bloodbound Warlord"},

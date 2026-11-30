@@ -1,0 +1,24 @@
+{
+  "version": "1.0-design",
+  "status": "owner-approved palette and combat text behavior; typography preview subject to exact font verification",
+  "colors": {
+    "physical": "#E4E1DA",
+    "fire": "#FF7628",
+    "frost": "#68D8FF",
+    "lightning": "#F5F542",
+    "nature": "#269D55",
+    "arcane": "#DA8BFF",
+    "shadow": "#7842B8",
+    "radiant": "#FFE4B5"
+  },
+  "rules": {
+    "normal": "element fill, subtle dark outline for readability",
+    "critical": "identical element fill, larger text, thicker dark glyph outline",
+    "critical_scale_initial": 1.35,
+    "element_symbols": false,
+    "exclamation_marks": false,
+    "typography": "Existing AOTL Cinzel/Lato and Diablo-inspired combat numeral treatment; verify against approved typography asset before selecting exact numeral font. Do not use generated mockup to replace HUD or typography assets.",
+    "hud": "Preserve approved Option B HUD and isometric camera; dictionary is a reference chart, not a permanent HUD panel."
+  },
+  "runtime": "NOT IMPLEMENTED"
+}

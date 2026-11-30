@@ -23,3 +23,21 @@ static func selected_rank(id: String, level: int, current: float, maximum: float
 	if mixed and maximum>0.0 and current<maximum*0.45 and BASE.has(id) and BASE[id].kind=="damage":
 		return maxi(1,rank-2)
 	return rank
+
+## Apply only to supported base abilities, after existing mastery transformations.
+## Aura replacement remains legacy until its upkeep economy is calibrated.
+static func apply(skill: Dictionary, level: int, rank: int) -> Dictionary:
+	var id := String(skill.get("id",""))
+	var q := quote(id,level,rank)
+	if q.is_empty() or skill.get("type","")=="aura": return skill.duplicate(true)
+	var result := skill.duplicate(true)
+	var index := rank-1
+	var factor := float(DAMAGE[index])
+	var cost_factor := float(COST_REFERENCE[index])/24.0 if BASE[id].kind=="damage" else 1.0+0.12*index
+	result["mana"]=roundf(float(skill.get("mana",0.0))*cost_factor)
+	for key in ["dmg","burn"]:
+		if result.has(key): result[key]=float(result[key])*factor
+	if BASE[id].kind=="builder":
+		result["gain_on_hit"]=float(skill.get("gain_on_hit",3.0))+2.0*index
+	result["spell_rank"]=rank
+	return result

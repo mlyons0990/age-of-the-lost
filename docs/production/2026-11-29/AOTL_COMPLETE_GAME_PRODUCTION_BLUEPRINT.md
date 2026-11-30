@@ -236,6 +236,10 @@ Read [specialization talent delta](AOTL_SPECIALIZATION_TALENTS_V1_3.md) and [str
 ### 11.7 Five-slot audit v1.4 and remediation v1.4a
 Read [audit](AOTL_FIVE_SLOT_AUDIT_V1_4.md) and [remediation](AOTL_FIVE_SLOT_REMEDIATION_V1_4A.md) with matching JSON. 216 paths audited; original core presence fit 124, alternate loadout fit 213, three blocked. Proposed contextual same-slot adapters conditionally resolve the three under modified static rules. All group constraints are design interpretations; exact event sequences, resources, capstones, weapons, actual skill IDs and Godot runtime remain unverified. No sixth slot or automatic extra cast. No paid credits.
 
+
+### 11.8 Spellbook and ordinary talent expansion v1.5
+Read [v1.5 design](AOTL_SPELLBOOK_TALENTS_V1_5.md) and [structured registry](AOTL_SPELLBOOK_TALENTS_V1_5.json) with earlier deltas. Adds 32 provisional learned skills, 48 base talent candidates and 192 ordinary specialization support candidates; totals 112 skills and 696 candidate talents including 312 heroic. Five equipped slots and ten heroic points remain binding. Ordinary point economy not approved; support templates need bespoke refinement, and aliases require actual source reconciliation. Static ID and ordinary graph prerequisite/cycle checks passed; runtime NOT RUN. Combat contract proposed, not actual engine behavior. No paid credits.
+
 ## 12. Lore, narrative, quests, dialogue and rare dungeons
 
 1. Assemble canon bible: Crownsfall royal history, Chronicle Engine resets, accumulated erased futures, the Unwritten, player discovery order, timeline and key revelations; avoid revealing late twists too soon.

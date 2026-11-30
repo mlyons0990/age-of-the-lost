@@ -81,6 +81,39 @@ func spark(at: Vector2, vel: Vector2, z: float, vz: float, g: float, life: float
 func text(at: Vector2, s: String, color: Color, big := false) -> void:
 	items.append({"pos": at + Vector2(randf_range(-14, 14), 0), "z": 150.0 if big else 130.0, "str": s, "color": color, "big": big, "life": 1.2 if big else 0.9, "t": 0.0})
 
+## Approved damage-only renderer; other feedback retains legacy treatment.
+## A verified project font must be assigned before enabling this in a release.
+var damage_font: Font
+const DAMAGE_NORMAL_SIZE := 20
+const DAMAGE_CRIT_SCALE := 1.35
+const DAMAGE_OUTLINE := 2
+const DAMAGE_CRIT_OUTLINE := 4
+
+func damage_text(at: Vector2, amount: String, color: Color, critical: bool) -> void:
+	var camera := get_viewport().get_camera_2d()
+	var scale := 1.0/maxf(0.01,camera.zoom.x) if camera != null else 1.0
+	var font: Font = damage_font if damage_font != null else ThemeDB.fallback_font
+	var size := roundi(DAMAGE_NORMAL_SIZE*(DAMAGE_CRIT_SCALE if critical else 1.0)*scale)
+	var width := font.get_string_size(amount,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	var height := float(size)+10.0*scale
+	var origin := at-Vector2(0,130.0)
+	# Bounded lane search, using active projected text bounds, not random offsets.
+	var chosen := origin
+	for lane in range(16):
+		chosen=origin-Vector2(0,lane*height)
+		var rect := Rect2(chosen-Vector2(width/2.0,height),Vector2(width,height))
+		var blocked := false
+		for item in items:
+			if not item.get("damage_only",false): continue
+			var baseline: Vector2 = item.pos-Vector2(0,item.z)
+			var other := Rect2(baseline-Vector2(float(item.text_width)/2.0,float(item.text_height)),Vector2(float(item.text_width),float(item.text_height)))
+			if rect.grow(3.0*scale).intersects(other):
+				blocked=true
+				break
+		if not blocked: break
+	items.append({"pos":chosen+Vector2(0,130.0),"z":130.0,"str":amount,"color":color,"big":critical,"life":1.1 if critical else 0.9,"t":0.0,"damage_only":true,"text_width":width,"text_height":height})
+
+
 
 # ---------------------------------------------------------------- drawing
 func _draw() -> void:
@@ -98,14 +131,17 @@ func _draw() -> void:
 			var camera := get_viewport().get_camera_2d()
 			var screen_scale := 1.0/maxf(0.01,camera.zoom.x) if camera != null else 1.0
 			for t in items:
-				var size: int = roundi((30 if t["big"] else 20)*screen_scale)
+				var typed: bool = t.get("damage_only",false)
+				font = damage_font if typed and damage_font != null else ThemeDB.fallback_font
+				var size: int = roundi((DAMAGE_NORMAL_SIZE*(DAMAGE_CRIT_SCALE if t["big"] else 1.0) if typed else (30 if t["big"] else 20))*screen_scale)
+				var outline := maxi(1,roundi((DAMAGE_CRIT_OUTLINE if t["big"] else DAMAGE_OUTLINE)*screen_scale)) if typed else 8
 				var a: float = minf(1.0, (t["life"] - t["t"]) * 2.5)
 				var pos: Vector2 = t["pos"] - Vector2(0, t["z"])
 				var s: String = t["str"]
 				var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 				var c: Color = t["color"]
 				c.a = a
-				draw_string_outline(font, pos - Vector2(w / 2.0, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, Color(0, 0, 0, 0.85 * a))
+				draw_string_outline(font, pos - Vector2(w / 2.0, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(0, 0, 0, 0.85 * a))
 				draw_string(font, pos - Vector2(w / 2.0, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
 
 

@@ -1,10 +1,10 @@
 extends RefCounted
-## Attribute contract v0.7; pure calculation, no live combat activation.
+## Attribute contract v0.8; pure calculation, no live combat activation.
 const ENHANCED := {
 	"warrior":["strength","vitality"], "mage":["intelligence","wisdom"],
 	"rogue":["dexterity","strength"], "druid":["wisdom","charisma"],
 	"ranger":["dexterity","charisma"], "oathkeeper":["strength","wisdom"],
-	"occultist":["intelligence","charisma"], "artificer":["intelligence","dexterity"]
+	"occultist":["charisma","intelligence"], "artificer":["intelligence","dexterity"]
 }
 static func coefficient(class_id: String, attribute: String) -> float:
 	var pair: Array = ENHANCED.get(class_id,[])

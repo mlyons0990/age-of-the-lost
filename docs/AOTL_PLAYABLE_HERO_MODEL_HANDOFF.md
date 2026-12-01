@@ -236,3 +236,23 @@ The loader mounts the existing staff in the shared right palm and the existing t
 - Headless teardown reported a null material from Godot's dummy renderer for the shared candidate. The rendered campaign finished cleanly apart from the software display's VSync warning. The full assisted run also reported an ObjectDB warning at shutdown. Manual playthrough, target hardware validation and release signoff remain open.
 
 The dedicated regression is available as res://tests/verify_shared_mage_campaign.gd with the same user argument. Use an isolated Godot save directory. Add --shots=/absolute/path in a graphical run to save the Crownsfall equipment views. The full assisted result used the recovery, navigation and zone audio review stack in combination with this Mage profile.
+
+The standalone PR branch also passed all 38 focused checks. It reproduced the deferred inventory placement error after death that the Act 1 recovery patch addresses. Its headless teardown logged the dummy renderer material error and ObjectDB warning.
+
+## Rogue and Cleric shared-rig melee motion
+
+Both motion candidates use the neutral v2 body. The Rogue transfers Blade Spin and the Cleric transfers Hammer Swing and Double Combo. The builder uses the existing armed class models as motion donors and keeps horizontal movement under controller control. The current class resources still define the trim windows and impact phases for Slash and Cleave.
+
+The headless Godot lab passed 20 checks across both classes, including successful import, the 24-bone skeleton, foot IK, one impact per move at the expected phase, and dummy damage through the existing controller.
+
+Before campaign review, fit the Rogue daggers and Cleric mace and shield to the shared sockets, then check contact and clipping at the gameplay camera distance. Keep the Rogue's paired daggers under the existing main-hand item rules. The candidates currently use the neutral outfit and require their class artwork before visual approval.
+
+### Reproduce
+
+Use the neutral v2 GLB from `source/shared_hero/neutral_v2` in the artwork repository. The compiler uses the same NumPy and SciPy environment as the Mage retarget.
+
+```bash
+python art/character_sources/shared_hero/retarget_shared_melee.py rogue /path/to/shared_hero_neutral.glb game/crownsfall_lootslice/models/higgsfield_rogue/rogue_armed.glb /tmp/shared_rogue_moves_v1.glb
+python art/character_sources/shared_hero/retarget_shared_melee.py cleric /path/to/shared_hero_neutral.glb game/crownsfall_lootslice/models/higgsfield_cleric/cleric_armed.glb /tmp/shared_cleric_moves_v1.glb
+godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_melee_moves.gd -- /tmp
+```

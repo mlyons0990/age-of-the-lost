@@ -266,3 +266,20 @@ The review profile mounts the original AOTL dagger, mace and shield meshes with 
 The same Godot 4.6.3 lab command also tests starter equipment, unequip and re-equip, glove changes, prop scale and both palm mounts at the impact frame of Slash and Cleave. The candidate still uses the neutral outfit. The rendered views sample idle and impact poses from front and rear at inspection distance and at Crownsfall's 31-degree pitch and camera scale. Attack timing and hits use the existing lab damage path. Strict weapon-sweep collision and continuous clearance during locomotion, dodge and blended attacks are separate checks. The lab passed 41 headless checks and 59 with rendered captures. The Warrior and Mage passed 48 equipment checks in the combined campaign stack after these changes. On screen, the neutral ready poses still need class identity and motion review alongside the class outfits.
 
 Run the command above with an isolated Godot save directory. For the rendered review, omit `--headless` and pass a writable output directory as a second argument after the folder with both melee GLBs. The artwork draft includes the comparison sheet. Use the donor outfit artwork and native-resolution Godot renders in the next pass, then verify the class-specific skills and gear in Act 1 before proposing a class-selector switch. [Game draft](https://github.com/mlyons0990/age-of-the-lost/pull/94) · [Artwork draft](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)
+
+## Rogue and Cleric outfit atlases on shared v2
+
+Blueprint v2.2 Prompts 06 and 07. The source check found the separate Grimoire tooltip draft PR #95. Its UI files are outside this character work. This review started from game draft `698683fc88a0dc6d13fa30e9f1ec908d0bca901a` and art draft `4f32c9a050d0e8848c3959bdd855710ce9c34db6`.
+
+The class portraits informed the new surface art. The Rogue wears indigo over fitted brown leather with gold fasteners and pouches. The Cleric has an ivory sun vestment, blue trim, and silver mail. The existing neutral face and glove texels remain byte-identical. The body geometry, skeleton, inventory rules and starter prop set use the prior verified candidates. The companion finish maps separate cloth, leather, metal and trim in the existing glTF channel layout. This pass translates the references to the shared base silhouette. Raised hems, a shaped mantle and a long cape would need fitted attachments if selected later.
+
+Godot 4.6.3 passed 53 headless checks and 71 checks with 18 graphical captures. New checks covered class profile isolation, albedo and PBR channel selection, normal rare armor equip and unequip and resetting to the base outfit. The previous weapon checks still pass. The 720p camera crops use Crownsfall's pitch and scale with a neutral stage. Gameplay skill checks, independent camera-distance clearance review and Act 1 integration for these two classes remain open.
+
+The art draft publishes both map pairs under `source/shared_hero/melee_outfits_v1`. The build uses the neutral atlas from `source/shared_hero/neutral_v1`, whose outfit chart coordinates the v2 geometry retains. Use an isolated Godot save directory.
+
+```bash
+python art/character_sources/shared_hero/paint_shared_melee_outfits.py /path/to/AOTL_Shared_Hero_Albedo.png /tmp/aotl-melee-outfits
+godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_melee_moves.gd -- /path/to/melee_moves_v1 --outfits=/tmp/aotl-melee-outfits
+```
+
+Omit `--headless` and add an absolute output directory after the animation package argument for the visual review. The next integration should keep the candidate opt-in, then verify each class's real skill effects and equip/resume behavior through the existing Act 1 test path. No paid services were used.

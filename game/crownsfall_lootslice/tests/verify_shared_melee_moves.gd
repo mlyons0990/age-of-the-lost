@@ -10,6 +10,7 @@ const REVIEW := preload("res://scripts/game/shared_melee_review.gd")
 var checks := 0
 var failures := 0
 var shots := ""
+var outfit_directory := ""
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -25,8 +26,12 @@ func _run() -> void:
 	if args.is_empty():
 		quit(1)
 		return
-	if args.size() > 1 and DisplayServer.get_name() != "headless":
-		shots = args[1]
+	for arg in args.slice(1):
+		if arg.begins_with("--outfits="):
+			outfit_directory = arg.trim_prefix("--outfits=")
+		elif DisplayServer.get_name() != "headless":
+			shots = arg
+	if not shots.is_empty():
 		root.size = Vector2i(1280, 720)
 		if DirAccess.make_dir_recursive_absolute(shots) != OK:
 			quit(1)
@@ -51,7 +56,8 @@ func _review(class_id: String, folder: String) -> void:
 	_check(packed, class_id + ": candidate packs as a class scene")
 	if not packed:
 		return
-	var profile := REVIEW.profile_with_gear(SKILLS.class_data(class_id), pack)
+	var base: ClassData = SKILLS.class_data(class_id)
+	var profile := REVIEW.profile_with_gear(base, pack, outfit_directory)
 	_check(profile != null, class_id + ": review profile builds both hand props from the armed donor")
 	if profile == null:
 		return
@@ -71,6 +77,8 @@ func _review(class_id: String, folder: String) -> void:
 	actor.add_child(appearance)
 	appearance.setup(actor.body, profile, actor.equipment_sockets)
 	appearance.apply(state.gear)
+	if not outfit_directory.is_empty():
+		_verify_outfit(actor, appearance, state, base, profile)
 	var models: Dictionary = actor.equipment_sockets.inventory_models
 	var grips: Node = actor.equipment_sockets.hand_grips
 	var rogue := class_id == "rogue"
@@ -130,6 +138,34 @@ func _review(class_id: String, folder: String) -> void:
 	lab.queue_free()
 	await create_timer(.2).timeout
 
+func _verify_outfit(actor: Node, appearance: Node, state: RefCounted, base: ClassData, profile: ClassData) -> void:
+	var label := String(profile.id)
+	var body := actor.body.find_child("char1", true, false) as MeshInstance3D
+	var material := body.get_surface_override_material(0) as BaseMaterial3D
+	var outfit: ItemVisual = profile.outfit
+	_check(profile.outfit != base.outfit and material != null and material.albedo_texture == outfit.albedo,
+		label + ": candidate albedo applies to a private class profile")
+	if material == null:
+		return
+	_check(material.roughness_texture == outfit.metallic_roughness
+		and material.roughness_texture_channel == BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+		and material.metallic_texture == outfit.metallic_roughness
+		and material.metallic_texture_channel == BaseMaterial3D.TEXTURE_CHANNEL_BLUE,
+		label + ": candidate finish uses the glTF roughness and metallic channels")
+	var sys := preload("res://scripts/systems.gd")
+	var armor := sys.make_item(1, 0.0, "armor", label)
+	armor["rarity"] = 2
+	_check(state.add_item(armor) and state.equip(armor["uid"]).is_empty(), label + ": normal inventory equips the rare armor")
+	appearance.apply(state.gear)
+	var rarity_material := body.get_surface_override_material(0) as ShaderMaterial
+	_check(rarity_material != null and rarity_material.get_shader_parameter("albedo_tex") == outfit.albedo
+		and rarity_material.get_shader_parameter("metallic_roughness") == outfit.metallic_roughness,
+		label + ": rare armor shading preserves the class artwork")
+	_check(state.unequip("armor").is_empty(), label + ": normal inventory removes the armor")
+	appearance.apply(state.gear)
+	var restored := body.get_surface_override_material(0) as BaseMaterial3D
+	_check(restored != null and restored.albedo_texture == outfit.albedo, label + ": removing armor restores the class outfit")
+
 func _palms(actor: Node) -> bool:
 	var sockets: Node = actor.equipment_sockets
 	for slot in ["weapon", "offhand"]:
@@ -153,6 +189,8 @@ func _capture_poses(lab: Node, class_id: String) -> void:
 		target.hide()
 	for layer in lab.find_children("*", "CanvasLayer", true, false):
 		layer.hide()
+	if not outfit_directory.is_empty():
+		_add_outfit_review_floor(lab)
 	var camera: Camera3D = lab.camera
 	var aim: Vector3 = actor.global_position + Vector3.UP * 1.05
 	var zone: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/zones/crownsfall.json"))
@@ -180,3 +218,17 @@ func _capture_poses(lab: Node, class_id: String) -> void:
 			if angle == "game":
 				crop = Rect2i((frame.get_size() - Vector2i(320, 220)) / 2, Vector2i(320, 220))
 			_check(frame.get_region(crop).save_jpg(shots.path_join(filename), 0.88) == OK, "rendered " + filename)
+
+func _add_outfit_review_floor(lab: Node) -> void:
+	# Neutral stage makes the cloth colours readable in the captured review.
+	# The lab collisions, camera definition and combat test stay in place.
+	var floor := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(45.0, 45.0)
+	floor.mesh = plane
+	var finish := StandardMaterial3D.new()
+	finish.albedo_color = Color("#45454c")
+	finish.roughness = .95
+	floor.material_override = finish
+	floor.position.y = .022
+	lab.add_child(floor)

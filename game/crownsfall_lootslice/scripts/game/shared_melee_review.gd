@@ -6,9 +6,14 @@ const RIGHT_PALM := Vector3(4.0, 10.5, -2.0)
 const LEFT_PALM := Vector3(-4.0, 10.5, -2.0)
 const CENTIMETRES_TO_METRES := 0.01
 
-static func profile_with_gear(base: ClassData, candidate: PackedScene) -> ClassData:
+static func profile_with_gear(base: ClassData, candidate: PackedScene, outfit_directory := "") -> ClassData:
 	if base.id not in ["rogue", "cleric"] or base.hero_model == null or candidate == null:
 		return null
+	var outfit: ItemVisual
+	if not outfit_directory.is_empty():
+		outfit = _load_outfit(base.id, outfit_directory)
+		if outfit == null:
+			return null
 	var donor := base.hero_model.instantiate()
 	var shared := candidate.instantiate()
 	var donor_rig := donor.find_child("Skeleton3D", true, false) as Skeleton3D
@@ -28,6 +33,8 @@ static func profile_with_gear(base: ClassData, candidate: PackedScene) -> ClassD
 
 	var profile := base.duplicate() as ClassData
 	profile.hero_model = candidate
+	if outfit != null:
+		profile.outfit = outfit
 	var appearances: Dictionary[String, ItemVisual] = {}
 	appearances.assign(base.gear_appearances)
 	appearances["weapon"] = weapon
@@ -43,6 +50,30 @@ static func profile_with_gear(base: ClassData, candidate: PackedScene) -> ClassD
 		appearances["offhand"] = shield
 	profile.gear_appearances = appearances
 	return profile
+
+static func _load_outfit(class_id: String, directory: String) -> ItemVisual:
+	if not directory.is_absolute_path():
+		return null
+	var prefix := directory.path_join("AOTL_Shared_" + class_id.capitalize())
+	var albedo := _texture(prefix + "_Albedo.png")
+	var finish := _texture(prefix + "_Metallic_Roughness.png")
+	if albedo == null or finish == null:
+		return null
+	var outfit := ItemVisual.new()
+	outfit.id = "shared_" + class_id + "_outfit"
+	outfit.slot = "armor"
+	outfit.albedo = albedo
+	outfit.metallic_roughness = finish
+	return outfit
+
+static func _texture(path: String) -> ImageTexture:
+	if not FileAccess.file_exists(path):
+		return null
+	var image := Image.load_from_file(path)
+	if image == null or image.get_size() != Vector2i(1024, 1024):
+		return null
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
 
 static func _prop(donor: Node, donor_rig: Skeleton3D, shared_rig: Skeleton3D, name: String,
 		hand: StringName, donor_contact: Vector3) -> PackedScene:

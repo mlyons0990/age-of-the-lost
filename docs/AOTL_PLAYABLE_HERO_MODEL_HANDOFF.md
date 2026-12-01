@@ -209,3 +209,30 @@ godot --headless --path game/crownsfall_lootslice --script res://tests/verify_sh
 ```
 
 For visual sampling, run the same Godot script with a graphical display, omit the headless flag and provide a writable capture directory as the third user argument.
+
+## Shared Mage campaign preview
+
+The campaign loader accepts an explicit local review directory for Mage characters. It validates the GLB and both texture maps, then composes the shared body with existing data, gear and skill resources. Invalid or missing packages fall back to the production Mage. The preview does not add fields to the save or mutate the cached class profile.
+
+Use the three existing assets under these exact filenames in the same folder.
+
+- shared_mage_casts_v1.glb
+- AOTL_Shared_Mage_Albedo.png
+- AOTL_Shared_Mage_Metallic_Roughness.png
+
+Start the project normally with the user argument below, then create or resume a Mage. Omit the argument to use the usual class selector and art.
+
+```bash
+godot --path game/crownsfall_lootslice -- --shared-mage-review=/absolute/path/to/package
+```
+
+The loader mounts the existing staff in the shared right palm and the existing tome as the focus on the shared left hand. The wand and Scholar Hood use their existing item-family mappings. Switching from wand and focus to the two-handed staff clears the focus through the normal inventory rules.
+
+### Validation
+
+- The focused harness passed 38 checks in headless Godot and 40 in the graphical run, including the two captures. It booted the real campaign scene, equipped and removed visible items, crossed into Kingsroad, used Cinder Thread, Glacial Stitch, Ashen Ward and Starfall Script through the GameDirector, respawned and reconstructed the loadout on resume. The fixture advances its disposable character to level eight and stabilizes enemy positions for damage measurements.
+- The combined Act 1 stack passed 323 assisted checks with enemy AI enabled. It exercised quest transitions, required item recovery, the court finale, Lorecasting and the 28-zone world map. This supplements the earlier Warrior campaign regression.
+- A missing-folder control booted the production Mage and issued the intended fallback warning.
+- Headless teardown reported a null material from Godot's dummy renderer for the shared candidate. The rendered campaign finished cleanly apart from the software display's VSync warning. The full assisted run also reported an ObjectDB warning at shutdown. Manual playthrough, target hardware validation and release signoff remain open.
+
+The dedicated regression is available as res://tests/verify_shared_mage_campaign.gd with the same user argument. Use an isolated Godot save directory. Add --shots=/absolute/path in a graphical run to save the Crownsfall equipment views. The full assisted result used the recovery, navigation and zone audio review stack in combination with this Mage profile.

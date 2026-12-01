@@ -33,6 +33,7 @@ const PILOT_STROLL_SPEED := 1.0
 ## Arms carry sword and shield steady while moving (library locomotion clips are unarmed motions).
 const PILOT_HAND_GRIPS := preload("res://scripts/three_d/pilot_hand_grips.gd")
 const ARM_CARRY := preload("res://scripts/three_d/arm_carry_modifier.gd")
+const SHARED_MELEE_READY := preload("res://scripts/three_d/shared_melee_ready.gd")
 const PILOT_ARM_BONES := ["RightShoulder", "RightArm", "RightForeArm", "RightHand", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand"]
 const PILOT_CARRY_WEIGHT := {"Walk": 0.8, "Run": 0.9, "Stroll": 0.75}
 var arm_carry: SkeletonModifier3D = null
@@ -232,11 +233,11 @@ func _ready() -> void:
 	var grip_anchors := {}
 	var grips: SkeletonModifier3D
 	if is_pilot_hero():
-		_prepare_pilot_knight_clips()
+		var shared_melee: bool = shared_body and class_data != null and class_data.id in ["rogue", "cleric"]
+		_prepare_pilot_knight_clips(shared_melee)
 		var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		grips = PILOT_HAND_GRIPS.new()
 		skeleton.add_child(grips)
-		var shared_melee: bool = shared_body and class_data != null and class_data.id in ["rogue", "cleric"]
 		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in", shared_body, shared_melee)
 		_prepare_pilot_blade()
 		model_yaw_offset = PI
@@ -353,7 +354,7 @@ func blade_segment() -> Dictionary:
 	return {"hilt": pose * (pilot_blade["hilt"] as Vector3), "tip": pose * (pilot_blade["tip"] as Vector3)}
 
 ## Pilot knight: Dodge plays the library roll in place (the controller moves the body), Death plays Dead.
-func _prepare_pilot_knight_clips() -> void:
+func _prepare_pilot_knight_clips(shared_melee: bool) -> void:
 	clip_names["Dodge"] = clip_names["Roll_Dodge"]
 	if clip_names.has("RunFast") and clip_names.has("Casual_Walk"):
 		clip_names["Walk"] = clip_names["Run"]          # retargeted jog for default movement
@@ -388,6 +389,11 @@ func _prepare_pilot_knight_clips() -> void:
 			roll.track_set_key_value(t, k, Vector3(first.x, v.y, first.z))
 	# Last: the carry pose seeks the player, which caches the clip library; every clip edit and addition above
 	# must come first (a stale cache after later library changes crashed the engine on the next frame, 11-27).
+	if shared_melee:
+		var ready := SHARED_MELEE_READY.make_clip(animation.get_animation(clip_names["Idle"]), sk, class_data.id)
+		if ready != null:
+			animation.get_animation_library("").add_animation("Shared_Ready", ready)
+			clip_names["Idle"] = "Shared_Ready"
 	_setup_arm_carry()
 
 ## Class weapon attacks (ClassData.weapon_moves): trimmed copies named Move_<kind>, played instead of the shared

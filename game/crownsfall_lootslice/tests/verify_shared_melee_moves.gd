@@ -7,6 +7,7 @@ const SKILLS := preload("res://scripts/game/skills.gd")
 const GEAR := preload("res://scripts/game/gear_visuals.gd")
 const STATE := preload("res://scripts/game/game_state.gd")
 const REVIEW := preload("res://scripts/game/shared_melee_review.gd")
+const READY := preload("res://scripts/three_d/shared_melee_ready.gd")
 var checks := 0
 var failures := 0
 var shots := ""
@@ -110,6 +111,7 @@ func _review(class_id: String, folder: String) -> void:
 		appearance.apply(state.gear)
 	_check(_palms(actor), class_id + ": mounts bind to both palm origins at metre scale")
 	var target = lab.targets[0]
+	await _verify_ready_transitions(actor, rig, class_id)
 	for move in ["Slash", "Cleave"]:
 		while actor.attack_t > 0.0 or actor.attack_cd > 0.0:
 			await physics_frame
@@ -133,10 +135,67 @@ func _review(class_id: String, folder: String) -> void:
 		_check(events.count == 1 and absf(float(events.phase) - float(spec.phase)) < .06, label + ": single impact on the existing contact phase")
 		_check(target.hp < 100.0, label + ": hits the target through the regular lab damage path")
 		_check(events.get("palms", false), label + ": both props track the palms at impact")
+		await _wait_for_ready(actor)
+		_check(_ready_alignment(rig, class_id), label + ": recovers into the class stance")
 	if not shots.is_empty():
 		await _capture_poses(lab, class_id)
 	lab.queue_free()
 	await create_timer(.2).timeout
+
+func _verify_ready_transitions(actor: Node, rig: Skeleton3D, class_id: String) -> void:
+	await _wait_for_ready(actor)
+	var label := class_id + ": "
+	_check(actor.animation.current_animation == "Shared_Ready" and _ready_alignment(rig, class_id),
+		label + "idle has the class's two armed hand directions")
+	var source: Animation = actor.animation.get_animation("Idle")
+	var ready: Animation = actor.animation.get_animation("Shared_Ready")
+	var kept_foot_tracks := ready.length == source.length and ready.loop_mode == source.loop_mode
+	for track in source.get_track_count():
+		var joint := source.track_get_path(track).get_subname(0)
+		if joint not in [&"Hips", &"LeftFoot", &"RightFoot"]:
+			continue
+		for key in source.track_get_key_count(track):
+			kept_foot_tracks = kept_foot_tracks and source.track_get_key_value(track, key) == ready.track_get_key_value(track, key)
+	_check(kept_foot_tracks, label + "keeps the original loop and stationary foot tracks")
+	var start: Vector3 = actor.global_position
+	actor.click_to_move = true
+	actor.command_move(start + actor.last_face * 2.0)
+	for frame in 15:
+		await physics_frame
+	_check(actor.global_position.distance_to(start) > .2 and actor.arm_carry.influence > .5 and _palms(actor),
+		label + "walk engages the carry pose with both props attached")
+	actor.stop_moving()
+	await _wait_for_ready(actor)
+	_check(_ready_alignment(rig, class_id), label + "walk settles back to the class stance")
+	actor.aim_point = actor.global_position + actor.last_face * 5.0
+	actor.dodge_toward_aim()
+	var dodged: bool = actor.animation.current_animation == "Roll_Dodge"
+	var mounted := true
+	while actor.dodge_t > 0.0:
+		await physics_frame
+		mounted = mounted and _palms(actor)
+	await _wait_for_ready(actor)
+	_check(dodged and mounted and _ready_alignment(rig, class_id), label + "dodge keeps both props and recovers to the class stance")
+	actor.click_to_move = false
+	actor.global_position = start
+	actor.velocity = Vector3.ZERO
+
+func _wait_for_ready(actor: Node) -> void:
+	for frame in 18:
+		await physics_frame
+		if actor.animation.current_animation == "Shared_Ready" and actor.animation.current_animation_position > .20:
+			return
+
+func _ready_alignment(rig: Skeleton3D, class_id: String) -> bool:
+	var directions := READY.ROGUE if class_id == "rogue" else READY.CLERIC
+	for side in directions:
+		var hand := rig.find_bone(side + "Hand")
+		var pose := rig.get_bone_global_pose(hand)
+		var prop_axis: Vector3 = directions[side][2]
+		var goal: Vector3 = directions[side][3]
+		if (pose.basis * prop_axis).normalized().dot(goal.normalized()) < .94:
+			return false
+	return true
 
 func _verify_outfit(actor: Node, appearance: Node, state: RefCounted, base: ClassData, profile: ClassData) -> void:
 	var label := String(profile.id)
@@ -200,11 +259,12 @@ func _capture_poses(lab: Node, class_id: String) -> void:
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	for pose in ["Idle", "Move_Slash", "Move_Cleave"]:
 		var animation: AnimationPlayer = actor.animation
+		var clip: String = actor.clip_names["Idle"] if pose == "Idle" else pose
 		animation.stop(true)
-		animation.play(pose, 0.0)
+		animation.play(clip, 0.0)
 		animation.advance(0.0)
 		var phase: float = 0.0 if pose == "Idle" else actor.weapon_moves[pose.trim_prefix("Move_")]["phase"]
-		animation.seek(animation.get_animation(pose).length * phase, true)
+		animation.seek(animation.get_animation(clip).length * phase, true)
 		animation.pause()
 		for angle in ["game", "front", "rear"]:
 			camera.size = gameplay_size if angle == "game" else 2.65

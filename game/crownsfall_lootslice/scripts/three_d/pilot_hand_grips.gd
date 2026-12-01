@@ -4,11 +4,14 @@ extends SkeletonModifier3D
 ## on this model instance and retain the animated staff orientation.
 
 const STAFF_BONE := &"MAGE_Staff_Grip"
+const SHARED_CAST_STAFF_LIMIT := deg_to_rad(42.0)
 const STAFF_PALM := Vector3(0.5, 22.0, 2.0)
 const SWORD_SHIFT := Vector3(0.0, 2.0, -2.5)
 const TOME_SHIFT := Vector3(3.0, 11.0, 6.0)
 
 var staff_bone := -1
+var staff_palm := STAFF_PALM
+var shared_cast_player: AnimationPlayer
 ## The exports bind individual fingers to the palm. Bend only the distal
 ## glove geometry into a carry pose, leaving the hand joint, cuff and
 ## retargeted arm animation intact. An empty hand uses the authored mesh.
@@ -18,10 +21,13 @@ var closed_hand: ArrayMesh
 static var carry_meshes: Dictionary = {}
 
 ## Returns socket offsets in bone units for the supported bundled props.
-func configure(model: Node3D, skeleton: Skeleton3D, mage: bool) -> Dictionary:
-	_prepare_hand(model, skeleton, mage)
+func configure(model: Node3D, skeleton: Skeleton3D, mage: bool, shared_body := false) -> Dictionary:
+	_prepare_hand(model, skeleton, mage and not shared_body)
 	if mage:
 		staff_bone = skeleton.find_bone(STAFF_BONE)
+		if shared_body and staff_bone >= 0:
+			staff_palm = skeleton.get_bone_rest(staff_bone).origin
+			shared_cast_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		var anchors := {}
 		var tome := model.find_child("MAGE_Tome", true, false) as MeshInstance3D
 		_shift_prop(tome, skeleton, &"LeftHand", TOME_SHIFT)
@@ -39,8 +45,24 @@ func configure(model: Node3D, skeleton: Skeleton3D, mage: bool) -> Dictionary:
 	return {"weapon": grip} if grip.is_finite() else {}
 
 func _process_modification() -> void:
-	if staff_bone >= 0:
-		get_skeleton().set_bone_pose_position(staff_bone, STAFF_PALM)
+	if staff_bone < 0:
+		return
+	var skeleton := get_skeleton()
+	skeleton.set_bone_pose_position(staff_bone, staff_palm)
+	if shared_cast_player == null or not shared_cast_player.current_animation.begins_with("Mage_"):
+		return
+	# Both the wrist and its child grip are blended into a cast. Their
+	# combined rotation can tip the shaft farther than either authored pose.
+	var grip := skeleton.get_bone_global_pose(staff_bone)
+	var shaft := grip.basis.y.normalized()
+	var tilt := shaft.angle_to(Vector3.UP)
+	if tilt <= SHARED_CAST_STAFF_LIMIT:
+		return
+	var toward_up := Quaternion(shaft, Vector3.UP)
+	var correction := Quaternion.IDENTITY.slerp(toward_up, (tilt - SHARED_CAST_STAFF_LIMIT) / tilt)
+	var wrist := skeleton.get_bone_global_pose(skeleton.get_bone_parent(staff_bone))
+	var local := wrist.basis.inverse() * Basis(correction) * grip.basis
+	skeleton.set_bone_pose_rotation(staff_bone, local.orthonormalized().get_rotation_quaternion())
 
 static func _bind_index(mesh: MeshInstance3D, skeleton: Skeleton3D, joint: StringName) -> int:
 	if mesh == null or mesh.skin == null:

@@ -189,14 +189,16 @@ func _ready() -> void:
 		model_candidates.push_front({"path": PILOT_MAGE, "source": "pilot_mage_opt_in"})
 	if class_data != null and class_data.hero_model != null:
 		# the game: the hero model comes from the class's ClassData resource (one controller for every class)
-		model_candidates.push_front({"path": class_data.hero_model.resource_path, "source": "pilot_mage_opt_in" if class_data.id == "mage" else "pilot_knight_opt_in"})
+		model_candidates.push_front({"scene": class_data.hero_model, "source": "pilot_mage_opt_in" if class_data.id == "mage" else "pilot_knight_opt_in"})
 	for option in model_candidates:
-		var path: String = option["path"]
-		if not ResourceLoader.exists(path):
-			continue
-		var packed := ResourceLoader.load(path, "PackedScene") as PackedScene
+		var packed := option.get("scene") as PackedScene
 		if packed == null:
-			continue
+			var path: String = option["path"]
+			if not ResourceLoader.exists(path):
+				continue
+			packed = ResourceLoader.load(path, "PackedScene") as PackedScene
+			if packed == null:
+				continue
 		var candidate := packed.instantiate() as Node3D
 		var valid := candidate != null and (_pilot_knight_is_valid(candidate) if option["source"] in PILOT_SOURCES else _production_model_is_valid(candidate))
 		if valid:
@@ -206,11 +208,16 @@ func _ready() -> void:
 			break
 		if candidate != null:
 			candidate.free()
-		push_warning("AOTL asset rejected at runtime: " + path + " (missing required skeleton or clips).")
+		push_warning("AOTL asset rejected at runtime: " + packed.resource_path + " (missing required skeleton or clips).")
 
 	add_child(body)
+	var shared_body := body.name == &"SharedHero" or body.find_child("SharedHero", true, false) != null
 	animation = body.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animation != null:
+		# The shared review body samples casting poses on the same clock as
+		# the impact check, even when the renderer misses a display frame.
+		if shared_body:
+			animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 		for name in animation.get_animation_list():
 			var logical := String(name).get_file().get_slice("|", String(name).get_file().get_slice_count("|") - 1)
 			clip_names[logical] = name
@@ -229,7 +236,7 @@ func _ready() -> void:
 		var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		grips = PILOT_HAND_GRIPS.new()
 		skeleton.add_child(grips)
-		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in")
+		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in", shared_body)
 		_prepare_pilot_blade()
 		model_yaw_offset = PI
 		body.rotation.y = PI

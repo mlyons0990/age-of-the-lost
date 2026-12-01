@@ -55,6 +55,7 @@ var mode := "3D articulated rig lab"
 ## 2D painted zone (owner direction 2026-11-21: "a 2D game with a few 3D elements; each zone is a 2D environment").
 ## Name of assets/zones/<zone>.json. The painting is laid on the ground and viewed by an orthographic camera at the
 ## painting's own pitch, so it appears exactly as painted while the 3D heroes walk over it and cast real shadows.
+@export var hero_profile_override: ClassData  ## Review profile for the standalone rig lab.
 @export var painted_zone := ""
 @export var game_mode := false        # the playable game (scenes/game.tscn): character, monsters, quests, loot, saves
 const GAME_STATE := preload("res://scripts/game/game_state.gd")
@@ -159,7 +160,10 @@ func _ready() -> void:
 	player.enable_r55_clip_safe_elbow_candidate = use_r55_clip_safe_elbow_candidate
 	player.enable_pilot_knight_candidate = use_pilot_knight_candidate
 	player.enable_pilot_mage_candidate = use_pilot_mage_candidate
-	if game_mode: player.class_data = preload("res://scripts/game/skills.gd").class_data(game_state.class_id)
+	if game_mode:
+		player.class_data = preload("res://scripts/game/skills.gd").class_data(game_state.class_id)
+	elif hero_profile_override != null:
+		player.class_data = hero_profile_override
 	player.position = Vector3(0, 0.08, 1.8)
 	add_child(player)
 	player.impact.connect(_on_impact)

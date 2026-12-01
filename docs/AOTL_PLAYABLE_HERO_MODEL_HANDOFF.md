@@ -179,3 +179,33 @@ godot --headless --path game/crownsfall_lootslice --script res://tests/review_sh
 ```
 
 For the visual review, use a graphical Godot run and add a writable capture directory after the atlas directory. The renderer takes close, gameplay-scale, and equipped armor views. It samples the existing reference animations.
+
+## Shared-body Mage cast retarget
+
+The shared Mage lab candidate transfers the existing Bolt, Lance, Nova and Judgment cast actions to the neutral v2 body. The GLB retains the byte-identical shared geometry buffers and all 11 original body clip tracks. It adds an unweighted staff socket under RightHand and the four retargeted cast clips. Preview applies the existing Mage v1 paint and material maps and the standalone Mage staff with the regular equipment composer.
+
+The build samples the original Mage actions at about 60 Hz and maps world-space rotation deltas onto the shared bind pose. The hips retain the shared horizontal pivot so the gameplay controller owns travel. Lance needed up to 6.5 mm of height correction at the toe joints. The other three actions needed zero. The staff orientation follows the original cast track. The shared rig uses physics-clock animation playback and caps blended cast-entry shaft tilt to 42°. The shared grip uses the candidate's authored palm position and the v2 body's glove weights.
+
+### Verification
+
+Godot 4.6.3 passed 34 checks in both headless and graphical lab runs. Each cast charged the existing mana cost, emitted one hit, damaged the training dummy and used the established cooldown. The shared leg bones resolved foot IK and the staff kept its scale and grip distance. Existing separate Mage, Knight, grip and player-skeleton fixtures passed.
+
+| Cast | Expected release | Measured release | Measured clip phase |
+| --- | ---: | ---: | ---: |
+| Bolt | 0.413 s | 0.450 s | 0.333 |
+| Lance | 0.620 s | 0.650 s | 0.317 |
+| Nova | 1.242 s | 1.267 s | 0.695 |
+| Judgment | 0.510 s | 0.533 s | 0.344 |
+
+The captures show the running Godot lab with the original spell effects. Training meshes and UI are hidden in the visual framing. This is an opt-in lab candidate. Campaign validation, fitted armor clearance and the Rogue and Cleric animation retargets remain open before the production character switch. [Shared mage model, audit and motion preview](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)
+
+### Reproduce
+
+The retarget builder uses NumPy and SciPy and takes the pinned v2 neutral and existing Mage GLBs. It reads both sources and writes a separate derivative.
+
+```bash
+python art/character_sources/shared_hero/retarget_shared_mage.py /path/to/shared_hero_neutral_v2.glb game/crownsfall_lootslice/models/higgsfield_mage/mage_pilot_armed.glb /tmp/shared_mage_casts_v1.glb
+godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_mage_casts.gd -- /tmp/shared_mage_casts_v1.glb /path/to/class_outfits_v1
+```
+
+For visual sampling, run the same Godot script with a graphical display, omit the headless flag and provide a writable capture directory as the third user argument.

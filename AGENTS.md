@@ -3,6 +3,10 @@
 
 # AOTL — Project-wide instructions for coding and art agents
 
+## Owner-approved HUD and tooltip references
+
+Before UI work or review under Blueprint Section 13 or Prompt 13, read the [approved HUD and tooltip references](docs/AOTL_APPROVED_UI_REFERENCES.md). Use them for both globe surrounds, the potion and skill bars, full HUD placement, and the common visual standard for spell and equipment tooltips.
+
 Read [the owner's 2026-11-29 world/animation direction](docs/AOTL_TREE_OF_SAVIOR_WORLD_ANIMATION_DIRECTION_2026-11-29.md) before modifying the camera, zone design, environment art, locomotion, or combat animations.
 
 **Target:** Tree of Savior-inspired painterly quarter-view 2.5D zones and expressive readable animation, while preserving AOTL's approved unique anime/painterly art, **fully articulated 3D Blender characters**, Crownsfall identity, ornate black-and-gold UI, and responsive ARPG combat. Do not recreate TOS proprietary assets or switch to flat sprite characters.

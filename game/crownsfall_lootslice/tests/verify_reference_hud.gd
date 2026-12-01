@@ -3,6 +3,7 @@ extends SceneTree
 const STATE := preload("res://scripts/game/game_state.gd")
 const BOOT := preload("res://scripts/game/game_boot.gd")
 const GAME := preload("res://scenes/game.tscn")
+const CARD := preload("res://scripts/three_d/action_bar_skill_tooltip.gd")
 var failures := 0
 var checks := 0
 
@@ -21,6 +22,12 @@ func _run() -> void:
 	var starting := STATE.new_character("mage")
 	starting.level = 25
 	starting.unlock_skills()
+	starting.bar[0] = "cinder_thread"
+	starting.bar[5] = "glacial_stitch"
+	starting.skill_points = 2
+	starting.rank_up("cinder_thread")
+	starting.rank_up("cinder_thread")
+	starting.choose_mod("cinder_thread", "kindle")
 	starting.save()
 	BOOT.class_id = "mage"
 	BOOT.new_game = true
@@ -66,6 +73,7 @@ func _run() -> void:
 	lab.player.hp = lab.player.max_hp
 	lab.player.mana = lab.player.max_mana
 	lab.game.state.xp = int(lab.game.state.xp_need() * .62)
+	await _verify_hover(hud, lab, bounds)
 	for arg in args:
 		if arg.begins_with("--shot=") and DisplayServer.get_name() != "headless":
 			await process_frame
@@ -73,3 +81,48 @@ func _run() -> void:
 			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix("--shot="), .80) == OK, "Captured live Crownsfall HUD")
 	print("REFERENCE HUD: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+func _verify_hover(hud: Node, lab: Node, bounds: Rect2) -> void:
+	var well := hud.skill_icons[0].get_parent() as Button
+	well.mouse_entered.emit()
+	await process_frame
+	await process_frame
+	var tip = hud.skill_tooltip
+	_check(is_instance_valid(tip), "A skill well opens the campaign tooltip")
+	if not is_instance_valid(tip):
+		return
+	var labels: Array = tip.find_children("*", "Label", true, false)
+	var texts: Array = labels.map(func(label): return label.text)
+	texts.append_array(tip.find_children("*", "RichTextLabel", true, false).map(func(label): return label.get_parsed_text()))
+	var definition: Dictionary = lab.game.skill_def("cinder_thread")
+	var hits: Vector2i = lab.game.skill_damage_range(definition, "cinder_thread")
+	_check("Cinder Thread" in texts and "ACTIVE SKILL" in texts
+		and "Rank 3 / 5" in texts and "%s – %s" % [hits.x, hits.y] in texts,
+		"The card uses the active spell, hit range and actual saved rank")
+	_check(texts.any(func(copy): return "60%" in copy), "The card includes the equipped Kindle modifier")
+	var heading := labels[0] as Label if not labels.is_empty() else null
+	_check(heading != null and heading.get_theme_font("font") == CARD.TITLE and hud.hp_label.get_theme_font("font") == CARD.TITLE,
+		"The card title and resource plate use Cinzel")
+	_check(bounds.encloses(tip.panel.get_global_rect()) and bounds.encloses(tip.bezel.get_global_rect())
+		and tip.panel.get_global_rect().end.y <= well.position.y,
+		"The framed card and projecting icon fit above the action bar")
+	_check(not tip.panel.get_global_rect().intersects(hud.mp_label.get_global_rect()),
+		"The tooltip leaves the neighboring mana value legible")
+	_check(tip.pointer.size() == 3 and is_equal_approx(tip.pointer[1].x, well.get_global_rect().get_center().x),
+		"The downward pointer aligns to the hovered skill tile")
+	well.mouse_exited.emit()
+	_check(hud.skill_tooltip == null, "Leaving the tile hides the card")
+	var ward_index: int = hud.skill_loadout.find("ashen_ward")
+	var ward_button := hud.skill_icons[ward_index].get_parent() as Button
+	ward_button.mouse_entered.emit()
+	await process_frame
+	await process_frame
+	var ward_tip = hud.skill_tooltip
+	var ward_text: Array = [] if not is_instance_valid(ward_tip) else ward_tip.find_children("*", "Label", true, false).map(func(label): return label.text)
+	_check("Ashen Ward" in ward_text and "Damage:" not in ward_text, "Support tooltip omits an ordinary damage roll")
+	hud.toggle_bind_menu()
+	_check(hud.skill_tooltip == null, "Opening bindings dismisses the card")
+	hud.toggle_bind_menu()
+	well.mouse_entered.emit()
+	await process_frame
+	await process_frame

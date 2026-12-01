@@ -5,6 +5,7 @@ extends CanvasLayer
 ## level badge and HP/MP bars, thin red bars over enemies. Art reused from the 2D Crownfall HUD.
 
 const UI_SKIN := preload("res://scripts/game/ui_skin.gd")
+const SKILL_TOOLTIP := preload("res://scripts/three_d/action_bar_skill_tooltip.gd")
 const UI := "res://assets/ui/arpg_hud/"
 const TILES := "res://assets/skill_tiles/"
 const GOLD := Color("d9b46a")
@@ -28,6 +29,7 @@ const SLOT_ACTIONS := ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "m
 const PRIMARY_SLOT := 5
 const POTION_SLOTS := 5
 var utility_button: Button
+var skill_tooltip: Control
 const DEFAULT_SKILLS := {"mage": ["Lance", "Nova", "Judgment", "", "", "Bolt", "", ""], "warrior": ["Cleave", "Dash", "Cast", "", "", "Slash", "", ""]}
 ## 1080p layout (scaled by screen height): slot, gap, frame border, XP bar height
 const SLOT := 60.0
@@ -525,6 +527,7 @@ func _reference_value(root: Control, bounds: Rect2, f: float) -> Label:
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	value.add_theme_constant_override("outline_size", 1)
+	value.add_theme_font_override("font", SKILL_TOOLTIP.TITLE)
 	root.add_child(value)
 	return value
 
@@ -551,6 +554,7 @@ func _reference_level(root: Control, center: Vector2, f: float) -> Label:
 	)
 	root.add_child(border)
 	var value := _label("", maxi(10, roundi(15.0 * f)), IVORY, false)
+	value.add_theme_font_override("font", SKILL_TOOLTIP.TITLE)
 	value.size = border.size
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -601,6 +605,10 @@ func _well(root: Control, r: Rect2, kind: String, idx: int, inset_frac: float) -
 	b.position = r.position
 	b.size = r.size
 	b.tooltip_text = "Click to change this %s slot" % kind
+	if kind == "skill" and lab.get("game_state") != null:
+		b.tooltip_text = ""
+		b.mouse_entered.connect(_show_skill_tip.bind(b, idx))
+		b.mouse_exited.connect(_hide_skill_tip)
 	b.pressed.connect(_open_picker.bind(kind, idx))
 	b.name = "%sWell%d" % [kind.capitalize(), idx + 1]
 	root.add_child(b)
@@ -615,6 +623,43 @@ func _well(root: Control, r: Rect2, kind: String, idx: int, inset_frac: float) -
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(t)
 	return t
+
+func _show_skill_tip(button: Button, index: int) -> void:
+	_hide_skill_tip()
+	if not _can_show_skill_tip():
+		return
+	var id: String = skill_loadout[index]
+	if id.is_empty():
+		return
+	var data: Dictionary = lab.game.skill_def(id)
+	if data.is_empty():
+		return
+	var shape: String = data.get("shape", "")
+	var deals_damage := shape not in ["ward", "buff"] and (shape != "blink" or data.has("radius"))
+	var hit: Vector2i = lab.game.skill_damage_range(data, id) if deals_damage else Vector2i.ZERO
+	var view := get_viewport().get_visible_rect().size
+	var card := SKILL_TOOLTIP.new()
+	card.z_index = 20
+	skill_tooltip = card
+	add_child(card)
+	card.configure(data, _skill_icon(id), lab.game_state.class_id, hit, lab.game_state.rank(id),
+		GAME_SKILLS.MAX_RANK, button.get_global_rect(), view)
+	await get_tree().process_frame
+	if is_instance_valid(card) and skill_tooltip == card:
+		card._place(view)
+
+func _can_show_skill_tip() -> bool:
+	if not _in_game() or lab.game.dead or bind_menu.visible or picker.visible or world_map.visible:
+		return false
+	var panels = lab.game.ui
+	return (panels.panel_kind.is_empty() and not panels.inv.visible and not panels.char_win.visible
+		and (panels.sk_panel == null or not panels.sk_panel.visible))
+
+func _hide_skill_tip() -> void:
+	if is_instance_valid(skill_tooltip):
+		skill_tooltip.hide()
+		skill_tooltip.queue_free()
+		skill_tooltip = null
 
 func _draw_plate(root: Control, r: Rect2, f: float) -> void:
 	var p := Panel.new()
@@ -659,6 +704,7 @@ func _skill_icon(sk: String) -> Texture2D:
 	return load(TILES + HERO_SKILLS[hero][sk] + ".png")
 
 func _refresh_slots() -> void:
+	_hide_skill_tip()
 	for i in skill_icons.size():
 		var sk: String = skill_loadout[i]
 		skill_icons[i].texture = _skill_icon(sk)
@@ -677,6 +723,7 @@ func _refresh_keys() -> void:
 				bind_buttons[a][i].text = _bind_text(kb.binds[a][i])
 
 func _open_picker(kind: String, idx: int) -> void:
+	_hide_skill_tip()
 	picker.clear()
 	picker_target = [kind, idx]
 	var names: Array = _skill_names() if kind == "skill" else POTION_TYPES.keys()
@@ -914,6 +961,7 @@ func _build_bind_menu(root: Control, ui_k: float) -> void:
 var bind_status: Label
 
 func toggle_bind_menu() -> void:
+	_hide_skill_tip()
 	bind_menu.visible = not bind_menu.visible
 	capturing = []
 	if bind_menu.visible:
@@ -949,6 +997,8 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if player == null:
 		return
+	if is_instance_valid(skill_tooltip) and not _can_show_skill_tip():
+		_hide_skill_tip()
 	for i in potion_cds.size():
 		potion_cds[i] = maxf(0.0, potion_cds[i] - delta)
 	hp_frac = clampf(player.hp / player.max_hp, 0.0, 1.0)

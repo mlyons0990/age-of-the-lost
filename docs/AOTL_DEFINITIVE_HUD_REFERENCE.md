@@ -27,3 +27,13 @@ Pass `720` for the smaller viewport. Omit `--headless` and add `--shot=/absolute
 The rendered Crownsfall fixture passed 21 checks at 1920×1080 and 21 at 1280×720 on the combined Act 1 review stack. This verifies layout, data binding and controls. Visual parity remains open for the hooded globes, tall flasks, exact fonts, painted material finishes and anchored tooltip.
 
 [1080p live review](https://drive.google.com/drive/folders/1A6B0b6bIOetCsxDGFEQZfJnLerm-8s3k)
+
+## Campaign tooltip and typography
+
+The in-game action bar now opens a live skill card from the hovered slot. It uses the Cinzel and Lato typefaces and license files already present on the Grimoire review branch. The card uses live learned rank, an equipped upgrade, the configured resource cost and cooldown, and the noncritical damage range from the same calculation used for combat. Support skills omit ordinary damage. Rank caps and cooldowns come from the game rather than the illustrative Flame Lash numbers.
+
+The projecting framed icon, school line, diamond dividers, highlighted effect labels and italic rank footer follow the reference. The downward pointer and hover highlight align to the equipped action tile. Opening inventory, bindings, and modal panels dismisses the card. The desktop captures use a disposable Mage with Kindle to exercise a real burning effect. The interface continues to use the prior globe and flask artwork while their revised assets are prepared.
+
+The Grimoire renderer and rank interaction in #95 have a separate review surface. This gameplay card uses the same fonts and visual hierarchy. Its input and positioning use the Crownsfall action bar, and it leaves the other developer's files untouched.
+
+The rendered Crownsfall fixture passed 31 checks at 1920×1080 and 31 at 1280×720. These include the equipped skill's actual rank and Kindle effect, Cinzel resource plates, the anchored pointer, support-card content, closing on mouse exit or panel open, and no overlap with the mana value.

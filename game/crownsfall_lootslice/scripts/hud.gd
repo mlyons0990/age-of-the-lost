@@ -13,6 +13,7 @@ var save_strip: PanelContainer
 var save_message: Label
 var save_retry: Button
 
+const SpellTooltip := preload("res://scripts/spell_tooltip.gd")
 const Resolver := preload("res://scripts/effect_resolver.gd")
 const Systems := preload("res://scripts/systems.gd")
 const Mastery := preload("res://scripts/mastery_data.gd")
@@ -475,18 +476,19 @@ func _spells_page(box: VBoxContainer) -> void:
 	var details := VBoxContainer.new(); details.custom_minimum_size.x = 560; detail_scroll.add_child(details)
 	if not spells.has(selected_spell): selected_spell = String(GD.CLASSES[player.class_id].starting[0])
 	var sk: Dictionary = player.known_definition(selected_spell)
-	var art := TextureRect.new(); art.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR; art.texture = _icon(String(sk.get("variant",sk.id))); art.custom_minimum_size = Vector2(128, 128); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	details.add_child(art)
-	details.add_child(_label(sk.name, 28, GOLD))
-	var desc := _label(sk.desc, 18); desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; desc.custom_minimum_size.x = 530; details.add_child(desc)
-	var timing := "%d mana / %.2fs cooldown / %.2fs cast" % [sk.mana, sk.cd * (1 - clampf(player.mods().cdr, 0, 0.6)), float(sk.get("cast_time", 0))]
-	details.add_child(_label(timing, 17, Color("b8c9e2")))
-	var effect_text := _label(Resolver.summary(sk, player.stats(), player.damage_multiplier(sk)), 17)
-	effect_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; effect_text.custom_minimum_size.x = 520; details.add_child(effect_text)
-	details.add_child(_label("Required level: %d" % int(sk.get("level", 1)), 16))
+	var requirements := "Required level: %d" % int(sk.get("level", 1))
 	for spec_id in GD.SPECS:
-		if GD.SPECS[spec_id].skill.id == sk.id: details.add_child(_label("Requires specialization: " + String(GD.SPECS[spec_id].name), 17, Color("a9b7e8")))
-	if sk.has("discovery"): details.add_child(_label("Requires: recover the plaza stone memory [E].", 17, Color("a9b7e8")))
+		if GD.SPECS[spec_id].skill.id == sk.id:
+			requirements += "\nRequires specialization: " + String(GD.SPECS[spec_id].name)
+	if sk.has("discovery"):
+		requirements += "\nRequires: recover the plaza stone memory [E]."
+	var card := SpellTooltip.new()
+	var cooldown: float = sk.cd * (1 - clampf(player.mods().cdr, 0, 0.6))
+	card.populate(sk, _icon(String(sk.get("variant", sk.id))), cooldown,
+		Resolver.summary(sk, player.stats(), player.damage_multiplier(sk)), requirements)
+	if sk.id == "ashen_ward":
+		card.add_mastery_rank(Mastery.NODES.ward_temper, int(player.mastery.get("ward_temper", 0)))
+	details.add_child(card)
 	var allowed := GD.unlocked(player, sk.id)
 	for i in 5:
 		var equipped: Dictionary = spells.get(player.hotbar[i], {})

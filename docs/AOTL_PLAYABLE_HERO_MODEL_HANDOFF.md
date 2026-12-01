@@ -256,3 +256,13 @@ python art/character_sources/shared_hero/retarget_shared_melee.py rogue /path/to
 python art/character_sources/shared_hero/retarget_shared_melee.py cleric /path/to/shared_hero_neutral.glb game/crownsfall_lootslice/models/higgsfield_cleric/cleric_armed.glb /tmp/shared_cleric_moves_v1.glb
 godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_melee_moves.gd -- /tmp
 ```
+
+## Rogue and Cleric equipment fit on shared v2
+
+Blueprint v2.2 Prompts 06 and 07. The lab review began from game draft `ba31038bd6d6d5ddee734d7c21987783e0a35757` and artwork draft `7367767fd1167855258b1606e8f5a462c26d7ab9`. Development changes are in the existing drafts. No paid generation was used.
+
+The review profile mounts the original AOTL dagger, mace and shield meshes with their original materials. It reads the rigid hand binds from the existing armed class models and adjusts the contact points to the shared glove geometry. The more closed grip is enabled for the shared melee candidates. Removing either prop opens its corresponding glove. The current Rogue main-hand item owns the pair of daggers. The left dagger uses the existing left-hand socket without occupying an inventory slot. The Cleric shield remains independently equippable in the regular offhand. Gameplay damage, timings, perks and item stats retain their existing data.
+
+The same Godot 4.6.3 lab command also tests starter equipment, unequip and re-equip, glove changes, prop scale and both palm mounts at the impact frame of Slash and Cleave. The candidate still uses the neutral outfit. The rendered views sample idle and impact poses from front and rear at inspection distance and at Crownsfall's 31-degree pitch and camera scale. Attack timing and hits use the existing lab damage path. Strict weapon-sweep collision and continuous clearance during locomotion, dodge and blended attacks are separate checks. The lab passed 41 headless checks and 59 with rendered captures. The Warrior and Mage passed 48 equipment checks in the combined campaign stack after these changes. On screen, the neutral ready poses still need class identity and motion review alongside the class outfits.
+
+Run the command above with an isolated Godot save directory. For the rendered review, omit `--headless` and pass a writable output directory as a second argument after the folder with both melee GLBs. The artwork draft includes the comparison sheet. Use the donor outfit artwork and native-resolution Godot renders in the next pass, then verify the class-specific skills and gear in Act 1 before proposing a class-selector switch. [Game draft](https://github.com/mlyons0990/age-of-the-lost/pull/94) · [Artwork draft](https://github.com/mlyons0990/age-of-the-lost-art/pull/1)

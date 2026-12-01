@@ -161,8 +161,11 @@ func _sync_builtin_visibility(slot: String) -> void:
 	if is_instance_valid(model):
 		model.visible = present and not attached
 	var show := present and not attached and not is_instance_valid(model)
-	if slot == "weapon" and is_instance_valid(hand_grips):
-		hand_grips.set_weapon_held(attached or present)
+	if is_instance_valid(hand_grips):
+		if slot == "weapon":
+			hand_grips.set_weapon_held(attached or present)
+		elif slot == "offhand":
+			hand_grips.set_offhand_held(attached or present)
 	for mesh in built_in.get(slot, []):
 		if not is_instance_valid(mesh):
 			continue

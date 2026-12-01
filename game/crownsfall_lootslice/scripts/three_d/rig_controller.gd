@@ -236,7 +236,8 @@ func _ready() -> void:
 		var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		grips = PILOT_HAND_GRIPS.new()
 		skeleton.add_child(grips)
-		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in", shared_body)
+		var shared_melee: bool = shared_body and class_data != null and class_data.id in ["rogue", "cleric"]
+		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in", shared_body, shared_melee)
 		_prepare_pilot_blade()
 		model_yaw_offset = PI
 		body.rotation.y = PI

@@ -18,3 +18,6 @@ extends Resource
 @export var model: PackedScene
 @export var bone := ""
 @export var offset := Transform3D.IDENTITY
+## Optional left-hand companion owned by the main weapon appearance.
+@export var paired_model: PackedScene
+@export var paired_offset := Transform3D.IDENTITY

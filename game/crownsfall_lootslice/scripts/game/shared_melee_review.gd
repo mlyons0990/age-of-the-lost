@@ -1,0 +1,77 @@
+extends RefCounted
+## Builds a lab profile from the neutral V2 melee candidate and the original armed class.
+## Uses the original painted props, rigidly mounted to the candidate's live hands.
+
+const RIGHT_PALM := Vector3(4.0, 10.5, -2.0)
+const LEFT_PALM := Vector3(-4.0, 10.5, -2.0)
+const CENTIMETRES_TO_METRES := 0.01
+
+static func profile_with_gear(base: ClassData, candidate: PackedScene) -> ClassData:
+	if base.id not in ["rogue", "cleric"] or base.hero_model == null or candidate == null:
+		return null
+	var donor := base.hero_model.instantiate()
+	var shared := candidate.instantiate()
+	var donor_rig := donor.find_child("Skeleton3D", true, false) as Skeleton3D
+	var shared_rig := shared.find_child("Skeleton3D", true, false) as Skeleton3D
+	var rogue := base.id == "rogue"
+	var weapon := ItemVisual.new()
+	weapon.id = "shared_rogue_daggers" if rogue else "shared_cleric_mace"
+	weapon.model = _prop(donor, donor_rig, shared_rig, "WEAPON_DaggerR" if rogue else "WEAPON_Mace",
+		&"RightHand", Vector3(2.75, 4.47, -2.82) if rogue else Vector3(0.7, 6.5, 2.2))
+	weapon.offset.origin = RIGHT_PALM * CENTIMETRES_TO_METRES
+	var left := _prop(donor, donor_rig, shared_rig, "WEAPON_DaggerL" if rogue else "SHIELD_Sun",
+		&"LeftHand", Vector3(-3.1, 4.36, -2.64) if rogue else Vector3(2.0, 0.4, 5.4))
+	donor.free()
+	shared.free()
+	if weapon.model == null or left == null:
+		return null
+
+	var profile := base.duplicate() as ClassData
+	profile.hero_model = candidate
+	var appearances: Dictionary[String, ItemVisual] = {}
+	appearances.assign(base.gear_appearances)
+	appearances["weapon"] = weapon
+	if rogue:
+		weapon.paired_model = left
+		weapon.paired_offset.origin = LEFT_PALM * CENTIMETRES_TO_METRES
+	else:
+		var shield := ItemVisual.new()
+		shield.id = "shared_cleric_sun_shield"
+		shield.slot = "offhand"
+		shield.model = left
+		shield.offset.origin = LEFT_PALM * CENTIMETRES_TO_METRES
+		appearances["offhand"] = shield
+	profile.gear_appearances = appearances
+	return profile
+
+static func _prop(donor: Node, donor_rig: Skeleton3D, shared_rig: Skeleton3D, name: String,
+		hand: StringName, donor_contact: Vector3) -> PackedScene:
+	var source := donor.find_child(name, true, false) as MeshInstance3D
+	if source == null or source.skin == null or source.mesh == null or donor_rig == null or shared_rig == null:
+		return null
+	var donor_bone := donor_rig.find_bone(hand)
+	var shared_bone := shared_rig.find_bone(hand)
+	if donor_bone < 0 or shared_bone < 0:
+		return null
+	for index in source.skin.get_bind_count():
+		var bind_name := source.skin.get_bind_name(index)
+		if bind_name != hand and (bind_name != &"" or source.skin.get_bind_bone(index) != donor_bone):
+			continue
+		var original_basis := donor_rig.get_bone_global_rest(donor_bone).basis.orthonormalized()
+		var shared_basis := shared_rig.get_bone_global_rest(shared_bone).basis.orthonormalized()
+		var rotation := shared_basis.inverse() * original_basis
+		var units := Basis.from_scale(Vector3.ONE * CENTIMETRES_TO_METRES)
+		var basis := units * rotation
+		var align := Transform3D(basis, -(basis * donor_contact))
+		var mount := Node3D.new()
+		var prop := MeshInstance3D.new()
+		prop.name = source.name
+		prop.mesh = source.mesh
+		mount.add_child(prop)
+		prop.owner = mount
+		prop.transform = align * source.skin.get_bind_pose(index)
+		var result := PackedScene.new()
+		var packed := result.pack(mount) == OK
+		mount.free()
+		return result if packed else null
+	return null

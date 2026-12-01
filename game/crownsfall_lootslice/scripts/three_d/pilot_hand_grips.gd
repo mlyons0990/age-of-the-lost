@@ -18,11 +18,21 @@ var shared_cast_player: AnimationPlayer
 var hand_mesh: MeshInstance3D
 var open_hand: ArrayMesh
 var closed_hand: ArrayMesh
+var weapon_held := true
+var offhand_held := false
+var left_index := -1
+var left_bind := Transform3D.IDENTITY
 static var carry_meshes: Dictionary = {}
+static var melee_carry_meshes: Dictionary = {}
+static var left_carry_meshes: Dictionary = {}
 
 ## Returns socket offsets in bone units for the supported bundled props.
-func configure(model: Node3D, skeleton: Skeleton3D, mage: bool, shared_body := false) -> Dictionary:
-	_prepare_hand(model, skeleton, mage and not shared_body)
+func configure(model: Node3D, skeleton: Skeleton3D, mage: bool, shared_body := false, shared_melee := false) -> Dictionary:
+	_prepare_hand(model, skeleton, mage and not shared_body, shared_melee)
+	if shared_melee:
+		left_index = _bind_index(hand_mesh, skeleton, &"LeftHand")
+		if left_index >= 0:
+			left_bind = hand_mesh.skin.get_bind_pose(left_index)
 	if mage:
 		staff_bone = skeleton.find_bone(STAFF_BONE)
 		if shared_body and staff_bone >= 0:
@@ -93,10 +103,24 @@ static func _shift_prop(mesh: MeshInstance3D, skeleton: Skeleton3D, joint: Strin
 	mesh.skin = skin
 
 func set_weapon_held(held: bool) -> void:
-	if hand_mesh != null and closed_hand != null:
-		hand_mesh.mesh = closed_hand if held else open_hand
+	weapon_held = held
+	_sync_hands()
 
-func _prepare_hand(model: Node3D, skeleton: Skeleton3D, mage: bool) -> void:
+func set_offhand_held(held: bool) -> void:
+	if left_index >= 0:
+		offhand_held = held
+		_sync_hands()
+
+func _sync_hands() -> void:
+	if hand_mesh != null and closed_hand != null:
+		var mesh := closed_hand if weapon_held else open_hand
+		if offhand_held:
+			if not left_carry_meshes.has(mesh):
+				left_carry_meshes[mesh] = _make_carry_mesh(mesh, left_bind, left_index, Vector2(-1.4, 10.5), 3.9, -1.0, 2.05)
+			mesh = left_carry_meshes[mesh]
+		hand_mesh.mesh = mesh
+
+func _prepare_hand(model: Node3D, skeleton: Skeleton3D, mage: bool, shared_melee: bool) -> void:
 	hand_mesh = model.find_child("char1", true, false) as MeshInstance3D
 	var index := _bind_index(hand_mesh, skeleton, &"RightHand")
 	if index < 0:
@@ -104,15 +128,17 @@ func _prepare_hand(model: Node3D, skeleton: Skeleton3D, mage: bool) -> void:
 	open_hand = hand_mesh.mesh as ArrayMesh
 	if open_hand == null or open_hand.get_blend_shape_count() > 0:
 		return
-	if not carry_meshes.has(open_hand):
+	var cache := melee_carry_meshes if shared_melee else carry_meshes
+	if not cache.has(open_hand):
 		var knuckle := Vector2(0.0, 26.0) if mage else Vector2(1.4, 10.5)
-		var radius := 4.6 if mage else 5.1
+		var radius := 3.9 if shared_melee else (4.6 if mage else 5.1)
 		var bind := hand_mesh.skin.get_bind_pose(index)
-		carry_meshes[open_hand] = _make_carry_mesh(open_hand, bind, index, knuckle, radius)
-	closed_hand = carry_meshes[open_hand]
+		cache[open_hand] = _make_carry_mesh(open_hand, bind, index, knuckle, radius, 1.0, 2.05 if shared_melee else 1.65)
+	closed_hand = cache[open_hand]
 	set_weapon_held(true)
 
-static func _make_carry_mesh(source: ArrayMesh, bind: Transform3D, hand_index: int, knuckle: Vector2, radius: float) -> ArrayMesh:
+static func _make_carry_mesh(source: ArrayMesh, bind: Transform3D, hand_index: int, knuckle: Vector2, radius: float,
+		curl_sign: float, angle_limit: float) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	var inverse := bind.affine_inverse()
 	var rotation := bind.basis.orthonormalized()
@@ -137,12 +163,12 @@ static func _make_carry_mesh(source: ArrayMesh, bind: Transform3D, hand_index: i
 			var distance := point.y - knuckle.y
 			if distance <= 0.0:
 				continue
-			var angle := minf(distance / radius, 1.65)
-			var local_x := point.x - knuckle.x
-			point.x = knuckle.x + radius * (1.0 - cos(angle)) + local_x * cos(angle)
+			var angle := minf(distance / radius, angle_limit)
+			var local_x := (point.x - knuckle.x) * curl_sign
+			point.x = knuckle.x + curl_sign * (radius * (1.0 - cos(angle)) + local_x * cos(angle))
 			point.y = knuckle.y + (radius - local_x) * sin(angle)
 			vertices[vertex] = inverse * point
-			var curl := inverse_rotation * Basis(Vector3.FORWARD, angle) * rotation
+			var curl := inverse_rotation * Basis(Vector3.FORWARD, angle * curl_sign) * rotation
 			if vertex < normals.size():
 				normals[vertex] = (curl * normals[vertex]).normalized()
 			var tangent_index := vertex * 4

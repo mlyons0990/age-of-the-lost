@@ -41,8 +41,9 @@ func _visual(list: Array, item) -> Resource:
 func apply(gear: Dictionary) -> void:
 	if body == null or class_data == null:
 		return
-	_apply_slot("weapon", gear.get("weapon"), class_data.weapon_visuals)
-	_apply_slot("offhand", gear.get("offhand"), class_data.offhand_visuals)
+	var weapon := _apply_slot("weapon", gear.get("weapon"), class_data.weapon_visuals)
+	var offhand: Variant = gear.get("offhand")
+	_apply_slot("offhand", offhand, class_data.offhand_visuals, weapon if offhand == null else null)
 	_apply_slot("helm", gear.get("helm"), [])
 	_apply_slot("armor", gear.get("armor"), class_data.armor_visuals)
 
@@ -57,19 +58,22 @@ func _resolve(slot: String, item: Variant, rarity_visuals: Array) -> ItemVisual:
 			return selected
 	return _visual(rarity_visuals, item)
 
-func _apply_slot(slot: String, item: Variant, rarity_visuals: Array) -> void:
+func _apply_slot(slot: String, item: Variant, rarity_visuals: Array, pair: ItemVisual = null) -> ItemVisual:
 	var visual := _resolve(slot, item, rarity_visuals)
 	var model: PackedScene = visual.model if visual != null else null
 	var offset: Transform3D = visual.offset if visual != null else Transform3D.IDENTITY
 	var socket_meshes: Array = []
 	var model_mounted := false
 	if is_instance_valid(equipment_sockets):
-		equipment_sockets.apply_inventory(slot, item is Dictionary, model, offset)
+		if pair != null and pair.paired_model != null:
+			equipment_sockets.apply_inventory(slot, true, pair.paired_model, pair.paired_offset)
+		else:
+			equipment_sockets.apply_inventory(slot, item is Dictionary, model, offset)
 		socket_meshes = equipment_sockets.built_in.get(slot, [])
 		model_mounted = equipment_sockets.inventory_models.has(slot)
 	if slot == "armor":
 		_armor(visual)
-		return
+		return visual
 	var prefix: String = visual.mesh_prefix if visual != null else ""
 	if prefix.is_empty() and not rarity_visuals.is_empty():
 		prefix = rarity_visuals[0].mesh_prefix
@@ -77,6 +81,7 @@ func _apply_slot(slot: String, item: Variant, rarity_visuals: Array) -> void:
 		if mesh not in socket_meshes:
 			mesh.visible = item is Dictionary and not model_mounted and bool(original_visibility.get(mesh.get_instance_id(), true))
 	_style(visual, slot, prefix)
+	return visual
 
 func _style(v: Resource, slot: String, prefix: String) -> void:
 	applied[slot] = v.id if v != null else ""

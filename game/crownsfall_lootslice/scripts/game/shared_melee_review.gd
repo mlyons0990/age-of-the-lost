@@ -1,10 +1,64 @@
 extends RefCounted
-## Builds a lab profile from the neutral V2 melee candidate and the original armed class.
+## Builds a review profile from the shared v2 candidate and the original armed class.
 ## Uses the original painted props, rigidly mounted to the candidate's live hands.
 
+const FLAG := "--shared-melee-review="
 const RIGHT_PALM := Vector3(4.0, 10.5, -2.0)
 const LEFT_PALM := Vector3(-4.0, 10.5, -2.0)
 const CENTIMETRES_TO_METRES := 0.01
+
+static func campaign_profile(base: ClassData) -> ClassData:
+	if base.id not in ["rogue", "cleric"]:
+		return base
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(FLAG):
+			var candidate := load_profile(base, arg.trim_prefix(FLAG))
+			if candidate != null:
+				return candidate
+			push_warning("Shared %s review assets were missing or incompatible. Using the current campaign model." % base.display_name)
+			break
+	return base
+
+static func load_profile(base: ClassData, directory: String) -> ClassData:
+	if base.id not in ["rogue", "cleric"] or not directory.is_absolute_path():
+		return null
+	var path := directory.path_join("shared_%s_moves_v1.glb" % base.id)
+	if not FileAccess.file_exists(path):
+		return null
+	var gltf := GLTFDocument.new()
+	var data := GLTFState.new()
+	if gltf.append_from_file(path, data) != OK:
+		return null
+	var scene := gltf.generate_scene(data)
+	if scene == null:
+		return null
+	var packed := PackedScene.new()
+	var compatible := _compatible(scene, base) and packed.pack(scene) == OK
+	scene.free()
+	return profile_with_gear(base, packed, directory) if compatible else null
+
+static func _compatible(model: Node, base: ClassData) -> bool:
+	var rigs := model.find_children("*", "Skeleton3D", true, false)
+	if ((model.name != &"SharedHero" and model.find_child("SharedHero", true, false) == null)
+			or rigs.size() != 1 or model.find_children("*", "MeshInstance3D", true, false).size() != 1):
+		return false
+	var rig := rigs[0] as Skeleton3D
+	if rig.get_bone_count() != 24:
+		return false
+	for joint in ["Hips", "Spine", "Head", "LeftUpLeg", "LeftLeg", "LeftFoot", "RightUpLeg", "RightLeg", "RightFoot", "LeftHand", "RightHand"]:
+		if rig.find_bone(joint) < 0:
+			return false
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null:
+		return false
+	for clip in ["Idle", "Walk", "Run", "Roll_Dodge", "Slash", "Cast", "Dead"]:
+		if not player.has_animation(clip):
+			return false
+	for move in base.weapon_moves.values():
+		var clip := StringName(move["clip"])
+		if not player.has_animation(clip) or player.get_animation(clip).length < float(move["t1"]):
+			return false
+	return true
 
 static func profile_with_gear(base: ClassData, candidate: PackedScene, outfit_directory := "") -> ClassData:
 	if base.id not in ["rogue", "cleric"] or base.hero_model == null or candidate == null:

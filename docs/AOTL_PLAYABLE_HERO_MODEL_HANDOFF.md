@@ -283,3 +283,24 @@ godot --headless --path game/crownsfall_lootslice --script res://tests/verify_sh
 ```
 
 Omit `--headless` and add an absolute output directory after the animation package argument for the visual review. The next integration should keep the candidate opt-in, then verify each class's real skill effects and equip/resume behavior through the existing Act 1 test path. No paid services were used.
+
+## Rogue and Cleric Act 1 campaign preview
+
+Blueprint v2.2 Prompts 06, 07 and 08. This review extends game draft `53206fdf4cbe1d64ae73504d93a8a7656fbc2fe3` and uses art draft `35e0002cc86bd2dbbb90c01a7101eb4308953a40`. This is a local opt-in for the two melee candidates. The normal character selector and existing saves remain usable. A missing package falls back to the current class model. The flag affects neither Warrior nor Mage. No paid services were used.
+
+Copy the two `shared_*_moves_v1.glb` files from the art draft's `source/shared_hero/melee_moves_v1` and their four `AOTL_Shared_*_Albedo.png` and `AOTL_Shared_*_Metallic_Roughness.png` maps from `source/shared_hero/melee_outfits_v1` into one folder. To test a single class, include its GLB and both maps with the exact filenames.
+
+```bash
+godot --path game/crownsfall_lootslice -- --shared-melee-review=/absolute/path/to/package
+godot --headless --path game/crownsfall_lootslice --script res://tests/verify_shared_melee_campaign.gd -- rogue --shared-melee-review=/absolute/path/to/package
+```
+
+Use the same test command for `cleric`, with an isolated Godot save directory. Add `--painted-navigation-mesh` on the combined Act 1 recovery, navigation and audio stack. For rendered QA, omit `--headless` and add `--shots=/absolute/path`.
+
+The focused campaign fixture passes 44 headless checks for each class. It equips the starter weapons and a sallet, crosses from Crownsfall into Kingsroad, verifies the props stay on the hands over dodge and real campaign skill activation, death and respawn, then reloads the save into a fresh game scene. It exercises the six existing skills for each class, confirms two class-specific attack trims per class, and restores the tested rank-three modifier and action bar. Twin Cut and Smite use their configured zero skill cooldown. For reproducible damage tests the fixture raises the disposable character to level 12 and freezes enemy movement. The assisted full-act suite takes a separate route with enemy AI enabled.
+
+The headless renderer still emits the known null-material shutdown message. The production character switch needs a human playthrough, target hardware validation and a visual pass for cloth and prop intersections during blended movement and combat.
+
+Both candidates passed 46 checks in the graphical campaign fixture including the starter and resumed Crownsfall captures. Each class also passed all 323 assisted Act 1 checks with enemy AI enabled, including quest completion, the court finale, Lorecasting and the 28-zone world map. This suite uses scripted travel and kills. The assisted script is the PR #82 Act 1 recovery fixture with the starting class parameterized and an assertion for the shared profile. The standalone draft loader passed valid, missing and omitted package checks for all four classes. The graphical stack logs the software renderer's VSync and 2D MSAA warnings.
+
+The Crownsfall shots reveal an unfinished visual detail. The common shared idle animates only a small arm movement around the bind pose. At gameplay scale both melee characters look stiff with their arms angled away from their sides. The next animation pass should author class-specific ready stances, then inspect the transition back from combat and the hands and equipment through movement. Keep the existing body, shoulder weights, sockets, and skill contact timing while authoring the stance.

@@ -61,6 +61,7 @@ var mode := "3D articulated rig lab"
 const GAME_STATE := preload("res://scripts/game/game_state.gd")
 const GAME_BOOT := preload("res://scripts/game/game_boot.gd")
 const SHARED_MAGE_PREVIEW := preload("res://scripts/game/shared_mage_preview.gd")
+const SHARED_MELEE_REVIEW := preload("res://scripts/game/shared_melee_review.gd")
 const GAME_DIRECTOR := preload("res://scripts/game/game_director.gd")
 var game                              # scripts/game/game_director.gd when game_mode
 var game_state
@@ -163,7 +164,7 @@ func _ready() -> void:
 	player.enable_pilot_mage_candidate = use_pilot_mage_candidate
 	if game_mode:
 		var profile = preload("res://scripts/game/skills.gd").class_data(game_state.class_id)
-		player.class_data = SHARED_MAGE_PREVIEW.campaign_profile(profile)
+		player.class_data = SHARED_MELEE_REVIEW.campaign_profile(SHARED_MAGE_PREVIEW.campaign_profile(profile))
 	elif hero_profile_override != null:
 		player.class_data = hero_profile_override
 	player.position = Vector3(0, 0.08, 1.8)

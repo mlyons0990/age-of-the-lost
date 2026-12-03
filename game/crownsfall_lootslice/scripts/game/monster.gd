@@ -515,7 +515,8 @@ func _chase(target: Vector3, delta: float) -> void:
 	var goal := Vector2(target.x, target.z)
 	if director.line_clear(me, goal):
 		path = PackedVector2Array([goal])
-	elif path_t <= 0.0 or path.is_empty():
+	# A failed search also waits for the next path refresh.
+	elif path_t <= 0.0:
 		path = director.find_path(me, goal)
 		path_t = 0.6
 	if path.is_empty(): return

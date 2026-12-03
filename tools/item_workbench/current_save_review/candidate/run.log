@@ -1,0 +1,26 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS First save succeeds
+PASS First save reloads its data
+PASS Second save succeeds
+PASS Second save preserves previous primary bytes
+PASS Successful publication removes staging file
+PASS Game, keybind and waypoint sections round trip together
+PASS Missing primary loads backup
+PASS Recovered state can be saved
+PASS Recovered state reloads after publication
+WARNING: AOTL save is from a newer build (v2); loading what this build understands
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] open (res://aotl_save.gd:16)
+         [1] _initialize (res://review.gd:40)
+PASS Reading future version retains unknown section
+PASS Older build rejects commit of newer-version save
+PASS Rejected newer-version save retains exact primary bytes
+PASS Stale session cannot overwrite newer on-disk version
+PASS Stale-session rejection preserves primary bytes
+PASS Empty primary recovers valid backup
+PASS Legacy keybinds migrate
+PASS Legacy input preference migrates
+PASS Successful migration preserves legacy file as migrated archive
+RESULT: 18/18 passed

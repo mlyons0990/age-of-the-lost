@@ -1,0 +1,187 @@
+{
+  "version": "0.9-design",
+  "approved_direction": "Every attribute useful to every class. Primary coefficient 1.5, secondary 1.25, all others 1.0, uniform across classes. Latest owner rule supersedes earlier Warrior VIT +6 example; Warrior secondary VIT now +5.",
+  "status": "owner-approved class attribute pairs and uniform scaling rule; remaining unspecified effect tuning provisional",
+  "attribute_order": [
+    "strength",
+    "dexterity",
+    "vitality",
+    "intelligence",
+    "wisdom",
+    "charisma"
+  ],
+  "base": {
+    "strength": {
+      "physical_attack_power_additive": 0.008
+    },
+    "dexterity": {
+      "crit_chance_fraction": 0.0015,
+      "attack_speed_additive": 0.0025
+    },
+    "vitality": {
+      "max_hp": 4,
+      "max_stamina": 0.5
+    },
+    "intelligence": {
+      "spell_power_additive": 0.006,
+      "max_resource": 3
+    },
+    "wisdom": {
+      "healing_power_additive": 0.005,
+      "max_resource": 1,
+      "resource_regen_per_second": 0.12
+    },
+    "charisma": {
+      "summon_power_additive": 0.005,
+      "reputation_gain_additive": 0.0025,
+      "outgoing_buff_strength_additive": 0.0025
+    }
+  },
+  "class_multipliers": {
+    "warrior": [
+      1.5,
+      1,
+      1.25,
+      1,
+      1,
+      1
+    ],
+    "mage": [
+      1,
+      1,
+      1,
+      1.5,
+      1.25,
+      1
+    ],
+    "rogue": [
+      1.25,
+      1.5,
+      1,
+      1,
+      1,
+      1
+    ],
+    "druid": [
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.25
+    ],
+    "ranger": [
+      1,
+      1.5,
+      1,
+      1,
+      1,
+      1.25
+    ],
+    "oathkeeper": [
+      1.5,
+      1,
+      1,
+      1,
+      1.25,
+      1
+    ],
+    "occultist": [
+      1,
+      1,
+      1,
+      1.25,
+      1,
+      1.5
+    ],
+    "artificer": [
+      1,
+      1.25,
+      1,
+      1.5,
+      1,
+      1
+    ]
+  },
+  "validation": {
+    "eight_classes": 8,
+    "two_enhanced_per_class": true,
+    "runtime": "NOT RUN",
+    "unique_unordered_pairs": true,
+    "uniform_priority_coefficients": true
+  },
+  "notes": [
+    "Universal max resource and resource regeneration benefits apply to the class's primary resource, never an extra mana pool. Retain class-specific resource generation and spending. No double counting of AP and SP for Lorecasting.",
+    "Universal utility benefits need actual gameplay binding. Do not roll inert affixes as live stats. Summon/buff modifiers must not recurse or multiply transferred effects.",
+    "Crit caps, speed caps, resource conversion, merchant discounts, healing and reputation limits pending balance. Preserve saved raw attribute rolls; derive coefficients at runtime.",
+    "Owner-approved DEX attack speed 0.0025 standard / 0.003125 secondary / 0.00375 primary per point; INT maximum resource 3 standard / 5 primary per point. Primary INT resource uses explicit effect override consistently across classes, not a class exception. Stamina is planned for dodge/mobility, exact role, costs and regeneration not locked; player.gd inspected on main has no stamina/dodge/sprint references. Do not activate stamina affixes before functional binding.",
+    "Owner-approved base critical damage 150%, 175% for primary DEX classes Rogue and Ranger. Additive bonus applies to base; secondary DEX Artificer remains 150%.",
+    "Owner-approved unique pairs: Druid WIS/CHA, Oathkeeper STR/WIS. Oathkeeper is Paladin/Templar-style plate/Conviction melee, divine magic, healing and protection. Preserve all class advancement names and resource identities.",
+    "Latest owner rule: 1.50 primary and 1.25 secondary; all classes share coefficients. Secondary INT uses standard x1.25 = 3.75 resource per point provisionally; Occultist now uses secondary INT. Aggregate resource rounding remains in derived stats. Critical base 150/175 unchanged.",
+    "Owner-approved Occultist CHA/INT swap; retain Warrior STR/VIT and Oathkeeper STR/WIS. VIT intentionally secondary-only. Secondary INT resource +3.75 is the existing provisional coefficient, now relevant to Occultist.",
+    "Owner-approved universal resource attributes. Existing numeric coefficients retained, secondary INT +3.75 provisional. Attribute regeneration is a positive per-second contribution even for event-generated resources; class-specific base regeneration/decay, caps and combat/out-of-combat rules need implementation and balance. Existing mp/mana_regen consumer keys are compatibility aliases in the opt-in prototype only, not additional resources."
+  ],
+  "base_critical_damage": {
+    "standard": 1.5,
+    "primary_dexterity": 1.75,
+    "primary_dexterity_classes": [
+      "rogue",
+      "ranger"
+    ],
+    "secondary_dexterity_qualifies": false
+  },
+  "primary_secondary": {
+    "warrior": [
+      "strength",
+      "vitality"
+    ],
+    "mage": [
+      "intelligence",
+      "wisdom"
+    ],
+    "rogue": [
+      "dexterity",
+      "strength"
+    ],
+    "druid": [
+      "wisdom",
+      "charisma"
+    ],
+    "ranger": [
+      "dexterity",
+      "charisma"
+    ],
+    "oathkeeper": [
+      "strength",
+      "wisdom"
+    ],
+    "occultist": [
+      "charisma",
+      "intelligence"
+    ],
+    "artificer": [
+      "intelligence",
+      "dexterity"
+    ]
+  },
+  "priority_multipliers": {
+    "primary": 1.5,
+    "secondary": 1.25,
+    "standard": 1
+  },
+  "primary_effect_overrides": {
+    "intelligence": {
+      "max_resource": 5
+    }
+  },
+  "class_resources": {
+    "warrior": "rage",
+    "mage": "mana",
+    "rogue": "energy",
+    "druid": "essence",
+    "ranger": "focus",
+    "oathkeeper": "conviction",
+    "occultist": "soul_essence",
+    "artificer": "charge"
+  }
+}

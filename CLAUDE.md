@@ -37,3 +37,36 @@ Claude and every Claude Code subagent MUST read and use the **35 copy-paste prom
 ## Required Claude continuation and cycle ownership (Section 37)
 
 Claude and all Claude subagents must **read prompt first**, then inspect the previous developer's exact handoff, latest verified branch/commit, current issue/task/cycle owners and binary Blender asset locks. **Pick up unfinished work at the previous checkpoint; do not restart cycles already active or accepted.** Assign unique task IDs, isolated worktrees and disjoint file ownership for concurrent agents; only the designated integrator merges after QA. Verify claims from actual source/tests, maintain a living status and handoff with the next executable step, and ask owner when access is missing. Read [Section 37 of the master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). Each Higgsfield/other paid generation requires its own explicit owner-approved fresh quote.
+
+
+## Mandatory Living World / temporal storytelling (Section 38)
+
+Before environment, narrative, VFX/audio, performance, QA or release work, read the master blueprint §38 and P-LW-01 in addition to the relevant §34 prompt. Inspect current handoff, latest verified source and LW task ownership; resume the first unclaimed incomplete dependency. Crownsfall first; every playable scene must pass LW-GATE before completion. Use biome-appropriate motion, spatial audio, contextual reactions, varied temporal anomalies and seven-act emotional progression. Witness-only moments have no rewards, objectives or counters. Reverse rainfall is one optional example, not a mandatory effect. No paid credits without explicit approval. [Owner directive #84](https://github.com/mlyons0990/age-of-the-lost/issues/84); [live Drive blueprint](https://docs.google.com/document/d/17cyjf6AKcg7fyIgufVXiKeDiARGEg4hctWvIMhq4qus/edit).
+
+
+## AI model and reasoning resource policy (Section 39)
+
+Model and resource preflight: apply Section 39 and P-AI-01 before every assigned task; select eligible model/effort using task matrix, record actual setting, preserve usage and never authorize purchases. See task routing, Claude Code/Codex examples and cost safeguards in the [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md). Default medium for routine, high for complex, extra high for difficult architecture, max only bounded critical work. No paid fallback, plan upgrades, credits or limit resets without explicit owner approval.
+
+
+## November 30 developer handoff (blueprint v2.1)
+
+Read the handoff at the top of the master blueprint before beginning work. The 35 numbered prompts plus P-LW-01 and P-AI-01 are active. Resolve historical conflicts using current owner direction, actual verified source, and Sections 36–39. Crownsfall remains the first Living World integration zone; resume unowned unfinished work rather than restart. PR #85 is documentation-only pending integrator review; the live Drive blueprint remains available while the PR is open. No paid charges authorized.
+
+
+## Executive developer directive — blueprint v2.2 (Section 40)
+
+Executive audits and milestone handoffs must follow Section 40, including verified LFS, Phase 11 recovery, dated system gap reports and M1–M5 gates. No restart of accepted work. Read consolidated Prompt 34 before executive work, check #84/#59/#3 and current related PRs, preserve approved Phase 11 Citadel and verify actual local LFS/engine before claiming execution. Report subsystem readiness with source and real test evidence in docs/status/YYYY-MM-DD.md; preserve no-gem/five-active-skill canon. No paid usage or asset changes without owner approval. See [master blueprint](docs/production/2026-11-29/AOTL_COMPLETE_GAME_PRODUCTION_BLUEPRINT.md).
+
+
+## Mandatory equipment-slot affix allocation (owner approved 2026-11-29)
+All developers must read blueprint §10.1 and Prompt 10 before item, loot, crafting, economy, balance, or equipment tooltip work. Follow [ITEM-AFFIX-01 / #89](https://github.com/mlyons0990/age-of-the-lost/issues/89): weapons offense only (never resistances/defense), gloves offense, boots defense/mobility, armor and shields defensive, rings/amulets mixed, belt defensive/potion modifiers. Use the full canonical matrix and one shared versioned registry across all item creation and display paths; validate rolls and preserve saves. No unapproved exceptions or inventory redesign; no paid credits.
+
+
+## Mandatory class advancement (CLASS-08)
+Owner-approved 2026-11-29: replace 13 selectable base classes with eight: Warrior (plate/Rage), Mage (cloth/Mana), Rogue (leather/Energy), Druid (leather/Essence), Ranger (mail/Focus), Oathkeeper (plate/Conviction), Occultist (cloth/Soul Essence), Artificer (mail/Charge). Level 1 base, level 20 specialization, level 40 advanced class, level 60 heroic specialization, level 70 endgame. Target three choices at each advancement, independently combinable within base class where mechanically compatible; 216 theoretical paths if all choices available. Mage level 20 Fire/Frost/Arcane; level 40 Aethercaller/Chronomancer/Spellweaver; Rogue may evolve into Riftblade. All 24 level-40 and 24 level-60 names are approved in §11.1; mechanics remain working designs. Ten separate heroic points awarded at levels 61–70. Preserve five active slots, talent/gear identity, no gems, STR/DEX/VIT/INT/WIS/CHA. Repurpose legacy class concepts rather than delete existing IDs/assets/saves; archive legacy 13-class data and migrate only after explicit mapping and tests. Item database v0.2 is historical draft: rebind unique/set designs to base/L20/L40/L60 paths, retain stable item IDs and ordinary affix registry; level 70 gear supports cross-stage builds. Require transformative skill/resource/interaction effects and cumulative 2/3/5 set bonuses; no generic damage-only design. No paid credits. Implement Warrior/Mage first, then remaining classes incrementally. Verify unlock gates, choice compatibility, talent/skill interactions, respec policy, saves, UI and balance. No runtime implementation claimed.
+Read blueprint §11.1 and Prompt 11. Tracking: https://github.com/mlyons0990/age-of-the-lost/issues/90
+
+
+## Mandatory class and skill compendium (P-CLASS-01)
+Read [Class & Skill Compendium Bible v1.0](docs/production/2026-11-29/AOTL_CLASS_SKILL_COMPENDIUM_V1.md) and its [structured registry](docs/production/2026-11-29/AOTL_CLASS_SKILL_COMPENDIUM_V1.json) before any class, skill, talent, combat effect, resource, class gear, spellbook or class UI work. Google mirror: https://docs.google.com/document/d/1Ep0o81ph6DyUQiJAABgbjOL37ZTbi74rKWZsZaORKzQ/edit. Follow §§11.1–11.3 and Prompt 11; approved canon is binding, new mechanics/tuning/IDs are design drafts. Preserve source IDs, five active slots, ten heroic points, no gems and save compatibility. Prototype Warrior/Mage first. No paid credits or invented test evidence.

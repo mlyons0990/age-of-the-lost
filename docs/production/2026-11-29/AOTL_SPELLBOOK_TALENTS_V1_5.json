@@ -1,0 +1,5360 @@
+{
+  "version": "1.5-design-delta",
+  "sources": [
+    "fddb0edd10e8d5eac88e5ffcf1f5af264c591203",
+    "b301df49bce45e32e2d1f1d05ccfa939231b912a"
+  ],
+  "classes": [
+    {
+      "base": "Warrior",
+      "skills": [
+        {
+          "id": "warrior.whirlwind",
+          "name": "Whirlwind",
+          "level": 30,
+          "resource": "spend 25",
+          "cooldown_s": 5,
+          "target": "self area",
+          "effect": "Rotate weapon in one committed sweep, max 8 targets; may substitute Cleave as Momentum setup, not a free follow-up.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "warrior.brace",
+          "name": "Brace",
+          "level": 15,
+          "resource": "0",
+          "cooldown_s": 8,
+          "target": "self",
+          "effect": "Open 0.5s active guard, one guarded hit grants 6 Rage; two-handed compatible, shares Riposte guard group.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "warrior.sundering_blow",
+          "name": "Sundering Blow",
+          "level": 40,
+          "resource": "spend 30",
+          "cooldown_s": 7,
+          "target": "melee line",
+          "effect": "Spend one existing discipline payload to split armor briefly; boss mitigation reduction capped; Heavy Strike delivery alias.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "warrior.blood_march",
+          "name": "Blood March",
+          "level": 40,
+          "resource": "spend 15",
+          "cooldown_s": 9,
+          "target": "direction",
+          "effect": "Advance through legal path, apply one bleed tick on first target; Charge movement alias, no added Rage.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "warrior.base.steel_flow",
+          "name": "Steel Flow",
+          "effect": "Cleave after Charge generates Momentum once per root; no triggered gain.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.base.shield_discipline",
+          "name": "Shield Discipline",
+          "effect": "Brace shares Riposte guard window; cannot stack guard windows.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.base.rage_economy",
+          "name": "Rage Economy",
+          "effect": "Heavy Strike refunds 5 Rage only on a manual discipline release once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.base.battle_position",
+          "name": "Battle Position",
+          "effect": "Charge updates finisher origin to legal endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.base.steel_flow"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.base.steady_hand",
+          "name": "Steady Hand",
+          "effect": "Rend duration extends by 1s without extra ticks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.base.shield_discipline"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.base.measured_fury",
+          "name": "Measured Fury",
+          "effect": "Blood Hew consumes one bleed tick before applying its direct hit; no double counting.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.base.rage_economy"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "skills": [
+        {
+          "id": "mage.ember_nova",
+          "name": "Ember Nova",
+          "level": 30,
+          "resource": "22",
+          "cooldown_s": 6,
+          "target": "self area",
+          "effect": "Release circular fire hit and one burn source; Flame Lash setup alternative, not extra burn stack.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "mage.frozen_step",
+          "name": "Frozen Step",
+          "level": 30,
+          "resource": "12",
+          "cooldown_s": 9,
+          "target": "ground",
+          "effect": "Blink to legal endpoint leaving one chill patch; Blink cooldown group shared.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "mage.arcane_lance",
+          "name": "Arcane Lance",
+          "level": 40,
+          "resource": "20",
+          "cooldown_s": 5,
+          "target": "line",
+          "effect": "Consume Arcane charges for piercing line, Arcane Orb delivery alias, same charge spend budget.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "mage.spell_ward",
+          "name": "Spell Ward",
+          "level": 40,
+          "resource": "18",
+          "cooldown_s": 12,
+          "target": "self",
+          "effect": "Absorb damage; optional learned fusion/anchor payload converts into shield instead of damage; Barrier cooldown group.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "mage.base.elemental_focus",
+          "name": "Elemental Focus",
+          "effect": "Fireball or Frostbolt applies its status only once per root hit.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.base.mana_rhythm",
+          "name": "Mana Rhythm",
+          "effect": "Alternating two distinct manual spells refunds 5 Mana once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.base.phase_control",
+          "name": "Phase Control",
+          "effect": "Blink clears invalid stored release positions, retains valid payload until expiry.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.base.spell_geometry",
+          "name": "Spell Geometry",
+          "effect": "Arcane Orb may use line or ground targeting through existing aim context.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.base.elemental_focus"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.base.guarded_casting",
+          "name": "Guarded Casting",
+          "effect": "Barrier prevents one eligible interruption while shield remains; no invulnerability.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.base.mana_rhythm"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.base.elemental_conservation",
+          "name": "Elemental Conservation",
+          "effect": "A transferred burn or shard subtracts its payload from the source.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.base.phase_control"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "skills": [
+        {
+          "id": "rogue.smoke_veil",
+          "name": "Smoke Veil",
+          "level": 15,
+          "resource": "10",
+          "cooldown_s": 10,
+          "target": "self area",
+          "effect": "Brief obscuration with boss aggro unchanged; no automatic avoidance; Evasion utility alternative.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "rogue.venom_dart",
+          "name": "Venom Dart",
+          "level": 30,
+          "resource": "12",
+          "cooldown_s": 3,
+          "target": "projectile",
+          "effect": "Applies one poison source; Poison Blade delivery alternative.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "rogue.blade_flurry",
+          "name": "Blade Flurry",
+          "level": 30,
+          "resource": "20",
+          "cooldown_s": 6,
+          "target": "cone",
+          "effect": "Three visual strikes share one committed hit budget, Quick Strike setup alternative only once.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "rogue.rift_snare",
+          "name": "Rift Snare",
+          "level": 40,
+          "resource": "18",
+          "cooldown_s": 8,
+          "target": "ground",
+          "effect": "Arm one trap; Tripwire setup alias and shared trap cap.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "rogue.base.quick_hands",
+          "name": "Quick Hands",
+          "effect": "Quick Strike can prime one mark per root.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.base.escape_route",
+          "name": "Escape Route",
+          "effect": "Shadow Step saves legal origin; no additional recast unless learned.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.base.toxin_control",
+          "name": "Toxin Control",
+          "effect": "Poison Blade refreshes own poison without stacking duplicate source.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.base.patient_counter",
+          "name": "Patient Counter",
+          "effect": "Parry grants one token from real incoming attack.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.base.quick_hands"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.base.trap_discipline",
+          "name": "Trap Discipline",
+          "effect": "Tripwire replacement clears old trap payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.base.escape_route"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.base.finisher_rhythm",
+          "name": "Finisher Rhythm",
+          "effect": "Execution manual mark spend refunds 5 Energy once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.base.toxin_control"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "skills": [
+        {
+          "id": "druid.barkskin",
+          "name": "Barkskin",
+          "level": 15,
+          "resource": "spend 15",
+          "cooldown_s": 12,
+          "target": "self",
+          "effect": "Short absorb shield; no new free seed, Renew defensive alternative.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "druid.thorn_surge",
+          "name": "Thorn Surge",
+          "level": 30,
+          "resource": "spend 20",
+          "cooldown_s": 6,
+          "target": "line",
+          "effect": "Consume one seed for thorn line; Bloom release alias.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "druid.storm_leap",
+          "name": "Storm Leap",
+          "level": 40,
+          "resource": "spend 20",
+          "cooldown_s": 8,
+          "target": "ground",
+          "effect": "Legal jump and gust hit, Pounce movement alias, no free form.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "druid.moonlit_grove",
+          "name": "Moonlit Grove",
+          "level": 40,
+          "resource": "spend 25",
+          "cooldown_s": 10,
+          "target": "ground",
+          "effect": "Place one seed-bearing area, Grove Seed cap shared; no automatic bloom.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "druid.base.seed_steward",
+          "name": "Seed Steward",
+          "effect": "Grove Seed replacement removes oldest seed without bloom.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.base.primal_step",
+          "name": "Primal Step",
+          "effect": "Pounce obeys navigation in all forms.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.base.living_rhythm",
+          "name": "Living Rhythm",
+          "effect": "Bloom manual seed spend refunds 5 Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.base.weather_hand",
+          "name": "Weather Hand",
+          "effect": "Gust moves one existing storm or seed, never duplicates.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.base.seed_steward"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.base.form_memory",
+          "name": "Form Memory",
+          "effect": "Wild Shape preserves equipped slots and clears expired payloads.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.base.primal_step"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.base.renewing_roots",
+          "name": "Renewing Roots",
+          "effect": "Renew may consume one seed to heal instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.base.living_rhythm"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "skills": [
+        {
+          "id": "ranger.split_arrow",
+          "name": "Split Arrow",
+          "level": 30,
+          "resource": "spend 20",
+          "cooldown_s": 5,
+          "target": "projectile fan",
+          "effect": "One precision payload split across arrows; Aimed Shot delivery alias.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "ranger.recall_companion",
+          "name": "Recall Companion",
+          "level": 15,
+          "resource": "0",
+          "cooldown_s": 8,
+          "target": "self",
+          "effect": "Manual return command, no attack; Call Companion recall mode shares cooldown.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "ranger.briar_mine",
+          "name": "Briar Mine",
+          "level": 30,
+          "resource": "spend 20",
+          "cooldown_s": 9,
+          "target": "ground",
+          "effect": "One armed trap applying trap mark; Snare alias and cap shared.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "ranger.horizon_shot",
+          "name": "Horizon Shot",
+          "level": 40,
+          "resource": "spend 30",
+          "cooldown_s": 8,
+          "target": "line",
+          "effect": "Consume one precision mark for long line, Piercing Arrow delivery alias.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "ranger.base.clear_sight",
+          "name": "Clear Sight",
+          "effect": "Aimed Shot consumes one precision mark before follow-up.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.base.fieldcraft",
+          "name": "Fieldcraft",
+          "effect": "Snare replacement removes oldest trap without triggering.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.base.companion_bond",
+          "name": "Companion Bond",
+          "effect": "Call Companion targets one legal enemy, not automatic chain.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.base.trail_rhythm",
+          "name": "Trail Rhythm",
+          "effect": "Manual mark spend refunds 5 Focus once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.base.clear_sight"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.base.mobile_archer",
+          "name": "Mobile Archer",
+          "effect": "Evade repositions next shot only through learned adapter.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.base.fieldcraft"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.base.measured_volley",
+          "name": "Measured Volley",
+          "effect": "Volley splits one secondary budget across targets.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.base.companion_bond"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "skills": [
+        {
+          "id": "oathkeeper.radiant_ward",
+          "name": "Radiant Ward",
+          "level": 15,
+          "resource": "spend 15",
+          "cooldown_s": 12,
+          "target": "self",
+          "effect": "Timed barrier, Aegis guard alias; no resource from self damage.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "oathkeeper.sacred_rush",
+          "name": "Sacred Rush",
+          "level": 30,
+          "resource": "spend 10",
+          "cooldown_s": 8,
+          "target": "ground",
+          "effect": "Legal advance carrying radiant charge; shieldless movement alternative to Shield Charge.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "oathkeeper.oathfire",
+          "name": "Oathfire",
+          "level": 40,
+          "resource": "spend 25",
+          "cooldown_s": 7,
+          "target": "cone",
+          "effect": "Consume verdict or radiant payload into cone; Judgment delivery alias.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "oathkeeper.merciful_light",
+          "name": "Merciful Light",
+          "level": 30,
+          "resource": "spend 20",
+          "cooldown_s": 12,
+          "target": "ground",
+          "effect": "Heal bounded area, Sanctuary healing alias; no extra consecration.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "oathkeeper.base.steadfast",
+          "name": "Steadfast",
+          "effect": "Aegis absorbs actual incoming damage only.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.base.radiant_seal",
+          "name": "Radiant Seal",
+          "effect": "Radiant Strike applies one judgment mark per root.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.base.hallowed_ground",
+          "name": "Hallowed Ground",
+          "effect": "Consecrate replacement clears old zone.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.base.pilgrim_s_path",
+          "name": "Pilgrim's Path",
+          "effect": "Hallowed Step validates endpoint before moving zone.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.base.steadfast"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.base.conviction_rhythm",
+          "name": "Conviction Rhythm",
+          "effect": "Manual verdict spend refunds 5 Conviction once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.base.radiant_seal"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.base.merciful_vow",
+          "name": "Merciful Vow",
+          "effect": "Sanctuary consumes optional protection payload for healing instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.base.hallowed_ground"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "skills": [
+        {
+          "id": "occultist.soul_chain",
+          "name": "Soul Chain",
+          "level": 30,
+          "resource": "spend 15",
+          "cooldown_s": 5,
+          "target": "line",
+          "effect": "Transfer one curse tick or soul mark to first legal target; no copied damage.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "occultist.bone_ward",
+          "name": "Bone Ward",
+          "level": 15,
+          "resource": "spend 15",
+          "cooldown_s": 12,
+          "target": "self",
+          "effect": "Temporary absorb shield, not a summon.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "occultist.grave_gate",
+          "name": "Grave Gate",
+          "level": 40,
+          "resource": "spend 20",
+          "cooldown_s": 8,
+          "target": "ground",
+          "effect": "Manual command teleports existing servant to legal point, Grave Command alias with shared cooldown.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "occultist.void_needle",
+          "name": "Void Needle",
+          "level": 40,
+          "resource": "spend 20",
+          "cooldown_s": 6,
+          "target": "projectile",
+          "effect": "Collapse one stored anchor on first legal hit, Void Collapse alias.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "occultist.base.bound_soul",
+          "name": "Bound Soul",
+          "effect": "Soul Bolt applies one soul mark per manual root.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.base.cursed_ledger",
+          "name": "Cursed Ledger",
+          "effect": "Curse refreshes own source, no duplicate tick.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.base.grave_discipline",
+          "name": "Grave Discipline",
+          "effect": "Raise Servant recast commands existing servant instead of duplicating.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.base.soul_rhythm",
+          "name": "Soul Rhythm",
+          "effect": "Manual soul payload spend refunds 5 Soul Essence once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.base.bound_soul"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.base.void_footing",
+          "name": "Void Footing",
+          "effect": "Void Step cannot cross blocked geometry.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.base.cursed_ledger"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.base.finite_harvest",
+          "name": "Finite Harvest",
+          "effect": "Soul Harvest consumes at most three distinct eligible marks.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.base.grave_discipline"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "skills": [
+        {
+          "id": "artificer.emergency_plating",
+          "name": "Emergency Plating",
+          "level": 15,
+          "resource": "spend 15",
+          "cooldown_s": 12,
+          "target": "self",
+          "effect": "Short barrier, no construct slot used.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "artificer.shrapnel_bolt",
+          "name": "Shrapnel Bolt",
+          "level": 30,
+          "resource": "spend 15",
+          "cooldown_s": 5,
+          "target": "cone",
+          "effect": "One ballistic hit split into fragments; Ricochet Bolt delivery alias.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "artificer.catalyst_mine",
+          "name": "Catalyst Mine",
+          "level": 30,
+          "resource": "spend 20",
+          "cooldown_s": 9,
+          "target": "ground",
+          "effect": "One armed reagent device; Volatile Flask setup alias; shared device cap.",
+          "status": "provisional_alias"
+        },
+        {
+          "id": "artificer.pulse_turret",
+          "name": "Pulse Turret",
+          "level": 40,
+          "resource": "spend 25",
+          "cooldown_s": 10,
+          "target": "ground",
+          "effect": "Deploy or manually command existing construct; Deploy Construct alias; cap unchanged.",
+          "status": "provisional_alias"
+        }
+      ],
+      "base_nodes": [
+        {
+          "id": "artificer.base.calibrated_shot",
+          "name": "Calibrated Shot",
+          "effect": "Bolt Launcher marks first eligible hit only.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.base.device_steward",
+          "name": "Device Steward",
+          "effect": "Deploy Construct replacement clears old payload.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.base.reagent_ledger",
+          "name": "Reagent Ledger",
+          "effect": "Catalyst Flask and Volatile Flask provide distinct tags only.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.base.circuit_safety",
+          "name": "Circuit Safety",
+          "effect": "Relay Beacon rejects cyclic links.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.base.calibrated_shot"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.base.charge_rhythm",
+          "name": "Charge Rhythm",
+          "effect": "Manual reaction spend refunds 5 Charge once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.base.device_steward"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.base.controlled_output",
+          "name": "Controlled Output",
+          "effect": "Overload distributes one payload across targets, no recursive detonation.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.base.reagent_ledger"
+          ],
+          "status": "draft"
+        }
+      ]
+    }
+  ],
+  "specializations": [
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Weaponmaster",
+      "nodes": [
+        {
+          "id": "warrior.20.weaponmaster.entry",
+          "name": "Steel Sequence",
+          "effect": "Cleave, Charge or Heavy Strike alternating hits grant Momentum, max 3 for 6s.",
+          "skill_aliases": [
+            "warrior.cleave",
+            "warrior.charge",
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.20.weaponmaster.delivery",
+          "name": "Crosscut",
+          "effect": "Heavy Strike consumes 2 Momentum to widen its cone; shared damage budget.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.weaponmaster.bridge",
+          "name": "Edge of Battle",
+          "effect": "Earthsplitter spends remaining Momentum to lengthen fracture, not duplicate hits.",
+          "skill_aliases": [
+            "warrior.earthsplitter"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.weaponmaster.reserve",
+          "name": "Weaponmaster Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.weaponmaster.focused",
+          "name": "Weaponmaster Focus",
+          "effect": "Manual Crosscut delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.delivery"
+          ],
+          "exclusive_group": "warrior.20.weaponmaster.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.weaponmaster.distributed",
+          "name": "Weaponmaster Reach",
+          "effect": "Manual Crosscut delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.delivery"
+          ],
+          "exclusive_group": "warrior.20.weaponmaster.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.weaponmaster.cadence",
+          "name": "Weaponmaster Cadence",
+          "effect": "After manual Edge of Battle releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.weaponmaster.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Vanguard",
+      "nodes": [
+        {
+          "id": "warrior.20.vanguard.entry",
+          "name": "Guarded Opening",
+          "effect": "Riposte opens timed guard; successful block grants one Guard charge, max 3.",
+          "skill_aliases": [
+            "warrior.riposte"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.20.vanguard.delivery",
+          "name": "Shield Counter",
+          "effect": "Shield Bash spends one Guard charge for frontal retaliation; two-handed Riposte substitutes.",
+          "skill_aliases": [
+            "warrior.shield_bash",
+            "warrior.riposte"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.vanguard.bridge",
+          "name": "Hold Fast",
+          "effect": "Warcry primes a brief guard window; only first actual incoming hit qualifies.",
+          "skill_aliases": [
+            "warrior.warcry"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.vanguard.reserve",
+          "name": "Vanguard Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.vanguard.focused",
+          "name": "Vanguard Focus",
+          "effect": "Manual Shield Counter delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.delivery"
+          ],
+          "exclusive_group": "warrior.20.vanguard.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.vanguard.distributed",
+          "name": "Vanguard Reach",
+          "effect": "Manual Shield Counter delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.delivery"
+          ],
+          "exclusive_group": "warrior.20.vanguard.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.vanguard.cadence",
+          "name": "Vanguard Cadence",
+          "effect": "After manual Hold Fast releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.vanguard.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Fury",
+      "nodes": [
+        {
+          "id": "warrior.20.fury.entry",
+          "name": "Open Wound",
+          "effect": "Rend applies one bleed mark, max 1 per source per target.",
+          "skill_aliases": [
+            "warrior.rend"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.20.fury.delivery",
+          "name": "Blood Payment",
+          "effect": "Blood Hew consumes one bleed tick to restore 8 Rage; once per cast.",
+          "skill_aliases": [
+            "warrior.blood_hew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.fury.bridge",
+          "name": "Battle Fever",
+          "effect": "Cleave hitting bleeding target earns 4 Rage once per 4s.",
+          "skill_aliases": [
+            "warrior.cleave"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.entry"
+          ]
+        },
+        {
+          "id": "warrior.20.fury.reserve",
+          "name": "Fury Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.fury.focused",
+          "name": "Fury Focus",
+          "effect": "Manual Blood Payment delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.delivery"
+          ],
+          "exclusive_group": "warrior.20.fury.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.fury.distributed",
+          "name": "Fury Reach",
+          "effect": "Manual Blood Payment delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.delivery"
+          ],
+          "exclusive_group": "warrior.20.fury.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.fury.cadence",
+          "name": "Fury Cadence",
+          "effect": "After manual Battle Fever releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.20.fury.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Berserker",
+      "nodes": [
+        {
+          "id": "warrior.40.berserker.entry",
+          "name": "Rage Break",
+          "effect": "Heavy Strike spends Momentum or guard charge or bleed mark for a sweeping finisher.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.40.berserker.delivery",
+          "name": "Surging Charge",
+          "effect": "Charge after valid reaction moves next finisher origin to endpoint.",
+          "skill_aliases": [
+            "warrior.charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.berserker.bridge",
+          "name": "Frenzy Rhythm",
+          "effect": "Manual finisher consuming discipline payload refunds 5 Rage once per 6s.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.berserker.reserve",
+          "name": "Berserker Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.berserker.focused",
+          "name": "Berserker Focus",
+          "effect": "Manual Surging Charge delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.delivery"
+          ],
+          "exclusive_group": "warrior.40.berserker.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.berserker.distributed",
+          "name": "Berserker Reach",
+          "effect": "Manual Surging Charge delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.delivery"
+          ],
+          "exclusive_group": "warrior.40.berserker.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.berserker.cadence",
+          "name": "Berserker Cadence",
+          "effect": "After manual Frenzy Rhythm releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.berserker.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Warlord",
+      "nodes": [
+        {
+          "id": "warrior.40.warlord.entry",
+          "name": "Commanding Voice",
+          "effect": "Warcry consumes eligible discipline payload to mark up to 5 foes.",
+          "skill_aliases": [
+            "warrior.warcry"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.40.warlord.delivery",
+          "name": "Battle Standard",
+          "effect": "Rallying Cry shares Warcry cooldown and refreshes one existing mark, no new hit.",
+          "skill_aliases": [
+            "warrior.rallying_cry"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.warlord.bridge",
+          "name": "Marching Orders",
+          "effect": "Cleave or Heavy Strike moves one Warcry mark to legal target.",
+          "skill_aliases": [
+            "warrior.cleave",
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.warlord.reserve",
+          "name": "Warlord Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.warlord.focused",
+          "name": "Warlord Focus",
+          "effect": "Manual Battle Standard delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.delivery"
+          ],
+          "exclusive_group": "warrior.40.warlord.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.warlord.distributed",
+          "name": "Warlord Reach",
+          "effect": "Manual Battle Standard delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.delivery"
+          ],
+          "exclusive_group": "warrior.40.warlord.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.warlord.cadence",
+          "name": "Warlord Cadence",
+          "effect": "After manual Marching Orders releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.warlord.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Dreadknight",
+      "nodes": [
+        {
+          "id": "warrior.40.dreadknight.entry",
+          "name": "Dread Edge",
+          "effect": "Heavy Strike consumes Momentum, guard or bleed for dark shockwave; no mandatory bleed on Weaponmaster.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "warrior.40.dreadknight.delivery",
+          "name": "Spectral Counter",
+          "effect": "Riposte or Blood Hew directs stored dark payload at first legal hit.",
+          "skill_aliases": [
+            "warrior.riposte",
+            "warrior.blood_hew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.dreadknight.bridge",
+          "name": "Grave Advance",
+          "effect": "Charge relocates stored payload to legal endpoint, no copy.",
+          "skill_aliases": [
+            "warrior.charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.entry"
+          ]
+        },
+        {
+          "id": "warrior.40.dreadknight.reserve",
+          "name": "Dreadknight Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.dreadknight.focused",
+          "name": "Dreadknight Focus",
+          "effect": "Manual Spectral Counter delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.delivery"
+          ],
+          "exclusive_group": "warrior.40.dreadknight.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.dreadknight.distributed",
+          "name": "Dreadknight Reach",
+          "effect": "Manual Spectral Counter delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.delivery"
+          ],
+          "exclusive_group": "warrior.40.dreadknight.shape",
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.dreadknight.cadence",
+          "name": "Dreadknight Cadence",
+          "effect": "After manual Grave Advance releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.40.dreadknight.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Fire",
+      "nodes": [
+        {
+          "id": "mage.20.fire.entry",
+          "name": "Kindling",
+          "effect": "Fireball and Flame Lash apply independent burns, max 2 sources.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.20.fire.delivery",
+          "name": "Flashover",
+          "effect": "Fireball consumes one Flame Lash burn tick for immediate damage.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.entry"
+          ]
+        },
+        {
+          "id": "mage.20.fire.bridge",
+          "name": "Falling Ember",
+          "effect": "Meteor consumes one remaining burn tick per target, max 5 targets.",
+          "skill_aliases": [
+            "mage.meteor"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.entry"
+          ]
+        },
+        {
+          "id": "mage.20.fire.reserve",
+          "name": "Fire Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.fire.focused",
+          "name": "Fire Focus",
+          "effect": "Manual Flashover delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.delivery"
+          ],
+          "exclusive_group": "mage.20.fire.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.fire.distributed",
+          "name": "Fire Reach",
+          "effect": "Manual Flashover delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.delivery"
+          ],
+          "exclusive_group": "mage.20.fire.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.fire.cadence",
+          "name": "Fire Cadence",
+          "effect": "After manual Falling Ember releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.fire.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Frost",
+      "nodes": [
+        {
+          "id": "mage.20.frost.entry",
+          "name": "Crystalline Wound",
+          "effect": "Frostbolt adds shard on chilled target, max 3, expiry 6s.",
+          "skill_aliases": [
+            "mage.frostbolt"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.20.frost.delivery",
+          "name": "Shatterpoint",
+          "effect": "Ice Lance consumes shards for capped secondary hit; boss poise instead of freeze.",
+          "skill_aliases": [
+            "mage.ice_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.entry"
+          ]
+        },
+        {
+          "id": "mage.20.frost.bridge",
+          "name": "Winter Ring",
+          "effect": "Glacial Ring places one shard per target and chills, no repeated per-tick shard.",
+          "skill_aliases": [
+            "mage.glacial_ring"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.entry"
+          ]
+        },
+        {
+          "id": "mage.20.frost.reserve",
+          "name": "Frost Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.frost.focused",
+          "name": "Frost Focus",
+          "effect": "Manual Shatterpoint delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.delivery"
+          ],
+          "exclusive_group": "mage.20.frost.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.frost.distributed",
+          "name": "Frost Reach",
+          "effect": "Manual Shatterpoint delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.delivery"
+          ],
+          "exclusive_group": "mage.20.frost.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.frost.cadence",
+          "name": "Frost Cadence",
+          "effect": "After manual Winter Ring releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.frost.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Arcane",
+      "nodes": [
+        {
+          "id": "mage.20.arcane.entry",
+          "name": "Arcane Circuit",
+          "effect": "Arcane Pulse builds one charge per cast hit, max 3, expiry 6s.",
+          "skill_aliases": [
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.20.arcane.delivery",
+          "name": "Orbital Discharge",
+          "effect": "Arcane Orb spends up to 3 charges to change projectile into ground pulse; shared damage.",
+          "skill_aliases": [
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.entry"
+          ]
+        },
+        {
+          "id": "mage.20.arcane.bridge",
+          "name": "Phase Reserve",
+          "effect": "Blink preserves existing charge expiry for 2s, once per 8s.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.entry"
+          ]
+        },
+        {
+          "id": "mage.20.arcane.reserve",
+          "name": "Arcane Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.arcane.focused",
+          "name": "Arcane Focus",
+          "effect": "Manual Orbital Discharge delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.delivery"
+          ],
+          "exclusive_group": "mage.20.arcane.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.arcane.distributed",
+          "name": "Arcane Reach",
+          "effect": "Manual Orbital Discharge delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.delivery"
+          ],
+          "exclusive_group": "mage.20.arcane.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.arcane.cadence",
+          "name": "Arcane Cadence",
+          "effect": "After manual Phase Reserve releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.20.arcane.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Aethercaller",
+      "nodes": [
+        {
+          "id": "mage.40.aethercaller.entry",
+          "name": "Star Seed",
+          "effect": "Fireball, Frostbolt or Arcane Pulse creates one star from matching discipline reaction.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.frostbolt",
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.40.aethercaller.delivery",
+          "name": "Orbit Release",
+          "effect": "Meteor, Ice Lance or Arcane Orb consumes star for redirected secondary effect.",
+          "skill_aliases": [
+            "mage.meteor",
+            "mage.ice_lance",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.entry"
+          ]
+        },
+        {
+          "id": "mage.40.aethercaller.bridge",
+          "name": "Star Passage",
+          "effect": "Blink relocates star to origin, one star only.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.entry"
+          ]
+        },
+        {
+          "id": "mage.40.aethercaller.reserve",
+          "name": "Aethercaller Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.aethercaller.focused",
+          "name": "Aethercaller Focus",
+          "effect": "Manual Orbit Release delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.delivery"
+          ],
+          "exclusive_group": "mage.40.aethercaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.aethercaller.distributed",
+          "name": "Aethercaller Reach",
+          "effect": "Manual Orbit Release delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.delivery"
+          ],
+          "exclusive_group": "mage.40.aethercaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.aethercaller.cadence",
+          "name": "Aethercaller Cadence",
+          "effect": "After manual Star Passage releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.aethercaller.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Chronomancer",
+      "nodes": [
+        {
+          "id": "mage.40.chronomancer.entry",
+          "name": "Deferred Moment",
+          "effect": "Bank 25% of matching burn, shatter or arcane charge payload; subtract from original, expiry 6s.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.ice_lance",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.40.chronomancer.delivery",
+          "name": "Time Release",
+          "effect": "Next distinct matching manual spell releases bank; no second bank.",
+          "skill_aliases": [
+            "mage.flame_lash",
+            "mage.frostbolt",
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.entry"
+          ]
+        },
+        {
+          "id": "mage.40.chronomancer.bridge",
+          "name": "Temporal Escape",
+          "effect": "Blink moves bank release origin to previous legal point.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.entry"
+          ]
+        },
+        {
+          "id": "mage.40.chronomancer.reserve",
+          "name": "Chronomancer Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.chronomancer.focused",
+          "name": "Chronomancer Focus",
+          "effect": "Manual Time Release delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.delivery"
+          ],
+          "exclusive_group": "mage.40.chronomancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.chronomancer.distributed",
+          "name": "Chronomancer Reach",
+          "effect": "Manual Time Release delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.delivery"
+          ],
+          "exclusive_group": "mage.40.chronomancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.chronomancer.cadence",
+          "name": "Chronomancer Cadence",
+          "effect": "After manual Temporal Escape releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.chronomancer.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Spellweaver",
+      "nodes": [
+        {
+          "id": "mage.40.spellweaver.entry",
+          "name": "Paired Formula",
+          "effect": "Two distinct same-discipline spells prepare one fusion for 5s.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash",
+            "mage.frostbolt",
+            "mage.ice_lance",
+            "mage.arcane_pulse",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "mage.40.spellweaver.delivery",
+          "name": "Woven Delivery",
+          "effect": "Next matching spender gains fused trajectory or area property, budget shared.",
+          "skill_aliases": [
+            "mage.meteor",
+            "mage.glacial_ring",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.entry"
+          ]
+        },
+        {
+          "id": "mage.40.spellweaver.bridge",
+          "name": "Protective Weave",
+          "effect": "Barrier consumes prepared fusion for shield instead of damage.",
+          "skill_aliases": [
+            "mage.barrier"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.entry"
+          ]
+        },
+        {
+          "id": "mage.40.spellweaver.reserve",
+          "name": "Spellweaver Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.spellweaver.focused",
+          "name": "Spellweaver Focus",
+          "effect": "Manual Woven Delivery delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.delivery"
+          ],
+          "exclusive_group": "mage.40.spellweaver.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.spellweaver.distributed",
+          "name": "Spellweaver Reach",
+          "effect": "Manual Woven Delivery delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.delivery"
+          ],
+          "exclusive_group": "mage.40.spellweaver.shape",
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.spellweaver.cadence",
+          "name": "Spellweaver Cadence",
+          "effect": "After manual Protective Weave releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.40.spellweaver.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Assassin",
+      "nodes": [
+        {
+          "id": "rogue.20.assassin.entry",
+          "name": "Marked Opening",
+          "effect": "Quick Strike applies execution mark for 6s.",
+          "skill_aliases": [
+            "rogue.quick_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.20.assassin.delivery",
+          "name": "Clean Finish",
+          "effect": "Execution consumes mark for capped hit; no boss instant kill.",
+          "skill_aliases": [
+            "rogue.execution"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.assassin.bridge",
+          "name": "Silent Approach",
+          "effect": "Shadow Step to marked target moves next strike origin, no free strike.",
+          "skill_aliases": [
+            "rogue.shadow_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.assassin.reserve",
+          "name": "Assassin Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.assassin.focused",
+          "name": "Assassin Focus",
+          "effect": "Manual Clean Finish delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.delivery"
+          ],
+          "exclusive_group": "rogue.20.assassin.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.assassin.distributed",
+          "name": "Assassin Reach",
+          "effect": "Manual Clean Finish delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.delivery"
+          ],
+          "exclusive_group": "rogue.20.assassin.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.assassin.cadence",
+          "name": "Assassin Cadence",
+          "effect": "After manual Silent Approach releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.assassin.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Saboteur",
+      "nodes": [
+        {
+          "id": "rogue.20.saboteur.entry",
+          "name": "Tripwire Rig",
+          "effect": "Tripwire arms one trap; first trigger applies trap mark.",
+          "skill_aliases": [
+            "rogue.tripwire"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.20.saboteur.delivery",
+          "name": "Toxic Payload",
+          "effect": "Toxic Flask on armed trap loads one poison tick, expended at trigger.",
+          "skill_aliases": [
+            "rogue.toxic_flask",
+            "rogue.tripwire"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.saboteur.bridge",
+          "name": "Remote Signal",
+          "effect": "Fan of Knives hitting armed trap triggers it once, shared cooldown.",
+          "skill_aliases": [
+            "rogue.fan_of_knives",
+            "rogue.tripwire"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.saboteur.reserve",
+          "name": "Saboteur Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.saboteur.focused",
+          "name": "Saboteur Focus",
+          "effect": "Manual Toxic Payload delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.delivery"
+          ],
+          "exclusive_group": "rogue.20.saboteur.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.saboteur.distributed",
+          "name": "Saboteur Reach",
+          "effect": "Manual Toxic Payload delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.delivery"
+          ],
+          "exclusive_group": "rogue.20.saboteur.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.saboteur.cadence",
+          "name": "Saboteur Cadence",
+          "effect": "After manual Remote Signal releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.saboteur.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Duelist",
+      "nodes": [
+        {
+          "id": "rogue.20.duelist.entry",
+          "name": "Read the Blade",
+          "effect": "Parry success grants one combo token, max 2.",
+          "skill_aliases": [
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.20.duelist.delivery",
+          "name": "Rippling Cut",
+          "effect": "Quick Strike followed by Rift Cut consumes token for directional follow-up.",
+          "skill_aliases": [
+            "rogue.quick_strike",
+            "rogue.rift_cut"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.duelist.bridge",
+          "name": "Counter Finish",
+          "effect": "Execution consumes remaining token for focused strike; no automatic counter.",
+          "skill_aliases": [
+            "rogue.execution"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.entry"
+          ]
+        },
+        {
+          "id": "rogue.20.duelist.reserve",
+          "name": "Duelist Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.duelist.focused",
+          "name": "Duelist Focus",
+          "effect": "Manual Rippling Cut delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.delivery"
+          ],
+          "exclusive_group": "rogue.20.duelist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.duelist.distributed",
+          "name": "Duelist Reach",
+          "effect": "Manual Rippling Cut delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.delivery"
+          ],
+          "exclusive_group": "rogue.20.duelist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.duelist.cadence",
+          "name": "Duelist Cadence",
+          "effect": "After manual Counter Finish releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.20.duelist.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Riftblade",
+      "nodes": [
+        {
+          "id": "rogue.40.riftblade.entry",
+          "name": "Rift Opening",
+          "effect": "Execution, Tripwire activation or Parry success stores legal rift endpoint.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.40.riftblade.delivery",
+          "name": "Rift Passage",
+          "effect": "Shadow Step or Rift Cut consumes endpoint for legal dash strike.",
+          "skill_aliases": [
+            "rogue.shadow_step",
+            "rogue.rift_cut"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.riftblade.bridge",
+          "name": "Rift Return",
+          "effect": "Evasion clears unused endpoint; no free dash or extra charge.",
+          "skill_aliases": [
+            "rogue.evasion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.riftblade.reserve",
+          "name": "Riftblade Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.riftblade.focused",
+          "name": "Riftblade Focus",
+          "effect": "Manual Rift Passage delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.delivery"
+          ],
+          "exclusive_group": "rogue.40.riftblade.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.riftblade.distributed",
+          "name": "Riftblade Reach",
+          "effect": "Manual Rift Passage delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.delivery"
+          ],
+          "exclusive_group": "rogue.40.riftblade.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.riftblade.cadence",
+          "name": "Riftblade Cadence",
+          "effect": "After manual Rift Return releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.riftblade.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Nightblade",
+      "nodes": [
+        {
+          "id": "rogue.40.nightblade.entry",
+          "name": "Shade Record",
+          "effect": "Execution hit, Tripwire activation or Parry success records one shadow, including boss hits.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.40.nightblade.delivery",
+          "name": "Shade Command",
+          "effect": "Quick Strike or Fan of Knives commands shadow to mirror once.",
+          "skill_aliases": [
+            "rogue.quick_strike",
+            "rogue.fan_of_knives"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.nightblade.bridge",
+          "name": "Shade Shift",
+          "effect": "Shadow Step relocates shadow to original legal point.",
+          "skill_aliases": [
+            "rogue.shadow_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.nightblade.reserve",
+          "name": "Nightblade Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.nightblade.focused",
+          "name": "Nightblade Focus",
+          "effect": "Manual Shade Command delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.delivery"
+          ],
+          "exclusive_group": "rogue.40.nightblade.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.nightblade.distributed",
+          "name": "Nightblade Reach",
+          "effect": "Manual Shade Command delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.delivery"
+          ],
+          "exclusive_group": "rogue.40.nightblade.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.nightblade.cadence",
+          "name": "Nightblade Cadence",
+          "effect": "After manual Shade Shift releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.nightblade.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Venomancer",
+      "nodes": [
+        {
+          "id": "rogue.40.venomancer.entry",
+          "name": "Toxic Conversion",
+          "effect": "Execution mark, trap mark or parry token supplies one poison payload.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "rogue.40.venomancer.delivery",
+          "name": "Venom Release",
+          "effect": "Poison Blade or Toxic Flask releases stored poison; same damage budget.",
+          "skill_aliases": [
+            "rogue.poison_blade",
+            "rogue.toxic_flask"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.venomancer.bridge",
+          "name": "Poison Fan",
+          "effect": "Fan of Knives spreads remaining poison tick across up to 3 targets.",
+          "skill_aliases": [
+            "rogue.fan_of_knives"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.entry"
+          ]
+        },
+        {
+          "id": "rogue.40.venomancer.reserve",
+          "name": "Venomancer Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.venomancer.focused",
+          "name": "Venomancer Focus",
+          "effect": "Manual Venom Release delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.delivery"
+          ],
+          "exclusive_group": "rogue.40.venomancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.venomancer.distributed",
+          "name": "Venomancer Reach",
+          "effect": "Manual Venom Release delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.delivery"
+          ],
+          "exclusive_group": "rogue.40.venomancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.venomancer.cadence",
+          "name": "Venomancer Cadence",
+          "effect": "After manual Poison Fan releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "rogue.40.venomancer.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Verdant",
+      "nodes": [
+        {
+          "id": "druid.20.verdant.entry",
+          "name": "Seedkeeper",
+          "effect": "Grove Seed plants one seed, max 2.",
+          "skill_aliases": [
+            "druid.grove_seed"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.20.verdant.delivery",
+          "name": "Root Communion",
+          "effect": "Bramble Lash through seed redirects root effect toward aim.",
+          "skill_aliases": [
+            "druid.bramble_lash",
+            "druid.grove_seed"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.entry"
+          ]
+        },
+        {
+          "id": "druid.20.verdant.bridge",
+          "name": "Bloom Cycle",
+          "effect": "Bloom consumes seed for growth burst; one damage budget.",
+          "skill_aliases": [
+            "druid.bloom"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.entry"
+          ]
+        },
+        {
+          "id": "druid.20.verdant.reserve",
+          "name": "Verdant Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.verdant.focused",
+          "name": "Verdant Focus",
+          "effect": "Manual Root Communion delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.delivery"
+          ],
+          "exclusive_group": "druid.20.verdant.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.verdant.distributed",
+          "name": "Verdant Reach",
+          "effect": "Manual Root Communion delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.delivery"
+          ],
+          "exclusive_group": "druid.20.verdant.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.verdant.cadence",
+          "name": "Verdant Cadence",
+          "effect": "After manual Bloom Cycle releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.verdant.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Feral",
+      "nodes": [
+        {
+          "id": "druid.20.feral.entry",
+          "name": "Primal Rhythm",
+          "effect": "Wild Shape lets alternating Primal Strike and Pounce build combo, max 3.",
+          "skill_aliases": [
+            "druid.wild_shape",
+            "druid.primal_strike",
+            "druid.pounce"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.20.feral.delivery",
+          "name": "Rending Form",
+          "effect": "Primal Strike spends combo for claw arc.",
+          "skill_aliases": [
+            "druid.primal_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.entry"
+          ]
+        },
+        {
+          "id": "druid.20.feral.bridge",
+          "name": "Predator Landing",
+          "effect": "Pounce spends one combo to apply brief slow at landing.",
+          "skill_aliases": [
+            "druid.pounce"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.entry"
+          ]
+        },
+        {
+          "id": "druid.20.feral.reserve",
+          "name": "Feral Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.feral.focused",
+          "name": "Feral Focus",
+          "effect": "Manual Rending Form delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.delivery"
+          ],
+          "exclusive_group": "druid.20.feral.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.feral.distributed",
+          "name": "Feral Reach",
+          "effect": "Manual Rending Form delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.delivery"
+          ],
+          "exclusive_group": "druid.20.feral.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.feral.cadence",
+          "name": "Feral Cadence",
+          "effect": "After manual Predator Landing releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.feral.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Tempest",
+      "nodes": [
+        {
+          "id": "druid.20.tempest.entry",
+          "name": "Wind Circuit",
+          "effect": "Gust applies wind tag, Lightning Call consumes it for charge.",
+          "skill_aliases": [
+            "druid.gust",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.20.tempest.delivery",
+          "name": "Storm Channel",
+          "effect": "Cyclone uses charge to move toward aim, one active zone.",
+          "skill_aliases": [
+            "druid.cyclone"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.entry"
+          ]
+        },
+        {
+          "id": "druid.20.tempest.bridge",
+          "name": "Thunder Return",
+          "effect": "Lightning Call inside Cyclone directs a single bounded pulse.",
+          "skill_aliases": [
+            "druid.lightning_call",
+            "druid.cyclone"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.entry"
+          ]
+        },
+        {
+          "id": "druid.20.tempest.reserve",
+          "name": "Tempest Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.tempest.focused",
+          "name": "Tempest Focus",
+          "effect": "Manual Storm Channel delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.delivery"
+          ],
+          "exclusive_group": "druid.20.tempest.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.tempest.distributed",
+          "name": "Tempest Reach",
+          "effect": "Manual Storm Channel delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.delivery"
+          ],
+          "exclusive_group": "druid.20.tempest.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.tempest.cadence",
+          "name": "Tempest Cadence",
+          "effect": "After manual Thunder Return releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.20.tempest.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Grove Warden",
+      "nodes": [
+        {
+          "id": "druid.40.grove_warden.entry",
+          "name": "Living Ground",
+          "effect": "Grove Seed, Primal Strike or Gust plants one seed after matching reaction.",
+          "skill_aliases": [
+            "druid.grove_seed",
+            "druid.primal_strike",
+            "druid.gust"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.40.grove_warden.delivery",
+          "name": "Root Command",
+          "effect": "Bloom or Bramble Lash consumes seed for root pulse.",
+          "skill_aliases": [
+            "druid.bloom",
+            "druid.bramble_lash"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.entry"
+          ]
+        },
+        {
+          "id": "druid.40.grove_warden.bridge",
+          "name": "Grove Renewal",
+          "effect": "Renew consumes seed to heal instead of damage.",
+          "skill_aliases": [
+            "druid.renew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.entry"
+          ]
+        },
+        {
+          "id": "druid.40.grove_warden.reserve",
+          "name": "Grove Warden Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.grove_warden.focused",
+          "name": "Grove Warden Focus",
+          "effect": "Manual Root Command delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.delivery"
+          ],
+          "exclusive_group": "druid.40.grove_warden.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.grove_warden.distributed",
+          "name": "Grove Warden Reach",
+          "effect": "Manual Root Command delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.delivery"
+          ],
+          "exclusive_group": "druid.40.grove_warden.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.grove_warden.cadence",
+          "name": "Grove Warden Cadence",
+          "effect": "After manual Grove Renewal releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.grove_warden.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Primal Avatar",
+      "nodes": [
+        {
+          "id": "druid.40.primal_avatar.entry",
+          "name": "Form Memory",
+          "effect": "Wild Shape stores selected seed, combo or storm payload.",
+          "skill_aliases": [
+            "druid.wild_shape"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.40.primal_avatar.delivery",
+          "name": "Avatar Claw",
+          "effect": "Primal Strike consumes stored payload for shaped strike.",
+          "skill_aliases": [
+            "druid.primal_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.entry"
+          ]
+        },
+        {
+          "id": "druid.40.primal_avatar.bridge",
+          "name": "Avatar Leap",
+          "effect": "Pounce moves stored release to legal landing; no duplicate.",
+          "skill_aliases": [
+            "druid.pounce"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.entry"
+          ]
+        },
+        {
+          "id": "druid.40.primal_avatar.reserve",
+          "name": "Primal Avatar Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.primal_avatar.focused",
+          "name": "Primal Avatar Focus",
+          "effect": "Manual Avatar Claw delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.delivery"
+          ],
+          "exclusive_group": "druid.40.primal_avatar.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.primal_avatar.distributed",
+          "name": "Primal Avatar Reach",
+          "effect": "Manual Avatar Claw delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.delivery"
+          ],
+          "exclusive_group": "druid.40.primal_avatar.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.primal_avatar.cadence",
+          "name": "Primal Avatar Cadence",
+          "effect": "After manual Avatar Leap releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.primal_avatar.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Stormcaller",
+      "nodes": [
+        {
+          "id": "druid.40.stormcaller.entry",
+          "name": "Storm Charge",
+          "effect": "Grove Seed bloom, Primal Strike finisher or Gust/Lightning Call reaction stores charge.",
+          "skill_aliases": [
+            "druid.bloom",
+            "druid.primal_strike",
+            "druid.gust",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "druid.40.stormcaller.delivery",
+          "name": "Storm Route",
+          "effect": "Cyclone or Lightning Call consumes charge for moving storm or line strike.",
+          "skill_aliases": [
+            "druid.cyclone",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.entry"
+          ]
+        },
+        {
+          "id": "druid.40.stormcaller.bridge",
+          "name": "Wind Shift",
+          "effect": "Gust redirects one active storm, no additional tick.",
+          "skill_aliases": [
+            "druid.gust"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.entry"
+          ]
+        },
+        {
+          "id": "druid.40.stormcaller.reserve",
+          "name": "Stormcaller Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.stormcaller.focused",
+          "name": "Stormcaller Focus",
+          "effect": "Manual Storm Route delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.delivery"
+          ],
+          "exclusive_group": "druid.40.stormcaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.stormcaller.distributed",
+          "name": "Stormcaller Reach",
+          "effect": "Manual Storm Route delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.delivery"
+          ],
+          "exclusive_group": "druid.40.stormcaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.stormcaller.cadence",
+          "name": "Stormcaller Cadence",
+          "effect": "After manual Wind Shift releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "druid.40.stormcaller.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Marksman",
+      "nodes": [
+        {
+          "id": "ranger.20.marksman.entry",
+          "name": "Weak Point",
+          "effect": "Quick Shot and Hunting Mark apply precision mark, one per target.",
+          "skill_aliases": [
+            "ranger.quick_shot",
+            "ranger.hunting_mark"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.20.marksman.delivery",
+          "name": "Needle Shot",
+          "effect": "Aimed Shot consumes mark to pierce one additional target, split budget.",
+          "skill_aliases": [
+            "ranger.aimed_shot"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.marksman.bridge",
+          "name": "Line Hunter",
+          "effect": "Piercing Arrow consumes remaining mark to extend line, no duplicate hits.",
+          "skill_aliases": [
+            "ranger.piercing_arrow"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.marksman.reserve",
+          "name": "Marksman Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.marksman.focused",
+          "name": "Marksman Focus",
+          "effect": "Manual Needle Shot delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.delivery"
+          ],
+          "exclusive_group": "ranger.20.marksman.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.marksman.distributed",
+          "name": "Marksman Reach",
+          "effect": "Manual Needle Shot delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.delivery"
+          ],
+          "exclusive_group": "ranger.20.marksman.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.marksman.cadence",
+          "name": "Marksman Cadence",
+          "effect": "After manual Line Hunter releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.marksman.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Tracker",
+      "nodes": [
+        {
+          "id": "ranger.20.tracker.entry",
+          "name": "Trail Trap",
+          "effect": "Snare applies trap mark on first hit.",
+          "skill_aliases": [
+            "ranger.snare"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.20.tracker.delivery",
+          "name": "Linked Ground",
+          "effect": "Scatter Trap placed near Snare links them, max two devices.",
+          "skill_aliases": [
+            "ranger.scatter_trap",
+            "ranger.snare"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.tracker.bridge",
+          "name": "Trail Volley",
+          "effect": "Volley manually triggers one linked trap at targeted point.",
+          "skill_aliases": [
+            "ranger.volley"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.tracker.reserve",
+          "name": "Tracker Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.tracker.focused",
+          "name": "Tracker Focus",
+          "effect": "Manual Linked Ground delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.delivery"
+          ],
+          "exclusive_group": "ranger.20.tracker.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.tracker.distributed",
+          "name": "Tracker Reach",
+          "effect": "Manual Linked Ground delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.delivery"
+          ],
+          "exclusive_group": "ranger.20.tracker.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.tracker.cadence",
+          "name": "Tracker Cadence",
+          "effect": "After manual Trail Volley releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.tracker.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Beastkeeper",
+      "nodes": [
+        {
+          "id": "ranger.20.beastkeeper.entry",
+          "name": "Command Mark",
+          "effect": "Call Companion command marks target for coordinated follow-up.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.20.beastkeeper.delivery",
+          "name": "Paired Hunt",
+          "effect": "Aimed Shot at command mark primes one Pounce Command payload.",
+          "skill_aliases": [
+            "ranger.aimed_shot",
+            "ranger.pounce_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.beastkeeper.bridge",
+          "name": "Recall",
+          "effect": "Evade recalls companion to legal endpoint without attack.",
+          "skill_aliases": [
+            "ranger.evade",
+            "ranger.call_companion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.entry"
+          ]
+        },
+        {
+          "id": "ranger.20.beastkeeper.reserve",
+          "name": "Beastkeeper Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.beastkeeper.focused",
+          "name": "Beastkeeper Focus",
+          "effect": "Manual Paired Hunt delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.delivery"
+          ],
+          "exclusive_group": "ranger.20.beastkeeper.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.beastkeeper.distributed",
+          "name": "Beastkeeper Reach",
+          "effect": "Manual Paired Hunt delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.delivery"
+          ],
+          "exclusive_group": "ranger.20.beastkeeper.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.beastkeeper.cadence",
+          "name": "Beastkeeper Cadence",
+          "effect": "After manual Recall releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.20.beastkeeper.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Deadeye",
+      "nodes": [
+        {
+          "id": "ranger.40.deadeye.entry",
+          "name": "Precision Relay",
+          "effect": "Aimed Shot consumes precision, trap or companion mark for piercing follow-up.",
+          "skill_aliases": [
+            "ranger.aimed_shot"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.40.deadeye.delivery",
+          "name": "Far Line",
+          "effect": "Piercing Arrow redirects payload along aim, one extra legal target split.",
+          "skill_aliases": [
+            "ranger.piercing_arrow"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.deadeye.bridge",
+          "name": "Hunter Step",
+          "effect": "Evade shifts next aimed shot origin to legal endpoint.",
+          "skill_aliases": [
+            "ranger.evade"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.deadeye.reserve",
+          "name": "Deadeye Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.deadeye.focused",
+          "name": "Deadeye Focus",
+          "effect": "Manual Far Line delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.delivery"
+          ],
+          "exclusive_group": "ranger.40.deadeye.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.deadeye.distributed",
+          "name": "Deadeye Reach",
+          "effect": "Manual Far Line delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.delivery"
+          ],
+          "exclusive_group": "ranger.40.deadeye.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.deadeye.cadence",
+          "name": "Deadeye Cadence",
+          "effect": "After manual Hunter Step releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.deadeye.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Beastmaster",
+      "nodes": [
+        {
+          "id": "ranger.40.beastmaster.entry",
+          "name": "Shared Prey",
+          "effect": "Call Companion command consumes precision, trap or command mark to prime one mirror.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.40.beastmaster.delivery",
+          "name": "Coordinated Pounce",
+          "effect": "Pounce Command releases stored payload at marked target.",
+          "skill_aliases": [
+            "ranger.pounce_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.beastmaster.bridge",
+          "name": "Pack Recall",
+          "effect": "Evade recalls companion, clears invalid command target.",
+          "skill_aliases": [
+            "ranger.evade"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.beastmaster.reserve",
+          "name": "Beastmaster Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.beastmaster.focused",
+          "name": "Beastmaster Focus",
+          "effect": "Manual Coordinated Pounce delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.delivery"
+          ],
+          "exclusive_group": "ranger.40.beastmaster.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.beastmaster.distributed",
+          "name": "Beastmaster Reach",
+          "effect": "Manual Coordinated Pounce delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.delivery"
+          ],
+          "exclusive_group": "ranger.40.beastmaster.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.beastmaster.cadence",
+          "name": "Beastmaster Cadence",
+          "effect": "After manual Pack Recall releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.beastmaster.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Warden",
+      "nodes": [
+        {
+          "id": "ranger.40.warden.entry",
+          "name": "Territory Mark",
+          "effect": "Snare consumes precision, trap or companion mark to create linked territory.",
+          "skill_aliases": [
+            "ranger.snare"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "ranger.40.warden.delivery",
+          "name": "Warden Volley",
+          "effect": "Volley triggers one stored territory reaction at selected point.",
+          "skill_aliases": [
+            "ranger.volley"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.warden.bridge",
+          "name": "Patrol Order",
+          "effect": "Call Companion commands one intercept in territory; no automatic chain.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.entry"
+          ]
+        },
+        {
+          "id": "ranger.40.warden.reserve",
+          "name": "Warden Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.warden.focused",
+          "name": "Warden Focus",
+          "effect": "Manual Warden Volley delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.delivery"
+          ],
+          "exclusive_group": "ranger.40.warden.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.warden.distributed",
+          "name": "Warden Reach",
+          "effect": "Manual Warden Volley delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.delivery"
+          ],
+          "exclusive_group": "ranger.40.warden.shape",
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.warden.cadence",
+          "name": "Warden Cadence",
+          "effect": "After manual Patrol Order releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "ranger.40.warden.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Retribution",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.retribution.entry",
+          "name": "Radiant Witness",
+          "effect": "Radiant Strike adds judgment mark, max 2.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.20.retribution.delivery",
+          "name": "Sentence",
+          "effect": "Judgment consumes mark to direct radiant hit.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.retribution.bridge",
+          "name": "Condemning Light",
+          "effect": "Condemn spends both marks for line cleave, split damage.",
+          "skill_aliases": [
+            "oathkeeper.condemn"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.retribution.reserve",
+          "name": "Retribution Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.retribution.focused",
+          "name": "Retribution Focus",
+          "effect": "Manual Sentence delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.retribution.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.retribution.distributed",
+          "name": "Retribution Reach",
+          "effect": "Manual Sentence delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.retribution.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.retribution.cadence",
+          "name": "Retribution Cadence",
+          "effect": "After manual Condemning Light releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.retribution.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Bulwark",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.bulwark.entry",
+          "name": "Sacred Guard",
+          "effect": "Aegis or Vow of Steel actual absorption earns charge, max 3.",
+          "skill_aliases": [
+            "oathkeeper.aegis",
+            "oathkeeper.vow_of_steel"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.20.bulwark.delivery",
+          "name": "Shield Answer",
+          "effect": "Shield Charge spends one charge to counter at endpoint.",
+          "skill_aliases": [
+            "oathkeeper.shield_charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.bulwark.bridge",
+          "name": "Protective Verdict",
+          "effect": "Judgment spends charge for retaliation; works without shield.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.bulwark.reserve",
+          "name": "Bulwark Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.bulwark.focused",
+          "name": "Bulwark Focus",
+          "effect": "Manual Shield Answer delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.bulwark.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.bulwark.distributed",
+          "name": "Bulwark Reach",
+          "effect": "Manual Shield Answer delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.bulwark.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.bulwark.cadence",
+          "name": "Bulwark Cadence",
+          "effect": "After manual Protective Verdict releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.bulwark.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Sanctuary",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.sanctuary.entry",
+          "name": "Hallowed Earth",
+          "effect": "Consecrate places one zone; first enemy entry marks target.",
+          "skill_aliases": [
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.delivery",
+          "name": "Mercy Field",
+          "effect": "Sanctuary overlaps zone to heal instead of second damage pulse.",
+          "skill_aliases": [
+            "oathkeeper.sanctuary",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.bridge",
+          "name": "Pilgrim Step",
+          "effect": "Hallowed Step moves zone once to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.reserve",
+          "name": "Sanctuary Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.focused",
+          "name": "Sanctuary Focus",
+          "effect": "Manual Mercy Field delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.sanctuary.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.distributed",
+          "name": "Sanctuary Reach",
+          "effect": "Manual Mercy Field delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.delivery"
+          ],
+          "exclusive_group": "oathkeeper.20.sanctuary.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.cadence",
+          "name": "Sanctuary Cadence",
+          "effect": "After manual Pilgrim Step releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.20.sanctuary.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Templar",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.templar.entry",
+          "name": "Consecrated Charge",
+          "effect": "Radiant Strike, Aegis guard or Consecrate stores radiant charge from discipline reaction.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike",
+            "oathkeeper.aegis",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.40.templar.delivery",
+          "name": "Radiant Advance",
+          "effect": "Radiant Spear or Shield Charge delivers charge as line or endpoint hit.",
+          "skill_aliases": [
+            "oathkeeper.radiant_spear",
+            "oathkeeper.shield_charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.templar.bridge",
+          "name": "Hallowed Trail",
+          "effect": "Hallowed Step moves consecrated lane to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.templar.reserve",
+          "name": "Templar Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.templar.focused",
+          "name": "Templar Focus",
+          "effect": "Manual Radiant Advance delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.templar.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.templar.distributed",
+          "name": "Templar Reach",
+          "effect": "Manual Radiant Advance delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.templar.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.templar.cadence",
+          "name": "Templar Cadence",
+          "effect": "After manual Hallowed Trail releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.templar.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Inquisitor",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.inquisitor.entry",
+          "name": "Verdict Evidence",
+          "effect": "Judgment marks, successful guard or consecrated entry supplies one verdict component.",
+          "skill_aliases": [
+            "oathkeeper.judgment",
+            "oathkeeper.vow_of_steel",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.delivery",
+          "name": "Sentence of Light",
+          "effect": "Condemn consumes components for directed hit, max 2.",
+          "skill_aliases": [
+            "oathkeeper.condemn"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.bridge",
+          "name": "Witness Spear",
+          "effect": "Radiant Spear transfers one component to first legal target.",
+          "skill_aliases": [
+            "oathkeeper.radiant_spear"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.reserve",
+          "name": "Inquisitor Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.focused",
+          "name": "Inquisitor Focus",
+          "effect": "Manual Sentence of Light delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.inquisitor.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.distributed",
+          "name": "Inquisitor Reach",
+          "effect": "Manual Sentence of Light delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.inquisitor.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.cadence",
+          "name": "Inquisitor Cadence",
+          "effect": "After manual Witness Spear releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.inquisitor.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Fallen Oath",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.fallen_oath.entry",
+          "name": "Broken Vow",
+          "effect": "Radiant Strike consumes judgment mark, barrier charge or zone payload for dark-radiant conversion.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.delivery",
+          "name": "Sacrifice",
+          "effect": "Judgment consumes existing barrier amount or zone budget for capped hit; no health cost implied.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.bridge",
+          "name": "Dark Pilgrim",
+          "effect": "Hallowed Step relocates stored pulse to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.entry"
+          ]
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.reserve",
+          "name": "Fallen Oath Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.focused",
+          "name": "Fallen Oath Focus",
+          "effect": "Manual Sacrifice delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.fallen_oath.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.distributed",
+          "name": "Fallen Oath Reach",
+          "effect": "Manual Sacrifice delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.delivery"
+          ],
+          "exclusive_group": "oathkeeper.40.fallen_oath.shape",
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.cadence",
+          "name": "Fallen Oath Cadence",
+          "effect": "After manual Dark Pilgrim releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "oathkeeper.40.fallen_oath.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Malediction",
+      "nodes": [
+        {
+          "id": "occultist.20.malediction.entry",
+          "name": "Two Seals",
+          "effect": "Curse and Wither coexist as separate curse tags, max 2.",
+          "skill_aliases": [
+            "occultist.curse",
+            "occultist.wither"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.20.malediction.delivery",
+          "name": "Broken Seal",
+          "effect": "Soul Bolt consumes one remaining curse tick for direct hit.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.malediction.bridge",
+          "name": "Lingering Hex",
+          "effect": "Drain transfers one curse tick to first legal target, no copy.",
+          "skill_aliases": [
+            "occultist.drain"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.malediction.reserve",
+          "name": "Malediction Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.malediction.focused",
+          "name": "Malediction Focus",
+          "effect": "Manual Broken Seal delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.delivery"
+          ],
+          "exclusive_group": "occultist.20.malediction.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.malediction.distributed",
+          "name": "Malediction Reach",
+          "effect": "Manual Broken Seal delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.delivery"
+          ],
+          "exclusive_group": "occultist.20.malediction.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.malediction.cadence",
+          "name": "Malediction Cadence",
+          "effect": "After manual Lingering Hex releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.malediction.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Gravecraft",
+      "nodes": [
+        {
+          "id": "occultist.20.gravecraft.entry",
+          "name": "Grave Sign",
+          "effect": "Raise Servant command marks target for remains payload; bosses supply mark without corpse.",
+          "skill_aliases": [
+            "occultist.raise_servant"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.20.gravecraft.delivery",
+          "name": "Bone Tribute",
+          "effect": "Bone Lance consumes one remains mark for line hit.",
+          "skill_aliases": [
+            "occultist.bone_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.gravecraft.bridge",
+          "name": "Command the Dead",
+          "effect": "Grave Command spends mark to empower existing servant's next manual command.",
+          "skill_aliases": [
+            "occultist.grave_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.gravecraft.reserve",
+          "name": "Gravecraft Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.gravecraft.focused",
+          "name": "Gravecraft Focus",
+          "effect": "Manual Bone Tribute delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.delivery"
+          ],
+          "exclusive_group": "occultist.20.gravecraft.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.gravecraft.distributed",
+          "name": "Gravecraft Reach",
+          "effect": "Manual Bone Tribute delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.delivery"
+          ],
+          "exclusive_group": "occultist.20.gravecraft.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.gravecraft.cadence",
+          "name": "Gravecraft Cadence",
+          "effect": "After manual Command the Dead releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.gravecraft.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Soulbinding",
+      "nodes": [
+        {
+          "id": "occultist.20.soulbinding.entry",
+          "name": "Soul Ledger",
+          "effect": "Soul Bolt applies one soul mark per manual hit.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.20.soulbinding.delivery",
+          "name": "Harvest Debt",
+          "effect": "Soul Harvest consumes up to 3 marks for capped resource gain.",
+          "skill_aliases": [
+            "occultist.soul_harvest"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.soulbinding.bridge",
+          "name": "Soul Release",
+          "effect": "Drain or Void Collapse spends Soul Essence to consume one mark for typed payload.",
+          "skill_aliases": [
+            "occultist.drain",
+            "occultist.void_collapse"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.entry"
+          ]
+        },
+        {
+          "id": "occultist.20.soulbinding.reserve",
+          "name": "Soulbinding Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.soulbinding.focused",
+          "name": "Soulbinding Focus",
+          "effect": "Manual Harvest Debt delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.delivery"
+          ],
+          "exclusive_group": "occultist.20.soulbinding.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.soulbinding.distributed",
+          "name": "Soulbinding Reach",
+          "effect": "Manual Harvest Debt delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.delivery"
+          ],
+          "exclusive_group": "occultist.20.soulbinding.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.soulbinding.cadence",
+          "name": "Soulbinding Cadence",
+          "effect": "After manual Soul Release releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.20.soulbinding.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Hexbinder",
+      "nodes": [
+        {
+          "id": "occultist.40.hexbinder.entry",
+          "name": "Hex Seal",
+          "effect": "Curse after curse reaction, servant command or soul spend stores one curse payload.",
+          "skill_aliases": [
+            "occultist.curse"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.40.hexbinder.delivery",
+          "name": "Hex Burst",
+          "effect": "Soul Bolt consumes stored payload, subtract original remaining tick.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.hexbinder.bridge",
+          "name": "Hex Transfer",
+          "effect": "Wither transfers one stored tick to new target, no copy.",
+          "skill_aliases": [
+            "occultist.wither"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.hexbinder.reserve",
+          "name": "Hexbinder Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.hexbinder.focused",
+          "name": "Hexbinder Focus",
+          "effect": "Manual Hex Burst delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.delivery"
+          ],
+          "exclusive_group": "occultist.40.hexbinder.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.hexbinder.distributed",
+          "name": "Hexbinder Reach",
+          "effect": "Manual Hex Burst delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.delivery"
+          ],
+          "exclusive_group": "occultist.40.hexbinder.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.hexbinder.cadence",
+          "name": "Hexbinder Cadence",
+          "effect": "After manual Hex Transfer releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.hexbinder.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Necromancer",
+      "nodes": [
+        {
+          "id": "occultist.40.necromancer.entry",
+          "name": "Grave Tribute",
+          "effect": "Raise Servant command consumes curse, remains or soul mark to empower one existing servant.",
+          "skill_aliases": [
+            "occultist.raise_servant"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.40.necromancer.delivery",
+          "name": "Legion Order",
+          "effect": "Grave Command releases payload from servant location.",
+          "skill_aliases": [
+            "occultist.grave_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.necromancer.bridge",
+          "name": "Bone Signal",
+          "effect": "Bone Lance directs next command toward first legal hit.",
+          "skill_aliases": [
+            "occultist.bone_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.necromancer.reserve",
+          "name": "Necromancer Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.necromancer.focused",
+          "name": "Necromancer Focus",
+          "effect": "Manual Legion Order delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.delivery"
+          ],
+          "exclusive_group": "occultist.40.necromancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.necromancer.distributed",
+          "name": "Necromancer Reach",
+          "effect": "Manual Legion Order delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.delivery"
+          ],
+          "exclusive_group": "occultist.40.necromancer.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.necromancer.cadence",
+          "name": "Necromancer Cadence",
+          "effect": "After manual Bone Signal releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.necromancer.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Voidcaller",
+      "nodes": [
+        {
+          "id": "occultist.40.voidcaller.entry",
+          "name": "Void Seed",
+          "effect": "Curse expiration (next manual Curse), servant dismissal or Soul Harvest primes one anchor.",
+          "skill_aliases": [
+            "occultist.curse",
+            "occultist.raise_servant",
+            "occultist.soul_harvest"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "occultist.40.voidcaller.delivery",
+          "name": "Collapse",
+          "effect": "Void Collapse or Soul Bolt releases anchor at legal point.",
+          "skill_aliases": [
+            "occultist.void_collapse",
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.voidcaller.bridge",
+          "name": "Void Passage",
+          "effect": "Void Step relocates anchor to original legal point.",
+          "skill_aliases": [
+            "occultist.void_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.entry"
+          ]
+        },
+        {
+          "id": "occultist.40.voidcaller.reserve",
+          "name": "Voidcaller Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.voidcaller.focused",
+          "name": "Voidcaller Focus",
+          "effect": "Manual Collapse delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.delivery"
+          ],
+          "exclusive_group": "occultist.40.voidcaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.voidcaller.distributed",
+          "name": "Voidcaller Reach",
+          "effect": "Manual Collapse delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.delivery"
+          ],
+          "exclusive_group": "occultist.40.voidcaller.shape",
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.voidcaller.cadence",
+          "name": "Voidcaller Cadence",
+          "effect": "After manual Void Passage releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "occultist.40.voidcaller.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Ballistics",
+      "nodes": [
+        {
+          "id": "artificer.20.ballistics.entry",
+          "name": "Trajectory Mark",
+          "effect": "Bolt Launcher marks first legal hit for modified shot.",
+          "skill_aliases": [
+            "artificer.bolt_launcher"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.20.ballistics.delivery",
+          "name": "Ricochet Geometry",
+          "effect": "Ricochet Bolt consumes mark for one bounce, split budget.",
+          "skill_aliases": [
+            "artificer.ricochet_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.ballistics.bridge",
+          "name": "Coordinated Fire",
+          "effect": "Deploy Construct command targets marked enemy once, no automatic volley.",
+          "skill_aliases": [
+            "artificer.deploy_construct"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.ballistics.reserve",
+          "name": "Ballistics Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.ballistics.focused",
+          "name": "Ballistics Focus",
+          "effect": "Manual Ricochet Geometry delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.delivery"
+          ],
+          "exclusive_group": "artificer.20.ballistics.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.ballistics.distributed",
+          "name": "Ballistics Reach",
+          "effect": "Manual Ricochet Geometry delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.delivery"
+          ],
+          "exclusive_group": "artificer.20.ballistics.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.ballistics.cadence",
+          "name": "Ballistics Cadence",
+          "effect": "After manual Coordinated Fire releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.ballistics.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Chemistry",
+      "nodes": [
+        {
+          "id": "artificer.20.chemistry.entry",
+          "name": "Reagent Pair",
+          "effect": "Catalyst Flask and Volatile Flask supply distinct reagents, max two.",
+          "skill_aliases": [
+            "artificer.catalyst_flask",
+            "artificer.volatile_flask"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.20.chemistry.delivery",
+          "name": "Controlled Reaction",
+          "effect": "Overload consumes pair for single area payload.",
+          "skill_aliases": [
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.chemistry.bridge",
+          "name": "Field Mix",
+          "effect": "Rune Plate stores one reagent until manual activation, not duplicated.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.chemistry.reserve",
+          "name": "Chemistry Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.chemistry.focused",
+          "name": "Chemistry Focus",
+          "effect": "Manual Controlled Reaction delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.delivery"
+          ],
+          "exclusive_group": "artificer.20.chemistry.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.chemistry.distributed",
+          "name": "Chemistry Reach",
+          "effect": "Manual Controlled Reaction delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.delivery"
+          ],
+          "exclusive_group": "artificer.20.chemistry.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.chemistry.cadence",
+          "name": "Chemistry Cadence",
+          "effect": "After manual Field Mix releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.chemistry.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Runecraft",
+      "nodes": [
+        {
+          "id": "artificer.20.runecraft.entry",
+          "name": "Circuit Node",
+          "effect": "Rune Plate creates one node, max 3 across devices.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.20.runecraft.delivery",
+          "name": "Relay Link",
+          "effect": "Relay Beacon connects two legal nodes, no loops.",
+          "skill_aliases": [
+            "artificer.relay_beacon"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.runecraft.bridge",
+          "name": "Circuit Closure",
+          "effect": "Circuit Burst routes one pulse across links, shared damage budget.",
+          "skill_aliases": [
+            "artificer.circuit_burst"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.entry"
+          ]
+        },
+        {
+          "id": "artificer.20.runecraft.reserve",
+          "name": "Runecraft Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.runecraft.focused",
+          "name": "Runecraft Focus",
+          "effect": "Manual Relay Link delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.delivery"
+          ],
+          "exclusive_group": "artificer.20.runecraft.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.runecraft.distributed",
+          "name": "Runecraft Reach",
+          "effect": "Manual Relay Link delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.delivery"
+          ],
+          "exclusive_group": "artificer.20.runecraft.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.runecraft.cadence",
+          "name": "Runecraft Cadence",
+          "effect": "After manual Circuit Closure releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.20.runecraft.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Machinist",
+      "nodes": [
+        {
+          "id": "artificer.40.machinist.entry",
+          "name": "Machine Link",
+          "effect": "Deploy Construct command stores ballistic, reagent or rune payload.",
+          "skill_aliases": [
+            "artificer.deploy_construct"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.40.machinist.delivery",
+          "name": "Command Pulse",
+          "effect": "Overload releases stored payload through construct, one pulse.",
+          "skill_aliases": [
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.machinist.bridge",
+          "name": "Relay Order",
+          "effect": "Relay Beacon redirects pulse to legal linked node.",
+          "skill_aliases": [
+            "artificer.relay_beacon"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.machinist.reserve",
+          "name": "Machinist Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.machinist.focused",
+          "name": "Machinist Focus",
+          "effect": "Manual Command Pulse delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.delivery"
+          ],
+          "exclusive_group": "artificer.40.machinist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.machinist.distributed",
+          "name": "Machinist Reach",
+          "effect": "Manual Command Pulse delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.delivery"
+          ],
+          "exclusive_group": "artificer.40.machinist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.machinist.cadence",
+          "name": "Machinist Cadence",
+          "effect": "After manual Relay Order releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.machinist.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Alchemist",
+      "nodes": [
+        {
+          "id": "artificer.40.alchemist.entry",
+          "name": "Catalytic Charge",
+          "effect": "Catalyst Flask stores ballistic, reagent or rune payload as one reaction.",
+          "skill_aliases": [
+            "artificer.catalyst_flask"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.40.alchemist.delivery",
+          "name": "Compound Release",
+          "effect": "Volatile Flask or Overload detonates reaction at legal point.",
+          "skill_aliases": [
+            "artificer.volatile_flask",
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.alchemist.bridge",
+          "name": "Reagent Routing",
+          "effect": "Bolt Launcher carries reaction to first legal target, no copy.",
+          "skill_aliases": [
+            "artificer.bolt_launcher"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.alchemist.reserve",
+          "name": "Alchemist Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.alchemist.focused",
+          "name": "Alchemist Focus",
+          "effect": "Manual Compound Release delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.delivery"
+          ],
+          "exclusive_group": "artificer.40.alchemist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.alchemist.distributed",
+          "name": "Alchemist Reach",
+          "effect": "Manual Compound Release delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.delivery"
+          ],
+          "exclusive_group": "artificer.40.alchemist.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.alchemist.cadence",
+          "name": "Alchemist Cadence",
+          "effect": "After manual Reagent Routing releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.alchemist.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Runeforger",
+      "nodes": [
+        {
+          "id": "artificer.40.runeforger.entry",
+          "name": "Rune Imprint",
+          "effect": "Rune Plate stores ballistic, reagent or circuit payload.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": []
+        },
+        {
+          "id": "artificer.40.runeforger.delivery",
+          "name": "Rune Discharge",
+          "effect": "Circuit Burst or Overload releases stored payload along legal links.",
+          "skill_aliases": [
+            "artificer.circuit_burst",
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.runeforger.bridge",
+          "name": "Reforge",
+          "effect": "Reconfigure changes stored delivery mode, no additional charge.",
+          "skill_aliases": [
+            "artificer.reconfigure"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.entry"
+          ]
+        },
+        {
+          "id": "artificer.40.runeforger.reserve",
+          "name": "Runeforger Reserve",
+          "effect": "Extend the existing discipline or advanced payload expiry by 2s, maximum 8s; do not extend crowd control or summoned entity duration.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.runeforger.focused",
+          "name": "Runeforger Focus",
+          "effect": "Manual Rune Discharge delivery concentrates its existing secondary budget on first legal target; no added hit or new proc.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.delivery"
+          ],
+          "exclusive_group": "artificer.40.runeforger.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.runeforger.distributed",
+          "name": "Runeforger Reach",
+          "effect": "Manual Rune Discharge delivery distributes its existing secondary budget across up to three legal targets; no per-target duplication.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.delivery"
+          ],
+          "exclusive_group": "artificer.40.runeforger.shape",
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.runeforger.cadence",
+          "name": "Runeforger Cadence",
+          "effect": "After manual Reforge releases a payload, refund up to 5 primary resource once per 8s, shared ordinary talent refund group; no refund on free casts.",
+          "point_cost": 1,
+          "prerequisites": [
+            "artificer.40.runeforger.bridge"
+          ],
+          "status": "draft"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "total_skills": 112,
+    "new_skills": 32,
+    "base_nodes": 48,
+    "ordinary_specialization_nodes": 336,
+    "new_specialization_nodes": 192,
+    "existing_heroic_nodes": 312,
+    "total_candidates": 696,
+    "unique_ids": true,
+    "acyclic": true,
+    "runtime": "NOT RUN"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": "0.5-design",
+  "status": "proposed_tuning",
+  "tiers": [
+    {
+      "tier": 10,
+      "min_item_level": 1,
+      "weight": 1000,
+      "example_life_min": 5,
+      "example_life_max": 10
+    },
+    {
+      "tier": 9,
+      "min_item_level": 10,
+      "weight": 950,
+      "example_life_min": 11,
+      "example_life_max": 25
+    },
+    {
+      "tier": 8,
+      "min_item_level": 18,
+      "weight": 850,
+      "example_life_min": 26,
+      "example_life_max": 30
+    },
+    {
+      "tier": 7,
+      "min_item_level": 28,
+      "weight": 750,
+      "example_life_min": 31,
+      "example_life_max": 45
+    },
+    {
+      "tier": 6,
+      "min_item_level": 35,
+      "weight": 650,
+      "example_life_min": 46,
+      "example_life_max": 60
+    },
+    {
+      "tier": 5,
+      "min_item_level": 42,
+      "weight": 550,
+      "example_life_min": 61,
+      "example_life_max": 75
+    },
+    {
+      "tier": 4,
+      "min_item_level": 49,
+      "weight": 450,
+      "example_life_min": 76,
+      "example_life_max": 85
+    },
+    {
+      "tier": 3,
+      "min_item_level": 56,
+      "weight": 350,
+      "example_life_min": 86,
+      "example_life_max": 105
+    },
+    {
+      "tier": 2,
+      "min_item_level": 63,
+      "weight": 250,
+      "example_life_min": 106,
+      "example_life_max": 125
+    },
+    {
+      "tier": 1,
+      "min_item_level": 70,
+      "weight": 150,
+      "example_life_min": 126,
+      "example_life_max": 150
+    }
+  ],
+  "drop_band": {
+    "monster_clamp_relative_to_zone": 4,
+    "lower_offset": -3,
+    "upper_offset_by_monster_rank": {
+      "normal": 1,
+      "magic": 2,
+      "rare": 3,
+      "boss": 4
+    },
+    "min": 1,
+    "max": 70
+  },
+  "required_level_rule": "max(base_requirement, item_level - 2, 1), capped 70",
+  "validation": {
+    "source_rank_item_level_cases": 15609,
+    "runtime": "NOT RUN"
+  },
+  "note": "Example health family only; not full affix registry."
+}

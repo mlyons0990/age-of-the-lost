@@ -1,0 +1,29 @@
+{
+  "version": "1.1-design",
+  "status": "owner-approved final visual reference, palette and typography hierarchy; exact runtime fonts pending verification",
+  "colors": {
+    "physical": "#E4E1DA",
+    "fire": "#FF7628",
+    "frost": "#68D8FF",
+    "lightning": "#F5F542",
+    "nature": "#269D55",
+    "arcane": "#DA8BFF",
+    "shadow": "#7842B8",
+    "radiant": "#FFE4B5"
+  },
+  "rules": {
+    "normal": "element fill, subtle dark outline for readability",
+    "critical": "identical element fill, larger text, thicker dark glyph outline",
+    "critical_scale_initial": 1.35,
+    "element_symbols": false,
+    "exclamation_marks": false,
+    "typography": "Cinzel Numeric for all floating damage values; normal and critical use same typeface and exact elemental fill. Diablo-inspired refined serif reserved for primary titles, major headers, spell/item names and window titles; Cinzel for subheaders, labels, rarity, classifications; Lato for body descriptions, tooltips, quest objectives; Cinzel Italic for secondary metadata. Approved refined Flame Lash and Crownsfall Longsword tooltips take precedence. Exact font assets require verification.",
+    "hud": "Preserve approved Option B HUD and isometric camera; dictionary is a reference chart, not a permanent HUD panel."
+  },
+  "runtime": "NOT IMPLEMENTED",
+  "approved_reference": {
+    "filename": "a_polished_game_ui_infographic_in_the_age_of_the_l.png",
+    "approval_date": "2026-11-30",
+    "purpose": "reference dictionary only; not a permanent HUD panel"
+  }
+}

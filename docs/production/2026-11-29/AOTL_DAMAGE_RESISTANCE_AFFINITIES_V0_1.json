@@ -1,0 +1,61 @@
+{
+  "version": "0.1-design",
+  "owner_requirements": [
+    "Oathkeeper physical and radiant affinity",
+    "Druid frost alongside Mage",
+    "Artificer radiant through ancient technology countering holy powers",
+    "At least two typical users per damage type",
+    "Gear supplements resistances; talent and skill defenses focus on preferred class affinities"
+  ],
+  "preferred_defense_affinities": {
+    "physical": [
+      "warrior",
+      "rogue",
+      "ranger",
+      "oathkeeper"
+    ],
+    "fire": [
+      "mage",
+      "artificer"
+    ],
+    "frost": [
+      "mage",
+      "druid"
+    ],
+    "lightning": [
+      "mage",
+      "druid",
+      "artificer"
+    ],
+    "nature": [
+      "druid",
+      "ranger"
+    ],
+    "arcane": [
+      "mage",
+      "occultist",
+      "artificer"
+    ],
+    "shadow": [
+      "rogue",
+      "occultist"
+    ],
+    "radiant": [
+      "oathkeeper",
+      "artificer"
+    ]
+  },
+  "status": "Owner constraints locked; full matrix proposed implementation mapping; numeric resistance balance not approved",
+  "rules": [
+    "Affinity is not exclusive access or automatic passive resistance.",
+    "All classes may supplement resistances with legal equipment affixes.",
+    "Physical mitigation uses armor separately from nonphysical resistance; do not double count.",
+    "Do not roll defensive resistance on weapons.",
+    "Do not infer offensive skill access from defensive affinity; existing skill identities preserved.",
+    "Talent/skill defensive mechanics must reflect class theme, with alternatives and no mandatory single-class encounter."
+  ],
+  "validation": {
+    "minimum_two_classes_per_school": true,
+    "runtime": "NOT RUN"
+  }
+}

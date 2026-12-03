@@ -1,0 +1,117 @@
+{
+  "version": "1.0-design",
+  "status": "owner-approved architecture; numerical values initial calibration targets, not caps",
+  "classes": {
+    "warrior": {
+      "resource": "rage",
+      "conversion": 0.15,
+      "level1_target": 100,
+      "level70_typical_target": 150,
+      "level70_focused_target": 250,
+      "generation": "combat attacks and damage; out-of-combat decay"
+    },
+    "mage": {
+      "resource": "mana",
+      "conversion": 1,
+      "level1_target": 150,
+      "level70_typical_target": 3000,
+      "level70_focused_target": 5000,
+      "generation": "passive regeneration"
+    },
+    "rogue": {
+      "resource": "energy",
+      "conversion": 0.1,
+      "level1_target": 100,
+      "level70_typical_target": 150,
+      "level70_focused_target": 225,
+      "generation": "rapid passive regeneration"
+    },
+    "druid": {
+      "resource": "essence",
+      "conversion": 0.5,
+      "level1_target": 100,
+      "level70_typical_target": 1500,
+      "level70_focused_target": 2500,
+      "generation": "regeneration and nature abilities"
+    },
+    "ranger": {
+      "resource": "focus",
+      "conversion": 0.15,
+      "level1_target": 100,
+      "level70_typical_target": 150,
+      "level70_focused_target": 250,
+      "generation": "passive regeneration and basic attacks"
+    },
+    "oathkeeper": {
+      "resource": "conviction",
+      "conversion": 0.2,
+      "level1_target": 100,
+      "level70_typical_target": 200,
+      "level70_focused_target": 350,
+      "generation": "divine strikes and protective abilities"
+    },
+    "occultist": {
+      "resource": "soul_essence",
+      "conversion": 0.5,
+      "level1_target": 100,
+      "level70_typical_target": 1500,
+      "level70_focused_target": 2500,
+      "generation": "soul extraction and spell effects"
+    },
+    "artificer": {
+      "resource": "charge",
+      "conversion": 0.2,
+      "level1_target": 100,
+      "level70_typical_target": 200,
+      "level70_focused_target": 350,
+      "generation": "attacks constructs and recharge abilities"
+    }
+  },
+  "rules": {
+    "attribute_capacity": "class_base_capacity(level) + conversion * universal_INT_WIS_capacity_bonus; add native-unit flat gear bonuses separately, never double convert; final rounding only",
+    "attribute_regeneration": "class_base_regeneration + conversion * universal_WIS_regeneration_bonus; class-specific decay separate; positive contribution for all classes",
+    "cost_modes": [
+      "flat",
+      "percent_of_max",
+      "hybrid_flat_plus_percent_of_max",
+      "variable_bounded_consumption"
+    ],
+    "cost_mix_guideline": {
+      "flat": 0.65,
+      "percent_or_hybrid": 0.2,
+      "variable": 0.15
+    },
+    "free_generators": true,
+    "variable_consumption": "minimum and maximum explicit; actual consumption drives bounded effect; no spend on failed validation",
+    "percentage_cost": "snapshot maximum resource at activation, no recalculation during cast; preserve meaningful advantage for larger pools via flat spenders",
+    "gear_modifiers": [
+      "maximum_resource",
+      "resource_regeneration",
+      "resource_generation",
+      "reduced_skill_resource_cost",
+      "resource_on_hit",
+      "resource_on_crit",
+      "resource_on_kill"
+    ],
+    "balance_levels": [
+      1,
+      20,
+      40,
+      60,
+      70
+    ],
+    "encounter_seconds": [
+      10,
+      30,
+      60
+    ]
+  },
+  "acceptance": [
+    "Validate representative low/mid/high resource builds and sustained/burst output; ensure larger pools have meaningful value.",
+    "Keep existing 5 active slots, class spell IDs, raw attributes and save compatibility; no second mana pool.",
+    "Define trigger limits, no recursive refunds, no duplicated resource grants, no cost charged on failed activation, no zero-cost infinite loops.",
+    "Do not treat level-1/70 targets as base progression curves; derive and calibrate curves against actual attributes and gear.",
+    "Exact rounding, level curves, individual ability costs, generation/decay, gear slot legality, refund rules and caps require tuning and testing."
+  ],
+  "runtime": "NOT IMPLEMENTED; no engine test"
+}

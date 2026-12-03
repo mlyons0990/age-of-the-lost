@@ -1,0 +1,2046 @@
+{
+  "version": "1.3-design-delta",
+  "source_blob": "fddb0edd10e8d5eac88e5ffcf1f5af264c591203",
+  "specializations": [
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Weaponmaster",
+      "nodes": [
+        {
+          "id": "warrior.20.weaponmaster.entry",
+          "name": "Steel Sequence",
+          "effect": "Cleave, Charge or Heavy Strike alternating hits grant Momentum, max 3 for 6s.",
+          "skill_aliases": [
+            "warrior.cleave",
+            "warrior.charge",
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.weaponmaster.delivery",
+          "name": "Crosscut",
+          "effect": "Heavy Strike consumes 2 Momentum to widen its cone; shared damage budget.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.weaponmaster.bridge",
+          "name": "Edge of Battle",
+          "effect": "Earthsplitter spends remaining Momentum to lengthen fracture, not duplicate hits.",
+          "skill_aliases": [
+            "warrior.earthsplitter"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Vanguard",
+      "nodes": [
+        {
+          "id": "warrior.20.vanguard.entry",
+          "name": "Guarded Opening",
+          "effect": "Riposte opens timed guard; successful block grants one Guard charge, max 3.",
+          "skill_aliases": [
+            "warrior.riposte"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.vanguard.delivery",
+          "name": "Shield Counter",
+          "effect": "Shield Bash spends one Guard charge for frontal retaliation; two-handed Riposte substitutes.",
+          "skill_aliases": [
+            "warrior.shield_bash",
+            "warrior.riposte"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.vanguard.bridge",
+          "name": "Hold Fast",
+          "effect": "Warcry primes a brief guard window; only first actual incoming hit qualifies.",
+          "skill_aliases": [
+            "warrior.warcry"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 20,
+      "name": "Fury",
+      "nodes": [
+        {
+          "id": "warrior.20.fury.entry",
+          "name": "Open Wound",
+          "effect": "Rend applies one bleed mark, max 1 per source per target.",
+          "skill_aliases": [
+            "warrior.rend"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.fury.delivery",
+          "name": "Blood Payment",
+          "effect": "Blood Hew consumes one bleed tick to restore 8 Rage; once per cast.",
+          "skill_aliases": [
+            "warrior.blood_hew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.20.fury.bridge",
+          "name": "Battle Fever",
+          "effect": "Cleave hitting bleeding target earns 4 Rage once per 4s.",
+          "skill_aliases": [
+            "warrior.cleave"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Berserker",
+      "nodes": [
+        {
+          "id": "warrior.40.berserker.entry",
+          "name": "Rage Break",
+          "effect": "Heavy Strike spends Momentum or guard charge or bleed mark for a sweeping finisher.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.berserker.delivery",
+          "name": "Surging Charge",
+          "effect": "Charge after valid reaction moves next finisher origin to endpoint.",
+          "skill_aliases": [
+            "warrior.charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.berserker.bridge",
+          "name": "Frenzy Rhythm",
+          "effect": "Manual finisher consuming discipline payload refunds 5 Rage once per 6s.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Warlord",
+      "nodes": [
+        {
+          "id": "warrior.40.warlord.entry",
+          "name": "Commanding Voice",
+          "effect": "Warcry consumes eligible discipline payload to mark up to 5 foes.",
+          "skill_aliases": [
+            "warrior.warcry"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.warlord.delivery",
+          "name": "Battle Standard",
+          "effect": "Rallying Cry shares Warcry cooldown and refreshes one existing mark, no new hit.",
+          "skill_aliases": [
+            "warrior.rallying_cry"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.warlord.bridge",
+          "name": "Marching Orders",
+          "effect": "Cleave or Heavy Strike moves one Warcry mark to legal target.",
+          "skill_aliases": [
+            "warrior.cleave",
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "stage": 40,
+      "name": "Dreadknight",
+      "nodes": [
+        {
+          "id": "warrior.40.dreadknight.entry",
+          "name": "Dread Edge",
+          "effect": "Heavy Strike consumes Momentum, guard or bleed for dark shockwave; no mandatory bleed on Weaponmaster.",
+          "skill_aliases": [
+            "warrior.heavy_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.dreadknight.delivery",
+          "name": "Spectral Counter",
+          "effect": "Riposte or Blood Hew directs stored dark payload at first legal hit.",
+          "skill_aliases": [
+            "warrior.riposte",
+            "warrior.blood_hew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "warrior.40.dreadknight.bridge",
+          "name": "Grave Advance",
+          "effect": "Charge relocates stored payload to legal endpoint, no copy.",
+          "skill_aliases": [
+            "warrior.charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Fire",
+      "nodes": [
+        {
+          "id": "mage.20.fire.entry",
+          "name": "Kindling",
+          "effect": "Fireball and Flame Lash apply independent burns, max 2 sources.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.fire.delivery",
+          "name": "Flashover",
+          "effect": "Fireball consumes one Flame Lash burn tick for immediate damage.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.fire.bridge",
+          "name": "Falling Ember",
+          "effect": "Meteor consumes one remaining burn tick per target, max 5 targets.",
+          "skill_aliases": [
+            "mage.meteor"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Frost",
+      "nodes": [
+        {
+          "id": "mage.20.frost.entry",
+          "name": "Crystalline Wound",
+          "effect": "Frostbolt adds shard on chilled target, max 3, expiry 6s.",
+          "skill_aliases": [
+            "mage.frostbolt"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.frost.delivery",
+          "name": "Shatterpoint",
+          "effect": "Ice Lance consumes shards for capped secondary hit; boss poise instead of freeze.",
+          "skill_aliases": [
+            "mage.ice_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.frost.bridge",
+          "name": "Winter Ring",
+          "effect": "Glacial Ring places one shard per target and chills, no repeated per-tick shard.",
+          "skill_aliases": [
+            "mage.glacial_ring"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 20,
+      "name": "Arcane",
+      "nodes": [
+        {
+          "id": "mage.20.arcane.entry",
+          "name": "Arcane Circuit",
+          "effect": "Arcane Pulse builds one charge per cast hit, max 3, expiry 6s.",
+          "skill_aliases": [
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.arcane.delivery",
+          "name": "Orbital Discharge",
+          "effect": "Arcane Orb spends up to 3 charges to change projectile into ground pulse; shared damage.",
+          "skill_aliases": [
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.20.arcane.bridge",
+          "name": "Phase Reserve",
+          "effect": "Blink preserves existing charge expiry for 2s, once per 8s.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Aethercaller",
+      "nodes": [
+        {
+          "id": "mage.40.aethercaller.entry",
+          "name": "Star Seed",
+          "effect": "Fireball, Frostbolt or Arcane Pulse creates one star from matching discipline reaction.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.frostbolt",
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.aethercaller.delivery",
+          "name": "Orbit Release",
+          "effect": "Meteor, Ice Lance or Arcane Orb consumes star for redirected secondary effect.",
+          "skill_aliases": [
+            "mage.meteor",
+            "mage.ice_lance",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.aethercaller.bridge",
+          "name": "Star Passage",
+          "effect": "Blink relocates star to origin, one star only.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Chronomancer",
+      "nodes": [
+        {
+          "id": "mage.40.chronomancer.entry",
+          "name": "Deferred Moment",
+          "effect": "Bank 25% of matching burn, shatter or arcane charge payload; subtract from original, expiry 6s.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.ice_lance",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.chronomancer.delivery",
+          "name": "Time Release",
+          "effect": "Next distinct matching manual spell releases bank; no second bank.",
+          "skill_aliases": [
+            "mage.flame_lash",
+            "mage.frostbolt",
+            "mage.arcane_pulse"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.chronomancer.bridge",
+          "name": "Temporal Escape",
+          "effect": "Blink moves bank release origin to previous legal point.",
+          "skill_aliases": [
+            "mage.blink"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "stage": 40,
+      "name": "Spellweaver",
+      "nodes": [
+        {
+          "id": "mage.40.spellweaver.entry",
+          "name": "Paired Formula",
+          "effect": "Two distinct same-discipline spells prepare one fusion for 5s.",
+          "skill_aliases": [
+            "mage.fireball",
+            "mage.flame_lash",
+            "mage.frostbolt",
+            "mage.ice_lance",
+            "mage.arcane_pulse",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.spellweaver.delivery",
+          "name": "Woven Delivery",
+          "effect": "Next matching spender gains fused trajectory or area property, budget shared.",
+          "skill_aliases": [
+            "mage.meteor",
+            "mage.glacial_ring",
+            "mage.arcane_orb"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "mage.40.spellweaver.bridge",
+          "name": "Protective Weave",
+          "effect": "Barrier consumes prepared fusion for shield instead of damage.",
+          "skill_aliases": [
+            "mage.barrier"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Assassin",
+      "nodes": [
+        {
+          "id": "rogue.20.assassin.entry",
+          "name": "Marked Opening",
+          "effect": "Quick Strike applies execution mark for 6s.",
+          "skill_aliases": [
+            "rogue.quick_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.assassin.delivery",
+          "name": "Clean Finish",
+          "effect": "Execution consumes mark for capped hit; no boss instant kill.",
+          "skill_aliases": [
+            "rogue.execution"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.assassin.bridge",
+          "name": "Silent Approach",
+          "effect": "Shadow Step to marked target moves next strike origin, no free strike.",
+          "skill_aliases": [
+            "rogue.shadow_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Saboteur",
+      "nodes": [
+        {
+          "id": "rogue.20.saboteur.entry",
+          "name": "Tripwire Rig",
+          "effect": "Tripwire arms one trap; first trigger applies trap mark.",
+          "skill_aliases": [
+            "rogue.tripwire"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.saboteur.delivery",
+          "name": "Toxic Payload",
+          "effect": "Toxic Flask on armed trap loads one poison tick, expended at trigger.",
+          "skill_aliases": [
+            "rogue.toxic_flask",
+            "rogue.tripwire"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.saboteur.bridge",
+          "name": "Remote Signal",
+          "effect": "Fan of Knives hitting armed trap triggers it once, shared cooldown.",
+          "skill_aliases": [
+            "rogue.fan_of_knives",
+            "rogue.tripwire"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 20,
+      "name": "Duelist",
+      "nodes": [
+        {
+          "id": "rogue.20.duelist.entry",
+          "name": "Read the Blade",
+          "effect": "Parry success grants one combo token, max 2.",
+          "skill_aliases": [
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.duelist.delivery",
+          "name": "Rippling Cut",
+          "effect": "Quick Strike followed by Rift Cut consumes token for directional follow-up.",
+          "skill_aliases": [
+            "rogue.quick_strike",
+            "rogue.rift_cut"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.20.duelist.bridge",
+          "name": "Counter Finish",
+          "effect": "Execution consumes remaining token for focused strike; no automatic counter.",
+          "skill_aliases": [
+            "rogue.execution"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Riftblade",
+      "nodes": [
+        {
+          "id": "rogue.40.riftblade.entry",
+          "name": "Rift Opening",
+          "effect": "Execution, Tripwire activation or Parry success stores legal rift endpoint.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.riftblade.delivery",
+          "name": "Rift Passage",
+          "effect": "Shadow Step or Rift Cut consumes endpoint for legal dash strike.",
+          "skill_aliases": [
+            "rogue.shadow_step",
+            "rogue.rift_cut"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.riftblade.bridge",
+          "name": "Rift Return",
+          "effect": "Evasion clears unused endpoint; no free dash or extra charge.",
+          "skill_aliases": [
+            "rogue.evasion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Nightblade",
+      "nodes": [
+        {
+          "id": "rogue.40.nightblade.entry",
+          "name": "Shade Record",
+          "effect": "Execution hit, Tripwire activation or Parry success records one shadow, including boss hits.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.nightblade.delivery",
+          "name": "Shade Command",
+          "effect": "Quick Strike or Fan of Knives commands shadow to mirror once.",
+          "skill_aliases": [
+            "rogue.quick_strike",
+            "rogue.fan_of_knives"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.nightblade.bridge",
+          "name": "Shade Shift",
+          "effect": "Shadow Step relocates shadow to original legal point.",
+          "skill_aliases": [
+            "rogue.shadow_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Rogue",
+      "stage": 40,
+      "name": "Venomancer",
+      "nodes": [
+        {
+          "id": "rogue.40.venomancer.entry",
+          "name": "Toxic Conversion",
+          "effect": "Execution mark, trap mark or parry token supplies one poison payload.",
+          "skill_aliases": [
+            "rogue.execution",
+            "rogue.tripwire",
+            "rogue.parry"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.venomancer.delivery",
+          "name": "Venom Release",
+          "effect": "Poison Blade or Toxic Flask releases stored poison; same damage budget.",
+          "skill_aliases": [
+            "rogue.poison_blade",
+            "rogue.toxic_flask"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "rogue.40.venomancer.bridge",
+          "name": "Poison Fan",
+          "effect": "Fan of Knives spreads remaining poison tick across up to 3 targets.",
+          "skill_aliases": [
+            "rogue.fan_of_knives"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Verdant",
+      "nodes": [
+        {
+          "id": "druid.20.verdant.entry",
+          "name": "Seedkeeper",
+          "effect": "Grove Seed plants one seed, max 2.",
+          "skill_aliases": [
+            "druid.grove_seed"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.verdant.delivery",
+          "name": "Root Communion",
+          "effect": "Bramble Lash through seed redirects root effect toward aim.",
+          "skill_aliases": [
+            "druid.bramble_lash",
+            "druid.grove_seed"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.verdant.bridge",
+          "name": "Bloom Cycle",
+          "effect": "Bloom consumes seed for growth burst; one damage budget.",
+          "skill_aliases": [
+            "druid.bloom"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Feral",
+      "nodes": [
+        {
+          "id": "druid.20.feral.entry",
+          "name": "Primal Rhythm",
+          "effect": "Wild Shape lets alternating Primal Strike and Pounce build combo, max 3.",
+          "skill_aliases": [
+            "druid.wild_shape",
+            "druid.primal_strike",
+            "druid.pounce"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.feral.delivery",
+          "name": "Rending Form",
+          "effect": "Primal Strike spends combo for claw arc.",
+          "skill_aliases": [
+            "druid.primal_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.feral.bridge",
+          "name": "Predator Landing",
+          "effect": "Pounce spends one combo to apply brief slow at landing.",
+          "skill_aliases": [
+            "druid.pounce"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 20,
+      "name": "Tempest",
+      "nodes": [
+        {
+          "id": "druid.20.tempest.entry",
+          "name": "Wind Circuit",
+          "effect": "Gust applies wind tag, Lightning Call consumes it for charge.",
+          "skill_aliases": [
+            "druid.gust",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.tempest.delivery",
+          "name": "Storm Channel",
+          "effect": "Cyclone uses charge to move toward aim, one active zone.",
+          "skill_aliases": [
+            "druid.cyclone"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.20.tempest.bridge",
+          "name": "Thunder Return",
+          "effect": "Lightning Call inside Cyclone directs a single bounded pulse.",
+          "skill_aliases": [
+            "druid.lightning_call",
+            "druid.cyclone"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Grove Warden",
+      "nodes": [
+        {
+          "id": "druid.40.grove_warden.entry",
+          "name": "Living Ground",
+          "effect": "Grove Seed, Primal Strike or Gust plants one seed after matching reaction.",
+          "skill_aliases": [
+            "druid.grove_seed",
+            "druid.primal_strike",
+            "druid.gust"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.grove_warden.delivery",
+          "name": "Root Command",
+          "effect": "Bloom or Bramble Lash consumes seed for root pulse.",
+          "skill_aliases": [
+            "druid.bloom",
+            "druid.bramble_lash"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.grove_warden.bridge",
+          "name": "Grove Renewal",
+          "effect": "Renew consumes seed to heal instead of damage.",
+          "skill_aliases": [
+            "druid.renew"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Primal Avatar",
+      "nodes": [
+        {
+          "id": "druid.40.primal_avatar.entry",
+          "name": "Form Memory",
+          "effect": "Wild Shape stores selected seed, combo or storm payload.",
+          "skill_aliases": [
+            "druid.wild_shape"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.primal_avatar.delivery",
+          "name": "Avatar Claw",
+          "effect": "Primal Strike consumes stored payload for shaped strike.",
+          "skill_aliases": [
+            "druid.primal_strike"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.primal_avatar.bridge",
+          "name": "Avatar Leap",
+          "effect": "Pounce moves stored release to legal landing; no duplicate.",
+          "skill_aliases": [
+            "druid.pounce"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Druid",
+      "stage": 40,
+      "name": "Stormcaller",
+      "nodes": [
+        {
+          "id": "druid.40.stormcaller.entry",
+          "name": "Storm Charge",
+          "effect": "Grove Seed bloom, Primal Strike finisher or Gust/Lightning Call reaction stores charge.",
+          "skill_aliases": [
+            "druid.bloom",
+            "druid.primal_strike",
+            "druid.gust",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.stormcaller.delivery",
+          "name": "Storm Route",
+          "effect": "Cyclone or Lightning Call consumes charge for moving storm or line strike.",
+          "skill_aliases": [
+            "druid.cyclone",
+            "druid.lightning_call"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "druid.40.stormcaller.bridge",
+          "name": "Wind Shift",
+          "effect": "Gust redirects one active storm, no additional tick.",
+          "skill_aliases": [
+            "druid.gust"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Marksman",
+      "nodes": [
+        {
+          "id": "ranger.20.marksman.entry",
+          "name": "Weak Point",
+          "effect": "Quick Shot and Hunting Mark apply precision mark, one per target.",
+          "skill_aliases": [
+            "ranger.quick_shot",
+            "ranger.hunting_mark"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.marksman.delivery",
+          "name": "Needle Shot",
+          "effect": "Aimed Shot consumes mark to pierce one additional target, split budget.",
+          "skill_aliases": [
+            "ranger.aimed_shot"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.marksman.bridge",
+          "name": "Line Hunter",
+          "effect": "Piercing Arrow consumes remaining mark to extend line, no duplicate hits.",
+          "skill_aliases": [
+            "ranger.piercing_arrow"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Tracker",
+      "nodes": [
+        {
+          "id": "ranger.20.tracker.entry",
+          "name": "Trail Trap",
+          "effect": "Snare applies trap mark on first hit.",
+          "skill_aliases": [
+            "ranger.snare"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.tracker.delivery",
+          "name": "Linked Ground",
+          "effect": "Scatter Trap placed near Snare links them, max two devices.",
+          "skill_aliases": [
+            "ranger.scatter_trap",
+            "ranger.snare"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.tracker.bridge",
+          "name": "Trail Volley",
+          "effect": "Volley manually triggers one linked trap at targeted point.",
+          "skill_aliases": [
+            "ranger.volley"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 20,
+      "name": "Beastkeeper",
+      "nodes": [
+        {
+          "id": "ranger.20.beastkeeper.entry",
+          "name": "Command Mark",
+          "effect": "Call Companion command marks target for coordinated follow-up.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.beastkeeper.delivery",
+          "name": "Paired Hunt",
+          "effect": "Aimed Shot at command mark primes one Pounce Command payload.",
+          "skill_aliases": [
+            "ranger.aimed_shot",
+            "ranger.pounce_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.20.beastkeeper.bridge",
+          "name": "Recall",
+          "effect": "Evade recalls companion to legal endpoint without attack.",
+          "skill_aliases": [
+            "ranger.evade",
+            "ranger.call_companion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Deadeye",
+      "nodes": [
+        {
+          "id": "ranger.40.deadeye.entry",
+          "name": "Precision Relay",
+          "effect": "Aimed Shot consumes precision, trap or companion mark for piercing follow-up.",
+          "skill_aliases": [
+            "ranger.aimed_shot"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.deadeye.delivery",
+          "name": "Far Line",
+          "effect": "Piercing Arrow redirects payload along aim, one extra legal target split.",
+          "skill_aliases": [
+            "ranger.piercing_arrow"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.deadeye.bridge",
+          "name": "Hunter Step",
+          "effect": "Evade shifts next aimed shot origin to legal endpoint.",
+          "skill_aliases": [
+            "ranger.evade"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Beastmaster",
+      "nodes": [
+        {
+          "id": "ranger.40.beastmaster.entry",
+          "name": "Shared Prey",
+          "effect": "Call Companion command consumes precision, trap or command mark to prime one mirror.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.beastmaster.delivery",
+          "name": "Coordinated Pounce",
+          "effect": "Pounce Command releases stored payload at marked target.",
+          "skill_aliases": [
+            "ranger.pounce_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.beastmaster.bridge",
+          "name": "Pack Recall",
+          "effect": "Evade recalls companion, clears invalid command target.",
+          "skill_aliases": [
+            "ranger.evade"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Ranger",
+      "stage": 40,
+      "name": "Warden",
+      "nodes": [
+        {
+          "id": "ranger.40.warden.entry",
+          "name": "Territory Mark",
+          "effect": "Snare consumes precision, trap or companion mark to create linked territory.",
+          "skill_aliases": [
+            "ranger.snare"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.warden.delivery",
+          "name": "Warden Volley",
+          "effect": "Volley triggers one stored territory reaction at selected point.",
+          "skill_aliases": [
+            "ranger.volley"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "ranger.40.warden.bridge",
+          "name": "Patrol Order",
+          "effect": "Call Companion commands one intercept in territory; no automatic chain.",
+          "skill_aliases": [
+            "ranger.call_companion"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Retribution",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.retribution.entry",
+          "name": "Radiant Witness",
+          "effect": "Radiant Strike adds judgment mark, max 2.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.retribution.delivery",
+          "name": "Sentence",
+          "effect": "Judgment consumes mark to direct radiant hit.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.retribution.bridge",
+          "name": "Condemning Light",
+          "effect": "Condemn spends both marks for line cleave, split damage.",
+          "skill_aliases": [
+            "oathkeeper.condemn"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Bulwark",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.bulwark.entry",
+          "name": "Sacred Guard",
+          "effect": "Aegis or Vow of Steel actual absorption earns charge, max 3.",
+          "skill_aliases": [
+            "oathkeeper.aegis",
+            "oathkeeper.vow_of_steel"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.bulwark.delivery",
+          "name": "Shield Answer",
+          "effect": "Shield Charge spends one charge to counter at endpoint.",
+          "skill_aliases": [
+            "oathkeeper.shield_charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.bulwark.bridge",
+          "name": "Protective Verdict",
+          "effect": "Judgment spends charge for retaliation; works without shield.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 20,
+      "name": "Sanctuary",
+      "nodes": [
+        {
+          "id": "oathkeeper.20.sanctuary.entry",
+          "name": "Hallowed Earth",
+          "effect": "Consecrate places one zone; first enemy entry marks target.",
+          "skill_aliases": [
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.delivery",
+          "name": "Mercy Field",
+          "effect": "Sanctuary overlaps zone to heal instead of second damage pulse.",
+          "skill_aliases": [
+            "oathkeeper.sanctuary",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.20.sanctuary.bridge",
+          "name": "Pilgrim Step",
+          "effect": "Hallowed Step moves zone once to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Templar",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.templar.entry",
+          "name": "Consecrated Charge",
+          "effect": "Radiant Strike, Aegis guard or Consecrate stores radiant charge from discipline reaction.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike",
+            "oathkeeper.aegis",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.templar.delivery",
+          "name": "Radiant Advance",
+          "effect": "Radiant Spear or Shield Charge delivers charge as line or endpoint hit.",
+          "skill_aliases": [
+            "oathkeeper.radiant_spear",
+            "oathkeeper.shield_charge"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.templar.bridge",
+          "name": "Hallowed Trail",
+          "effect": "Hallowed Step moves consecrated lane to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Inquisitor",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.inquisitor.entry",
+          "name": "Verdict Evidence",
+          "effect": "Judgment marks, successful guard or consecrated entry supplies one verdict component.",
+          "skill_aliases": [
+            "oathkeeper.judgment",
+            "oathkeeper.vow_of_steel",
+            "oathkeeper.consecrate"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.delivery",
+          "name": "Sentence of Light",
+          "effect": "Condemn consumes components for directed hit, max 2.",
+          "skill_aliases": [
+            "oathkeeper.condemn"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.inquisitor.bridge",
+          "name": "Witness Spear",
+          "effect": "Radiant Spear transfers one component to first legal target.",
+          "skill_aliases": [
+            "oathkeeper.radiant_spear"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Oathkeeper",
+      "stage": 40,
+      "name": "Fallen Oath",
+      "nodes": [
+        {
+          "id": "oathkeeper.40.fallen_oath.entry",
+          "name": "Broken Vow",
+          "effect": "Radiant Strike consumes judgment mark, barrier charge or zone payload for dark-radiant conversion.",
+          "skill_aliases": [
+            "oathkeeper.radiant_strike"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.delivery",
+          "name": "Sacrifice",
+          "effect": "Judgment consumes existing barrier amount or zone budget for capped hit; no health cost implied.",
+          "skill_aliases": [
+            "oathkeeper.judgment"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "oathkeeper.40.fallen_oath.bridge",
+          "name": "Dark Pilgrim",
+          "effect": "Hallowed Step relocates stored pulse to legal endpoint.",
+          "skill_aliases": [
+            "oathkeeper.hallowed_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Malediction",
+      "nodes": [
+        {
+          "id": "occultist.20.malediction.entry",
+          "name": "Two Seals",
+          "effect": "Curse and Wither coexist as separate curse tags, max 2.",
+          "skill_aliases": [
+            "occultist.curse",
+            "occultist.wither"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.malediction.delivery",
+          "name": "Broken Seal",
+          "effect": "Soul Bolt consumes one remaining curse tick for direct hit.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.malediction.bridge",
+          "name": "Lingering Hex",
+          "effect": "Drain transfers one curse tick to first legal target, no copy.",
+          "skill_aliases": [
+            "occultist.drain"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Gravecraft",
+      "nodes": [
+        {
+          "id": "occultist.20.gravecraft.entry",
+          "name": "Grave Sign",
+          "effect": "Raise Servant command marks target for remains payload; bosses supply mark without corpse.",
+          "skill_aliases": [
+            "occultist.raise_servant"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.gravecraft.delivery",
+          "name": "Bone Tribute",
+          "effect": "Bone Lance consumes one remains mark for line hit.",
+          "skill_aliases": [
+            "occultist.bone_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.gravecraft.bridge",
+          "name": "Command the Dead",
+          "effect": "Grave Command spends mark to empower existing servant's next manual command.",
+          "skill_aliases": [
+            "occultist.grave_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 20,
+      "name": "Soulbinding",
+      "nodes": [
+        {
+          "id": "occultist.20.soulbinding.entry",
+          "name": "Soul Ledger",
+          "effect": "Soul Bolt applies one soul mark per manual hit.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.soulbinding.delivery",
+          "name": "Harvest Debt",
+          "effect": "Soul Harvest consumes up to 3 marks for capped resource gain.",
+          "skill_aliases": [
+            "occultist.soul_harvest"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.20.soulbinding.bridge",
+          "name": "Soul Release",
+          "effect": "Drain or Void Collapse spends Soul Essence to consume one mark for typed payload.",
+          "skill_aliases": [
+            "occultist.drain",
+            "occultist.void_collapse"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Hexbinder",
+      "nodes": [
+        {
+          "id": "occultist.40.hexbinder.entry",
+          "name": "Hex Seal",
+          "effect": "Curse after curse reaction, servant command or soul spend stores one curse payload.",
+          "skill_aliases": [
+            "occultist.curse"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.hexbinder.delivery",
+          "name": "Hex Burst",
+          "effect": "Soul Bolt consumes stored payload, subtract original remaining tick.",
+          "skill_aliases": [
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.hexbinder.bridge",
+          "name": "Hex Transfer",
+          "effect": "Wither transfers one stored tick to new target, no copy.",
+          "skill_aliases": [
+            "occultist.wither"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Necromancer",
+      "nodes": [
+        {
+          "id": "occultist.40.necromancer.entry",
+          "name": "Grave Tribute",
+          "effect": "Raise Servant command consumes curse, remains or soul mark to empower one existing servant.",
+          "skill_aliases": [
+            "occultist.raise_servant"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.necromancer.delivery",
+          "name": "Legion Order",
+          "effect": "Grave Command releases payload from servant location.",
+          "skill_aliases": [
+            "occultist.grave_command"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.necromancer.bridge",
+          "name": "Bone Signal",
+          "effect": "Bone Lance directs next command toward first legal hit.",
+          "skill_aliases": [
+            "occultist.bone_lance"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Occultist",
+      "stage": 40,
+      "name": "Voidcaller",
+      "nodes": [
+        {
+          "id": "occultist.40.voidcaller.entry",
+          "name": "Void Seed",
+          "effect": "Curse expiration (next manual Curse), servant dismissal or Soul Harvest primes one anchor.",
+          "skill_aliases": [
+            "occultist.curse",
+            "occultist.raise_servant",
+            "occultist.soul_harvest"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.voidcaller.delivery",
+          "name": "Collapse",
+          "effect": "Void Collapse or Soul Bolt releases anchor at legal point.",
+          "skill_aliases": [
+            "occultist.void_collapse",
+            "occultist.soul_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "occultist.40.voidcaller.bridge",
+          "name": "Void Passage",
+          "effect": "Void Step relocates anchor to original legal point.",
+          "skill_aliases": [
+            "occultist.void_step"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Ballistics",
+      "nodes": [
+        {
+          "id": "artificer.20.ballistics.entry",
+          "name": "Trajectory Mark",
+          "effect": "Bolt Launcher marks first legal hit for modified shot.",
+          "skill_aliases": [
+            "artificer.bolt_launcher"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.ballistics.delivery",
+          "name": "Ricochet Geometry",
+          "effect": "Ricochet Bolt consumes mark for one bounce, split budget.",
+          "skill_aliases": [
+            "artificer.ricochet_bolt"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.ballistics.bridge",
+          "name": "Coordinated Fire",
+          "effect": "Deploy Construct command targets marked enemy once, no automatic volley.",
+          "skill_aliases": [
+            "artificer.deploy_construct"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Chemistry",
+      "nodes": [
+        {
+          "id": "artificer.20.chemistry.entry",
+          "name": "Reagent Pair",
+          "effect": "Catalyst Flask and Volatile Flask supply distinct reagents, max two.",
+          "skill_aliases": [
+            "artificer.catalyst_flask",
+            "artificer.volatile_flask"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.chemistry.delivery",
+          "name": "Controlled Reaction",
+          "effect": "Overload consumes pair for single area payload.",
+          "skill_aliases": [
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.chemistry.bridge",
+          "name": "Field Mix",
+          "effect": "Rune Plate stores one reagent until manual activation, not duplicated.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 20,
+      "name": "Runecraft",
+      "nodes": [
+        {
+          "id": "artificer.20.runecraft.entry",
+          "name": "Circuit Node",
+          "effect": "Rune Plate creates one node, max 3 across devices.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.runecraft.delivery",
+          "name": "Relay Link",
+          "effect": "Relay Beacon connects two legal nodes, no loops.",
+          "skill_aliases": [
+            "artificer.relay_beacon"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.20.runecraft.bridge",
+          "name": "Circuit Closure",
+          "effect": "Circuit Burst routes one pulse across links, shared damage budget.",
+          "skill_aliases": [
+            "artificer.circuit_burst"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Machinist",
+      "nodes": [
+        {
+          "id": "artificer.40.machinist.entry",
+          "name": "Machine Link",
+          "effect": "Deploy Construct command stores ballistic, reagent or rune payload.",
+          "skill_aliases": [
+            "artificer.deploy_construct"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.machinist.delivery",
+          "name": "Command Pulse",
+          "effect": "Overload releases stored payload through construct, one pulse.",
+          "skill_aliases": [
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.machinist.bridge",
+          "name": "Relay Order",
+          "effect": "Relay Beacon redirects pulse to legal linked node.",
+          "skill_aliases": [
+            "artificer.relay_beacon"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Alchemist",
+      "nodes": [
+        {
+          "id": "artificer.40.alchemist.entry",
+          "name": "Catalytic Charge",
+          "effect": "Catalyst Flask stores ballistic, reagent or rune payload as one reaction.",
+          "skill_aliases": [
+            "artificer.catalyst_flask"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.alchemist.delivery",
+          "name": "Compound Release",
+          "effect": "Volatile Flask or Overload detonates reaction at legal point.",
+          "skill_aliases": [
+            "artificer.volatile_flask",
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.alchemist.bridge",
+          "name": "Reagent Routing",
+          "effect": "Bolt Launcher carries reaction to first legal target, no copy.",
+          "skill_aliases": [
+            "artificer.bolt_launcher"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "base": "Artificer",
+      "stage": 40,
+      "name": "Runeforger",
+      "nodes": [
+        {
+          "id": "artificer.40.runeforger.entry",
+          "name": "Rune Imprint",
+          "effect": "Rune Plate stores ballistic, reagent or circuit payload.",
+          "skill_aliases": [
+            "artificer.rune_plate"
+          ],
+          "prerequisite": [],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.runeforger.delivery",
+          "name": "Rune Discharge",
+          "effect": "Circuit Burst or Overload releases stored payload along legal links.",
+          "skill_aliases": [
+            "artificer.circuit_burst",
+            "artificer.overload"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "artificer.40.runeforger.bridge",
+          "name": "Reforge",
+          "effect": "Reconfigure changes stored delivery mode, no additional charge.",
+          "skill_aliases": [
+            "artificer.reconfigure"
+          ],
+          "prerequisite": [
+            "entry"
+          ],
+          "status": "draft"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "specializations": 48,
+    "nodes": 144,
+    "skill_aliases_resolve_to_v1_registry": true,
+    "unique_ids": true,
+    "runtime": "NOT RUN"
+  }
+}

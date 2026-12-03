@@ -1,0 +1,2003 @@
+{
+  "version": "1.1-design-delta",
+  "source_blob": "fddb0edd10e8d5eac88e5ffcf1f5af264c591203",
+  "heroic_trees": [
+    {
+      "base": "Warrior",
+      "heroic": "Worldbreaker",
+      "nodes": [
+        {
+          "id": "warrior.worldbreaker.entry",
+          "name": "Faultline",
+          "effect": "Heavy Strike or Earthsplitter spends up to 3 Impact, 1 earned per manual finisher hit; fracture deals 0.35 attack power per stack, once per target; 6s expiry.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.a1",
+          "name": "Driving Heel",
+          "effect": "Charge crossing a fracture consumes it to strike along the remaining line.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.a2",
+          "name": "Continental Split",
+          "effect": "Earthsplitter creates two diverging fractures instead of one; divide original damage budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.b1",
+          "name": "Aftershock",
+          "effect": "Cleave striking a fracture discharges one capped ground pulse.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.b2",
+          "name": "Shattered Ground",
+          "effect": "Heavy Strike against a fracture moves its endpoint toward aim; no additional pulse.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.c1",
+          "name": "Grounded Rhythm",
+          "effect": "Alternating Cleave and Rend prepares one Impact even against a single boss; 4s cooldown.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.c2",
+          "name": "Seismic Reserve",
+          "effect": "Raise Impact cap to 4; stored stacks expire together after 8s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.ab",
+          "name": "Fault Walker",
+          "effect": "Charge across a fracture restores 5 Rage once per 6s, only on actual hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.a1",
+            "warrior.worldbreaker.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.ac",
+          "name": "Deep Tremor",
+          "effect": "Warcry shifts one nearby fracture toward marked enemies; no extra hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.a1",
+            "warrior.worldbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.bc",
+          "name": "Rift Pressure",
+          "effect": "Rend applied by manual strike on fractured terrain gains one additional tick at existing coefficient.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.b1",
+            "warrior.worldbreaker.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.util",
+          "name": "Stable Footing",
+          "effect": "Charge ends at last legal navigation point and retains unused Impact on failed movement.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.cap1",
+          "name": "Cataclysmic Axis",
+          "effect": "Earthsplitter consumes all Impact to produce a forward wave of 3 segments sharing a single damage budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.worldbreaker.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.worldbreaker.cap2",
+          "name": "Broken Circle",
+          "effect": "Heavy Strike consumes Impact to create a ring fracture around player; no segment overlap damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.worldbreaker.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.worldbreaker.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "heroic": "Ironclad",
+      "nodes": [
+        {
+          "id": "warrior.ironclad.entry",
+          "name": "Tempered Guard",
+          "effect": "A timed guard absorbs incoming impact into 1 Guard charge, max 3, expiry 6s; Riposte spends charges for counter damage. Two-handed timed guard uses Vow-like guard window on Riposte, not passive block.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.a1",
+          "name": "Shield Memory",
+          "effect": "Shield Bash releases one stored Guard charge as a short retaliation cone.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.a2",
+          "name": "Steel Reversal",
+          "effect": "Riposte spends remaining Guard charges to strike the original attacker; cap at 0.45 attack power per charge.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.b1",
+          "name": "Hold the Line",
+          "effect": "Warcry creates a 2s guard window against first incoming frontal strike; one charge per cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.b2",
+          "name": "March of Iron",
+          "effect": "Charge spends one Guard charge to intercept an incoming attack at endpoint, only while guard window active.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.c1",
+          "name": "Measured Defense",
+          "effect": "A successful timed guard gives 5 Rage, once per 4s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.c2",
+          "name": "Forged Resolve",
+          "effect": "Guard charges last 8s instead of 6; no stacking additional guard windows.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.ab",
+          "name": "Counter March",
+          "effect": "Charge followed by Riposte moves counter origin to legal Charge endpoint.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.a1",
+            "warrior.ironclad.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.ac",
+          "name": "Unbroken Stance",
+          "effect": "Cleave after a successful guard consumes one charge to stagger; boss poise only.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.a1",
+            "warrior.ironclad.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.bc",
+          "name": "Iron Challenge",
+          "effect": "Warcry directs next eligible enemy attack toward player if AI permits; bosses unaffected.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.b1",
+            "warrior.ironclad.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.util",
+          "name": "Guard Release",
+          "effect": "Cancel guard with dodge; preserve charges but lose remaining guard window.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.cap1",
+          "name": "Citadel Reversal",
+          "effect": "Riposte releases stored charges as expanding frontal counter; damage cap shared across targets.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.ironclad.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.ironclad.cap2",
+          "name": "Last Bastion",
+          "effect": "Shield Bash or two-handed Riposte spends charges to create a brief barrier and targeted counter; no damage-triggered charge recursion.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.ironclad.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.ironclad.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Warrior",
+      "heroic": "Bloodreaver",
+      "nodes": [
+        {
+          "id": "warrior.bloodreaver.entry",
+          "name": "Blood Debt",
+          "effect": "Rend marks target once; Heavy Strike or Blood Hew consumes mark for 8 Rage; boss-safe; 4s per target.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.a1",
+          "name": "Unrestrained Fury",
+          "effect": "Blood Debt gains may overflow Rage by 30 above normal cap; overflow decays 5/sec after 3s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.a2",
+          "name": "Bloodstorm",
+          "effect": "Heavy Strike consumes up to 20 overflow Rage for a circular wave carrying one capped bleed tick.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.b1",
+          "name": "Crimson Command",
+          "effect": "Warcry on marked bleeding enemies triggers one remaining bleed tick, subtracting it from scheduled damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.b2",
+          "name": "Red Procession",
+          "effect": "Charge through a marked foe transfers one mark to nearest unmarked foe; original removed.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.c1",
+          "name": "Scar Ledger",
+          "effect": "Cleave hitting a bleeding target prepares Blood Debt on that target once per 4s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.c2",
+          "name": "Measured Hunger",
+          "effect": "Blood Hew consuming mark adds 5 Rage within overflow cap, once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.ab",
+          "name": "Battle Hymn",
+          "effect": "Rallying Cry applies Blood Debt to one legal bleeding enemy, shares Warcry cooldown group.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.a1",
+            "warrior.bloodreaver.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.ac",
+          "name": "Blood Price",
+          "effect": "Rend can spend 10 overflow Rage before normal Rage to add one bleed tick, cap 1 per target/cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.a1",
+            "warrior.bloodreaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.bc",
+          "name": "Crimson Pursuit",
+          "effect": "Charge hitting a marked target consumes mark to reduce next Blood Hew cost by 5; no free cast.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.b1",
+            "warrior.bloodreaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.util",
+          "name": "Bloodletting",
+          "effect": "Out of combat, overflow decays normally; dodge never consumes or generates overflow.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.cap1",
+          "name": "Endless War",
+          "effect": "Warcry consumes marks on up to 5 enemies for 2 Rage each; overflow permitted within cap; set synergy uses shared per-cast budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.bloodreaver.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "warrior.bloodreaver.cap2",
+          "name": "Crimson Tide",
+          "effect": "Heavy Strike spends up to 30 overflow Rage to transfer remaining bleed damage to up to 3 targets, split not copied.",
+          "point_cost": 1,
+          "prerequisites": [
+            "warrior.bloodreaver.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "warrior.bloodreaver.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "heroic": "Celestarch",
+      "nodes": [
+        {
+          "id": "mage.celestarch.entry",
+          "name": "First Star",
+          "effect": "Manual discipline reaction creates one celestial anchor at legal target location, expires 6s; next direct spell may release its payload at 35% coefficient.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.a1",
+          "name": "Orbital Path",
+          "effect": "Arcane Orb passing an anchor bends toward aimed legal target once.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.a2",
+          "name": "Starfall Geometry",
+          "effect": "Meteor consumes anchor to split impact between target and anchor, same combined coefficient.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.b1",
+          "name": "Radiant Conjunction",
+          "effect": "Fireball detonates Fire anchor; Frostbolt launches Frost shard; Arcane Pulse connects Arcane anchor; one release.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.b2",
+          "name": "Constellation Bridge",
+          "effect": "Two distinct direct spells reposition the anchor to their midpoint if navigable.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.c1",
+          "name": "Starlit Step",
+          "effect": "Blink relocates anchor to previous legal position instead of duplicating it.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.c2",
+          "name": "Celestial Shelter",
+          "effect": "Barrier can consume anchor for a short shield, replacing its offensive payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.ab",
+          "name": "Falling Star",
+          "effect": "Ice Lance or Fireball through anchor changes trajectory once, not projectile count.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.a1",
+            "mage.celestarch.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.ac",
+          "name": "Night Sky",
+          "effect": "Glacial Ring moves anchor to ring center; no extension of freeze.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.a1",
+            "mage.celestarch.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.bc",
+          "name": "Orbital Reserve",
+          "effect": "Anchor expires after 8s; only one anchor may exist.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.b1",
+            "mage.celestarch.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.util",
+          "name": "Chart the Heavens",
+          "effect": "Hold targeting preview to display anchor radius and route; no combat modifier.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.cap1",
+          "name": "Supernova",
+          "effect": "Meteor or Arcane Orb collapses anchor into bounded area blast sharing original payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.celestarch.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.celestarch.cap2",
+          "name": "Astral Lattice",
+          "effect": "Next three distinct manually cast spells move one anchor in sequence; final cast releases it, no repeats.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.celestarch.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.celestarch.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "heroic": "Eonweaver",
+      "nodes": [
+        {
+          "id": "mage.eonweaver.entry",
+          "name": "Borrowed Time",
+          "effect": "Bank 30% of one manual discipline reaction payload, subtract from original; expiry 6s; Fire stores burn, Frost shatter, Arcane charge-spend hit.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.a1",
+          "name": "Temporal Convergence",
+          "effect": "Flame Lash, Ice Lance or Arcane Orb matching discipline releases banked payload on first legal hit.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.a2",
+          "name": "The Final Second",
+          "effect": "Meteor, Glacial Ring or Arcane Pulse matching discipline schedules banked release on impact, never suspends boss action.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.b1",
+          "name": "Fractured Timeline",
+          "effect": "Blink leaves one anchor at origin for 4s; next offensive manual cast releases stored payload there.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.b2",
+          "name": "Double Exposure",
+          "effect": "Anchor release hits at most 2 legal targets splitting banked payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.c1",
+          "name": "Measured Seconds",
+          "effect": "Manual release refunds 5 Mana once per 6s, not triggered copies.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.c2",
+          "name": "Time Capsule",
+          "effect": "Extend bank expiry to 8s; store one only.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.ab",
+          "name": "Delayed Judgment",
+          "effect": "Matching spender can release from anchor even after moving, if target within ordinary range of anchor.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.a1",
+            "mage.eonweaver.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.ac",
+          "name": "Temporal Shelter",
+          "effect": "Barrier consumes bank to recover 10 Mana instead of damage; 8s cooldown.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.a1",
+            "mage.eonweaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.bc",
+          "name": "Stolen Moment",
+          "effect": "Manual release lowers next Blink cooldown by 1s once per 8s, cannot reset it.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.b1",
+            "mage.eonweaver.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.util",
+          "name": "Clear Timeline",
+          "effect": "Unequip, death, respec and zone transition clear bank and anchor, no delayed damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.cap1",
+          "name": "End of Time",
+          "effect": "Matching spender releases bank at chosen legal point after 1s, at most 5 targets sharing payload.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.eonweaver.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.eonweaver.cap2",
+          "name": "Second Dawn",
+          "effect": "After manual release, next distinct matching setup within 4s banks 40% instead of 30%; no second bank.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.eonweaver.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.eonweaver.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    },
+    {
+      "base": "Mage",
+      "heroic": "Archon",
+      "nodes": [
+        {
+          "id": "mage.archon.entry",
+          "name": "Living Formula",
+          "effect": "Two distinct manually cast offensive spell tags within 5s create one fusion; third compatible spell consumes it; no extra skill slot.",
+          "point_cost": 1,
+          "prerequisites": [],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.a1",
+          "name": "Ember Script",
+          "effect": "Fireball or Flame Lash fusion adds one short burn whose damage is taken from fusion budget.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.a2",
+          "name": "Glacial Script",
+          "effect": "Frostbolt or Ice Lance fusion adds chill and one shard; bosses receive poise only.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.a1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.b1",
+          "name": "Arcane Script",
+          "effect": "Arcane Pulse or Orb fusion redirects one projectile or area pulse toward aim.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.b2",
+          "name": "Perfect Syntax",
+          "effect": "A third distinct tag may select previous formula property via target context, not extra button.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.c1",
+          "name": "Efficient Notation",
+          "effect": "Successful fusion refunds 5 Mana once per 6s.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.c2",
+          "name": "Persistent Glyph",
+          "effect": "Formula expiry extends to 7s; only one formula stored.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.ab",
+          "name": "Elemental Grammar",
+          "effect": "Fire plus Frost formula consumes one burn tick for shatter payload, no double counting.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.a1",
+            "mage.archon.b1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.ac",
+          "name": "Spatial Grammar",
+          "effect": "Blink relocates next fused spell origin to previous position if range valid.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.a1",
+            "mage.archon.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.bc",
+          "name": "Defensive Grammar",
+          "effect": "Barrier consumes formula to grant short shield instead of damage.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.b1",
+            "mage.archon.c1"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.util",
+          "name": "Unwritten Page",
+          "effect": "Invalid target does not consume formula; canceled casts obey standard commit policy.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.entry"
+          ],
+          "minimum_prior_spend": 0,
+          "exclusive_group": null,
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.cap1",
+          "name": "Grand Equation",
+          "effect": "Third spell fuses one prior tag into a directional combined cast, capped 0.5 spell power added.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.a2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.archon.capstone",
+          "status": "playtest_seed"
+        },
+        {
+          "id": "mage.archon.cap2",
+          "name": "Prismatic Law",
+          "effect": "Third spell splits fusion payload into up to three elemental components; one damage budget, no recursive reactions.",
+          "point_cost": 1,
+          "prerequisites": [
+            "mage.archon.b2"
+          ],
+          "minimum_prior_spend": 6,
+          "exclusive_group": "mage.archon.capstone",
+          "status": "playtest_seed"
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "warrior.weaponmaster.berserker.worldbreaker",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Berserker",
+      "l60": "Worldbreaker",
+      "interaction": "Alternate weapon attacks build momentum; spend it on a sweeping finisher. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.berserker.ironclad",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Berserker",
+      "l60": "Ironclad",
+      "interaction": "Alternate weapon attacks build momentum; spend it on a sweeping finisher. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.berserker.bloodreaver",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Berserker",
+      "l60": "Bloodreaver",
+      "interaction": "Alternate weapon attacks build momentum; spend it on a sweeping finisher. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.warlord.worldbreaker",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Warlord",
+      "l60": "Worldbreaker",
+      "interaction": "Weapon finishers extend Warcry effects on enemies struck. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.warlord.ironclad",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Warlord",
+      "l60": "Ironclad",
+      "interaction": "Weapon finishers extend Warcry effects on enemies struck. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.warlord.bloodreaver",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Warlord",
+      "l60": "Bloodreaver",
+      "interaction": "Weapon finishers extend Warcry effects on enemies struck. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.dreadknight.worldbreaker",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Dreadknight",
+      "l60": "Worldbreaker",
+      "interaction": "Heavy strikes consume bleed stacks to release a dark shockwave. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.dreadknight.ironclad",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Dreadknight",
+      "l60": "Ironclad",
+      "interaction": "Heavy strikes consume bleed stacks to release a dark shockwave. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.weaponmaster.dreadknight.bloodreaver",
+      "base": "Warrior",
+      "l20": "Weaponmaster",
+      "l40": "Dreadknight",
+      "l60": "Bloodreaver",
+      "interaction": "Heavy strikes consume bleed stacks to release a dark shockwave. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Cleave",
+        "Heavy Strike",
+        "Earthsplitter",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.berserker.worldbreaker",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Berserker",
+      "l60": "Worldbreaker",
+      "interaction": "Successful blocks feed Rage for a counterattack instead of requiring damage taken. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.berserker.ironclad",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Berserker",
+      "l60": "Ironclad",
+      "interaction": "Successful blocks feed Rage for a counterattack instead of requiring damage taken. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.berserker.bloodreaver",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Berserker",
+      "l60": "Bloodreaver",
+      "interaction": "Successful blocks feed Rage for a counterattack instead of requiring damage taken. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.warlord.worldbreaker",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Warlord",
+      "l60": "Worldbreaker",
+      "interaction": "Shield Bash spreads a short Warcry mark to nearby enemies. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.warlord.ironclad",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Warlord",
+      "l60": "Ironclad",
+      "interaction": "Shield Bash spreads a short Warcry mark to nearby enemies. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.warlord.bloodreaver",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Warlord",
+      "l60": "Bloodreaver",
+      "interaction": "Shield Bash spreads a short Warcry mark to nearby enemies. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.dreadknight.worldbreaker",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Dreadknight",
+      "l60": "Worldbreaker",
+      "interaction": "Blocked attacks store a dark retaliation charge released by Shield Bash. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.dreadknight.ironclad",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Dreadknight",
+      "l60": "Ironclad",
+      "interaction": "Blocked attacks store a dark retaliation charge released by Shield Bash. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.vanguard.dreadknight.bloodreaver",
+      "base": "Warrior",
+      "l20": "Vanguard",
+      "l40": "Dreadknight",
+      "l60": "Bloodreaver",
+      "interaction": "Blocked attacks store a dark retaliation charge released by Shield Bash. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Shield Bash",
+        "Riposte",
+        "Heavy Strike",
+        "Charge",
+        "Warcry"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.berserker.worldbreaker",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Berserker",
+      "l60": "Worldbreaker",
+      "interaction": "Bleeding kills refund a portion of Rage spent on a finisher. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.berserker.ironclad",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Berserker",
+      "l60": "Ironclad",
+      "interaction": "Bleeding kills refund a portion of Rage spent on a finisher. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.berserker.bloodreaver",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Berserker",
+      "l60": "Bloodreaver",
+      "interaction": "Bleeding kills refund a portion of Rage spent on a finisher. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.warlord.worldbreaker",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Warlord",
+      "l60": "Worldbreaker",
+      "interaction": "Warcries trigger a controlled bleed tick on marked foes. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.warlord.ironclad",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Warlord",
+      "l60": "Ironclad",
+      "interaction": "Warcries trigger a controlled bleed tick on marked foes. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.warlord.bloodreaver",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Warlord",
+      "l60": "Bloodreaver",
+      "interaction": "Warcries trigger a controlled bleed tick on marked foes. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.dreadknight.worldbreaker",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Dreadknight",
+      "l60": "Worldbreaker",
+      "interaction": "Spend Rage to harvest bleeds into a pursuing spectral slash. Heroic payoff: Store impact from finishers; next heavy attack releases a directional fracture.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Worldbreaker",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.dreadknight.ironclad",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Dreadknight",
+      "l60": "Ironclad",
+      "interaction": "Spend Rage to harvest bleeds into a pursuing spectral slash. Heroic payoff: Convert blocked damage into capped counterattack charges; a heavy attack spends them.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Ironclad",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "warrior.fury.dreadknight.bloodreaver",
+      "base": "Warrior",
+      "l20": "Fury",
+      "l40": "Dreadknight",
+      "l60": "Bloodreaver",
+      "interaction": "Spend Rage to harvest bleeds into a pursuing spectral slash. Heroic payoff: Warcry or finisher consumes bleed marks to earn temporary capped Rage overflow.",
+      "status": "design_draft",
+      "loadout": [
+        "Rend",
+        "Blood Hew",
+        "Heavy Strike",
+        "Warcry",
+        "Charge"
+      ],
+      "heroic_tree": "Bloodreaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.aethercaller.celestarch",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Aethercaller",
+      "l60": "Celestarch",
+      "interaction": "Burning targets seed celestial sparks; the next Fire spell detonates them. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.aethercaller.eonweaver",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Aethercaller",
+      "l60": "Eonweaver",
+      "interaction": "Burning targets seed celestial sparks; the next Fire spell detonates them. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.aethercaller.archon",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Aethercaller",
+      "l60": "Archon",
+      "interaction": "Burning targets seed celestial sparks; the next Fire spell detonates them. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.chronomancer.celestarch",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Chronomancer",
+      "l60": "Celestarch",
+      "interaction": "Store a portion of burn damage in a timed echo; Fireball releases it. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.chronomancer.eonweaver",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Chronomancer",
+      "l60": "Eonweaver",
+      "interaction": "Store a portion of burn damage in a timed echo; Fireball releases it. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.chronomancer.archon",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Chronomancer",
+      "l60": "Archon",
+      "interaction": "Store a portion of burn damage in a timed echo; Fireball releases it. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.spellweaver.celestarch",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Spellweaver",
+      "l60": "Celestarch",
+      "interaction": "Alternate Fire spells to fuse a traveling flame and a detonation. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.spellweaver.eonweaver",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Spellweaver",
+      "l60": "Eonweaver",
+      "interaction": "Alternate Fire spells to fuse a traveling flame and a detonation. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.fire.spellweaver.archon",
+      "base": "Mage",
+      "l20": "Fire",
+      "l40": "Spellweaver",
+      "l60": "Archon",
+      "interaction": "Alternate Fire spells to fuse a traveling flame and a detonation. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Fireball",
+        "Flame Lash",
+        "Meteor",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.aethercaller.celestarch",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Aethercaller",
+      "l60": "Celestarch",
+      "interaction": "Shattering ice launches celestial shards toward chilled targets. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.aethercaller.eonweaver",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Aethercaller",
+      "l60": "Eonweaver",
+      "interaction": "Shattering ice launches celestial shards toward chilled targets. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.aethercaller.archon",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Aethercaller",
+      "l60": "Archon",
+      "interaction": "Shattering ice launches celestial shards toward chilled targets. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.chronomancer.celestarch",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Chronomancer",
+      "l60": "Celestarch",
+      "interaction": "Delay shatter until a second Frost cast; release stored damage together. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.chronomancer.eonweaver",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Chronomancer",
+      "l60": "Eonweaver",
+      "interaction": "Delay shatter until a second Frost cast; release stored damage together. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.chronomancer.archon",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Chronomancer",
+      "l60": "Archon",
+      "interaction": "Delay shatter until a second Frost cast; release stored damage together. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.spellweaver.celestarch",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Spellweaver",
+      "l60": "Celestarch",
+      "interaction": "Combine Frost casts to create a movable ice wall that shatters on impact. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.spellweaver.eonweaver",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Spellweaver",
+      "l60": "Eonweaver",
+      "interaction": "Combine Frost casts to create a movable ice wall that shatters on impact. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.frost.spellweaver.archon",
+      "base": "Mage",
+      "l20": "Frost",
+      "l40": "Spellweaver",
+      "l60": "Archon",
+      "interaction": "Combine Frost casts to create a movable ice wall that shatters on impact. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Frostbolt",
+        "Ice Lance",
+        "Glacial Ring",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.aethercaller.celestarch",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Aethercaller",
+      "l60": "Celestarch",
+      "interaction": "Arcane charge spend creates a constellation; the next spell connects its stars. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.aethercaller.eonweaver",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Aethercaller",
+      "l60": "Eonweaver",
+      "interaction": "Arcane charge spend creates a constellation; the next spell connects its stars. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.aethercaller.archon",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Aethercaller",
+      "l60": "Archon",
+      "interaction": "Arcane charge spend creates a constellation; the next spell connects its stars. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.chronomancer.celestarch",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Chronomancer",
+      "l60": "Celestarch",
+      "interaction": "Store the last charge-spending cast as a bounded delayed echo. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.chronomancer.eonweaver",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Chronomancer",
+      "l60": "Eonweaver",
+      "interaction": "Store the last charge-spending cast as a bounded delayed echo. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.chronomancer.archon",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Chronomancer",
+      "l60": "Archon",
+      "interaction": "Store the last charge-spending cast as a bounded delayed echo. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.spellweaver.celestarch",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Spellweaver",
+      "l60": "Celestarch",
+      "interaction": "Combine two distinct Arcane spell tags into a single augmented cast. Heroic payoff: Create a celestial anchor from discipline reactions; next cast routes a bounded secondary effect through it.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Celestarch",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.spellweaver.eonweaver",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Spellweaver",
+      "l60": "Eonweaver",
+      "interaction": "Combine two distinct Arcane spell tags into a single augmented cast. Heroic payoff: Bank one discipline reaction and release it with a later direct cast; echoes cannot bank themselves.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Eonweaver",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    },
+    {
+      "id": "mage.arcane.spellweaver.archon",
+      "base": "Mage",
+      "l20": "Arcane",
+      "l40": "Spellweaver",
+      "l60": "Archon",
+      "interaction": "Combine two distinct Arcane spell tags into a single augmented cast. Heroic payoff: Fuse two distinct manually cast skills; third cast inherits a selected compatible tag.",
+      "status": "design_draft",
+      "loadout": [
+        "Arcane Pulse",
+        "Arcane Orb",
+        "Fireball",
+        "Blink",
+        "Barrier"
+      ],
+      "heroic_tree": "Archon",
+      "compatibility": "draft; adapt signature trigger to earlier reaction via equipped skill or documented alternative; test mandatory"
+    }
+  ],
+  "gear": [
+    {
+      "class": "Mage",
+      "name": "Heart of the Inferno",
+      "slot": "weapon",
+      "effect": "Fireball fires 8 radial projectiles with shared per-target hit budget, 15% more damage, burning kills explode for 5% enemy max HP; cap explosion at 2× spell power; no recursive kills.",
+      "status": "owner_example_plus_draft_caps"
+    },
+    {
+      "class": "Mage",
+      "name": "Vestments of the First Flame",
+      "slot": "set",
+      "effects": [
+        "Distinct Fire spell burns coexist, max 3.",
+        "Fireball consumes remaining burn damage from 3 distinct sources, capped per target.",
+        "Combustion spreads a single capped burn payload to up to 3 enemies, split not copied; manual Fireball charge recovery once per 8s."
+      ],
+      "status": "draft"
+    },
+    {
+      "class": "Warrior",
+      "name": "Regalia of the Endless War",
+      "slot": "set",
+      "effects": [
+        "Maximum Rage +50.",
+        "Each point of current Rage grants 1% increased damage.",
+        "Warcry grants eligible learned Warcry bonuses without extra cost, +2 Rage per enemy hit, temporary overcap +30; shared per-cast cap 5 targets; validate no infinite loop."
+      ],
+      "status": "owner_example_plus_draft_caps"
+    },
+    {
+      "class": "Warrior",
+      "name": "Faultmaker",
+      "slot": "weapon",
+      "effect": "Earthsplitter consumes existing Impact to turn its fracture into a forward wedge; one damage budget, no duplicate trigger.",
+      "status": "draft"
+    }
+  ],
+  "validation": {
+    "trees": 6,
+    "nodes": 78,
+    "paths": 54,
+    "legal_allocations": 12,
+    "runtime": "NOT RUN"
+  }
+}

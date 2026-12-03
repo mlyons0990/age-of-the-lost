@@ -370,7 +370,7 @@ func _layout_slots(width: float) -> void:
 	var y0 := 14.0
 	var cx := x0 + 3.0 * U + 2.0 * UG                 # centre column
 	var rx := x0 + 6.0 * U + 4.0 * UG                 # right column
-	var ring_y := y0 + 2.0 * U + UG
+	var ring_y := y0 + 4.0 * U + UG                   # rings sit level with the bottom of the body armour
 	slot_rects = {
 		"weapon": Rect2(x0, y0, 2 * U, 4 * U),
 		"offhand": Rect2(rx, y0, 2 * U, 4 * U),

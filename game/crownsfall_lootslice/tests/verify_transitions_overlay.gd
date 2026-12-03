@@ -26,6 +26,8 @@ func _run() -> void:
 	var a = lab.player
 	var z: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/zones/kingsroad_fields.json"))
 	var ex: Dictionary = z["exits"][0]
+	for e2 in z["exits"]:
+		if e2["to"] == "crownsfall": ex = e2          # the west (side) exit: checks the glow at a side edge
 	lab.travel_to("kingsroad_fields", ex["arrive"])
 	while lab.painted_zone != "kingsroad_fields" or lab.zone_traveling: await process_frame
 	await create_timer(2.5).timeout                      # tiles stream in

@@ -1,6 +1,20 @@
 # age-of-the-lost
 AOTL Files
 
+## AOTL Developer Watch — start here
+
+[Open AOTL Developer Watch](https://aotl-developer-watch.ratedboat7.chatgpt.site) · [Google Drive developer notice](https://docs.google.com/document/d/1xnao5tnqMFFbEkaLS8s7wnkQIBwyFjjkLbFKIPkg9Hs/edit?usp=drivesdk)
+
+Before starting a development cycle, read the AOTL prompt library first. Then open Developer Watch and review the change inbox, locked approvals, active agent handoffs, and the verified build record.
+
+Confirm the last verified Crownsfall build, the active owner, and the exact first unfinished step. Compare your scope with existing handoffs, flag overlap and dependencies, and continue from the recorded checkpoint. Skip verified work.
+
+Treat source changes as audit items. Keep planned, completed, and verified work distinct. Test candidates in a separate checkout, record backup and rollback evidence, and include a GIF for animation or build changes.
+
+Keep the established AOTL art, HUD, tooltip, progression, and lore direction. Wait for Michael’s explicit approval before spending any Higgsfield credits or making irreversible changes.
+
+The Site is owner-private. If you cannot open it, ask Michael for the current audit export or handoff and confirm ownership before editing. Reviews are browser-local, so use the export/import workflow when transferring a handoff.
+
 ## Production blueprint and team handoff
 
 [Open the comprehensive production plan](docs/production/2026-11-21/README.md): 2D/3D/hybrid recommendations, source reconciliation, visual and gameplay contracts, milestone gates, and 162 acceptance tasks across 24 workstreams. Includes a shared Google Doc, PDF, Word copy and assignable CSV tracker. Recommendations remain proposals pending the comparison milestone; this documentation does not change the playable build.

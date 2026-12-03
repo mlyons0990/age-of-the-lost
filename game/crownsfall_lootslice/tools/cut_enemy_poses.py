@@ -17,7 +17,7 @@ POSES = ["idle", "walk", "windup", "strike", "hit", "death"]
 IDLE_PX = 512
 os.makedirs(OUT, exist_ok=True)
 meta = {}
-for enemy in ["slime", "revenant", "brute"]:
+for enemy in ["slime", "revenant", "brute", "wolf", "bandit", "bruiser", "rat", "boar", "skeleton", "archer", "spider"]:
     if not all(os.path.exists(os.path.join(SRC, "%s_%s.png" % (enemy, p))) for p in POSES):
         print("skip", enemy, "(poses missing)")
         continue

@@ -676,7 +676,17 @@ subprocess.run([sys.executable, "tools/add_map_outline.py"] + [k for k in built 
 # ---------------------------------------------------------------- content: monsters, encounters, NPCs, quests, lorecasts, world map
 ART_BASE = {"revenant": dict(hp=66.0, dmg=13.0, speed=2.4, range=1.3, atk_cd=1.7, wind=0.5, rad=0.42, xp=1.4, height=1.95, speed_m=3.3),
             "slime": dict(hp=30.0, dmg=9.0, speed=2.5, range=1.0, atk_cd=1.2, wind=0.4, rad=0.36, xp=1.0, height=1.05, speed_m=3.4),
-            "brute": dict(hp=130.0, dmg=20.0, speed=1.6, range=1.7, atk_cd=2.4, wind=0.75, rad=0.65, xp=2.4, height=2.55, speed_m=2.5)}
+            "brute": dict(hp=130.0, dmg=20.0, speed=1.6, range=1.7, atk_cd=2.4, wind=0.75, rad=0.65, xp=2.4, height=2.55, speed_m=2.5),
+            # mundane starter foes painted 12-03 (Act I outside the echo / rift zones)
+            "wolf": dict(hp=34.0, dmg=9.0, speed=2.8, range=1.0, atk_cd=1.1, wind=0.35, rad=0.4, xp=1.0, height=1.05, speed_m=4.2),
+            "bandit": dict(hp=52.0, dmg=11.0, speed=2.4, range=1.2, atk_cd=1.4, wind=0.45, rad=0.4, xp=1.2, height=1.85, speed_m=3.4),
+            "bruiser": dict(hp=120.0, dmg=19.0, speed=1.7, range=1.6, atk_cd=2.3, wind=0.75, rad=0.6, xp=2.2, height=2.3, speed_m=2.6),
+            "rat": dict(hp=22.0, dmg=6.0, speed=2.7, range=0.9, atk_cd=1.0, wind=0.3, rad=0.32, xp=0.7, height=0.75, speed_m=3.9),
+            "boar": dict(hp=70.0, dmg=14.0, speed=2.6, range=1.2, atk_cd=1.8, wind=0.6, rad=0.55, xp=1.5, height=1.25, speed_m=3.8),
+            "skeleton": dict(hp=56.0, dmg=12.0, speed=2.2, range=1.3, atk_cd=1.6, wind=0.5, rad=0.4, xp=1.3, height=1.9, speed_m=3.0),
+            "archer": dict(hp=40.0, dmg=10.0, speed=2.3, range=1.2, atk_cd=2.2, wind=0.8, rad=0.4, xp=1.3, height=1.85, speed_m=3.2, ranged=True),
+            "spider": dict(hp=44.0, dmg=10.0, speed=2.7, range=1.1, atk_cd=1.3, wind=0.4, rad=0.5, xp=1.2, height=1.0, speed_m=4.0)}
+HEAVY = ("brute", "bruiser")
 mt = json.load(open("data/monster_types.json")) if os.path.exists("data/monster_types.json") else {}
 enc = json.load(open("data/encounters.json"))
 npcs = json.load(open("data/npcs.json")) if os.path.exists("data/npcs.json") else {"safe_zones": ["crownsfall"], "zones": {}}
@@ -713,15 +723,17 @@ for zid in sorted(DESIGN):
     safe = is_safe(d, key)
     # monster families
     fam = []
-    for i, (nm, art, tint) in enumerate(d.get("foes", [])):
+    for i, foe in enumerate(d.get("foes", [])):
+        nm, art, tint = foe[:3]                     # optional 4th element: height override (a taller warden)
         k = f"{key}_{i}"; base = dict(ART_BASE[art])
-        mt[k] = {"name": nm, **{kk: base[kk] for kk in ("hp", "dmg", "speed", "range", "atk_cd", "wind", "rad", "xp")}, "art": art, "tint": list(tint), "height": base["height"], "speed_m": base["speed_m"]}
+        mt[k] = {"name": nm, **{kk: base[kk] for kk in ("hp", "dmg", "speed", "range", "atk_cd", "wind", "rad", "xp")}, "art": art, "tint": list(tint), "height": foe[3] if len(foe) > 3 else base["height"], "speed_m": base["speed_m"]}
+        if base.get("ranged"): mt[k]["ranged"] = True
         fam.append(k)
     mech = d["mech"]; qid = reg["quest"]
     boss_key = None
     if mech[0] == "boss":
         boss_key = f"{key}_boss"; art = mech[2]; base = dict(ART_BASE[art])
-        mt[boss_key] = {"name": mech[1], "hp": round(base["hp"] * (2.6 if art != "brute" else 1.4) + 20 * act, 1), "dmg": round(base["dmg"] * 1.6, 1), "speed": base["speed"], "range": base["range"] + 0.2,
+        mt[boss_key] = {"name": mech[1], "hp": round(base["hp"] * (2.6 if art not in HEAVY else 1.4) + 20 * act, 1), "dmg": round(base["dmg"] * 1.6, 1), "speed": base["speed"], "range": base["range"] + 0.2,
                         "atk_cd": base["atk_cd"], "wind": base["wind"], "rad": base["rad"] + 0.1, "xp": 3.4 + 0.2 * act, "art": art,
                         "tint": list(d.get("boss_tint", d["foes"][0][2] if d.get("foes") else (1, 1, 1))), "height": d.get("boss_height", base["height"] * 1.18), "speed_m": base["speed_m"]}
         if fam: mt[boss_key]["adds"] = fam[0]

@@ -24,4 +24,21 @@ Glow / lightning in the concepts is done in-engine as VFX, not baked into the me
 | models/weapons/a5_relic_mace.glb | 7f7ffac4-8137-4ab9-b5fc-5f99fb975ef5 | 20k |
 | models/weapons/a6_relic_sun_shield.glb | 06cb1d88-0828-44c5-9666-18d2bbbd873e | 24k |
 
-Known issues: the C3 mist wisps and B4 lightning ribbons were reconstructed as solid spiral geometry; A1 blade reads more gold than the white-steel concept. Fix in the fitting pass.
+The C3 mist wisps and B4 lightning ribbons came out as solid spiral geometry; owner 12-04: "Keep the wisps and ribbons".
+
+## Fitting pass (free, 12-04)
+- `tools/weapons/finish_weapon_glbs.py`: repacks every Tripo texture as lossless PNG (Tripo embeds JPEG) and whitens the A1
+  blade flats (gold texels on the blade faces -> white steel; the fuller and edge trim stay gold).
+- `tools/weapons/swap_hero_weapons.py`: replaces each hero's placeholder prop in its armed source .blend. It keeps the
+  placeholder's bone, orientation and grip point (long weapons) or back plane (shields), scales to the target length, and
+  keeps the mesh names the game uses (knight WEAPON_Blade/Crossguard/Handle/Tip split by height, SHIELD_Shell, MAGE_Staff,
+  WEAPON_DaggerR/L, WEAPON_Mace, SHIELD_Sun). Lengths: sword 1.05 m, knight shield 0.76 m, staff 1.70 m, daggers 0.59 m,
+  mace 0.80 m, sun shield 0.58 m.
+- Shields (owner 12-04: "the shield is facing straight on and not how a shield would normally be held"): no longer
+  copied from the placeholder. Strapped to the outer face of the left forearm (skinned to LeftForeArm), face outward,
+  forearm crossing the back at 45 degrees: upright and facing forward in the guard, facing out from the side at rest.
+  The rest pose still leans while the idle arms are the stiff library A-pose (step C fixes the idle arms).
+- In-game QA sheet: weapons/heroes_ingame_2026-12-04.png (tests/capture_hero_weapons.gd; rows knight, cleric, rogue,
+  mage; columns idle front, idle shield side, idle weapon side, guard, attack).
+- Rebuilt: knight_pilot_armed.glb, mage_pilot_armed.glb, rogue_armed.glb, cleric_armed.glb.
+

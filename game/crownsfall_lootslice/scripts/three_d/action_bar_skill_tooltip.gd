@@ -1,5 +1,5 @@
 extends Control
-## The in-campaign hover card. The anchor is the live action button in viewport coordinates.
+## The campaign skill card, displayed above an action button or inside the Skills panel.
 
 const TITLE := preload("res://assets/fonts/Cinzel.ttf")
 const BODY := preload("res://assets/fonts/Lato-Regular.ttf")
@@ -25,22 +25,48 @@ var damage_font: FontVariation
 func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2i, rank: int, cap: int,
 		button_bounds: Rect2, viewport_size: Vector2) -> void:
 	name = "ActionBarSkillTooltip"
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	anchor = button_bounds
 	ui_scale = clampf(viewport_size.y / 1080.0, .65, 1.4)
+	_build(data, icon, class_id, hit, rank, cap, minf(viewport_size.x - 24.0, 402.0 * ui_scale))
+	_place(viewport_size)
+
+func configure_detail(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2i, rank: int,
+		cap: int, width: float) -> void:
+	name = "SkillDetailCard"
+	ui_scale = .83
+	_build(data, icon, class_id, hit, rank, cap, width, true)
+	panel.minimum_size_changed.connect(_layout_detail)
+	_layout_detail()
+
+func _layout_detail() -> void:
+	panel.reset_size()
+	bezel.reset_size()
+	panel.position = Vector2(0, ceilf(bezel.size.y * .5) + 4.0)
+	bezel.position = Vector2((panel.size.x - bezel.size.x) * .5, 4.0)
+	custom_minimum_size = Vector2(panel.size.x, panel.position.y + panel.size.y + 3.0)
+
+static func deals_damage(data: Dictionary) -> bool:
+	var shape: String = data.get("shape", "")
+	return shape not in ["ward", "buff"] and (shape != "blink" or data.has("radius"))
+
+func _build(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2i, rank: int,
+		cap: int, width: float, compact := false) -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.custom_minimum_size.x = minf(viewport_size.x - 24.0, 402.0 * ui_scale)
+	panel.custom_minimum_size.x = width
 	var frame := StyleBoxFlat.new()
 	frame.draw_center = false
 	frame.set_content_margin_all(22.0 * ui_scale)
-	frame.content_margin_top = 45.0 * ui_scale
+	frame.content_margin_top = (30.0 if compact else 45.0) * ui_scale
+	if compact:
+		frame.content_margin_bottom = 10.0 * ui_scale
 	panel.add_theme_stylebox_override("panel", frame)
 	panel.draw.connect(_draw_panel_trim)
 	add_child(panel)
 	var content := VBoxContainer.new()
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	content.add_theme_constant_override("separation", roundi(8.0 * ui_scale))
+	content.add_theme_constant_override("separation", roundi((2.5 if compact else 8.0) * ui_scale))
 	panel.add_child(content)
 
 	_add_text(content, str(data["name"]), TITLE, 30, IVORY, HORIZONTAL_ALIGNMENT_CENTER)
@@ -80,13 +106,12 @@ func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2
 	bezel.add_theme_stylebox_override("panel", rim)
 	var tile := TextureRect.new()
 	tile.texture = icon
-	tile.custom_minimum_size = Vector2.ONE * 67.0 * ui_scale
+	tile.custom_minimum_size = Vector2.ONE * (55.0 if compact else 67.0) * ui_scale
 	tile.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tile.stretch_mode = TextureRect.STRETCH_SCALE
 	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bezel.add_child(tile)
 	add_child(bezel)
-	_place(viewport_size)
 
 func _place(viewport_size: Vector2) -> void:
 	panel.reset_size()

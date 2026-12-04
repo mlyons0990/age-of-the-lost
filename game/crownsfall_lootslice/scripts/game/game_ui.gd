@@ -8,6 +8,7 @@ const SYS := preload("res://scripts/systems.gd")
 const GD := preload("res://scripts/game_data.gd")
 const SAVE := preload("res://scripts/three_d/aotl_save.gd")
 const SKIN := preload("res://scripts/game/ui_skin.gd")
+const SKILL_CARD := preload("res://scripts/three_d/action_bar_skill_tooltip.gd")
 const ART := preload("res://scripts/art_library.gd")
 const GOLD := Color("d4b06a")
 const GOLD_DIM := Color("7d6338")
@@ -162,7 +163,7 @@ func blocking() -> bool:
 func over_ui(m: Vector2) -> bool:
 	if inv.visible and Rect2(inv.position, inv.size).has_point(m): return true
 	if char_win.visible and Rect2(char_win.position, char_win.size).has_point(m): return true
-	if sk_panel != null and sk_panel.visible and Rect2(sk_panel.position, sk_panel.size).has_point(m): return true
+	if sk_panel != null and sk_panel.visible and sk_panel.get_global_rect().has_point(m): return true
 	if panel != null and is_instance_valid(panel):
 		for c in panel.get_children():
 			if c is Control and Rect2(c.position, c.size).has_point(m): return true
@@ -789,6 +790,7 @@ void fragment() {
 var sk_panel: Control
 var sk_box: Control                 # the tree (one node per skill)
 var sk_detail: VBoxContainer
+var sk_detail_scroll: ScrollContainer
 var sk_selected := ""
 
 func _build_skills() -> void:
@@ -796,6 +798,7 @@ func _build_skills() -> void:
 	sk_panel = w["root"]
 	sk_panel.visible = false
 	root.add_child(sk_panel)
+	root.resized.connect(_place_skills)
 	(w["close"] as TextureButton).pressed.connect(func(): sk_panel.visible = false; tip.visible = false)
 	var content: Control = w["content"]
 	var bg := TextureRect.new()
@@ -818,18 +821,32 @@ func _build_skills() -> void:
 	detail_bg.size = Vector2(content.size.x - 830, content.size.y - 12)
 	detail_bg.custom_minimum_size = detail_bg.size
 	content.add_child(detail_bg)
+	sk_detail_scroll = ScrollContainer.new()
+	sk_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	SKIN.style_scroll(sk_detail_scroll)
+	detail_bg.add_child(sk_detail_scroll)
 	sk_detail = VBoxContainer.new()
+	sk_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sk_detail.add_theme_constant_override("separation", 6)
-	detail_bg.add_child(sk_detail)
+	sk_detail_scroll.add_child(sk_detail)
+
+func _place_skills() -> void:
+	if not sk_panel.visible:
+		return
+	var available := root.get_viewport_rect().size - Vector2(24, 24)
+	var fit := minf(1.0, minf(available.x / sk_panel.size.x, available.y / sk_panel.size.y))
+	sk_panel.scale = Vector2.ONE * fit
+	var remaining := root.get_viewport_rect().size - sk_panel.size * fit
+	sk_panel.position = (remaining * .5 - Vector2(0, minf(40.0, remaining.y * .5 - 12.0))).floor()
 
 func toggle_skills() -> void:
 	sk_panel.visible = not sk_panel.visible
 	if sk_panel.visible:
 		inv.visible = false
 		char_win.visible = false
-		var vs := root.get_viewport_rect().size
-		sk_panel.position = ((vs - sk_panel.size) * 0.5).floor() - Vector2(0, 40)
+		_place_skills()
 		refresh_skills()
+		sk_detail_scroll.scroll_vertical = 0
 	else: tip.visible = false
 
 func refresh_skills() -> void:
@@ -898,7 +915,11 @@ func refresh_skills() -> void:
 			sel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sel.draw.connect(func(): sel.draw_rect(Rect2(Vector2(-4, -4), sel.size + Vector2(8, 8)), Color(1.0, 0.85, 0.45, 0.95), false, 3.0))
 			node.add_child(sel)
-		node.pressed.connect(func(): dir.play("click", -10.0); sk_selected = id; refresh_skills())
+		node.pressed.connect(func():
+			dir.play("click", -10.0)
+			sk_selected = id
+			refresh_skills()
+			sk_detail_scroll.scroll_vertical = 0)
 		node.mouse_entered.connect(func(): node.modulate = Color(1.18, 1.12, 1.0))
 		node.mouse_exited.connect(func(): node.modulate = Color.WHITE)
 		sk_box.add_child(node)
@@ -931,32 +952,19 @@ func _refresh_skill_detail() -> void:
 	var d: Dictionary = SKILLS.def(st.class_id, id)
 	var r: int = st.rank(id)
 	var rd: Dictionary = dir.skill_def(id)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	var ic := TextureRect.new()
-	ic.texture = d.get("icon_texture")
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.custom_minimum_size = Vector2(64, 64)
-	if r == 0: ic.modulate = Color(0.4, 0.4, 0.4)
-	head.add_child(ic)
-	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 0)
-	hv.add_child(_label(String(d["name"]), 22, GOLD))
-	hv.add_child(_label(("Rank %d / %d" % [r, SKILLS.MAX_RANK]) if r > 0 else ("Unlocks at level %d" % int(d["unlock"])), 16, IVORY if r > 0 else MUTED, false))
-	head.add_child(hv)
-	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; head.add_child(sp)
-	var pts := _label("Points: %d" % st.skill_points, 17, Color("c9a8ff") if st.skill_points > 0 else MUTED)
-	head.add_child(pts)
-	sk_detail.add_child(head)
-	var costs := []
-	if float(rd.get("cost", 0)) > 0: costs.append("%d mana" % int(rd["cost"]))
-	if float(rd.get("cd", 0)) > 0: costs.append("%.1f s cooldown" % float(rd["cd"]))
-	if rd.has("dmg"): costs.append("%d%% damage" % int(round(float(rd["dmg"]) * SKILLS.damage_mult(maxi(r, 1)) * 100.0)))
-	if d.get("basic", false): costs.append("primary attack")
-	var dl := _label(String(d["desc"]) + ("\n" + "  ·  ".join(costs) if not costs.is_empty() else ""), 15, Color("cfc7b8"), false)
-	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dl.custom_minimum_size = Vector2(380, 0)
-	sk_detail.add_child(dl)
+	var status := HBoxContainer.new()
+	status.alignment = BoxContainer.ALIGNMENT_CENTER
+	status.add_theme_constant_override("separation", 18)
+	sk_detail.add_child(status)
+	status.add_child(_label("Points: %d" % st.skill_points, 17, Color("c9a8ff") if st.skill_points > 0 else MUTED))
+	if r == 0:
+		status.add_child(_label("Unlocks at level %d" % int(d["unlock"]), 16, MUTED, false))
+	elif d.get("basic", false):
+		status.add_child(_label("Primary attack", 16, IVORY, false))
+	var card := SKILL_CARD.new()
+	var hit: Vector2i = dir.skill_damage_range(rd, id) if SKILL_CARD.deals_damage(rd) else Vector2i.ZERO
+	sk_detail.add_child(card)
+	card.configure_detail(rd, d.get("icon_texture"), st.class_id, hit, r, SKILLS.MAX_RANK, 380.0)
 	var up := _button("Rank up  (+14% damage)" if r > 0 else "Not learned yet", func():
 		var why: String = st.rank_up(id)
 		if why != "": toast(why, Color("ff7a6a"), 1.4, 18)

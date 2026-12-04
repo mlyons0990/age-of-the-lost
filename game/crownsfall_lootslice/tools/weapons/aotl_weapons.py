@@ -34,10 +34,10 @@ PAL = {
     "leather":  dict(c=(0.22, 0.11, 0.05), m=0.0, r=0.65),
     "ebony":    dict(c=(0.07, 0.04, 0.03), m=0.0, r=0.5),
     "walnut":   dict(c=(0.26, 0.13, 0.06), m=0.0, r=0.55),
-    "sapphire": dict(c=(0.20, 0.50, 1.00), m=0.0, r=0.05, e=(0.25, 0.6, 1.0), es=4.0),
-    "blue_gem": dict(c=(0.08, 0.22, 0.85), m=0.0, r=0.05, e=(0.1, 0.3, 1.0), es=1.2),
-    "amber":    dict(c=(1.00, 0.62, 0.18), m=0.0, r=0.05, e=(1.0, 0.62, 0.2), es=4.0),
-    "lunar":    dict(c=(0.55, 0.45, 1.00), m=0.0, r=0.05, e=(0.5, 0.42, 1.0), es=3.5),
+    "sapphire": dict(c=(0.20, 0.50, 1.00), m=0.0, r=0.05, e=(0.25, 0.6, 1.0), es=1.6),
+    "blue_gem": dict(c=(0.08, 0.22, 0.85), m=0.0, r=0.05, e=(0.1, 0.3, 1.0), es=0.5),
+    "amber":    dict(c=(1.00, 0.62, 0.18), m=0.0, r=0.05, e=(1.0, 0.62, 0.2), es=1.6),
+    "lunar":    dict(c=(0.55, 0.45, 1.00), m=0.0, r=0.05, e=(0.5, 0.42, 1.0), es=1.5),
 }
 
 
@@ -244,21 +244,31 @@ def outline_pts(fn, n=96):
 
 
 def heater(w, h):
-    """Heater shield outline (XZ), top edge at +h*0.42, point at -h*0.58."""
-    pts = []
-    top = h * 0.42
-    for i in range(12):
-        x = -w + 2 * w * i / 11
-        pts.append((x, top + 0.02 * math.cos(math.pi * x / w)))
-    for i in range(1, 25):
-        t = i / 24
-        x = w * (1 - t) ** 1.25
-        z = top - (h * 0.32) * t - (h * 0.68) * (t ** 2.2)
-        pts.append((x, z))
-    pts.append((0, top - h))
-    for (x, z) in reversed(pts[12:-1]):
-        pts.append((-x, z))
+    """Heater shield outline (XZ): flat top at +0.4h, straight sides to the shoulder, curving to a point at -0.6h."""
+    top, sh = 0.4 * h, 0.05 * h
+    right = [(w, top)]
+    for i in range(1, 21):
+        t = i / 20
+        right.append((w * math.cos(t * math.pi / 2) ** 0.9, sh - (sh + 0.6 * h) * math.sin(t * math.pi / 2) ** 1.3))
+    left = [(-x, z) for x, z in reversed(right[:-1])]
+    pts = right + left
+    pts.append((-w, top))
+    for i in range(1, 10):
+        pts.append((-w + 2 * w * i / 10, top + 0.015 * math.sin(math.pi * i / 10)))
     return list(reversed(pts))
+
+
+def crescent(R, r, d, rot=0.0, cx=0.0, cz=0.0, n=24):
+    """Crescent (XZ): outer circle R at origin minus inner circle r at (d, 0); horns point toward +X before `rot`."""
+    x = (R * R - r * r + d * d) / (2 * d)
+    y = math.sqrt(max(1e-9, R * R - x * x))
+    a = math.atan2(y, x)
+    b = math.atan2(y, x - d)
+    pts = [(R * math.cos(a + (2 * math.pi - 2 * a) * i / n), R * math.sin(a + (2 * math.pi - 2 * a) * i / n)) for i in range(n + 1)]
+    pts += [(d + r * math.cos(2 * math.pi - b - (2 * math.pi - 2 * b) * i / n), r * math.sin(2 * math.pi - b - (2 * math.pi - 2 * b) * i / n))
+            for i in range(1, n)]
+    c, s_ = math.cos(rot), math.sin(rot)
+    return [(cx + px * c - pz * s_, cz + px * s_ + pz * c) for px, pz in pts]
 
 
 def ellipse(rx, rz, n=64, cz=0.0):
@@ -334,9 +344,12 @@ def knight_shield(theme):
         tube(P + "_Crown", front(crown, -0.008, k), 0.008, "gold", poly=True)
         for x, z in [(-0.11, 0.15), (0, 0.185), (0.11, 0.15)]:
             gem(P + "_CrownGem", 0.012, "gold", at=(x, -0.012 + k * x * x, z), sub=2)
-        tube(P + "_Bar", front([(0, -0.03), (0, -0.36)], -0.006, k), 0.012, "gold", poly=True)
-        tube(P + "_BarX", front([(-0.2, -0.08), (0.2, -0.08)], -0.006, k), 0.009, "gold", poly=True)
-        gem(P + "_Boss", 0.03, "blue_gem", at=(0, -0.02, -0.08), stretch=(1, 0.6, 1), sub=2)
+        tube(P + "_Chief", front([(-0.27, 0.23), (0.27, 0.23)], -0.004, k), 0.008, "gold", poly=True)
+        tube(P + "_Pale", front([(0, -0.02), (0, -0.33)], -0.005, k), 0.007, "gold", poly=True)
+        gem(P + "_Boss", 0.032, "gold", at=(0, -0.03, -0.12), stretch=(1, 0.6, 1), sub=2)
+        gem(P + "_BossGem", 0.016, "blue_gem", at=(0, -0.05, -0.12), sub=2)
+        for x, z in [(-0.2, 0.27), (0.2, 0.27), (-0.15, -0.1), (0.15, -0.1)]:
+            gem(P + "_Stud", 0.012, "gold", at=(x, -0.004 + k * x * x, z), sub=1)
     elif theme == "aurel":    # Concord ward: ivory kite with sapphire sunburst
         o = ellipse(0.27, 0.36, 80, cz=0.0)
         o = [(x * (1 - 0.35 * max(0, -z / 0.36) ** 2), z if z > 0 else z * 1.15) for x, z in o]
@@ -353,11 +366,9 @@ def knight_shield(theme):
         o = ellipse(0.24, 0.38, 80)
         slab(P + "_Front", o, 0.035, "indigo", curve_k=k)
         tube(P + "_Rim", front(o, -0.002, k), 0.012, "silver", cyclic=True, poly=True)
-        for i, s in enumerate((0.3, 0.2)):
-            tube(P + "_Orbit%d" % i, front(ellipse(0.24 * s / 0.38 * 1.6, s, 48), -0.006, k), 0.005, "bronze", cyclic=True, poly=True)
-        moon = [(0.09 * math.cos(a), 0.09 * math.sin(a)) for a in [math.pi * (0.25 + 1.5 * i / 20) for i in range(21)]]
-        moon += [(0.03 + 0.07 * math.cos(a), 0.07 * math.sin(a)) for a in [math.pi * (1.65 - 1.3 * i / 20) for i in range(21)]]
-        slab(P + "_Moon", moon, 0.012, "silver", curve_k=0, at=(0, -0.04, 0.0), bevel=0.003, cuts=1)
+        for i, (rx, rz) in enumerate(((0.19, 0.31), (0.13, 0.21))):
+            tube(P + "_Orbit%d" % i, front(ellipse(rx, rz, 48), -0.004, k), 0.005, "bronze", cyclic=True, poly=True)
+        slab(P + "_Moon", crescent(0.1, 0.08, 0.05, rot=math.radians(30)), 0.012, "silver", at=(0, -0.035, 0.0), bevel=0.003, cuts=1)
         gem(P + "_Star", 0.02, "lunar", at=(0.09, -0.03, 0.2), sub=1)
 
 
@@ -366,7 +377,7 @@ def staff(theme):
     P = "MAGE_Staff"
     lo, hi = -0.62, 1.05
     if theme == "crown":      # Court Magister's staff: walnut, gold ferrules, crown claws cradling a sapphire
-        lathe(P + "_Shaft", [(0.012, lo), (0.016, lo + 0.04), (0.017, 0.4), (0.019, hi)], "walnut", seg=12)
+        lathe(P + "_Shaft", [(0.014, lo), (0.019, lo + 0.04), (0.02, 0.4), (0.022, hi)], "walnut", seg=12)
         cone(P + "_Ferrule", 0.016, 0.06, "gold", at=(0, 0, lo - 0.02), rot=(math.pi, 0, 0))
         for z in (-0.1, 0.12, 0.6):
             torus(P + "_Band", 0.019, 0.004, "gold", at=(0, 0, z), seg=20, mseg=6)
@@ -374,34 +385,31 @@ def staff(theme):
         for i in range(4):
             a = math.pi / 2 * i + math.pi / 4
             c, s = math.cos(a), math.sin(a)
-            tube(P + "_Claw%d" % i, [(0.02 * c, 0.02 * s, hi + 0.03), (0.06 * c, 0.06 * s, hi + 0.08), (0.05 * c, 0.05 * s, hi + 0.15),
-                                     (0.015 * c, 0.015 * s, hi + 0.2)], 0.006, "gold", taper=lambda t: 1 - 0.6 * t)
-        gem(P + "_Orb", 0.045, "sapphire", at=(0, 0, hi + 0.12), sub=2)
-        tube(P + "_CrownTop", [(0.02 * math.cos(a), 0.02 * math.sin(a), hi + 0.2) for a in [2 * math.pi * i / 8 for i in range(8)]], 0.004, "gold",
+            tube(P + "_Claw%d" % i, [(0.02 * c, 0.02 * s, hi + 0.03), (0.08 * c, 0.08 * s, hi + 0.08), (0.07 * c, 0.07 * s, hi + 0.17),
+                                     (0.02 * c, 0.02 * s, hi + 0.23)], 0.008, "gold", taper=lambda t: 1 - 0.6 * t)
+        gem(P + "_Orb", 0.062, "sapphire", at=(0, 0, hi + 0.13), sub=2)
+        tube(P + "_CrownTop", [(0.025 * math.cos(a), 0.025 * math.sin(a), hi + 0.23) for a in [2 * math.pi * i / 8 for i in range(8)]], 0.004, "gold",
              cyclic=True)
     elif theme == "aurel":    # Anchor Staff (Golden Age): ivory shaft, gold anchor rings, floating crystal
-        lathe(P + "_Shaft", [(0.012, lo), (0.016, lo + 0.04), (0.016, hi - 0.05), (0.022, hi)], "ivory", seg=12)
+        lathe(P + "_Shaft", [(0.014, lo), (0.019, lo + 0.04), (0.019, hi - 0.05), (0.025, hi)], "ivory", seg=12)
         cone(P + "_Ferrule", 0.016, 0.07, "gold", at=(0, 0, lo - 0.03), rot=(math.pi, 0, 0))
         for z in (-0.12, 0.12, 0.45, 0.8):
             torus(P + "_Band", 0.018, 0.005, "gold", at=(0, 0, z), seg=20, mseg=6)
         lathe(P + "_Cup", [(0.022, hi), (0.04, hi + 0.03), (0.03, hi + 0.05)], "gold")
-        torus(P + "_RingOuter", 0.13, 0.01, "gold", at=(0, 0, hi + 0.2), rot=(math.pi / 2, 0, 0))
-        torus(P + "_RingInner", 0.09, 0.007, "gold", at=(0, 0, hi + 0.2), rot=(math.pi / 2, 0, math.pi / 2))
-        gem(P + "_Crystal", 0.055, "sapphire", at=(0, 0, hi + 0.2), stretch=(0.7, 0.7, 1.6), sub=1)
+        torus(P + "_RingOuter", 0.16, 0.013, "gold", at=(0, 0, hi + 0.2), rot=(math.pi / 2, 0, 0))
+        torus(P + "_RingInner", 0.115, 0.009, "gold", at=(0, 0, hi + 0.2), rot=(math.pi / 2, 0, math.pi / 2))
+        gem(P + "_Crystal", 0.07, "sapphire", at=(0, 0, hi + 0.2), stretch=(0.7, 0.7, 1.6), sub=1)
         for s in (-1, 1):
-            gem(P + "_Shard", 0.018, "sapphire", at=(0.13 * s, 0, hi + 0.2), stretch=(0.6, 0.6, 1.4), sub=1)
+            gem(P + "_Shard", 0.024, "sapphire", at=(0.16 * s, 0, hi + 0.2), stretch=(0.6, 0.6, 1.4), sub=1)
     else:                     # Astrolabe Staff (Veyr): silver shaft, bronze crescent and armillary sphere
-        lathe(P + "_Shaft", [(0.011, lo), (0.015, lo + 0.04), (0.015, hi)], "indigo", seg=12)
+        lathe(P + "_Shaft", [(0.013, lo), (0.018, lo + 0.04), (0.018, hi)], "indigo", seg=12)
         for z in (-0.1, 0.1, 0.5, hi - 0.02):
             torus(P + "_Band", 0.017, 0.005, "silver", at=(0, 0, z), seg=20, mseg=6)
         cone(P + "_Ferrule", 0.015, 0.07, "silver", at=(0, 0, lo - 0.03), rot=(math.pi, 0, 0))
-        moon = [(0.15 * math.cos(a), hi + 0.17 + 0.15 * math.sin(a)) for a in [math.pi * (1.15 + 0.7 * i / 30) - math.pi for i in range(31)]]
-        moon = [(0.16 * math.cos(math.radians(d)), hi + 0.18 + 0.16 * math.sin(math.radians(d))) for d in range(-200, 21, 8)]
-        moon += [(0.12 * math.cos(math.radians(d)) - 0.01, hi + 0.2 + 0.12 * math.sin(math.radians(d))) for d in range(10, -191, -8)]
-        slab(P + "_Crescent", moon, 0.014, "bronze", at=(0, 0.007, 0), bevel=0.003, cuts=1)
+        slab(P + "_Crescent", crescent(0.2, 0.165, 0.09, rot=math.pi / 2, cz=hi + 0.2), 0.016, "bronze", at=(0, 0.008, 0), bevel=0.003, cuts=1)
         for i, rot in enumerate([(math.pi / 2, 0, 0), (math.pi / 2, 0, math.pi / 2), (0, 0, 0)]):
-            torus(P + "_Arm%d" % i, 0.06, 0.004, "silver", at=(0, 0, hi + 0.2), rot=rot, seg=32, mseg=6)
-        ball(P + "_Core", 0.03, "lunar", at=(0, 0, hi + 0.2))
+            torus(P + "_Arm%d" % i, 0.085, 0.006, "silver", at=(0, 0, hi + 0.2), rot=rot, seg=32, mseg=6)
+        ball(P + "_Core", 0.045, "lunar", at=(0, 0, hi + 0.2))
 
 
 # ================================================================ ROGUE DAGGER (~0.38 m)
@@ -455,7 +463,7 @@ def mace(theme):
             a = 2 * math.pi * i / 10
             d = Vector((math.cos(a), 0, math.sin(a)))
             ln = 0.06 if i % 2 else 0.09
-            o = cone(P + "_Ray%d" % i, 0.014, ln, "gold", at=(0, 0, hz) + d * (0.075 + ln / 2), rot=(0, 0, 0), seg=6)
+            o = cone(P + "_Ray%d" % i, 0.014, ln, "gold", at=Vector((0, 0, hz)) + d * (0.075 + ln / 2), rot=(0, 0, 0), seg=6)
             o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
         lathe(P + "_Cup", [(0.02, hz - 0.09), (0.03, hz - 0.07), (0.02, hz - 0.055)], "gold")
     else:                     # Veyr gyroscope mace: silver orb in bronze gimbals with a lunar core
@@ -496,9 +504,7 @@ def cleric_shield(theme):
         slab(P + "_Front", o, 0.03, "indigo", curve_k=k * 0.6)
         tube(P + "_Rim", front(o, -0.002, k * 0.6), 0.013, "silver", cyclic=True, poly=True)
         tube(P + "_Inner", front(ellipse(0.24, 0.24, 64), -0.004, k * 0.6), 0.005, "bronze", cyclic=True, poly=True)
-        moon = [(0.13 * math.cos(math.radians(d)), 0.13 * math.sin(math.radians(d))) for d in range(40, 321, 10)]
-        moon += [(0.05 + 0.1 * math.cos(math.radians(d)), 0.1 * math.sin(math.radians(d))) for d in range(300, 59, -10)]
-        slab(P + "_Moon", moon, 0.012, "silver", at=(0, -0.045, 0), bevel=0.003, cuts=1)
+        slab(P + "_Moon", crescent(0.14, 0.11, 0.07, rot=math.radians(25)), 0.012, "silver", at=(0, -0.045, 0), bevel=0.003, cuts=1)
         for x, z, s in [(0.12, 0.12, 0.022), (0.17, -0.05, 0.014), (0.05, 0.19, 0.012)]:
             gem(P + "_Star", s, "lunar", at=(x, -0.035, z), sub=1)
 
@@ -563,8 +569,8 @@ def render(root, path, size=640, shield=False):
         sc.collection.objects.link(lt)
     w = bpy.data.worlds.new("w")
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.09, 0.085, 0.08, 1)
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.6
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.6, 0.56, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
     sc.world = w
     sc.render.engine = "CYCLES"
     sc.cycles.samples = 48
@@ -573,13 +579,13 @@ def render(root, path, size=640, shield=False):
         sc.cycles.denoiser = "OPENIMAGEDENOISE"
     except Exception:
         pass
-    sc.render.film_transparent = False
-    sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Punchy" if "AgX - Punchy" in [x.name for x in []] else "None"
+    sc.render.film_transparent = True
+    sc.view_settings.view_transform = "Standard"
     sc.render.resolution_x = size
     sc.render.resolution_y = size
     sc.render.filepath = path
     sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
     bpy.ops.render.render(write_still=True)
 
 

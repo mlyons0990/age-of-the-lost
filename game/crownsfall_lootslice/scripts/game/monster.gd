@@ -15,6 +15,12 @@ const POSE_DIR := "res://assets/enemies/poses/"
 const POSE_NAMES := ["idle", "walk", "windup", "strike", "hit", "death"]
 const IDLE_POSE_PX := 512.0
 static var _pose_cache := {}
+static var _walk_cache := {}
+## Looping walk cycles cut from video (tools/cut_walk_cycles.py): <art>_walk_NN.png, played in step with ground speed.
+const WALK_STRIDE_S := 1.05     # seconds per stride at the type's own run speed
+var walk_frames: Array = []
+var walk_phase := 0.0
+var walk_idx := -1
 var poses := {}
 var pose := ""
 var hit_pose_t := 0.0
@@ -251,6 +257,7 @@ func _ready() -> void:
 	sprite = Sprite3D.new()
 	var ak := art_key(type_key)
 	poses = _load_poses(ak)
+	walk_frames = _load_walk(ak)
 	sprite.texture = base_tex(ak)
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
@@ -315,6 +322,26 @@ static func _load_poses(key: String) -> Dictionary:
 	_pose_cache[key] = out
 	return out
 
+static func _load_walk(key: String) -> Array:
+	if _walk_cache.has(key): return _walk_cache[key]
+	var out := []
+	for i in 64:
+		var path := POSE_DIR + "%s_walk_%02d.png" % [key, i]
+		if not ResourceLoader.exists(path): break
+		out.append(load(path))
+	_walk_cache[key] = out
+	return out
+
+## Advance the walk cycle by ground speed (feet keep pace with the slide) and show its frame.
+func _walk_step(delta: float) -> void:
+	walk_phase = fposmod(walk_phase + delta * (velocity_hint / maxf(0.5, speed)) / WALK_STRIDE_S, 1.0)
+	var i := int(walk_phase * walk_frames.size()) % walk_frames.size()
+	if pose == "walk" and i == walk_idx: return
+	pose = "walk"; walk_idx = i
+	var tex: Texture2D = walk_frames[i]
+	sprite.texture = tex
+	sprite.offset = Vector2(0, tex.get_height() * 0.5)
+
 ## Show one painted pose, bottom-centred on the monster's feet.
 func _set_pose(p: String) -> void:
 	if poses.is_empty() or p == pose: return
@@ -330,6 +357,7 @@ func _pick_pose() -> String:
 	if state == "wind": return "windup"
 	if state == "recover" and lunge > 0.25: return "strike"
 	if state in ["chase", "leash"] and velocity_hint > 0.2:
+		if not walk_frames.is_empty(): return "walk_cycle"
 		return "walk" if int(t * 3.2 + phase) % 2 == 0 else "idle"   # two-step walk cycle
 	return "idle"
 
@@ -431,7 +459,9 @@ func _process(delta: float) -> void:
 			if dead_t > 1.5: queue_free()
 		return
 	hit_pose_t = maxf(0.0, hit_pose_t - delta)
-	_set_pose(_pick_pose())
+	var want := _pick_pose()
+	if want == "walk_cycle": _walk_step(delta)
+	else: _set_pose(want)
 	flash = maxf(0.0, flash - delta)
 	lunge = maxf(0.0, lunge - delta * 3.5)
 	var base_col := (Color(1.0, 0.86, 0.92) if boss else (Color(1.0, 0.95, 0.85) if elite else Color.WHITE)) * type_tint
@@ -441,6 +471,7 @@ func _process(delta: float) -> void:
 	elif slow_t > 0.0: sprite.modulate = sprite.modulate.lerp(Color(0.7, 0.85, 1.25), 0.35)
 	elif burn_left > 0.0: sprite.modulate = sprite.modulate.lerp(Color(1.5, 0.85, 0.55), 0.25 + 0.1 * sin(t * 12.0))
 	var bob := sin(t * (5.0 if state == "chase" else 2.0) + phase) * (0.05 if state == "chase" else 0.025) * height_m
+	if pose == "walk": bob *= 0.0 if not walk_frames.is_empty() else 1.0       # the cycle carries its own bounce
 	sprite.position = Vector3(0, bob, 0)
 	sprite.rotation.z = 0.0
 	if state == "wind": sprite.position.y -= 0.04 * height_m

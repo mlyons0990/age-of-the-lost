@@ -37,6 +37,7 @@ const GAP := 4.0
 const BORDER := 7.0
 const XP_H := 18.0
 const FLASK := Vector2(44, 76)
+const FOOTER := 22.0          # approved close-ups: a dark key plate under every slot (1-5, Q W E R T, mouse)
 ## Potion types for the belt (click a potion well to choose).
 const POTION_TYPES := {"health": {"tex": "potion", "hp": 45.0, "mp": 0.0}, "mana": {"tex": "potion_mana", "hp": 0.0, "mp": 60.0}}
 const DEFAULT_POTIONS := ["health", "health", "health", "mana", "mana"]
@@ -169,7 +170,9 @@ var quest_box: VBoxContainer
 ## Quest tracker under the minimap: the character's active quests (game) or the lab's sample quests.
 func refresh_quests() -> void:
 	if quest_box == null: return
-	for c in quest_box.get_children(): c.queue_free()
+	for c in quest_box.get_children():
+		quest_box.remove_child(c)            # out of the box now, so the deferred fit never measures stale rows
+		c.queue_free()
 	var qs: Array = world_map.active_quests() if world_map != null else []
 	for q in qs:
 		var ql := _label("◆  " + String(q["name"]), 17, GOLD)
@@ -188,8 +191,16 @@ func refresh_quests() -> void:
 ## The panel backing grows with the tracker's wrapped text so no objective spills out below it.
 func _fit_quest_panel() -> void:
 	if quest_panel == null or quest_box == null: return
-	quest_box.reset_size()
-	quest_panel.size.y = quest_box.get_combined_minimum_size().y + 14
+	var h := 0.0
+	var n := 0
+	for c in quest_box.get_children():
+		if not (c is Control) or not c.visible: continue
+		var lc := c as Control
+		h += lc.get_combined_minimum_size().y
+		n += 1
+	h += maxf(0.0, n - 1) * float(quest_box.get_theme_constant("separation"))
+	quest_box.size = Vector2(quest_box.size.x, h)
+	quest_panel.size.y = h + 14
 
 func _tex(name: String) -> Texture2D:
 	return load(UI + name + ".png")
@@ -360,6 +371,7 @@ func _build() -> void:
 	var by0: float = H - rail_h
 	var stand: float = by0 + 10.0 * f
 	var pad: float = 4.0 * f
+	var fh: float = FOOTER * f
 	var edge_l := func(y0: float, y1: float) -> float:       # rightmost x of the HP art over screen rows y0..y1
 		var e: Array = cl["edge"]; var best := 0.0
 		for yy in range(int(y0), int(y1) + 1):
@@ -373,14 +385,14 @@ func _build() -> void:
 			if k >= 0 and k < e.size(): best = minf(best, ro.x + float(e[k]) * f)
 		return best
 	# flask belt
-	var belt_h: float = fl.y + 2 * fb
+	var belt_h: float = fl.y + 2 * fb + fh
 	var belt_x0: float = edge_l.call(stand - belt_h, stand) + pad
 	var belt := Rect2(belt_x0, stand - belt_h, 5 * fl.x + 4 * s_gap + 2 * fb, belt_h)
 	# skill block
-	var low_h: float = s_slot + 2 * fb
-	var top_h: float = s_slot + 2 * fb
+	var low_h: float = s_slot + 2 * fb + fh
+	var top_h: float = s_slot + 2 * fb + fh
 	var low_w: float = 5 * s_slot + 4 * s_gap + 2 * fb
-	var blk_top: float = stand - low_h - (s_slot + s_gap)
+	var blk_top: float = stand - low_h - (s_slot + s_gap + fh)
 	var blk_x1: float = edge_r.call(blk_top, stand) - pad
 	var low := Rect2(blk_x1 - low_w, stand - low_h, low_w, low_h)
 	var top_x: float = low.position.x + 2 * (s_slot + s_gap)
@@ -448,7 +460,7 @@ func _build() -> void:
 		root.add_child(_socket9("hud2_socket_potion", r, po_m, hi))
 		potion_slots.append({"rect": r, "idx": i})
 		potion_icons.append(_well(root, r, "potion", i, (po_m * 0.55) * f / r.size.x))
-		key_labels["potion_%d" % (i + 1)] = _corner_key(root, r.grow(-po_m * 0.5 * f), f)
+		key_labels["potion_%d" % (i + 1)] = _key_footer(root, r, f)
 	for i in SKILL_SLOTS:
 		var r: Rect2
 		if i < 5:
@@ -458,9 +470,9 @@ func _build() -> void:
 		root.add_child(_socket9("hud2_socket_skill", r, sk_m, hi))
 		bar_slots.append({"rect": r, "idx": i})
 		skill_icons.append(_well(root, r, "skill", i, (sk_m * 0.7) * f / r.size.x))
-		key_labels[SLOT_ACTIONS[i]] = _corner_key(root, r.grow(-sk_m * 0.4 * f), f)
+		key_labels[SLOT_ACTIONS[i]] = _key_footer(root, r, f)
 		if i >= 5:
-			mouse_glyphs[SLOT_ACTIONS[i]] = _mouse_glyph(root, r.grow(-sk_m * 0.4 * f), f)
+			mouse_glyphs[SLOT_ACTIONS[i]] = _mouse_glyph(root, _footer_rect(r, f), f)
 	# HP / MP values above their globe art (never over it)
 	hp_label = _label("HP", int(18 * f), IVORY)
 	hp_label.size = Vector2(220, 24) * f
@@ -634,8 +646,8 @@ func _nine(name: String, r: Rect2, margin: int, hi: bool) -> NinePatchRect:
 ## PoE-style mouse symbol for LMB / MMB / RMB slots: a small mouse with the bound button lit.
 func _mouse_glyph(root: Control, r: Rect2, f: float) -> Control:
 	var g := Control.new()
-	g.size = Vector2(20, 28) * f
-	g.position = Vector2(r.position.x + 2 * f, r.end.y - g.size.y - 2 * f)
+	g.size = Vector2(r.size.y * 0.74, r.size.y + 1 * f)
+	g.position = r.get_center() - g.size * 0.5
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	g.z_index = 3
 	g.set_meta("button", 0)
@@ -671,12 +683,29 @@ func _mouse_glyph(root: Control, r: Rect2, f: float) -> Control:
 	root.add_child(g)
 	return g
 
-## Key letter in the icon's bottom-left corner (PoE style), outlined so it reads over any icon.
-func _corner_key(root: Control, r: Rect2, f: float) -> Label:
+## The key plate under a slot (approved close-ups): its own dark inset footer, the binding centred on it.
+func _footer_rect(r: Rect2, f: float) -> Rect2:
+	return Rect2(r.position.x + 1 * f, r.end.y + 2 * f, r.size.x - 2 * f, FOOTER * f - 4 * f)
+
+func _key_footer(root: Control, r: Rect2, f: float) -> Label:
+	var fr := _footer_rect(r, f)
+	var plate := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.035, 0.032, 0.03, 0.96)
+	sb.border_color = Color(0.30, 0.27, 0.23, 0.9)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(2)
+	plate.add_theme_stylebox_override("panel", sb)
+	plate.position = fr.position
+	plate.size = fr.size
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(plate)
 	var l := _label("", int(14 * f), IVORY)
-	l.add_theme_constant_override("outline_size", maxi(3, roundi(5 * f)))
-	l.position = r.position + Vector2(4, r.size.y - 20 * f)
-	l.size = Vector2(r.size.x - 6 * f, 18 * f)
+	l.add_theme_constant_override("outline_size", 2)
+	l.position = fr.position
+	l.size = fr.size
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.clip_text = true
 	l.z_index = 3
 	root.add_child(l)

@@ -68,6 +68,17 @@ func _run() -> void:
 	check(absf(hud.left_piece.texture.get_width() - hud.left_piece.size.x) <= 1.0 and absf(hud.right_piece.texture.get_width() - hud.right_piece.size.x) <= 1.0, "Corner art draws 1:1 at 1080p")
 	check(hud.key_labels["skill_1"].text == "Q" and hud.key_labels["skill_5"].text == "T" and hud.key_labels["skill_6"].text == "" and int(hud.mouse_glyphs["skill_6"].get_meta("button")) == 3 and hud.key_labels["potion_3"].text == "3", "Key plates show the live bindings (Q..T, 1..5)")
 	check(hud.bar_slots.size() == 8 and hud.potion_slots.size() == 5, "5 flask slots + 8 skill slots")
+	var foot_ok := true
+	for s in hud.bar_slots + hud.potion_slots:
+		var r: Rect2 = s["rect"]
+		var lbl: Label = hud.key_labels[hud.SLOT_ACTIONS[s["idx"]] if hud.bar_slots.has(s) else "potion_%d" % (s["idx"] + 1)]
+		foot_ok = foot_ok and lbl.position.y >= r.end.y and lbl.position.y < r.end.y + 8.0 and absf(lbl.position.x + lbl.size.x * 0.5 - r.get_center().x) < 2.0
+	check(foot_ok, "Every slot has its own key footer plate directly under it (approved close-ups)")
+	await process_frame
+	if hud.quest_panel != null and hud.quest_panel.visible:
+		var need: float = 0.0
+		for c in hud.quest_box.get_children(): need += c.get_combined_minimum_size().y
+		check(hud.quest_panel.size.y < need + hud.quest_box.get_child_count() * 2.0 + 24.0 and hud.quest_panel.size.y >= need, "Quest panel hugs its quests (%.0f px for %.0f px of text)" % [hud.quest_panel.size.y, need])
 	var order := []
 	for i in 8: order.append(hud.kb.key_label(hud.SLOT_ACTIONS[i]))
 	check(order == ["Q", "W", "E", "R", "T", "LMB", "MMB", "RMB"], "Bottom row Q W E R T, top row LMB MMB RMB (%s)" % [order])

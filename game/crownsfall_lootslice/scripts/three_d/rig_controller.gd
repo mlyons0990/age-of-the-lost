@@ -61,6 +61,15 @@ const WALK_SPEED := 4.3
 const RUN_SPEED := 6.7
 const DODGE_SPEED := 10.5
 const GRAVITY := 24.0
+## Locomotion feel: the hero eases into and out of a stride instead of snapping 0 <-> full speed (no foot slide
+## on the first and last steps), and the stride clip plays at the speed he actually covers ground.
+const LOCO_ACCEL := 24.0
+const LOCO_DECEL := 30.0
+const LOCO_IDLE_BELOW := 0.55        # m/s: below this (and no input) the idle takes over
+const HIT_FLINCH := preload("res://scripts/three_d/hit_flinch_modifier.gd")
+var hit_flinch: SkeletonModifier3D = null
+var wrist_rest: SkeletonModifier3D = null
+var wrist_target := 1.0
 
 var animation: AnimationPlayer = null
 var body: Node3D
@@ -416,8 +425,44 @@ func _setup_arm_carry() -> void:
 	arm_carry = ARM_CARRY.new()
 	arm_carry.name = "ArmCarryModifier"
 	sk.add_child(arm_carry)
+	var wrist := _sword_hand_rest(sk)
+	if wrist != Quaternion.IDENTITY:
+		rots[PILOT_ARM_BONES.find(PILOT_SWORD_HAND)] = wrist
 	arm_carry.setup(sk, PILOT_ARM_BONES, rots)
 	arm_carry.influence = 0.0
+	# The idle keeps its own breathing arms, but the sword hand gets the same resting grip as the carry pose:
+	# the library idle holds the blade level and pointing straight back, which reads as a broken wrist.
+	if wrist != Quaternion.IDENTITY:
+		wrist_rest = ARM_CARRY.new()
+		wrist_rest.name = "SwordWristModifier"
+		sk.add_child(wrist_rest)
+		wrist_rest.setup(sk, [PILOT_SWORD_HAND], [wrist])
+		wrist_rest.influence = 1.0
+	hit_flinch = HIT_FLINCH.new()
+	hit_flinch.name = "HitFlinchModifier"
+	sk.add_child(hit_flinch)
+	hit_flinch.setup(sk)
+
+## Local rotation for the sword hand that holds the blade low at his side, tip angled forward and down (a
+## soldier's carry), computed from the current pose so it works for any wrist bind orientation.
+func _sword_hand_rest(sk: Skeleton3D) -> Quaternion:
+	if pilot_blade.is_empty():
+		_prepare_pilot_blade()
+	if pilot_blade.is_empty():
+		return Quaternion.IDENTITY
+	var hb := sk.find_bone(PILOT_SWORD_HAND)
+	var g := sk.get_bone_global_pose(hb)
+	var blade: Vector3 = (g.basis * ((pilot_blade["tip"] as Vector3) - (pilot_blade["hilt"] as Vector3))).normalized()
+	var fwd := sk.get_bone_global_pose(sk.find_bone("LeftToeBase")).origin - sk.get_bone_global_pose(sk.find_bone("LeftFoot")).origin
+	var side := sk.get_bone_global_pose(sk.find_bone("RightUpLeg")).origin - sk.get_bone_global_pose(sk.find_bone("LeftUpLeg")).origin
+	fwd.y = 0.0; side.y = 0.0
+	if fwd.length() < 0.001 or side.length() < 0.001:
+		return Quaternion.IDENTITY
+	var want := (fwd.normalized() * SWORD_REST_DIR.x + Vector3.DOWN * SWORD_REST_DIR.y + side.normalized() * SWORD_REST_DIR.z).normalized()
+	var turned := Basis(Quaternion(blade, want)) * g.basis
+	var parent_basis := sk.get_bone_global_pose(sk.get_bone_parent(hb)).basis
+	return (parent_basis.inverse() * turned).get_rotation_quaternion().normalized()
+const SWORD_REST_DIR := Vector3(0.55, 1.0, 0.22)   # forward, down, outward
 
 ## Copy of `src` keeping only keys in [t0, t1], shifted to start at 0.
 static func _trimmed(src: Animation, t0: float, t1: float) -> Animation:
@@ -454,6 +499,7 @@ func _play(clip: String) -> void:
 		animation.play(clip_names[clip], 0.16, speed)
 		anim_state = clip
 		arm_carry_target = float(PILOT_CARRY_WEIGHT.get(clip, 0.0))
+		wrist_target = 1.0 if clip in ["Idle", "Walk", "Run", "Stroll"] else 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo():
@@ -605,6 +651,8 @@ func _dodge() -> void:
 func _physics_process(delta: float) -> void:
 	if arm_carry != null:   # ease the arm layer in/out over ~0.2 s so clip changes don't pop
 		arm_carry.influence = move_toward(arm_carry.influence, arm_carry_target, delta * 5.0)
+	if wrist_rest != null:   # snaps off fast for attacks (the swing owns the wrist), eases back in after
+		wrist_rest.influence = move_toward(wrist_rest.influence, wrist_target, delta * (12.0 if wrist_target < wrist_rest.influence else 4.0))
 	attack_cd = maxf(0.0, attack_cd - delta)
 	mana = minf(max_mana, mana + mana_regen * delta)
 	for k in spell_cds.keys():
@@ -636,6 +684,8 @@ func _physics_process(delta: float) -> void:
 		sprint = false   # Shift is "attack in place" in click-to-move games
 		stroll = false
 		moving = _click_steer()
+	if animation != null and (dodge_t > 0.0 or attack_t > 0.0):
+		animation.speed_scale = 1.0
 	if dodge_t > 0.0:
 		dodge_t = maxf(0.0, dodge_t - delta)
 		if moving.length() > 0.1:
@@ -672,12 +722,28 @@ func _physics_process(delta: float) -> void:
 		if attack_t <= 0.0: anim_state = ""
 	else:
 		var move_speed := PILOT_STROLL_SPEED if stroll else (RUN_SPEED if sprint else WALK_SPEED)
-		velocity.x = moving.x * move_speed
-		velocity.z = moving.z * move_speed
-		if moving.length() > 0.1:
-			_play("Stroll" if stroll else ("Run" if sprint else "Walk"))
+		var want_speed := move_speed
+		if click_to_move and attack_target == null and move_target.is_finite():
+			# ease off on the final steps so he plants and stops on the clicked spot instead of skidding past it
+			var left := Vector2(move_target.x - global_position.x, move_target.z - global_position.z).length()
+			want_speed = minf(move_speed, sqrt(2.0 * LOCO_DECEL * maxf(0.0, left - ARRIVE_RADIUS)) + 0.9)
+		var flat := Vector2(velocity.x, velocity.z)
+		flat = flat.limit_length(move_speed)   # a roll or dash hands back control at normal speed, no skid
+		var goal := Vector2(moving.x, moving.z) * want_speed
+		flat = flat.move_toward(goal, (LOCO_ACCEL if goal.length() >= flat.length() else LOCO_DECEL) * delta)
+		velocity.x = flat.x
+		velocity.z = flat.y
+		var ground := flat.length()
+		var loco := "Stroll" if stroll else ("Run" if sprint else "Walk")
+		if moving.length() > 0.1 or ground > LOCO_IDLE_BELOW:
+			if moving.length() <= 0.1 and anim_state in ["Walk", "Run", "Stroll"]:
+				loco = anim_state              # coasting to a stop: keep the stride, just slower
+			_play(loco)
+			if animation != null:
+				animation.speed_scale = clampf(ground / maxf(0.1, move_speed), 0.45, 1.0)
 		else:
 			_play("Idle")
+			if animation != null: animation.speed_scale = 1.0
 	if moving.length() > 0.1 and dodge_t <= 0.0 and attack_t <= 0.0:
 		last_face = moving
 	if last_face.length() > 0.0:
@@ -698,6 +764,8 @@ func receive_damage(damage: float) -> void:
 	if invulnerable > 0.0: return
 	hp = maxf(0.0, hp - damage)
 	health_changed.emit(hp, max_hp)
+	if hit_flinch != null and hp > 0.0:
+		hit_flinch.kick(clampf(damage / maxf(1.0, max_hp) * 6.0, 0.45, 1.0))
 	if hp <= 0.0 and death_handler.is_valid():
 		death_handler.call()
 		return
@@ -707,6 +775,7 @@ func receive_damage(damage: float) -> void:
 		health_changed.emit(hp, max_hp)
 
 func play_death() -> void:
+	if animation != null: animation.speed_scale = 1.0
 	if clip_names.has("Death"): _play("Death")
 	else: _play("Idle")
 

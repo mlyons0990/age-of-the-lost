@@ -5,10 +5,11 @@ extends Control
 ## closes, mouse wheel zooms, drag pans, hovering a marker names it. Clicking a discovered zone on the world map opens
 ## its zone map. Exploration is saved per zone in the [map] section of the one save file.
 const SAVE := preload("res://scripts/three_d/aotl_save.gd")
-const GOLD := Color("d9b46a")
-const GOLD_DIM := Color("8f7444")
-const IVORY := Color("efe6cf")
-const INK := Color(0.045, 0.04, 0.04, 0.96)
+const GOLD := Color("d4b06a")          # approved dark iron + darker gold palette (ui_skin.gd)
+const GOLD_DIM := Color("7d6338")
+const GOLD_LINE := Color(0.55, 0.43, 0.24, 0.9)
+const IVORY := Color("e8dfca")
+const INK := Color(0.068, 0.064, 0.060, 0.97)
 const FOG_CELL := 160.0            # zone painting px per exploration cell
 const REVEAL_PX := 1000.0          # explored radius around the hero
 
@@ -335,15 +336,17 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, 0.55))
 	var frame := Rect2(Vector2(40, 34), vs - Vector2(80, 68))
 	draw_rect(frame, INK)
-	draw_rect(frame, GOLD, false, 2.0)
-	draw_rect(frame.grow(-6), GOLD_DIM, false, 1.0)
+	draw_rect(frame.grow(1.0), Color(0.20, 0.185, 0.17), false, 2.0)
+	draw_rect(frame.grow(-4), GOLD_LINE, false, 1.0)
+	for at in [frame.grow(-4).position, Vector2(frame.grow(-4).end.x, frame.grow(-4).position.y), frame.grow(-4).end, Vector2(frame.grow(-4).position.x, frame.grow(-4).end.y)]:
+		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -4), at + Vector2(4, 0), at + Vector2(0, 4), at + Vector2(-4, 0)]), GOLD)
 	for t in tabs:
 		var r: Rect2 = tabs[t]; var on: bool = t == mode
-		draw_rect(r, Color(0.16, 0.12, 0.07, 0.95) if on else Color(0.08, 0.07, 0.06, 0.9))
-		draw_rect(r, GOLD if on else GOLD_DIM, false, 1.5)
+		draw_rect(r, Color(0.11, 0.10, 0.092, 0.98) if on else Color(0.068, 0.064, 0.060, 0.95))
+		draw_rect(r, GOLD_LINE if on else Color(GOLD_DIM, 0.7), false, 1.0)
 		_text(r.position + Vector2(r.size.x * 0.5, 25), "ZONE MAP" if t == "zone" else "WORLD MAP", 17, GOLD if on else Color("a8977a"), true)
-	draw_rect(close_rect, Color(0.1, 0.08, 0.07), true)
-	draw_rect(close_rect, GOLD_DIM, false, 1.5)
+	draw_rect(close_rect, Color(0.068, 0.064, 0.060), true)
+	draw_rect(close_rect, GOLD_DIM, false, 1.0)
 	_text(close_rect.get_center() + Vector2(0, 8), "✕", 20, IVORY, true)
 	_text(Vector2(close_rect.position.x - 20, frame.position.y + 44), HINT, 14, Color("a8977a"), false, HORIZONTAL_ALIGNMENT_RIGHT)
 	if mode == "zone": _draw_zone()

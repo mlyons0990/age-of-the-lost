@@ -2,8 +2,8 @@ extends CanvasLayer
 ## Waypoint travel window (opens when the hero walks onto a waypoint they clicked). Lists every waypoint by zone in
 ## travel order for the current act; unlocked ones are clickable, the rest are counted ("N more to discover"). Esc, the close button or walking away closes it.
 signal travel_requested(id: String)
-const GOLD := Color("e8b85c")
-const IVORY := Color("efe6d2")
+const GOLD := Color("d4b06a")          # approved dark iron + darker gold palette (ui_skin.gd)
+const IVORY := Color("e8dfca")
 var net                      # waypoints.gd
 var current_id := ""
 var panel: PanelContainer
@@ -19,8 +19,8 @@ func _init(network, here_id: String) -> void:
 func _ready() -> void:
 	panel = PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.06, 0.07, 0.94)
-	sb.border_color = Color("9b7a44"); sb.set_border_width_all(2); sb.set_corner_radius_all(6)
+	sb.bg_color = Color(0.068, 0.064, 0.060, 0.96)
+	sb.border_color = Color(0.55, 0.43, 0.24, 0.9); sb.set_border_width_all(1); sb.set_corner_radius_all(1)
 	sb.content_margin_left = 18; sb.content_margin_right = 18; sb.content_margin_top = 12; sb.content_margin_bottom = 14
 	sb.shadow_color = Color(0, 0, 0, 0.6); sb.shadow_size = 12
 	panel.add_theme_stylebox_override("panel", sb)

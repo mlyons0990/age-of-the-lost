@@ -47,3 +47,9 @@ The tooltip uses separate school and shape labels on one row, colored effect lab
 The pinned cutout source, crop builder and runtime registration are kept separately. Source build instructions are in the artwork repository. Run the standard Crownsfall fixture with `--shot=/absolute/path/hud.jpg` and optionally `--drained-shot=/absolute/path/drained.jpg` for a real full and partially drained comparison.
 
 Godot 4.6.3 passed 38 checks at both 1920×1080 and 1280×720 on the combined Act 1 stack. The full and partially drained captures verify the new art and tooltip in Crownsfall. Checkpoints include equal square glass bounds, transparent mattes, one-line element tags, contrasting element and damage colors, and clearance from the mana value. The launcher reported the expected software-renderer VSync and 2D MSAA warnings. Final owner visual signoff remains open.
+
+### Current-base reconciliation
+
+The HUD draft incorporates Game base `fe1f54d3f55c622eb7c50cc02770f2f3acef6c76`. It preserves the upstream minimap and quest-panel treatment, including the tracker height fix. The lower bar follows the owner's single visible Q–T row and keeps the other three skills configurable in bindings. The merge also preserves the upstream encounter toast wording.
+
+After reconciliation, the Godot Crownsfall fixture still passed 38 checks at both resolutions. The updated HUD regression passed 75 checks in the Mage, Knight, and legacy rigs, including rebinding, resource drain, click-to-move, and potion and spell controls. The game was tested on the combined Act 1 review workspace. These are HUD checks rather than a full campaign release signoff.

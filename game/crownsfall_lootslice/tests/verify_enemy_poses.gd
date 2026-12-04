@@ -35,6 +35,15 @@ func _run() -> void:
 	await _wait(1.6)
 	var g = lab.game
 	var p = lab.player
+	# Act I families painted 12-04: six poses each, and every Act I foe now drawn with its own family art
+	var MS = load("res://scripts/game/monster.gd")
+	for fam in ["golem", "clockwork", "ghoul", "wisp", "acolyte", "eel", "crab", "treant", "riftbeast"]:
+		var ps: Dictionary = MS._load_poses(fam)
+		check(["idle", "walk", "windup", "strike", "hit", "death"].all(func(k): return ps.has(k)), "%s has all six painted poses" % fam)
+	var mt: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/monster_types.json"))
+	for k in ["bellwater_mills_2", "riftscar_moor_0", "hollowmere_0", "hollowmere_1", "first_anchor_chamber_0", "sunken_chapel_1", "wreckers_strand_1", "silverroot_grove_2", "first_rift_2", "silverroot_grove_0", "lanternfall_cliffs_2"]:
+		check(String(mt[k]["art"]) not in ["slime", "revenant", "brute"], "%s (%s) uses its own art: %s" % [k, mt[k]["name"], mt[k]["art"]])
+	check(float(mt["crownsfall_citadel_2"]["hp"]) == 130.0 and float(mt["riftscar_moor_boss"]["hp"]) == 202.0, "Re-drawn heavy foes keep their old stats (Unmade Guard, Clockwork Centurion)")
 	for key in ["slime", "revenant", "brute"]:
 		p.global_position = lab.zone_px_to_world(5900, 1650) + Vector3.UP * 0.08; lab.zone_last_ok = p.global_position
 		for m in g.monsters.duplicate():

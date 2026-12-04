@@ -15,6 +15,12 @@ const POSE_DIR := "res://assets/enemies/poses/"
 const POSE_NAMES := ["idle", "walk", "windup", "strike", "hit", "death"]
 const IDLE_POSE_PX := 512.0
 static var _pose_cache := {}
+static var _walk_cache := {}
+## Looping walk cycles cut from video (tools/cut_walk_cycles.py): <art>_walk_NN.png, played in step with ground speed.
+const WALK_STRIDE_S := 1.05     # seconds per stride at the type's own run speed
+var walk_frames: Array = []
+var walk_phase := 0.0
+var walk_idx := -1
 var poses := {}
 var pose := ""
 var hit_pose_t := 0.0
@@ -144,6 +150,13 @@ static func type_def(key: String) -> Dictionary:
 static func art_key(key: String) -> String:
 	return key if TEX.has(key) else String(type_def(key).get("art", "slime"))
 
+## Starter enemies painted 12-03 (wolf, bandit, bruiser, rat, boar, skeleton, archer, spider) have poses only: their
+## idle pose is the base texture.
+static func base_tex(ak: String) -> Texture2D:
+	if TEX.has(ak): return TEX[ak]
+	var p := _load_poses(ak)
+	return p.get("idle", TEX["slime"])
+
 var type_tint := Color.WHITE
 const HEIGHT_M := {"slime": 1.15, "revenant": 2.05, "brute": 2.45}
 const SPEED_M := {"slime": 3.2, "revenant": 3.6, "brute": 2.7}
@@ -164,6 +177,7 @@ var max_hp := 30.0
 var hp := 30.0
 var dmg := 7.0
 var reach := 1.4
+var ranged := false              # archers: aim at where the hero stands, loose after the draw (dodgeable)
 var atk_cd_base := 1.4
 var wind_time := 0.45
 var speed := 3.0
@@ -214,6 +228,8 @@ func setup(key: String, lvl: int, is_elite := false, is_boss := false) -> void:
 	atk_cd_base = float(e["atk_cd"])
 	wind_time = float(e["wind"]) * (1.25 if boss else 1.0)
 	reach = 1.0 + float(e["range"]) * 0.45 + (0.6 if boss else 0.0)
+	ranged = bool(e.get("ranged", false))
+	if ranged: reach = float(e.get("shot_range", 7.5))
 	speed = float(e.get("speed_m", SPEED_M.get(key, 3.0))) * (0.85 if boss else 1.0)
 	xp_value = int(round(float(e["xp"]) * 12.0 * (1.0 + 0.25 * (level - 1)) * (25.0 if boss else (3.0 if elite else 1.0))))
 	ename = String(e["name"])
@@ -241,14 +257,15 @@ func _ready() -> void:
 	sprite = Sprite3D.new()
 	var ak := art_key(type_key)
 	poses = _load_poses(ak)
-	sprite.texture = TEX[ak]
+	walk_frames = _load_walk(ak)
+	sprite.texture = base_tex(ak)
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	sprite.shaded = false
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	sprite.pixel_size = height_m / float(TEX[ak].get_height())
+	sprite.pixel_size = height_m / float(sprite.texture.get_height())
 	sprite.centered = true
-	sprite.offset = Vector2(0, TEX[ak].get_height() * 0.5)
+	sprite.offset = Vector2(0, sprite.texture.get_height() * 0.5)
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if not poses.is_empty():
 		sprite.pixel_size = height_m / IDLE_POSE_PX
@@ -305,6 +322,26 @@ static func _load_poses(key: String) -> Dictionary:
 	_pose_cache[key] = out
 	return out
 
+static func _load_walk(key: String) -> Array:
+	if _walk_cache.has(key): return _walk_cache[key]
+	var out := []
+	for i in 64:
+		var path := POSE_DIR + "%s_walk_%02d.png" % [key, i]
+		if not ResourceLoader.exists(path): break
+		out.append(load(path))
+	_walk_cache[key] = out
+	return out
+
+## Advance the walk cycle by ground speed (feet keep pace with the slide) and show its frame.
+func _walk_step(delta: float) -> void:
+	walk_phase = fposmod(walk_phase + delta * (velocity_hint / maxf(0.5, speed)) / WALK_STRIDE_S, 1.0)
+	var i := int(walk_phase * walk_frames.size()) % walk_frames.size()
+	if pose == "walk" and i == walk_idx: return
+	pose = "walk"; walk_idx = i
+	var tex: Texture2D = walk_frames[i]
+	sprite.texture = tex
+	sprite.offset = Vector2(0, tex.get_height() * 0.5)
+
 ## Show one painted pose, bottom-centred on the monster's feet.
 func _set_pose(p: String) -> void:
 	if poses.is_empty() or p == pose: return
@@ -320,6 +357,7 @@ func _pick_pose() -> String:
 	if state == "wind": return "windup"
 	if state == "recover" and lunge > 0.25: return "strike"
 	if state in ["chase", "leash"] and velocity_hint > 0.2:
+		if not walk_frames.is_empty(): return "walk_cycle"
 		return "walk" if int(t * 3.2 + phase) % 2 == 0 else "idle"   # two-step walk cycle
 	return "idle"
 
@@ -421,7 +459,9 @@ func _process(delta: float) -> void:
 			if dead_t > 1.5: queue_free()
 		return
 	hit_pose_t = maxf(0.0, hit_pose_t - delta)
-	_set_pose(_pick_pose())
+	var want := _pick_pose()
+	if want == "walk_cycle": _walk_step(delta)
+	else: _set_pose(want)
 	flash = maxf(0.0, flash - delta)
 	lunge = maxf(0.0, lunge - delta * 3.5)
 	var base_col := (Color(1.0, 0.86, 0.92) if boss else (Color(1.0, 0.95, 0.85) if elite else Color.WHITE)) * type_tint
@@ -431,6 +471,7 @@ func _process(delta: float) -> void:
 	elif slow_t > 0.0: sprite.modulate = sprite.modulate.lerp(Color(0.7, 0.85, 1.25), 0.35)
 	elif burn_left > 0.0: sprite.modulate = sprite.modulate.lerp(Color(1.5, 0.85, 0.55), 0.25 + 0.1 * sin(t * 12.0))
 	var bob := sin(t * (5.0 if state == "chase" else 2.0) + phase) * (0.05 if state == "chase" else 0.025) * height_m
+	if pose == "walk": bob *= 0.0 if not walk_frames.is_empty() else 1.0       # the cycle carries its own bounce
 	sprite.position = Vector3(0, bob, 0)
 	sprite.rotation.z = 0.0
 	if state == "wind": sprite.position.y -= 0.04 * height_m
@@ -462,9 +503,10 @@ func _physics_process(delta: float) -> void:
 			_face(to_hero)
 			if boss and slam_cd <= 0.0 and dist < 9.0:
 				_begin_wind("slam", hero.global_position); return
-			if dist <= reach and atk_cd <= 0.0:
-				_begin_wind("strike", hero.global_position); return
-			if dist > reach * 0.8:
+			var clear: bool = not ranged or director.can_see(global_position, hero.global_position)
+			if dist <= reach and atk_cd <= 0.0 and clear:
+				_begin_wind("shot" if ranged else "strike", hero.global_position); return
+			if dist > reach * 0.8 or not clear:
 				_chase(hero.global_position, delta)
 		"wind":
 			wind_left -= delta
@@ -479,13 +521,16 @@ func _begin_wind(kind: String, at: Vector3) -> void:
 	state = "wind"
 	wind_kind = kind
 	wind_left = wind_time * (1.8 if kind == "slam" else 1.0)
-	wind_at = at if kind == "slam" else global_position
+	wind_at = at if kind in ["slam", "shot"] else global_position
 	tele.visible = true
 	_update_tele()
 
+func _tele_radius() -> float:
+	return 3.0 if wind_kind == "slam" else (1.1 if wind_kind == "shot" else reach + 0.25)
+
 func _update_tele() -> void:
-	var r := 3.0 if wind_kind == "slam" else reach + 0.25
-	var centre := wind_at if wind_kind == "slam" else global_position
+	var r := _tele_radius()
+	var centre := wind_at if wind_kind in ["slam", "shot"] else global_position
 	tele.global_position = Vector3(centre.x, centre.y + 0.05, centre.z)
 	tele.scale = Vector3(r * 2.0, 1, r * 2.0)
 	var total := wind_time * (1.8 if wind_kind == "slam" else 1.0)
@@ -495,16 +540,33 @@ func _update_tele() -> void:
 func _strike(hero: Node3D) -> void:
 	tele.visible = false
 	lunge = 1.0
-	var centre := wind_at if wind_kind == "slam" else global_position
-	var r := 3.0 if wind_kind == "slam" else reach + 0.25
+	var centre := wind_at if wind_kind in ["slam", "shot"] else global_position
+	var r := _tele_radius()
 	var d := Vector2(hero.global_position.x - centre.x, hero.global_position.z - centre.z).length()
 	if d <= r + 0.3:
 		director.damage_hero(dmg * (1.6 if wind_kind == "slam" else 1.0), self)
-	director.strike_fx(centre, r, wind_kind == "slam")
+	if wind_kind == "shot": _arrow_fx(centre)
+	else: director.strike_fx(centre, r, wind_kind == "slam")
 	if wind_kind == "slam": slam_cd = 6.0
 	atk_cd = atk_cd_base
 	state = "recover"
 	wind_left = 0.35
+
+## A quick arrow streak from the bow to the aimed spot.
+func _arrow_fx(to: Vector3) -> void:
+	var a := MeshInstance3D.new()
+	var bm := BoxMesh.new(); bm.size = Vector3(0.05, 0.05, 0.9)
+	a.mesh = bm
+	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color(0.92, 0.85, 0.7)
+	a.material_override = m
+	get_parent().add_child(a)
+	var from := global_position + Vector3.UP * height_m * 0.62
+	var end := to + Vector3.UP * 0.9
+	a.global_position = from
+	if from.distance_to(end) > 0.1: a.look_at(end, Vector3.UP)
+	var tw := a.create_tween()
+	tw.tween_property(a, "global_position", end, clampf(from.distance_to(end) / 28.0, 0.08, 0.3))
+	tw.tween_callback(a.queue_free)
 
 func _face(dir: Vector3) -> void:
 	if absf(dir.x) > 0.05: sprite.flip_h = dir.x < 0.0

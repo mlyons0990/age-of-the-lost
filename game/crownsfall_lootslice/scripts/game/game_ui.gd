@@ -9,10 +9,10 @@ const GD := preload("res://scripts/game_data.gd")
 const SAVE := preload("res://scripts/three_d/aotl_save.gd")
 const SKIN := preload("res://scripts/game/ui_skin.gd")
 const ART := preload("res://scripts/art_library.gd")
-const GOLD := Color("d9b46a")
-const GOLD_DIM := Color("8f7444")
-const IVORY := Color("efe6cf")
-const MUTED := Color("a8977a")
+const GOLD := Color("d4b06a")
+const GOLD_DIM := Color("7d6338")
+const IVORY := Color("e8dfca")
+const MUTED := Color("9a8c74")
 const CELL := 48.0
 const SLOT := 56.0
 const POTION_PRICE := {"health": 20, "mana": 20}
@@ -38,6 +38,7 @@ var char_tab := "offense"
 var hover_item: Dictionary = {}
 var tip: PanelContainer
 var tip_label: RichTextLabel
+var tip_box: VBoxContainer
 var doll_vp: SubViewport
 var doll_cam: Camera3D
 var doll_box: Control
@@ -45,8 +46,8 @@ var doll_box: Control
 func setup(director) -> void:
 	dir = director
 	layer = 30
-	font = load("res://assets/fonts/LiberationSerif-Bold.ttf")
-	font_r = load("res://assets/fonts/LiberationSerif-Regular.ttf")
+	font = SKIN.fonts()[0]
+	font_r = SKIN.fonts()[1]
 	root = Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,7 +56,7 @@ func setup(director) -> void:
 	toasts.alignment = BoxContainer.ALIGNMENT_BEGIN
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toasts.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	toasts.position = Vector2(-500, 150)
+	toasts.position = Vector2(-500, 166)
 	toasts.size = Vector2(1000, 300)
 	toasts.add_theme_constant_override("separation", 4)
 	root.add_child(toasts)
@@ -82,17 +83,11 @@ func setup(director) -> void:
 	tip.add_theme_stylebox_override("panel", SKIN.tooltip_box())
 	tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tip.visible = false
-	tip_label = RichTextLabel.new()
-	tip_label.bbcode_enabled = true
-	tip_label.fit_content = true
-	tip_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	tip_label.custom_minimum_size = Vector2(300, 0)
-	tip_label.add_theme_font_override("normal_font", font_r)
-	tip_label.add_theme_font_override("bold_font", font)
-	tip_label.add_theme_font_size_override("normal_font_size", 16)
-	tip_label.add_theme_font_size_override("bold_font_size", 18)
-	tip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tip.add_child(tip_label)
+	tip_box = VBoxContainer.new()
+	tip_box.add_theme_constant_override("separation", 0)
+	tip_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip.add_child(tip_box)
+	tip_label = _tip_rich()
 	add_child(tip)
 
 # ---------------- small widgets ----------------
@@ -179,7 +174,14 @@ func over_ui(m: Vector2) -> bool:
 func toast(text: String, col := IVORY, secs := 2.5, size := 24) -> void:
 	var l := _label(text, size, col)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(1000, 0)
+	# a soft dark backing hugging the text keeps stacked notices readable over bright painted zones
+	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.03, 0.02, 0.02, 0.5)
+	bg.set_corner_radius_all(8)
+	bg.content_margin_left = 18; bg.content_margin_right = 18
+	bg.content_margin_top = 1; bg.content_margin_bottom = 2
+	l.add_theme_stylebox_override("normal", bg)
 	toasts.add_child(l)
 	while toasts.get_child_count() > 5: toasts.get_child(0).free()
 	var tw := l.create_tween()
@@ -335,114 +337,63 @@ func shop_open() -> bool: return panel_kind == "shop"
 
 var slot_rects := {}
 var bag_origin := Vector2.ZERO
-var doll_rect := Rect2()
+var stats_y := 0.0
 const SLOT_ART := {"helm": "slot_helm", "amulet": "slot_amulet", "armor": "slot_armor", "gloves": "slot_gloves", "ring1": "slot_ring",
 	"weapon": "slot_weapon", "offhand": "slot_offhand", "belt": "slot_belt", "boots": "slot_boots", "ring2": "slot_ring"}
+const INV_SIZE := Vector2(520, 744)
+const U := 52.0                      # equipment grid unit
+const UG := 10.0                     # gap between equipment slots
 
+## Inventory (owner 12-03, after the PoE 2 reference): no hero figure. Weapon (tall) left, off hand (tall) right;
+## helmet over body armour over belt in the middle; rings either side of the armour with the amulet above the right
+## ring; gloves bottom left, boots bottom right. The bag grid below.
 func _build_inventory() -> void:
-	var w := SKIN.window("tall", "INVENTORY")
+	var w := SKIN.window("tall", "Inventory", INV_SIZE)
 	inv = w["root"]
 	inv.visible = false
 	root.add_child(inv)
 	(w["close"] as TextureButton).pressed.connect(func(): inv.visible = false; tip.visible = false; if shop_open(): close_panel())
 	var content: Control = w["content"]
 	inv_draw = Control.new()
-	inv_draw.position = Vector2(0, 4)
-	inv_draw.size = Vector2(content.size.x, content.size.y - 4)
+	inv_draw.position = Vector2(0, 0)
+	inv_draw.size = content.size
 	inv_draw.mouse_filter = Control.MOUSE_FILTER_STOP
 	inv_draw.draw.connect(_draw_inv)
 	inv_draw.gui_input.connect(_inv_input)
 	inv_draw.mouse_exited.connect(func(): tip.visible = false; hover_item = {})
 	content.add_child(inv_draw)
-	var cx := content.size.x * 0.5
-	doll_rect = Rect2(cx - 140, 6, 280, 340)
-	_layout_slots(cx)
-	bag_origin = Vector2(cx - SYS.WIDTH * CELL * 0.5, inv_draw.size.y - SYS.HEIGHT * CELL - 2)
-	_build_doll()
+	_layout_slots(content.size.x)
+	bag_origin = Vector2((content.size.x - SYS.WIDTH * CELL) * 0.5, stats_y + 40)
 	# the character sheet is its own window on the left
-	var cw := SKIN.window("tall", "CHARACTER")
+	var cw := SKIN.window("tall", "Character")
 	char_win = cw["root"]
 	char_win.visible = false
 	root.add_child(char_win)
 	(cw["close"] as TextureButton).pressed.connect(func(): char_win.visible = false; tip.visible = false)
 	char_page = cw["content"]
 
-func _layout_slots(cx: float) -> void:
-	var lx := doll_rect.position.x - 14 - SLOT
-	var rx := doll_rect.end.x + 14
-	var y0 := doll_rect.position.y
-	var step := (doll_rect.size.y - SLOT) / 4.0
-	slot_rects = {}
-	var left := ["helm", "amulet", "armor", "gloves", "ring1"]
-	var right := ["weapon", "offhand", "belt", "boots", "ring2"]
-	for i in 5:
-		slot_rects[left[i]] = Rect2(lx, y0 + step * i, SLOT, SLOT)
-		slot_rects[right[i]] = Rect2(rx, y0 + step * i, SLOT, SLOT)
-
-## The live 3D hero in the equipment page: a camera in the game world that sees only the hero's render layer,
-## in front of him, over the painted shrine backdrop. Shows exactly what he wears, animated.
-func _build_doll() -> void:
-	doll_box = Control.new()
-	doll_box.position = doll_rect.position
-	doll_box.size = doll_rect.size
-	doll_box.clip_contents = true
-	doll_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inv_draw.add_child(doll_box)
-	var bg := TextureRect.new()
-	bg.texture = SKIN.tex("char_bg")
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	doll_box.add_child(bg)
-	var svc := SubViewportContainer.new()
-	svc.stretch = true
-	svc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	svc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	doll_box.add_child(svc)
-	doll_vp = SubViewport.new()
-	doll_vp.transparent_bg = true
-	doll_vp.msaa_3d = Viewport.MSAA_4X
-	doll_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
-	svc.add_child(doll_vp)
-	doll_cam = Camera3D.new()
-	doll_cam.cull_mask = DOLL_LAYER
-	doll_cam.fov = 26
-	var env := Environment.new()
-	env.background_mode = Environment.BG_CLEAR_COLOR
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.78, 0.72, 0.64)
-	env.ambient_light_energy = 1.0
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	doll_cam.environment = env
-	doll_vp.add_child(doll_cam)
-	var frame := Control.new()       # thin bronze edge over the 3D view
-	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.draw.connect(func(): frame.draw_rect(Rect2(Vector2.ZERO, frame.size), GOLD_DIM, false, 2.0))
-	doll_box.add_child(frame)
-
-func _doll_update() -> void:
-	var p = dir.lab.player
-	if p == null or not is_instance_valid(p): return
-	for n in p.find_children("*", "VisualInstance3D", true, false):
-		(n as VisualInstance3D).layers |= DOLL_LAYER
-	var base: Vector3 = p.global_position
-	var fwd := Vector3(0, 0, 1)
-	var sks: Array = p.find_children("*", "Skeleton3D", true, false)
-	if not sks.is_empty():
-		var sk := sks[0] as Skeleton3D
-		var h := sk.find_bone("Head"); var hf := sk.find_bone("headfront")
-		if h >= 0 and hf >= 0:
-			var d: Vector3 = sk.global_transform.basis * (sk.get_bone_global_pose(hf).origin - sk.get_bone_global_pose(h).origin)
-			d.y = 0.0
-			if d.length() > 0.001: fwd = d.normalized()
-	fwd = fwd.rotated(Vector3.UP, deg_to_rad(22.0))        # a three-quarter view reads armour and weapons best
-	doll_cam.global_position = base + fwd * 5.0 + Vector3.UP * 1.3
-	doll_cam.look_at(base + Vector3.UP * 0.98, Vector3.UP)
+func _layout_slots(width: float) -> void:
+	var x0 := (width - (8.0 * U + 4.0 * UG)) * 0.5
+	var y0 := 14.0
+	var cx := x0 + 3.0 * U + 2.0 * UG                 # centre column
+	var rx := x0 + 6.0 * U + 4.0 * UG                 # right column
+	var ring_y := y0 + 4.0 * U + UG                   # rings sit level with the bottom of the body armour
+	slot_rects = {
+		"weapon": Rect2(x0, y0, 2 * U, 4 * U),
+		"offhand": Rect2(rx, y0, 2 * U, 4 * U),
+		"helm": Rect2(cx, y0, 2 * U, 2 * U),
+		"armor": Rect2(cx, y0 + 2 * U + UG, 2 * U, 3 * U),
+		"belt": Rect2(cx, y0 + 5 * U + 2 * UG, 2 * U, U),
+		"ring1": Rect2(x0 + 2 * U + UG, ring_y, U, U),
+		"ring2": Rect2(x0 + 5 * U + 3 * UG, ring_y, U, U),
+		"amulet": Rect2(x0 + 5 * U + 3 * UG, ring_y - U - UG, U, U),
+		"gloves": Rect2(x0, y0 + 4 * U + 2 * UG, 2 * U, 2 * U),
+		"boots": Rect2(rx, y0 + 4 * U + 2 * UG, 2 * U, 2 * U),
+	}
+	stats_y = y0 + 6 * U + 2 * UG + 34
 
 func _process(_dt: float) -> void:
-	if inv != null and inv.visible: _doll_update()
+	pass
 
 ## Inventory on the right (I), character sheet on the left (C); both can be open together.
 func _show_inv(_tab := "") -> void:
@@ -487,35 +438,43 @@ func _draw_inv() -> void:
 	for slot in slot_rects:
 		var r: Rect2 = slot_rects[slot]
 		var it = st.gear.get(slot)
-		c.draw_texture_rect(SKIN.tex(SLOT_ART[slot]), r, false, Color(1, 1, 1) if it == null else Color(0.55, 0.52, 0.48))
-		if it != null:
+		c.draw_rect(r, Color(0.035, 0.033, 0.031, 0.95))
+		if it == null:
+			var t := SKIN.tex(SLOT_ART[slot])
+			c.draw_texture_rect(t, _fit(t, r.grow(-maxf(6.0, minf(r.size.x, r.size.y) * 0.18))), false, Color(0.55, 0.5, 0.42, 0.16))
+			c.draw_rect(r, Color(0.24, 0.22, 0.2), false, 1.0)
+		else:
+			c.draw_rect(r, Color(_rarity_col(it), 0.08))
 			var tex := _portrait(it)
-			if tex != null: c.draw_texture_rect(tex, _fit(tex, r.grow(-9)), false)
-			c.draw_rect(r.grow(-5), Color(_rarity_col(it), 0.9), false, 2.0)
-	# quick stats under the hero
+			if tex != null: c.draw_texture_rect(tex, _fit(tex, r.grow(-5)), false)
+			c.draw_rect(r, Color(_rarity_col(it), 0.75), false, 1.0)
+		if hover_item.get("slot_key", "") == slot: c.draw_rect(r, Color(1, 0.9, 0.6, 0.5), false, 1.0)
+	# quick stats
 	var s: Dictionary = st.stats()
-	var y := doll_rect.end.y + 30
 	var quick := [["Life", "%d" % int(s["max_hp"])], ["Mana", "%d" % int(s["max_mp"])],
 		["Spell" if st.class_id == "mage" else "Damage", "%d" % int(s["spell_power"] if st.class_id == "mage" else s["dmg"])], ["Armour", "%d" % int(s["armor"])]]
+	SKIN.draw_rule(c, Vector2(24, stats_y - 20), Vector2(w - 24, stats_y - 20))
 	for i in quick.size():
-		var x := 20.0 + i * (w - 40.0) / 4.0
-		c.draw_string(font_r, Vector2(x, y), quick[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, MUTED)
-		c.draw_string(font, Vector2(x + font_r.get_string_size(quick[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 8, y), quick[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, IVORY)
+		var x := 24.0 + i * (w - 48.0) / 4.0
+		c.draw_string(font_r, Vector2(x, stats_y), quick[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, MUTED)
+		c.draw_string(font, Vector2(x + font_r.get_string_size(quick[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 8, stats_y), quick[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, IVORY)
 	# bag
-	c.draw_string(font, bag_origin + Vector2(0, -10), "BAG", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, GOLD)
-	c.draw_string(font_r, bag_origin + Vector2(50, -10), "Gold %d   ·   Click: equip%s   ·   Right-click: salvage" % [st.gold, " / sell" if shop_open() else ""], HORIZONTAL_ALIGNMENT_RIGHT, SYS.WIDTH * CELL - 50, 14, MUTED)
-	var cell := SKIN.tex("cell")
-	for y2 in SYS.HEIGHT:
-		for x2 in SYS.WIDTH:
-			c.draw_texture_rect(cell, Rect2(bag_origin + Vector2(x2, y2) * CELL, Vector2(CELL, CELL)), false)
+	c.draw_string(font_r, bag_origin + Vector2(0, -10), "Gold  %d" % st.gold, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, GOLD)
+	c.draw_string(font_r, bag_origin + Vector2(0, -10), "Click: equip%s   ·   Right-click: salvage" % [" / sell" if shop_open() else ""], HORIZONTAL_ALIGNMENT_RIGHT, SYS.WIDTH * CELL, 13, MUTED)
+	var bag_r := Rect2(bag_origin, Vector2(SYS.WIDTH, SYS.HEIGHT) * CELL)
+	c.draw_rect(bag_r, Color(0.03, 0.028, 0.026, 0.95))
+	for x2 in range(1, SYS.WIDTH):
+		c.draw_line(bag_origin + Vector2(x2 * CELL, 0), bag_origin + Vector2(x2 * CELL, bag_r.size.y), Color(0.16, 0.15, 0.135), 1.0)
+	for y2 in range(1, SYS.HEIGHT):
+		c.draw_line(bag_origin + Vector2(0, y2 * CELL), bag_origin + Vector2(bag_r.size.x, y2 * CELL), Color(0.16, 0.15, 0.135), 1.0)
+	c.draw_rect(bag_r, Color(0.24, 0.22, 0.2), false, 1.0)
 	for it in st.bag:
-		var r := _bag_rect(it)
-		c.draw_rect(r.grow(-4), Color(0.04, 0.035, 0.03, 0.85))
-		c.draw_rect(r.grow(-4), Color(_rarity_col(it), 0.16))
+		var r := _bag_rect(it).grow(-1)
+		c.draw_rect(r, Color(_rarity_col(it), 0.10 if int(it.get("rarity", 0)) > 0 else 0.05))
 		var tex := _portrait(it)
-		if tex != null: c.draw_texture_rect(tex, _fit(tex, r.grow(-7)), false)
-		c.draw_rect(r.grow(-4), _rarity_col(it), false, 1.5)
-		if st.can_equip(it) != "": c.draw_rect(r.grow(-4), Color(0.5, 0.05, 0.05, 0.35))
+		if tex != null: c.draw_texture_rect(tex, _fit(tex, r.grow(-3)), false)
+		if st.can_equip(it) != "": c.draw_rect(r, Color(0.5, 0.05, 0.05, 0.3))
+		if hover_item.get("uid", "") == it.get("uid", "~"): c.draw_rect(r, Color(1, 0.9, 0.6, 0.45), false, 1.0)
 
 func _fit(tex: Texture2D, r: Rect2) -> Rect2:
 	var k := minf(r.size.x / tex.get_width(), r.size.y / tex.get_height())
@@ -537,6 +496,8 @@ func _inv_input(e: InputEvent) -> void:
 	var st = dir.state
 	if e is InputEventMouseMotion:
 		var hit := _item_at(e.position)
+		var hk := {} if hit.is_empty() else ({"slot_key": hit[1]} if hit[0] == "gear" else {"uid": hit[2].get("uid", "")})
+		if hk != hover_item: hover_item = hk; inv_draw.queue_redraw()
 		if hit.is_empty(): tip.visible = false; return
 		var it: Dictionary = hit[2]
 		var extra := ""
@@ -545,8 +506,6 @@ func _inv_input(e: InputEvent) -> void:
 			extra = ("[color=#ff7a6a]%s[/color]" % why) if why != "" else "Click to equip"
 			if shop_open(): extra = "Click to sell for %d gold" % st.sell_value(it)
 			extra += "\nRight-click to salvage (%d gold)" % st.sell_value(it)
-			var worn = st.gear.get(SYS.default_slot(it))
-			if worn != null: extra += "\n\n[color=#a8977a]Equipped:[/color] " + String(worn["name"]) + "\n" + GD.item_line(worn)
 		else:
 			extra = "Click to unequip"
 		_show_tip(it, extra)
@@ -570,14 +529,99 @@ func _inv_input(e: InputEvent) -> void:
 		inv_draw.queue_redraw()
 		if char_win.visible: _build_character()
 
+## Item tooltip (owner 12-03, after the PoE reference): a rarity-coloured header with the name (and the base type for
+## rare and legendary items), then centred blocks split by thin rules: item class and level, base properties,
+## requirement, affixes in blue, and the actions. Beside it, the item worn in that slot for comparison.
+const MOD_COL := Color("8f9bff")
 func _show_tip(it: Dictionary, extra := "") -> void:
-	var col := _rarity_col(it).to_html(false)
-	var rar: String = GD.RARITY[clampi(int(it.get("rarity", 0)), 0, 3)]["name"]
-	tip_label.text = "[b][color=#%s]%s[/color][/b]\n[color=#a8977a]%s %s · item level %d[/color]\n%s\n\n%s" % [col, it.get("name", "?"), rar, String(it.get("slot", "")).capitalize(), int(it.get("level", 1)), GD.item_line(it).replace(", ", "\n"), extra]
+	_clear(tip_box)
+	var row := HBoxContainer.new()                     # the worn item sits beside the hovered one (PoE comparison)
+	row.add_theme_constant_override("separation", 8)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	tip_box.add_child(row)
+	var worn = null
+	if dir.state.bag.any(func(b): return b.get("uid", "") == it.get("uid", "~")): worn = dir.state.gear.get(SYS.default_slot(it))
+	if worn != null:
+		var eq := _item_card(worn, "", true)
+		eq.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(eq)
+	var cur := _item_card(it, extra)
+	cur.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(cur)
+	tip.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	tip.visible = true
+	_place_item_tip()
+	_place_item_tip.call_deferred()                    # again once the new cards have measured themselves
+
+func _place_item_tip() -> void:
 	tip.reset_size()
 	var m := root.get_viewport().get_mouse_position()
-	tip.position = Vector2(clampf(m.x - tip.size.x - 18, 8, 99999), clampf(m.y + 10, 8, root.get_viewport_rect().size.y - tip.size.y - 8))
+	tip.position = Vector2(clampf(m.x - tip.size.x - 18, 8, 99999), clampf(m.y - 40, 8, root.get_viewport_rect().size.y - tip.size.y - 8))
+
+func _item_card(it: Dictionary, extra: String, equipped := false) -> Control:
+	var rarity := clampi(int(it.get("rarity", 0)), 0, 3)
+	var col := _rarity_col(it)
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", SKIN.flat(Color(0.02, 0.019, 0.018, 0.96), Color(col, 0.7), 1, Vector4(0, 0, 0, 10), 1))
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	v.custom_minimum_size = Vector2(340, 0)
+	card.add_child(v)
+	if equipped:
+		var tag := _label("EQUIPPED", 12, MUTED, false); tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(tag)
+	var head := PanelContainer.new()
+	head.add_theme_stylebox_override("panel", SKIN.flat(Color(col.darkened(0.82), 0.95), Color(col, 0.5), 0, Vector4(10, 6, 10, 6), 0))
+	var hv := VBoxContainer.new(); hv.add_theme_constant_override("separation", 0)
+	head.add_child(hv)
+	var base := String(SYS.NAMES.get(String(it.get("slot", "")), ""))
+	for line in ([String(it.get("name", "?"))] + ([base] if rarity >= 2 and base != "" else [])):
+		var l := _label(line, 18, col)
+		l.add_theme_constant_override("outline_size", 3)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hv.add_child(l)
+	v.add_child(head)
+	var body := func(bb: String):
+		var r := _tip_rich(); r.text = "[center]" + bb + "[/center]"; v.add_child(r)
+	var sep := func():
+		var d := Control.new(); d.custom_minimum_size = Vector2(0, 9)
+		d.draw.connect(func(): d.draw_line(Vector2(60, 4), Vector2(d.size.x - 60, 4), Color(col, 0.45), 1.0))
+		v.add_child(d)
+	var grey := "[color=#8c867c]%s[/color]"
+	var props: Array = ["%s" % (grey % String(it.get("slot", "")).capitalize())]
+	if float(it.get("dmg", 0)) > 0: props.append(grey % "Physical Damage: " + "[color=#ffffff]%d[/color]" % int(it["dmg"]))
+	if float(it.get("spell_power", 0)) > 0: props.append(grey % "Spell Power: " + "[color=#ffffff]%d[/color]" % int(it["spell_power"]))
+	if float(it.get("armor", 0)) > 0: props.append(grey % "Armour: " + "[color=#ffffff]%d[/color]" % int(it["armor"]))
+	body.call("\n".join(props))
+	sep.call()
+	body.call(grey % "Requires Level " + "[color=#ffffff]%d[/color]" % maxi(1, int(it.get("level", 1)) - 2) + grey % ("   ·   Item Level %d" % int(it.get("level", 1))))
+	var mods: Array = []
+	if float(it.get("hp", 0)) > 0: mods.append("+%d to maximum Life" % int(it["hp"]))
+	if float(it.get("crit", 0)) > 0: mods.append("+%.1f%% to Critical Strike Chance" % (float(it["crit"]) * 100.0))
+	for key in SYS.ATTRS:
+		if float(it.get(key, 0)) > 0: mods.append("+%d to %s" % [int(it[key]), String(key).capitalize()])
+	if not mods.is_empty():
+		sep.call()
+		body.call("[color=#%s]%s[/color]" % [MOD_COL.to_html(false), "\n".join(mods)])
+	if extra != "":
+		sep.call()
+		body.call("[font_size=13][color=#9a8c74]%s[/color][/font_size]" % extra)
+	return card
+
+func _tip_rich() -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(340, 0)
+	r.add_theme_font_override("normal_font", font_r)
+	r.add_theme_font_override("bold_font", font)
+	r.add_theme_font_size_override("normal_font_size", 15)
+	r.add_theme_font_size_override("bold_font_size", 16)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
 
 ## Character sheet (left window, C): portrait medallion, name, class, level and experience; six attribute plaques;
 ## the skills on the bar; Offense / Defence / Journey tabs with every number the game uses.
@@ -945,6 +989,11 @@ func _refresh_skill_detail() -> void:
 		sk_detail.add_child(b)
 
 func _tip_text(bb: String) -> void:
+	_clear(tip_box)
+	tip_box.add_theme_constant_override("separation", 0)
+	tip.add_theme_stylebox_override("panel", SKIN.tooltip_box())
+	tip_label = _tip_rich()
+	tip_box.add_child(tip_label)
 	tip_label.text = bb
 	tip.visible = true
 	tip.reset_size()

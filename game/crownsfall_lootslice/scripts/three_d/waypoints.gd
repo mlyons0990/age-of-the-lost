@@ -11,14 +11,32 @@ var unlocked := {}               # id -> true
 
 func _init() -> void:
 	world = JSON.parse_string(FileAccess.get_file_as_string("res://assets/zones/world.json"))
+	var nodes := {}
+	for n in world.get("map", {}).get("nodes", []): nodes[n["id"]] = n
 	for zname in world.get("zones", []) + world.get("lab_zones", []):
 		var z: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/zones/%s.json" % zname))
+		var node: Dictionary = nodes.get(String(z.get("world_id", zname)), {})
 		for w in z.get("waypoints", []):
 			entries.append({"id": w["id"], "name": w["name"], "zone": zname, "zone_name": String(z.get("name", zname)).split(" — ")[0],
-				"at": w["at"], "town": zname == world.get("town", "")})
+				"at": w["at"], "town": zname == world.get("town", ""), "act": int(node.get("act", 1)),
+				"level": min_level(String(node.get("levels", "")))})
 	load_from_disk()
 	for e in entries:
 		if e["town"]: unlocked[e["id"]] = true
+
+## Lowest monster level in a world-map label ("Monster level 4–5" -> 4); sanctuaries / unknown -> 0.
+static func min_level(label: String) -> int:
+	var m := RegEx.create_from_string("\\d+").search(label)
+	return int(m.get_string()) if m != null else 0
+
+## Waypoints of one act in travel order: the town first, then by monster level, then zone name.
+func act_entries(act: int) -> Array:
+	var out := entries.filter(func(e): return e["town"] or int(e["act"]) == act)
+	out.sort_custom(func(a, b):
+		if a["town"] != b["town"]: return a["town"]
+		if a["level"] != b["level"]: return a["level"] < b["level"]
+		return String(a["zone_name"]) < String(b["zone_name"]))
+	return out
 
 func get_entry(id: String) -> Dictionary:
 	for e in entries:

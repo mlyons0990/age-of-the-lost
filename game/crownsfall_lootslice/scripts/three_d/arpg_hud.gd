@@ -8,10 +8,13 @@ const UI_SKIN := preload("res://scripts/game/ui_skin.gd")
 const SKILL_TOOLTIP := preload("res://scripts/three_d/action_bar_skill_tooltip.gd")
 const UI := "res://assets/ui/arpg_hud/"
 const TILES := "res://assets/skill_tiles/"
-const GOLD := Color("d9b46a")
-const GOLD_DIM := Color("8f7444")
-const IVORY := Color("efe6cf")
-const PANEL_BG := Color(0.05, 0.05, 0.07, 0.78)
+## Owner 12-03/12-04: the approved dark iron + darker gold palette (same values as ui_skin.gd).
+const GOLD := Color("d4b06a")
+const GOLD_DIM := Color("7d6338")
+const GOLD_LINE := Color(0.55, 0.43, 0.24, 0.9)
+const IVORY := Color("e8dfca")
+const PANEL_BG := Color(0.068, 0.064, 0.060, 0.9)
+const IRON_EDGE := Color(0.20, 0.185, 0.17)
 const LEVEL := 25
 
 const KEYBINDS := preload("res://scripts/three_d/keybinds.gd")
@@ -66,7 +69,6 @@ void fragment() {
 """
 var hp_shade: ColorRect
 var meta_cache: Dictionary
-var frame_poly: PackedVector2Array
 var boss_points: Array = []
 var frame_body: Control
 var mouse_skill_buttons := {}
@@ -172,10 +174,12 @@ var quest_box: VBoxContainer
 ## Quest tracker under the minimap: the character's active quests (game) or the lab's sample quests.
 func refresh_quests() -> void:
 	if quest_box == null: return
-	for c in quest_box.get_children(): c.queue_free()
+	for c in quest_box.get_children():
+		quest_box.remove_child(c)            # out of the box now, so the deferred fit never measures stale rows
+		c.queue_free()
 	var qs: Array = world_map.active_quests() if world_map != null else []
 	for q in qs:
-		var ql := _label("◆  " + String(q["name"]), 17, Color("e8b85c"))
+		var ql := _label("◆  " + String(q["name"]), 17, GOLD)
 		ql.name = "Quest_" + String(q["name"]).replace(" ", "")
 		quest_box.add_child(ql)
 		var obj := String(q["objective"]) + ((" (%d/%d)" % [int(q["progress"]), int(q["count"])]) if int(q.get("count", 0)) > 0 else "")
@@ -186,7 +190,21 @@ func refresh_quests() -> void:
 		quest_box.add_child(ol)
 	if quest_panel != null:
 		quest_panel.visible = not qs.is_empty()
-		quest_panel.size.y = 14 + 44 * qs.size()
+		_fit_quest_panel.call_deferred()
+
+## The panel backing grows with the tracker's wrapped text so no objective spills out below it.
+func _fit_quest_panel() -> void:
+	if quest_panel == null or quest_box == null: return
+	var h := 0.0
+	var n := 0
+	for c in quest_box.get_children():
+		if not (c is Control) or not c.visible: continue
+		var lc := c as Control
+		h += lc.get_combined_minimum_size().y
+		n += 1
+	h += maxf(0.0, n - 1) * float(quest_box.get_theme_constant("separation"))
+	quest_box.size = Vector2(quest_box.size.x, h)
+	quest_panel.size.y = h + 14
 
 func _tex(name: String) -> Texture2D:
 	return load(UI + name + ".png")
@@ -206,14 +224,28 @@ func _panel(rect: Rect2, alpha := 0.78) -> Panel:
 	var p := Panel.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(PANEL_BG, alpha)
-	sb.border_color = GOLD_DIM
+	sb.border_color = GOLD_LINE
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(3)
+	sb.set_corner_radius_all(1)
+	sb.shadow_color = Color(0, 0, 0, 0.45)
+	sb.shadow_size = 3
 	p.add_theme_stylebox_override("panel", sb)
 	p.position = rect.position
 	p.size = rect.size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.draw.connect(func() -> void: _corner_diamonds(p, Rect2(Vector2.ZERO, p.size)))
 	return p
+
+## Small gold corner diamonds (the approved window trim, ui_skin.gd).
+func _corner_diamonds(c: CanvasItem, r: Rect2, d := 3.5) -> void:
+	for at in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
+		c.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -d), at + Vector2(d, 0), at + Vector2(0, d), at + Vector2(-d, 0)]), GOLD)
+
+## Slim iron frame with a dark gold hairline (minimap): dark outer edge, thin gold line, corner diamonds.
+func _iron_frame(c: CanvasItem, r: Rect2) -> void:
+	c.draw_rect(r.grow(2.0), Color(0.03, 0.028, 0.026, 0.95), false, 3.0)
+	c.draw_rect(r.grow(0.5), GOLD_LINE, false, 1.0)
+	_corner_diamonds(c, r.grow(0.5), 4.0)
 
 func _build() -> void:
 	var root := Control.new()
@@ -299,7 +331,7 @@ func _build() -> void:
 		_on_zone_changed("")
 		lab.zone_changed.connect(_on_zone_changed)
 	var qy := minimap_rect.end.y + 12
-	quest_panel = _panel(Rect2(W - 334, qy, 320, 118), 0.62)
+	quest_panel = _panel(Rect2(W - 334, qy, 320, 118), 0.84)
 	root.add_child(quest_panel)
 	quest_box = VBoxContainer.new()
 	quest_box.position = Vector2(W - 322, qy + 6)
@@ -330,7 +362,7 @@ func _build() -> void:
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 7)
 	area_title.add_theme_font_size_override("font_size", 21)
-	area_title.add_theme_color_override("font_color", Color("f3e7c4"))
+	area_title.add_theme_color_override("font_color", GOLD)
 	area_title.position.y = minimap_rect.position.y + 4
 	area_sub.position.y = minimap_rect.position.y + 30
 	for t in lab.targets:
@@ -665,10 +697,10 @@ func _hide_skill_tip() -> void:
 func _draw_plate(root: Control, r: Rect2, f: float) -> void:
 	var p := Panel.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.11, 0.085, 0.095, 1.0)
-	sb.border_color = Color(0.55, 0.41, 0.29, 1.0)
-	sb.set_border_width_all(maxi(1, roundi(1.5 * f)))
-	sb.set_corner_radius_all(roundi(3 * f))
+	sb.bg_color = Color(PANEL_BG, 1.0)
+	sb.border_color = GOLD_LINE
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(1)
 	sb.shadow_color = Color(0, 0, 0, 0.6)
 	sb.shadow_size = roundi(2 * f)
 	p.add_theme_stylebox_override("panel", sb)
@@ -1084,7 +1116,7 @@ func _draw_overlay() -> void:
 	if minimap_overview != null:
 		_draw_zone_minimap()
 		return
-	overlay.draw_rect(minimap_rect, GOLD, false, 2.0)
+	_iron_frame(overlay, minimap_rect)
 	var mm_scale := minimap_rect.size.y / minimap_cam.size
 	var centre := minimap_rect.get_center()
 	for t in lab.targets:
@@ -1153,7 +1185,7 @@ func _draw_zone_minimap() -> void:
 	var mc: Vector2 = to_map.call(me)
 	overlay.draw_circle(mc, 6.0, Color(0, 0, 0, 0.8))
 	overlay.draw_circle(mc, 4.5, Color("f2d27a"))
-	overlay.draw_rect(minimap_rect, GOLD, false, 2.0)
+	_iron_frame(overlay, minimap_rect)
 
 ## Liang-Barsky: the part of segment a-b inside rect r ([] if none).
 func _clip_segment(a: Vector2, b: Vector2, r: Rect2) -> PackedVector2Array:

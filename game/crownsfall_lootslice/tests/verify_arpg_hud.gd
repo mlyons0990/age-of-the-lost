@@ -37,44 +37,53 @@ func _run() -> void:
 	check(hud.skill_loadout == hud.DEFAULT_SKILLS["mage"] and hud.skill_loadout.size() == 8, "Mage default loadout (Q Lance, W Nova, E Judgment, LMB Bolt)")
 	for sk in hud.HERO_SKILLS["mage"].values() + hud.HERO_SKILLS["warrior"].values():
 		check(ResourceLoader.exists(hud.TILES + sk + ".png"), "Skill icon exists: " + sk)
-	for t in ["hud2_corner_left", "hud2_corner_right", "hud2_frame", "hud2_rail", "hud2_socket_skill", "hud2_socket_potion", "hud2_cap_belt", "hud2_cap_skill", "potion", "potion_mana"]:
+	for t in ["reference/corner_left", "reference/corner_right", "reference/glass_left", "reference/glass_right", "reference/flask_health", "reference/flask_mana"]:
 		check(ResourceLoader.exists(hud.UI + t + ".png"), "HUD art exists: " + t)
 	var vw: float = lab.get_viewport().get_visible_rect().size.x
 	var vh: float = lab.get_viewport().get_visible_rect().size.y
 	var lr: Rect2 = hud.left_piece.get_global_rect()
 	var rr: Rect2 = hud.right_piece.get_global_rect()
 	check(absf(lr.position.x) < 0.5 and absf(lr.end.y - vh) < 0.5 and absf(rr.end.x - vw) < 0.5 and absf(rr.end.y - vh) < 0.5, "Corner statues + globes flush to the left/right/bottom edges")
-	check(absf(hud.strip_rect.end.y - vh) < 0.5 and hud.xp_rect.position.x < hud.orb_l.x + hud.orb_l.z * 1.3 and hud.xp_rect.end.x > hud.orb_r.x - hud.orb_r.z * 1.3, "XP bar runs along the bottom edge from ring to ring")
+	check(hud.xp_rect.position.x > hud.potion_slots[4].rect.end.x
+		and hud.xp_rect.end.x < hud.bar_slots[0].rect.position.x, "XP bar fits between the two bars")
 	var overlap := false
-	for s0 in hud.bar_slots + hud.potion_slots:
-		if (s0["rect"] as Rect2).intersects(hud.strip_rect): overlap = true
-		for s1 in hud.bar_slots + hud.potion_slots:
-			if s0 != s1 and (s0["rect"] as Rect2).intersects(s1["rect"]): overlap = true
-	var ov := false
-	for s0 in hud.bar_slots + hud.potion_slots:
-		if (s0["rect"] as Rect2).intersects(hud.xp_rect): ov = true
-		for s1 in hud.bar_slots + hud.potion_slots:
-			if s0 != s1 and (s0["rect"] as Rect2).intersects(s1["rect"]): ov = true
-	check(not ov, "No slot overlaps another slot or the XP bar")
-	check(hud.frame_poly.size() >= 12, "Flask belt, XP rail and skill block are ONE outline polygon (no gaps between elements)")
-	check(hud.mouse_glyphs.size() == 3 and hud.mouse_glyphs["move"].visible and int(hud.mouse_glyphs["move"].get_meta("button")) == 1, "LMB / MMB / RMB slots show a mouse symbol with the bound button lit")
-	check(hud.mp_label.position.y + hud.mp_label.size.y < hud.orb_r.y - hud.orb_r.z + 4.0 and hud.hp_label.position.y + hud.hp_label.size.y < hud.orb_l.y - hud.orb_l.z + 4.0, "HP / MP values sit above their globes")
+	var wells: Array = hud.bar_slots + hud.potion_slots
+	for first in wells:
+		var rectangle: Rect2 = first["rect"]
+		overlap = overlap or rectangle.intersects(hud.xp_rect)
+		for second in wells:
+			if first != second:
+				overlap = overlap or rectangle.intersects(second["rect"])
+	check(not overlap, "No slot overlaps another slot or the XP bar")
+	check(hud.mouse_skill_buttons.size() == 3 and hud.mouse_skill_buttons["move"].text == "LMB",
+		"Mouse assignments are exposed in the bindings panel")
+	check(hud.hp_label.get_global_rect().end.y <= hud.potion_slots[0].rect.position.y
+		and hud.mp_label.get_global_rect().end.y <= hud.bar_slots[4].rect.position.y, "HP and MP plates sit above their adjoining wells")
 	check(absf(hud.hp_label.position.y - hud.mp_label.position.y) < 0.5, "HP and MP values on the same horizontal line")
-	var top_ok := true
-	for i in range(5, 8): top_ok = top_ok and hud.bar_slots[i]["rect"].end.y <= hud.bar_slots[0]["rect"].position.y
-	check(top_ok, "LMB MMB RMB row sits above the Q W E R T row (PoE layout)")
-	check(absf(hud.skill_icons[0].size.x - hud.bar_slots[0]["rect"].size.x) < 12.0 * vh / 1080.0, "Skill icon fills its socket inside the bronze rim")
-	check(absf(hud.orb_l.z - hud.orb_r.z) / hud.orb_l.z < 0.03 and absf(hud.orb_l.y - hud.orb_r.y) < 3.0, "Both globes the same size and height (%.1f / %.1f px)" % [hud.orb_l.z, hud.orb_r.z])
-	check(absf(hud.left_piece.texture.get_width() - hud.left_piece.size.x) <= 1.0 and absf(hud.right_piece.texture.get_width() - hud.right_piece.size.x) <= 1.0, "Corner art draws 1:1 at 1080p")
-	check(hud.key_labels["skill_1"].text == "Q" and hud.key_labels["skill_5"].text == "T" and hud.key_labels["skill_6"].text == "" and int(hud.mouse_glyphs["skill_6"].get_meta("button")) == 3 and hud.key_labels["potion_3"].text == "3", "Key plates show the live bindings (Q..T, 1..5)")
-	check(hud.bar_slots.size() == 8 and hud.potion_slots.size() == 5, "5 flask slots + 8 skill slots")
+	check(hud.skill_icons[0].size.is_equal_approx(hud.bar_slots[0]["rect"].size), "Skill icon fills the square artwork well")
+	check(absf(hud.orb_l.z - hud.orb_r.z) / hud.orb_l.z < 0.03 and absf(hud.orb_l.y - hud.orb_r.y) < 3.0,
+		"Both globes use the same display diameter and height")
+	check(hud.key_labels["skill_1"].text == "Q" and hud.key_labels["skill_5"].text == "T"
+		and hud.mouse_skill_buttons["skill_6"].text == "RMB" and hud.key_labels["potion_3"].text == "3",
+		"Key plates and mouse skill assignments use the live bindings")
+	check(hud.bar_slots.size() == 5 and hud.potion_slots.size() == 5, "Five flask wells and five visible skill wells")
+	var foot_ok := true
+	for s in hud.bar_slots + hud.potion_slots:
+		var r: Rect2 = s["rect"]
+		var lbl: Label = hud.key_labels[hud.SLOT_ACTIONS[s["idx"]] if hud.bar_slots.has(s) else "potion_%d" % (s["idx"] + 1)]
+		foot_ok = foot_ok and lbl.position.y >= r.end.y and lbl.position.y < r.end.y + 8.0 and absf(lbl.position.x + lbl.size.x * 0.5 - r.get_center().x) < 2.0
+	check(foot_ok, "Every slot has its own key footer plate directly under it (approved close-ups)")
+	await process_frame
+	if hud.quest_panel != null and hud.quest_panel.visible:
+		var need: float = 0.0
+		for c in hud.quest_box.get_children(): need += c.get_combined_minimum_size().y
+		check(hud.quest_panel.size.y < need + hud.quest_box.get_child_count() * 2.0 + 24.0 and hud.quest_panel.size.y >= need, "Quest panel hugs its quests (%.0f px for %.0f px of text)" % [hud.quest_panel.size.y, need])
 	var order := []
 	for i in 8: order.append(hud.kb.key_label(hud.SLOT_ACTIONS[i]))
-	check(order == ["Q", "W", "E", "R", "T", "LMB", "MMB", "RMB"], "Bottom row Q W E R T, top row LMB MMB RMB (%s)" % [order])
+	check(order == ["Q", "W", "E", "R", "T", "LMB", "MMB", "RMB"], "Action bindings Q W E R T, LMB MMB RMB (%s)" % [order])
 	var xs_ok := true
 	for i in 4: xs_ok = xs_ok and hud.bar_slots[i]["rect"].position.x < hud.bar_slots[i + 1]["rect"].position.x
-	for i in range(5, 7): xs_ok = xs_ok and hud.bar_slots[i]["rect"].position.x < hud.bar_slots[i + 1]["rect"].position.x
-	check(xs_ok, "Wells ordered left to right in each row")
+	check(xs_ok, "Skill wells ordered left to right")
 	# --- loadout: any skill / potion in any slot ---
 	hud.assign("skill", 0, "Bolt")
 	check(hud.skill_loadout[0] == "Bolt" and hud.skill_loadout[5] == "Lance", "Putting Bolt in slot 1 swaps it with the slot that held it (no duplicates)")
@@ -82,7 +91,7 @@ func _run() -> void:
 	hud.assign("skill", 4, "")
 	check(hud.skill_icons[4].texture == null, "Empty skill slot shows an empty well")
 	hud.assign("potion", 0, "mana")
-	check(hud.potion_icons[0].texture.resource_path.ends_with("potion_mana.png"), "Potion slot 1 swapped to a mana potion")
+	check(hud.potion_icons[0].texture.resource_path.ends_with("/reference/flask_mana.png"), "Potion slot 1 swapped to a mana potion")
 	var cf := ConfigFile.new()
 	check(cf.load("user://aotl_save.cfg") == OK and cf.get_value("loadout_mage", "skills")[0] == "Bolt", "Loadout saved in the versioned save")
 	hud._open_picker("skill", 2)

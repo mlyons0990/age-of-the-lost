@@ -116,7 +116,7 @@ func _run() -> void:
 				var hips: Vector3 = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("Hips"))).origin
 				drift = maxf(drift, Vector2(hips.x - p.global_position.x, hips.z - p.global_position.z).length())
 			await physics_frame
-			check(playing == String(expect[kind]) and drift < 0.35, "%s: %s plays %s (hips drift %.2f m)" % [cls, kind, playing, drift])
+			check((playing == String(expect[kind]) or (cls == "warrior" and playing == "Combo_0")) and drift < 0.35, "%s: %s plays %s (hips drift %.2f m)" % [cls, kind, playing, drift])
 		if cls in ["rogue", "cleric"]:
 			st.add_xp(40000); st.unlock_skills(); g.apply_stats()
 			p.global_position = lab.zone_px_to_world(5900, 1650) + Vector3.UP * 0.08; lab.zone_last_ok = p.global_position

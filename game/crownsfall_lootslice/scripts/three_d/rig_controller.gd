@@ -70,6 +70,26 @@ const HIT_FLINCH := preload("res://scripts/three_d/hit_flinch_modifier.gd")
 var hit_flinch: SkeletonModifier3D = null
 var wrist_rest: SkeletonModifier3D = null
 var wrist_target := 1.0
+## Armed library clips on the pilot knight (paid 12-04): Combat_Stance (guard idle while in a fight),
+## Hit_Reaction (stagger on heavy hits), Triple_Combo cut into chained swings for the basic attack: an overhead
+## chop, then a spinning slash (the source's 2nd and 3rd blows are one 360-degree turn, so they stay one move:
+## a cut between them would leave him facing away). Segment = [t0, t1] of the source, played in `time` s,
+## blade contact at `phase` (measured peak sword-tip speed: 0.80 s chop, 2.28 s spin).
+const COMBO_SEGMENTS := [
+	{"t0": 0.30, "t1": 1.15, "time": 0.62, "phase": 0.56},
+	{"t0": 1.20, "t1": 2.85, "time": 0.95, "phase": 0.64},
+]
+const COMBO_WINDOW := 0.55      # s after a swing ends in which the next click continues the chain
+const COMBAT_LINGER := 6.0      # s the guard stance holds after the last attack / hit
+const HIT_CLIP_END := 0.75      # stagger part of Hit_Reaction
+const HIT_TIME := 0.42          # s the stagger plays and holds the hero
+const HEAVY_HIT := 0.12         # fraction of max hp that triggers the full stagger (lighter hits only flinch)
+var combo_specs: Array = []
+var combo_idx := -1
+var combo_spec := {}
+var combo_last_end := -100000
+var combat_t := 0.0
+var hit_t := 0.0
 
 var animation: AnimationPlayer = null
 var body: Node3D
@@ -379,9 +399,35 @@ func _prepare_pilot_knight_clips() -> void:
 		for k in roll.track_get_key_count(t):
 			var v: Vector3 = roll.track_get_key_value(t, k)
 			roll.track_set_key_value(t, k, Vector3(first.x, v.y, first.z))
+	_prepare_armed_library_clips()
 	# Last: the carry pose seeks the player, which caches the clip library; every clip edit and addition above
 	# must come first (a stale cache after later library changes crashed the engine on the next frame, 11-27).
 	_setup_arm_carry()
+
+func _prepare_armed_library_clips() -> void:
+	var skx := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var rest := skx.get_bone_rest(skx.find_bone("Hips")).origin
+	var lib := animation.get_animation_library("")
+	if clip_names.has("Combat_Stance"):
+		var st := _trimmed(animation.get_animation(clip_names["Combat_Stance"]), 0.0, animation.get_animation(clip_names["Combat_Stance"]).length)
+		_pin_hips(st, rest)
+		st.loop_mode = Animation.LOOP_LINEAR
+		lib.add_animation("Pilot_Guard", st)
+		clip_names["Guard"] = "Pilot_Guard"
+	if clip_names.has("Hit_Reaction"):
+		var hit := _trimmed(animation.get_animation(clip_names["Hit_Reaction"]), 0.0, HIT_CLIP_END)
+		_pin_hips(hit, rest)
+		lib.add_animation("Pilot_Hit", hit)
+		clip_names["Hit"] = "Pilot_Hit"
+	if clip_names.has("Triple_Combo"):
+		var src := animation.get_animation(clip_names["Triple_Combo"])
+		for i in COMBO_SEGMENTS.size():
+			var seg: Dictionary = COMBO_SEGMENTS[i]
+			var cut := _trimmed(src, seg["t0"], minf(seg["t1"], src.length))
+			_pin_hips(cut, rest)
+			lib.add_animation("Combo_%d" % i, cut)
+			clip_names["Combo_%d" % i] = "Combo_%d" % i
+			combo_specs.append(seg)
 
 ## Class weapon attacks (ClassData.weapon_moves): trimmed copies named Move_<kind>, played instead of the shared
 ## swing for that attack kind, with their own length and contact phase (like the Mage's spells).
@@ -491,6 +537,10 @@ func _play(clip: String) -> void:
 		elif clip == "Slash" and String(clip_names[clip]).begins_with("Move_") and weapon_moves.has(attack_type):
 			var mv: Dictionary = weapon_moves[attack_type]
 			speed = (minf(float(mv["t1"]), animation.get_animation(clip_names[clip]).length + float(mv["t0"])) - float(mv["t0"])) / float(mv["time"])
+		elif clip == "Slash" and String(clip_names[clip]).begins_with("Combo_") and not combo_spec.is_empty():
+			speed = (float(combo_spec["t1"]) - float(combo_spec["t0"])) / float(combo_spec["time"])
+		elif clip == "Hit":
+			speed = HIT_CLIP_END / HIT_TIME
 		elif is_pilot_hero() and clip == "Slash" and clip_names[clip] == "Pilot_Slash":
 			speed = PILOT_SLASH_END / PILOT_SLASH_TIME
 		elif is_pilot_hero() and PILOT_STRIDE_SPEED.has(clip):
@@ -600,14 +650,25 @@ func _attack(kind: String, duration: float) -> void:
 		return
 	if kind == "Cast" and not external_costs:
 		mana -= WARRIOR_CAST_COST
+	combo_spec = {}
+	if kind == "Slash" and not combo_specs.is_empty() and not weapon_moves.has(kind):
+		var chained := Time.get_ticks_msec() - combo_last_end <= int(COMBO_WINDOW * 1000.0)
+		combo_idx = (combo_idx + 1) % combo_specs.size() if chained and combo_idx >= 0 else 0
+		combo_spec = combo_specs[combo_idx]
+	if hit_t > 0.0:
+		hit_t = 0.0          # attacking cancels the tail of a stagger
+	combat_t = COMBAT_LINGER
 	if kind != "Cast" and default_slash != "":
 		var want: String = ("Move_" + kind) if weapon_moves.has(kind) else default_slash
+		if not combo_spec.is_empty():
+			want = "Combo_%d" % combo_idx
 		if clip_names.get("Slash", "") != want:
 			clip_names["Slash"] = want
 			anim_state = ""            # replay even if the last attack also used the "Slash" slot
 	if is_pilot_hero() and kind != "Cast" and clip_names.get("Slash", "") == "Pilot_Slash":
 		duration = PILOT_SLASH_TIME
 	if weapon_moves.has(kind): duration = float(weapon_moves[kind]["time"])
+	if not combo_spec.is_empty(): duration = float(combo_spec["time"])
 	attack_serial += 1
 	attack_t = duration
 	attack_duration = duration
@@ -619,7 +680,7 @@ func _attack(kind: String, duration: float) -> void:
 
 ## Click-to-move steering: walk to the clicked point, or into range of the attack target and then attack.
 func _click_steer() -> Vector3:
-	if attack_t > 0.0 or dodge_t > 0.0:
+	if attack_t > 0.0 or dodge_t > 0.0 or hit_t > 0.0:
 		return Vector3.ZERO
 	if attack_target != null:
 		if not is_instance_valid(attack_target) or float(attack_target.get("inactive_t")) > 0.0:
@@ -646,6 +707,7 @@ func _dodge() -> void:
 	dodge_t = PILOT_ROLL_TIME if is_pilot_hero() else 0.65
 	dodge_cd = 1.1
 	invulnerable = 0.50
+	hit_t = 0.0                # rolling out of a stagger is allowed
 	_play("Dodge")
 
 func _physics_process(delta: float) -> void:
@@ -684,7 +746,8 @@ func _physics_process(delta: float) -> void:
 		sprint = false   # Shift is "attack in place" in click-to-move games
 		stroll = false
 		moving = _click_steer()
-	if animation != null and (dodge_t > 0.0 or attack_t > 0.0):
+	combat_t = maxf(0.0, combat_t - delta)
+	if animation != null and (dodge_t > 0.0 or attack_t > 0.0 or hit_t > 0.0):
 		animation.speed_scale = 1.0
 	if dodge_t > 0.0:
 		dodge_t = maxf(0.0, dodge_t - delta)
@@ -715,11 +778,20 @@ func _physics_process(delta: float) -> void:
 			contact_phase = float(MAGE_SPELLS[spell_variant]["phase"])
 		elif weapon_moves.has(attack_type) and String(clip_names.get("Slash", "")).begins_with("Move_"):
 			contact_phase = float(weapon_moves[attack_type]["phase"])
+		elif not combo_spec.is_empty() and String(clip_names.get("Slash", "")).begins_with("Combo_"):
+			contact_phase = float(combo_spec["phase"])
 		var contact_due := (clip_phase >= contact_phase if clip_phase >= 0.0 else elapsed >= attack_duration * 0.85)
 		if not has_impacted and contact_due:
 			has_impacted = true
 			impact.emit(global_position + last_face * (spell_reach() if attack_type == "Cast" else 1.4), attack_type, last_face)
-		if attack_t <= 0.0: anim_state = ""
+		if attack_t <= 0.0:
+			anim_state = ""
+			if not combo_spec.is_empty(): combo_last_end = Time.get_ticks_msec()
+	elif hit_t > 0.0:
+		hit_t = maxf(0.0, hit_t - delta)
+		velocity.x = move_toward(velocity.x, 0.0, 30.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, 30.0 * delta)
+		if hit_t <= 0.0: anim_state = ""
 	else:
 		var move_speed := PILOT_STROLL_SPEED if stroll else (RUN_SPEED if sprint else WALK_SPEED)
 		var want_speed := move_speed
@@ -742,9 +814,9 @@ func _physics_process(delta: float) -> void:
 			if animation != null:
 				animation.speed_scale = clampf(ground / maxf(0.1, move_speed), 0.45, 1.0)
 		else:
-			_play("Idle")
+			_play("Guard" if combat_t > 0.0 and clip_names.has("Guard") else "Idle")
 			if animation != null: animation.speed_scale = 1.0
-	if moving.length() > 0.1 and dodge_t <= 0.0 and attack_t <= 0.0:
+	if moving.length() > 0.1 and dodge_t <= 0.0 and attack_t <= 0.0 and hit_t <= 0.0:
 		last_face = moving
 	if last_face.length() > 0.0:
 		var desired_yaw := atan2(-last_face.x, -last_face.z) + model_yaw_offset
@@ -764,8 +836,14 @@ func receive_damage(damage: float) -> void:
 	if invulnerable > 0.0: return
 	hp = maxf(0.0, hp - damage)
 	health_changed.emit(hp, max_hp)
+	combat_t = COMBAT_LINGER
 	if hit_flinch != null and hp > 0.0:
 		hit_flinch.kick(clampf(damage / maxf(1.0, max_hp) * 6.0, 0.45, 1.0))
+	# heavy blow while not mid-swing or rolling: full stagger (the flinch alone reads too light for these)
+	if hp > 0.0 and clip_names.has("Hit") and damage >= max_hp * HEAVY_HIT and attack_t <= 0.0 and dodge_t <= 0.0:
+		hit_t = HIT_TIME
+		anim_state = ""
+		_play("Hit")
 	if hp <= 0.0 and death_handler.is_valid():
 		death_handler.call()
 		return

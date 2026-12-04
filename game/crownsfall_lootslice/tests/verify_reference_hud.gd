@@ -54,12 +54,11 @@ func _run() -> void:
 	_check(hud.skill_loadout.size() == 8 and hud.mouse_skill_buttons.size() == 3, "All eight skill assignments remain available")
 	_check(bounds.encloses(hud.hp_label.get_global_rect()) and bounds.encloses(hud.mp_label.get_global_rect()),
 		"Both framed value plates fit the viewport")
-	_check(is_equal_approx(hud.strip_rect.position.x, bounds.position.x)
-		and is_equal_approx(hud.strip_rect.end.x, bounds.end.x)
-		and is_equal_approx(hud.strip_rect.end.y, bounds.end.y)
+	_check(hud.strip_rect.position.x > bounds.position.x
+		and hud.strip_rect.end.x < bounds.end.x
 		and hud.xp_rect.position.x < hud.potion_slots[0].rect.position.x
 		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x,
-		"The rail spans the bottom edge and the XP channel reaches both HUD groups")
+		"The slim XP channel reaches both groups inside the globe artwork")
 	_check(bounds.encloses(hud.xp_rect) and bounds.encloses(hud.level_label.get_global_rect()),
 		"The XP track and level badge fit the viewport")
 	for i in 5:
@@ -92,14 +91,15 @@ func _run() -> void:
 	lab.game.state.xp = int(lab.game.state.xp_need() * .62)
 	await _verify_hover(hud, lab, bounds)
 	await _capture(args, "--shot=", "Captured live Crownsfall HUD")
-	var old_width: float = hud.strip_rect.size.x
+	var old_channel_end: float = hud.strip_rect.end.x
 	var old_loadout: Array = hud.skill_loadout.duplicate()
 	root.size = Vector2i(1440, 720)
 	for frame in 4:
 		await process_frame
 	var resized := Rect2(Vector2.ZERO, root.get_visible_rect().size)
-	_check(not is_equal_approx(old_width, resized.size.x) and _statues_cover_screen_edges(hud, resized)
-		and is_equal_approx(hud.strip_rect.end.x, resized.end.x)
+	_check(not is_equal_approx(bounds.size.x, resized.size.x) and _statues_cover_screen_edges(hud, resized)
+		and not is_equal_approx(hud.strip_rect.end.x, old_channel_end)
+		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x
 		and hud.bar_slots.size() == 5 and hud.skill_loadout == old_loadout,
 		"Changing aspect ratio keeps the HUD against the edges and preserves the loadout")
 	print("REFERENCE HUD: %d checks, %d failures" % [checks, failures])

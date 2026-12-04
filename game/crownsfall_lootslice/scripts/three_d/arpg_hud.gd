@@ -498,21 +498,20 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		belt_width, flask_size.y + key_height + rim * 2.0)
 	var skills := Rect2(skill_right - skill_width, foot - skill_size - key_height - rim * 2.0,
 		skill_width, skill_size + key_height + rim * 2.0)
-	# Run one continuous base behind the two side panels and globe artwork.
-	var rail := Rect2(0.0, H - 24.0 * f, W, 24.0 * f)
-	_reference_plaque(root, rail, f, Color("6d5030"))
+	# The XP channel meets each panel without a full-width backing.
+	var rail_start := belt.position.x - 4.0 * f
+	var rail_end := skills.end.x + 4.0 * f
+	var rail := Rect2(rail_start, H - 23.0 * f, rail_end - rail_start, 19.0 * f)
+	_reference_frame(root, rail, f)
 	strip_rect = rail
-	var fill_start := belt.position.x - 4.0 * f
-	var fill_end := skills.end.x + 4.0 * f
-	xp_rect = Rect2(fill_start, rail.position.y + 7.0 * f, fill_end - fill_start, 13.0 * f)
+	xp_rect = rail.grow(-3.0 * f)
 	xp_fill = Control.new()
 	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	xp_fill.draw.connect(_draw_xp_fill)
 	root.add_child(xp_fill)
-	level_label = _reference_level(root, rail.get_center(), f)
-	_reference_frame(root, Rect2(Vector2(orb_l.x, belt.position.y),
-		Vector2(belt.end.x - orb_l.x, belt.size.y + 4.0 * f)), f)
-	_reference_frame(root, Rect2(skills.position, Vector2(orb_r.x - skills.position.x, skills.size.y + 4.0 * f)), f)
+	level_label = _reference_level(root, Vector2(W * .5, rail.get_center().y), f)
+	_reference_frame(root, Rect2(belt.position, belt.size + Vector2(0, 4.0 * f)), f)
+	_reference_frame(root, Rect2(skills.position, skills.size + Vector2(0, 4.0 * f)), f)
 
 	left_piece = _piece("reference/corner_left", Rect2(lo, ls))
 	right_piece = _piece("reference/corner_right", Rect2(ro, rs))
@@ -551,11 +550,13 @@ func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
 	frame.size = bounds.size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.draw.connect(func():
-		var outer := _reference_frame_path(frame.size, 0.0, 10.0 * f)
-		frame.draw_colored_polygon(outer, Color("0d0c0b"))
+		var chamfer := minf(10.0 * f, frame.size.y * .36)
 		for bevel in [[0.0, Color("b09164")], [2.0, Color("413025")], [5.0, Color("795c42")],
 				[8.0, Color("251b16")]]:
-			var line := _reference_frame_path(frame.size, float(bevel[0]) * f, 10.0 * f)
+			var inset := float(bevel[0]) * f
+			if inset * 2.0 + 5.0 * f > frame.size.y:
+				break
+			var line := _reference_frame_path(frame.size, inset, chamfer)
 			line.append(line[0])
 			frame.draw_polyline(line, bevel[1], maxf(1.0, f), true)
 	)

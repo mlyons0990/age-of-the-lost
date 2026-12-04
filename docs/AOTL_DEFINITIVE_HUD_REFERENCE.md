@@ -56,8 +56,12 @@ After reconciliation, the Godot Crownsfall fixture still passed 38 checks at bot
 
 ### Flush edges and connected XP rail
 
-The HUD aligns the visible globe outlines to the sides and bottom, using the measured alpha bounds of each sprite. The XP frame now forms one full-width base behind the HUD groups, with a fill channel extending from the health-side bezel under the belt and skill bar to the mana-side bezel. The lower panels join the rail and the level badge stays centered.
+The HUD aligns the visible globe outlines to the sides and bottom, using the measured alpha bounds of each sprite. The XP channel extends from the health-side bezel under the belt and skill bar to the mana-side bezel. The lower panels join the rail and the level badge stays centered.
 
 ### Statue placement at the screen edges
 
 The original globe-and-statue sprites extend slightly past the sides so the statues themselves cover the edges. The HUD uses the measured sprite bounds and a scaled horizontal overlap. The continuous XP rail joins both groups. The lower HUD recalculates its position when the viewport aspect ratio changes and preserves the equipped skills and bindings.
+
+### Transparent lower HUD framing
+
+The lower frames use bronze outlines around the potion belt and skill bar. The XP channel is a separate slim frame that joins both HUD groups. The world remains visible through the space between controls and outside the glass and statue silhouettes.

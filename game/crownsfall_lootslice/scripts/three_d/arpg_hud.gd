@@ -130,6 +130,7 @@ func _on_zone_changed(_to: String) -> void:
 		area_sub.text = ""
 var xp_rect: Rect2
 var xp_fill: Control
+var reference_bars: Control
 var quest_progress := 0
 
 const WORLD_MAP := preload("res://scripts/three_d/world_map.gd")
@@ -341,7 +342,11 @@ func _build() -> void:
 	quest_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(quest_box)
 	refresh_quests()
-	_build_reference_bars(root, lab.get_viewport().get_visible_rect().size)
+	reference_bars = Control.new()
+	reference_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(reference_bars)
+	_build_reference_bars(reference_bars, get_viewport().get_visible_rect().size)
+	get_viewport().size_changed.connect(_resize_reference_bars)
 	var f := lab.get_viewport().get_visible_rect().size.y / 1080.0
 	picker = PopupMenu.new()
 	picker.id_pressed.connect(_on_pick)
@@ -442,6 +447,20 @@ func _boss(ctrl: Control, at: Vector2, f: float) -> void:
 	ctrl.draw_circle(at, 4.2 * f, Color("5a4330"))
 	ctrl.draw_circle(at + Vector2(-0.8, -0.8) * f, 2.6 * f, Color("e8c27c"))
 
+func _resize_reference_bars() -> void:
+	_hide_skill_tip()
+	for child in reference_bars.get_children():
+		reference_bars.remove_child(child)
+		child.queue_free()
+	bar_slots.clear()
+	potion_slots.clear()
+	skill_icons.clear()
+	potion_icons.clear()
+	key_labels.clear()
+	_build_reference_bars(reference_bars, get_viewport().get_visible_rect().size)
+	_refresh_slots()
+	_refresh_keys()
+
 func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var f := minf(viewport_size.y / 1080.0, viewport_size.x / 1180.0)
 	var W := viewport_size.x
@@ -479,6 +498,8 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		skill_width, skill_size + key_height + rim * 2.0)
 	# Run one continuous base behind the two side panels and globe artwork.
 	var rail := Rect2(0.0, H - 24.0 * f, W, 24.0 * f)
+	_reference_edge_backing(root, left, lo, left_scale, 0.0, rail.position.y, false)
+	_reference_edge_backing(root, right, ro, right_scale, W, rail.position.y, true)
 	_reference_plaque(root, rail, f, Color("6d5030"))
 	strip_rect = rail
 	var fill_start := belt.position.x - 4.0 * f
@@ -523,6 +544,31 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var mp_box := Rect2(skills.end.x - rim - 165.0 * f, values_y, 165.0 * f, 25.0 * f)
 	hp_label = _reference_value(root, hp_box, f)
 	mp_label = _reference_value(root, mp_box, f)
+
+func _reference_edge_backing(root: Control, meta: Dictionary, origin: Vector2, sprite_scale: float,
+		screen_edge: float, rail_top: float, mirrored: bool) -> void:
+	var outside := Control.new()
+	outside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var profile: Array = meta["edge_profile"]
+	var top := origin.y + float(profile[0][0]) * sprite_scale
+	var side := -1.0 if mirrored else 1.0
+	var outside_x := screen_edge - side
+	var last_x := screen_edge
+	var polygon := PackedVector2Array([Vector2(outside_x, top)])
+	for row in profile:
+		var y := origin.y + float(row[0]) * sprite_scale
+		if y > rail_top:
+			break
+		var inset := maxf(2.0, (float(row[1]) - float(meta["edge_inset"][0])) * sprite_scale + 3.0)
+		last_x = screen_edge + side * inset
+		polygon.append(Vector2(last_x, y))
+	polygon.append(Vector2(last_x, rail_top + 2.0))
+	polygon.append(Vector2(outside_x, rail_top + 2.0))
+	outside.draw.connect(func():
+		outside.draw_colored_polygon(polygon, Color("211810"))
+		outside.draw_line(Vector2(outside_x, top), polygon[1], Color("715234"), 1.0, true)
+	)
+	root.add_child(outside)
 
 func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
 	var frame := Control.new()

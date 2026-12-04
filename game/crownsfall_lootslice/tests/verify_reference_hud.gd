@@ -92,6 +92,16 @@ func _run() -> void:
 	lab.game.state.xp = int(lab.game.state.xp_need() * .62)
 	await _verify_hover(hud, lab, bounds)
 	await _capture(args, "--shot=", "Captured live Crownsfall HUD")
+	var old_width: float = hud.strip_rect.size.x
+	var old_loadout: Array = hud.skill_loadout.duplicate()
+	root.size = Vector2i(1440, 720)
+	for frame in 4:
+		await process_frame
+	var resized := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	_check(not is_equal_approx(old_width, resized.size.x) and _visible_edges_are_flush(hud, resized)
+		and is_equal_approx(hud.strip_rect.end.x, resized.end.x)
+		and hud.bar_slots.size() == 5 and hud.skill_loadout == old_loadout,
+		"Changing aspect ratio keeps the HUD against the edges and preserves the loadout")
 	print("REFERENCE HUD: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -102,7 +112,8 @@ func _capture(args: PackedStringArray, flag: String, label: String) -> void:
 		if arg.begins_with(flag):
 			await process_frame
 			await RenderingServer.frame_post_draw
-			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix(flag), .88) == OK, label)
+			var image := root.get_texture().get_image()
+			_check(image.save_jpg(arg.trim_prefix(flag), .88) == OK, label)
 
 func _has_clean_corners(texture: Texture2D) -> bool:
 	var image := texture.get_image()

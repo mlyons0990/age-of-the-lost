@@ -38,7 +38,10 @@ const BORDER := 7.0
 const XP_H := 18.0
 const FLASK := Vector2(44, 76)
 ## Potion types for the belt (click a potion well to choose).
-const POTION_TYPES := {"health": {"tex": "potion", "hp": 45.0, "mp": 0.0}, "mana": {"tex": "potion_mana", "hp": 0.0, "mp": 60.0}}
+const POTION_TYPES := {
+	"health": {"tex": "reference/flask_health", "hp": 45.0, "mp": 0.0},
+	"mana": {"tex": "reference/flask_mana", "hp": 0.0, "mp": 60.0}
+}
 const DEFAULT_POTIONS := ["health", "health", "health", "mana", "mana"]
 const POTION_CD := 6.0
 
@@ -408,21 +411,21 @@ func _boss(ctrl: Control, at: Vector2, f: float) -> void:
 
 func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var f := minf(viewport_size.y / 1080.0, viewport_size.x / 1180.0)
-	var hi := f >= 1.0
 	var W := viewport_size.x
 	var H := viewport_size.y
-	meta_cache = JSON.parse_string(FileAccess.get_file_as_string(UI + "hud2.json"))
+	meta_cache = JSON.parse_string(FileAccess.get_file_as_string(UI + "reference/layout.json"))
 	var left: Dictionary = meta_cache["left"]
 	var right: Dictionary = meta_cache["right"]
-	var corner_scale := .73 * f
-	var ls := Vector2(float(left["size"][0]), float(left["size"][1])) * corner_scale
-	var rs := Vector2(float(right["size"][0]), float(right["size"][1])) * corner_scale
-	var lo := Vector2(0.0, H - ls.y)
-	var ro := Vector2(W - rs.x, H - rs.y)
 	var dl: Array = left["disc"]
 	var dr: Array = right["disc"]
-	orb_l = Vector3(lo.x + dl[0] * corner_scale, lo.y + dl[1] * corner_scale, dl[2] * corner_scale)
-	orb_r = Vector3(ro.x + dr[0] * corner_scale, ro.y + dr[1] * corner_scale, dr[2] * corner_scale)
+	var left_scale := 73.0 * f / float(dl[2])
+	var right_scale := 73.0 * f / float(dr[2])
+	var ls := Vector2(float(left["size"][0]), float(left["size"][1])) * left_scale
+	var rs := Vector2(float(right["size"][0]), float(right["size"][1])) * right_scale
+	var lo := Vector2(0.0, H - ls.y)
+	var ro := Vector2(W - rs.x, H - rs.y)
+	orb_l = Vector3(lo.x + dl[0] * left_scale, lo.y + dl[1] * left_scale, dl[2] * left_scale)
+	orb_r = Vector3(ro.x + dr[0] * right_scale, ro.y + dr[1] * right_scale, dr[2] * right_scale)
 
 	var foot := H - 22.0 * f
 	var key_height := 20.0 * f
@@ -431,8 +434,8 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var skill_size := 58.0 * f
 	var flask_size := Vector2(41.0, 68.0) * f
 	var utility_size := 43.0 * f
-	var belt_x := orb_l.x + float(left["ring_r"]) * corner_scale - 4.0 * f
-	var skill_right := orb_r.x - float(right["ring_r"]) * corner_scale + 4.0 * f
+	var belt_x := orb_l.x + float(left["ring_r"]) * left_scale - 4.0 * f
+	var skill_right := orb_r.x - float(right["ring_r"]) * right_scale + 4.0 * f
 	var belt_width := flask_size.x * POTION_SLOTS + gap * POTION_SLOTS + utility_size + rim * 2.0
 	var skill_width := skill_size * 5.0 + gap * 4.0 + rim * 2.0
 	var belt := Rect2(belt_x, foot - flask_size.y - key_height - rim * 2.0,
@@ -448,16 +451,14 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	strip_rect = rail
 	level_label = _reference_level(root, rail.get_center(), f)
 
-	var lp := "hud2_corner_left@2x" if hi else "hud2_corner_left"
-	var rp := "hud2_corner_right@2x" if hi else "hud2_corner_right"
-	left_piece = _piece(lp, Rect2(lo, ls))
-	right_piece = _piece(rp, Rect2(ro, rs))
+	left_piece = _piece("reference/corner_left", Rect2(lo, ls))
+	right_piece = _piece("reference/corner_right", Rect2(ro, rs))
 	root.add_child(left_piece)
 	root.add_child(right_piece)
-	hp_shade = _disc_shade(root, lo, corner_scale, dl)
-	mp_shade = _disc_shade(root, ro, corner_scale, dr)
-	(hp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("hud2_glass_left"))
-	(mp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("hud2_glass_right"))
+	hp_shade = _disc_shade(root, lo, left_scale, dl)
+	mp_shade = _disc_shade(root, ro, right_scale, dr)
+	(hp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("reference/glass_left"))
+	(mp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("reference/glass_right"))
 
 	for i in POTION_SLOTS:
 		var at := belt.position + Vector2(rim + i * (flask_size.x + gap), rim)

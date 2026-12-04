@@ -4,7 +4,7 @@ The owner approved the four November 30, 2026 AOTL images from the 10:44 PM New 
 
 ## Visual acceptance
 
-- **Health and mana** use deeply shaded ruby and cobalt glass, each with a bright glass highlight, an aged bronze ring and a hooded figure at the outside edge. Inset value plates sit over the adjacent bars. Values are live, grouped with commas, and readable with the globes partially depleted.
+- **Health and mana** use deeply shaded ruby and cobalt glass, each with a bright glass highlight, an aged bronze ring and the owner-selected figure at the outside edge. The kneeling Warrior belongs to health and the seated Mage with staff and tome belongs to mana. Inset value plates sit over the adjacent bars. Values are live, grouped with commas, and readable with the globes partially depleted.
 - **Potion belt** shows five tall glass flasks, normally three ruby and two cobalt, followed by a small inventory tile. Each key occupies a footer under its flask. Counts, cooldowns, key remapping and the utility button remain interactive.
 - **Action bar** shows one row of five full-bleed square skill images with slim bronze frames. The active key belongs in its own footer under each square. The default letters are Q, W, E, R and T. The underlying three mouse skill assignments remain available through the bindings panel.
 - **Experience** sits in a low bronze channel between the two button bars. The bright purple fill follows actual XP. A dark bronze lozenge at the center holds the current level.
@@ -37,3 +37,13 @@ The projecting framed icon, school line, diamond dividers, highlighted effect la
 The Grimoire renderer and rank interaction in #95 have a separate review surface. This gameplay card uses the same fonts and visual hierarchy. Its input and positioning use the Crownsfall action bar, and it leaves the other developer's files untouched.
 
 The rendered Crownsfall fixture passed 31 checks at 1920×1080 and 31 at 1280×720. These include the equipped skill's actual rank and Kindle effect, Cinzel resource plates, the anchored pointer, support-card content, closing on mouse exit or panel open, and no overlap with the mana value.
+
+## Warrior and Mage globes, tall flasks and tooltip detail
+
+The owner selected the original AOTL kneeling Warrior for health and the seated staff-and-tome Mage for mana. The revised cutouts use the darker bronze and smooth ruby and cobalt glass from the reference. Both apertures are normalized to the same circular display diameter. The art cutouts have a transparent matte and the drain masks stop at the visible glass so the resource changes leave the statues and metalwork readable. The two flask textures use the narrow stoppered silhouette from the close-up. The existing five slots still use the regular potion bindings and counts.
+
+The tooltip uses separate school and shape labels on one row, colored effect labels, gold emphasized damage and effect values, and a layered chamfered frame. Its tapered separation bars use inset bronze diamonds. The tooltip still reads damage, mana cost, cooldown, ranks and upgrades from the equipped skill.
+
+The pinned cutout source, crop builder and runtime registration are kept separately. Source build instructions are in the artwork repository. Run the standard Crownsfall fixture with `--shot=/absolute/path/hud.jpg` and optionally `--drained-shot=/absolute/path/drained.jpg` for a real full and partially drained comparison.
+
+Godot 4.6.3 passed 38 checks at both 1920×1080 and 1280×720 on the combined Act 1 stack. The full and partially drained captures verify the new art and tooltip in Crownsfall. Checkpoints include equal square glass bounds, transparent mattes, one-line element tags, contrasting element and damage colors, and clearance from the mana value. The launcher reported the expected software-renderer VSync and 2D MSAA warnings. Final owner visual signoff remains open.

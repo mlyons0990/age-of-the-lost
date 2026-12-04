@@ -4,6 +4,7 @@ extends Control
 const TITLE := preload("res://assets/fonts/Cinzel.ttf")
 const BODY := preload("res://assets/fonts/Lato-Regular.ttf")
 const GOLD := Color("d6ae6b")
+const DAMAGE_GOLD := Color("f7bd54")
 const IVORY := Color("f3e9d6")
 const TRIM := Color("826444")
 const EDGE := Color("b79159")
@@ -19,6 +20,7 @@ var bezel: PanelContainer
 var anchor: Rect2
 var ui_scale: float
 var pointer: PackedVector2Array
+var damage_font: FontVariation
 
 func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2i, rank: int, cap: int,
 		button_bounds: Rect2, viewport_size: Vector2) -> void:
@@ -30,14 +32,9 @@ func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.custom_minimum_size.x = minf(viewport_size.x - 24.0, 402.0 * ui_scale)
 	var frame := StyleBoxFlat.new()
-	frame.bg_color = Color("100e0d")
-	frame.border_color = EDGE
-	frame.set_border_width_all(2)
-	frame.set_corner_radius_all(roundi(7 * ui_scale))
+	frame.draw_center = false
 	frame.set_content_margin_all(22.0 * ui_scale)
 	frame.content_margin_top = 45.0 * ui_scale
-	frame.shadow_color = Color(0, 0, 0, .8)
-	frame.shadow_size = roundi(5.0 * ui_scale)
 	panel.add_theme_stylebox_override("panel", frame)
 	panel.draw.connect(_draw_panel_trim)
 	add_child(panel)
@@ -50,13 +47,15 @@ func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2
 	_add_text(content, "ACTIVE SKILL", TITLE, 15, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_rule(content)
 	var school := _school(data, class_id)
-	var descriptor := "%s   |   %s" % [school, SHAPES.get(data.get("shape"), "Skill")]
-	_add_text(content, descriptor, BODY, 17, HUES.get(school, IVORY), HORIZONTAL_ALIGNMENT_CENTER)
+	_add_tags(content, school, SHAPES.get(data.get("shape"), "Skill"))
 	_rule(content)
 	_add_text(content, str(data.get("desc", "")), BODY, 16, IVORY)
 	_rule(content)
+	damage_font = FontVariation.new()
+	damage_font.base_font = TITLE
+	damage_font.variation_embolden = .65
 	if hit != Vector2i.ZERO:
-		_stat(content, "Damage", "%s – %s" % [hit.x, hit.y], GOLD, TITLE)
+		_stat(content, "Damage", "%s – %s" % [hit.x, hit.y], DAMAGE_GOLD, damage_font)
 	_stat(content, "Cooldown", "%.1f s" % float(data.get("cd", 0.0)), IVORY, BODY)
 	_stat(content, "Mana Cost", "%d" % int(data.get("cost", 0)), IVORY, BODY)
 
@@ -64,7 +63,7 @@ func configure(data: Dictionary, icon: Texture2D, class_id: String, hit: Vector2
 	if not effects.is_empty():
 		_rule(content)
 		for effect in effects:
-			_add_effect(content, effect)
+			_add_effect(content, effect, school)
 	_rule(content)
 	var italic := FontVariation.new()
 	italic.base_font = TITLE
@@ -111,19 +110,43 @@ func _draw() -> void:
 		draw_polyline(pointer, EDGE, maxf(1.0, ui_scale), true)
 
 func _draw_panel_trim() -> void:
-	var margin := Vector2.ONE * 5.0 * ui_scale
-	var inset := Rect2(margin, panel.size - margin * 2.0)
-	if not inset.has_area():
+	if panel.size.x <= 28.0 or panel.size.y <= 28.0:
 		return
-	panel.draw_rect(inset, Color("513924"), false, 1.0)
+	var edge := Rect2(Vector2.ONE, panel.size - Vector2.ONE * 2.0)
+	var cut := 12.0 * ui_scale
+	panel.draw_colored_polygon(_chamfer(edge.grow(3.0 * ui_scale), cut), Color(0, 0, 0, .75))
+	panel.draw_colored_polygon(_chamfer(edge, cut), Color("100e0d"))
+	for rail in [[0.0, Color("976f45")], [2.4, Color("2b1d14")], [4.1, Color("c1955c")], [7.0, Color("5a3b25")]]:
+		var inset_rect := edge.grow(-float(rail[0]) * ui_scale)
+		var path := _chamfer(inset_rect, maxf(cut - float(rail[0]) * ui_scale, 3.0))
+		path.append(path[0])
+		panel.draw_polyline(path, rail[1], maxf(1.0, ui_scale), true)
+	var inset := edge.grow(-7.0 * ui_scale)
 	for x in [0, 1]:
 		for y in [0, 1]:
 			var corner := Vector2(inset.position.x if x == 0 else inset.end.x,
 				inset.position.y if y == 0 else inset.end.y)
 			var inward := Vector2(1.0 if x == 0 else -1.0, 1.0 if y == 0 else -1.0) * ui_scale
 			var trim := PackedVector2Array([corner + Vector2(0, 16) * inward, corner + Vector2(4, 5) * inward,
-				corner + Vector2(6, 3) * inward, corner + Vector2(16, 0) * inward])
+				corner + Vector2(7, 6) * inward, corner + Vector2(5, 4) * inward, corner + Vector2(17, 0) * inward])
 			panel.draw_polyline(trim, EDGE, maxf(1.0, ui_scale), true)
+	_diamond(panel, Vector2(panel.size.x * .5, edge.end.y - 3.0 * ui_scale), 6.0 * ui_scale)
+
+static func _chamfer(bounds: Rect2, cut: float) -> PackedVector2Array:
+	var p := bounds.position
+	var e := bounds.end
+	return PackedVector2Array([Vector2(p.x + cut, p.y), Vector2(e.x - cut, p.y),
+		Vector2(e.x, p.y + cut), Vector2(e.x, e.y - cut), Vector2(e.x - cut, e.y),
+		Vector2(p.x + cut, e.y), Vector2(p.x, e.y - cut), Vector2(p.x, p.y + cut)])
+
+static func _diamond(canvas: Control, at: Vector2, radius: float) -> void:
+	var points := PackedVector2Array([at + Vector2.LEFT * radius, at + Vector2.UP * radius,
+		at + Vector2.RIGHT * radius, at + Vector2.DOWN * radius])
+	canvas.draw_colored_polygon(points, Color("583921"))
+	points.append(points[0])
+	canvas.draw_polyline(points, EDGE, 1.0, true)
+	canvas.draw_colored_polygon(PackedVector2Array([at + Vector2.LEFT * radius * .55,
+		at + Vector2.UP * radius * .55, at, at + Vector2.DOWN * radius * .25]), GOLD)
 
 func _add_text(parent: Control, copy: String, font: Font, size: int, tint: Color,
 		alignment := HORIZONTAL_ALIGNMENT_LEFT) -> void:
@@ -143,11 +166,13 @@ func _rule(parent: Control) -> void:
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rule.draw.connect(func():
 		var center := rule.size * .5
-		rule.draw_line(Vector2(0, center.y), Vector2(rule.size.x, center.y), TRIM, 1.0, true)
-		var diamond := PackedVector2Array([Vector2(-4,0), Vector2(0,-4), Vector2(4,0), Vector2(0,4)])
-		for i in diamond.size():
-			diamond[i] = center + diamond[i] * ui_scale
-		rule.draw_colored_polygon(diamond, GOLD)
+		var crest := 5.0 * ui_scale
+		var fade := Color(TRIM, 0.0)
+		var bar := PackedVector2Array([Vector2(0, center.y), center - Vector2(crest, ui_scale),
+			center + Vector2(crest, -ui_scale), Vector2(rule.size.x, center.y),
+			center + Vector2(crest, ui_scale), center + Vector2(-crest, ui_scale)])
+		rule.draw_polygon(bar, PackedColorArray([fade, GOLD, GOLD, fade, TRIM, TRIM]))
+		_diamond(rule, center, crest)
 	)
 	parent.add_child(rule)
 
@@ -160,8 +185,25 @@ func _stat(parent: Control, caption: String, value: String, tint: Color, value_f
 	_add_text(row, value, value_font, 16, tint)
 	for child in row.get_children():
 		(child as Label).autowrap_mode = TextServer.AUTOWRAP_OFF
+	if caption == "Damage":
+		var amount := row.get_child(1) as Label
+		amount.add_theme_color_override("font_shadow_color", Color("4d210e"))
+		amount.add_theme_constant_override("shadow_offset_y", 2)
 
-func _add_effect(parent: Control, copy: String) -> void:
+func _add_tags(parent: Control, school: String, shape: String) -> void:
+	var tags := HBoxContainer.new()
+	tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tags.alignment = BoxContainer.ALIGNMENT_CENTER
+	tags.add_theme_constant_override("separation", roundi(8.0 * ui_scale))
+	parent.add_child(tags)
+	_add_text(tags, school, BODY, 17, HUES.get(school, IVORY))
+	for tag in shape.split("|"):
+		_add_text(tags, "|", BODY, 16, TRIM)
+		_add_text(tags, tag.strip_edges(), BODY, 17, IVORY)
+	for label in tags.get_children():
+		(label as Label).autowrap_mode = TextServer.AUTOWRAP_OFF
+
+func _add_effect(parent: Control, copy: String, school: String) -> void:
 	var effect := RichTextLabel.new()
 	effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	effect.fit_content = true
@@ -170,10 +212,22 @@ func _add_effect(parent: Control, copy: String) -> void:
 	effect.add_theme_font_size_override("normal_font_size", maxi(10, roundi(15.0 * ui_scale)))
 	effect.add_theme_color_override("default_color", IVORY)
 	var parts := copy.split(": ", true, 1)
-	effect.push_color(HUES["Fire"] if parts[0] == "Burning" else GOLD)
+	var effect_school: String = {"Burning": "Fire", "Slow": "Frost", "Healing": "Radiant"}.get(parts[0], school)
+	effect.push_color(HUES.get(effect_school, GOLD))
 	effect.add_text("◇  " + parts[0] + ": ")
 	effect.pop()
-	effect.add_text(parts[1])
+	var percent := parts[1].find("%")
+	if percent < 0:
+		effect.add_text(parts[1])
+	else:
+		var start := percent
+		while start > 0 and parts[1][start - 1].is_valid_int():
+			start -= 1
+		effect.add_text(parts[1].substr(0, start))
+		effect.push_color(DAMAGE_GOLD)
+		effect.add_text(parts[1].substr(start, percent - start + 1))
+		effect.pop()
+		effect.add_text(parts[1].substr(percent + 1))
 	parent.add_child(effect)
 
 static func _school(data: Dictionary, class_id: String) -> String:

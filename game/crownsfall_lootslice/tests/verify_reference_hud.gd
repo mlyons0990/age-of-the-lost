@@ -38,6 +38,18 @@ func _run() -> void:
 	var hud = lab.hud
 	var bounds := Rect2(Vector2.ZERO, root.get_visible_rect().size)
 	_check(hud.bar_slots.size() == 5 and hud.potion_slots.size() == 5, "Five skill and five flask wells show in the bottom bar")
+	_check(hud.left_piece.texture.resource_path.ends_with("/reference/corner_left.png")
+		and hud.right_piece.texture.resource_path.ends_with("/reference/corner_right.png"),
+		"The campaign uses the Warrior and Mage globe art")
+	_check(is_equal_approx(hud.orb_l.z, hud.orb_r.z)
+		and is_equal_approx(hud.hp_shade.size.x, hud.hp_shade.size.y)
+		and hud.hp_shade.size.is_equal_approx(hud.mp_shade.size),
+		"Both glass openings share the same circular display diameter")
+	_check(_has_clean_corners(hud.left_piece.texture) and _has_clean_corners(hud.right_piece.texture),
+		"Both globe sprites have a transparent matte")
+	_check(hud.potion_icons[0].texture.resource_path.ends_with("/reference/flask_health.png")
+		and hud.potion_icons[4].texture.resource_path.ends_with("/reference/flask_mana.png"),
+		"The potion belt loads the tall ruby and cobalt flasks")
 	_check(hud.skill_loadout.size() == 8 and hud.mouse_skill_buttons.size() == 3, "All eight skill assignments remain available")
 	_check(bounds.encloses(hud.hp_label.get_global_rect()) and bounds.encloses(hud.mp_label.get_global_rect()),
 		"Both framed value plates fit the viewport")
@@ -68,19 +80,33 @@ func _run() -> void:
 	await process_frame
 	_check(absf(hud.hp_frac - .5) < .025 and absf(hud.mp_frac - .25) < .025,
 		"The existing drain shaders still receive live life and mana ratios")
+	await _capture(args, "--drained-shot=", "Captured the partially drained globes")
 	_check(hud._group_number(3420) == "3,420" and hud._group_number(1280) == "1,280",
 		"Value plates use the reference thousands grouping")
 	lab.player.hp = lab.player.max_hp
 	lab.player.mana = lab.player.max_mana
 	lab.game.state.xp = int(lab.game.state.xp_need() * .62)
 	await _verify_hover(hud, lab, bounds)
-	for arg in args:
-		if arg.begins_with("--shot=") and DisplayServer.get_name() != "headless":
-			await process_frame
-			await RenderingServer.frame_post_draw
-			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix("--shot="), .80) == OK, "Captured live Crownsfall HUD")
+	await _capture(args, "--shot=", "Captured live Crownsfall HUD")
 	print("REFERENCE HUD: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+func _capture(args: PackedStringArray, flag: String, label: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	for arg in args:
+		if arg.begins_with(flag):
+			await process_frame
+			await RenderingServer.frame_post_draw
+			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix(flag), .88) == OK, label)
+
+func _has_clean_corners(texture: Texture2D) -> bool:
+	var image := texture.get_image()
+	var last := image.get_size() - Vector2i.ONE
+	for at in [Vector2i.ZERO, Vector2i(last.x, 0), Vector2i(0, last.y), last]:
+		if image.get_pixelv(at).a > .02:
+			return false
+	return true
 
 func _verify_hover(hud: Node, lab: Node, bounds: Rect2) -> void:
 	var well := hud.skill_icons[0].get_parent() as Button
@@ -103,6 +129,14 @@ func _verify_hover(hud: Node, lab: Node, bounds: Rect2) -> void:
 	var heading := labels[0] as Label if not labels.is_empty() else null
 	_check(heading != null and heading.get_theme_font("font") == CARD.TITLE and hud.hp_label.get_theme_font("font") == CARD.TITLE,
 		"The card title and resource plate use Cinzel")
+	var fire_colored := labels.any(func(label):
+		return label.text == "Fire" and label.get_theme_color("font_color") == CARD.HUES["Fire"])
+	var damage_colored := labels.any(func(label):
+		return label.text == "%s – %s" % [hits.x, hits.y] and label.get_theme_color("font_color") == CARD.DAMAGE_GOLD)
+	_check(fire_colored and damage_colored, "The element label and damage run use their distinct palettes")
+	var tags := labels.filter(func(label): return label.text in ["Fire", "Line", "|"])
+	_check(tags.size() == 3 and tags.all(func(label): return label.get_line_count() == 1),
+		"The school, separator and shape stay on one horizontal row")
 	_check(bounds.encloses(tip.panel.get_global_rect()) and bounds.encloses(tip.bezel.get_global_rect())
 		and tip.panel.get_global_rect().end.y <= well.position.y,
 		"The framed card and projecting icon fit above the action bar")

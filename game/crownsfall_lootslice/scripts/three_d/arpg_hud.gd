@@ -129,6 +129,7 @@ func _on_zone_changed(_to: String) -> void:
 	if lab.get("game") != null:       # playable game: just the zone's name (levels live on the world map)
 		area_sub.text = ""
 var xp_rect: Rect2
+var xp_fill: Control
 var quest_progress := 0
 
 const WORLD_MAP := preload("res://scripts/three_d/world_map.gd")
@@ -454,8 +455,10 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var right_scale := 73.0 * f / float(dr[2])
 	var ls := Vector2(float(left["size"][0]), float(left["size"][1])) * left_scale
 	var rs := Vector2(float(right["size"][0]), float(right["size"][1])) * right_scale
-	var lo := Vector2(0.0, H - ls.y)
-	var ro := Vector2(W - rs.x, H - rs.y)
+	var left_edge := Vector2(left["edge_inset"][0], left["edge_inset"][1]) * left_scale
+	var right_edge := Vector2(right["edge_inset"][0], right["edge_inset"][1]) * right_scale
+	var lo := Vector2(-left_edge.x, H - ls.y + left_edge.y)
+	var ro := Vector2(W - rs.x + right_edge.x, H - rs.y + right_edge.y)
 	orb_l = Vector3(lo.x + dl[0] * left_scale, lo.y + dl[1] * left_scale, dl[2] * left_scale)
 	orb_r = Vector3(ro.x + dr[0] * right_scale, ro.y + dr[1] * right_scale, dr[2] * right_scale)
 
@@ -474,14 +477,21 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		belt_width, flask_size.y + key_height + rim * 2.0)
 	var skills := Rect2(skill_right - skill_width, foot - skill_size - key_height - rim * 2.0,
 		skill_width, skill_size + key_height + rim * 2.0)
-	_reference_frame(root, Rect2(Vector2(orb_l.x, belt.position.y), Vector2(belt.end.x - orb_l.x, belt.size.y)), f)
-	_reference_frame(root, Rect2(skills.position, Vector2(orb_r.x - skills.position.x, skills.size.y)), f)
-
-	var rail := Rect2(belt.end.x + 5.0 * f, H - 20.0 * f, skills.position.x - belt.end.x - 10.0 * f, 15.0 * f)
+	# Run one continuous base behind the two side panels and globe artwork.
+	var rail := Rect2(0.0, H - 24.0 * f, W, 24.0 * f)
 	_reference_plaque(root, rail, f, Color("6d5030"))
-	xp_rect = rail.grow(-3.0 * f)
 	strip_rect = rail
+	var fill_start := belt.position.x - 4.0 * f
+	var fill_end := skills.end.x + 4.0 * f
+	xp_rect = Rect2(fill_start, rail.position.y + 7.0 * f, fill_end - fill_start, 13.0 * f)
+	xp_fill = Control.new()
+	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_fill.draw.connect(_draw_xp_fill)
+	root.add_child(xp_fill)
 	level_label = _reference_level(root, rail.get_center(), f)
+	_reference_frame(root, Rect2(Vector2(orb_l.x, belt.position.y),
+		Vector2(belt.end.x - orb_l.x, belt.size.y + 4.0 * f)), f)
+	_reference_frame(root, Rect2(skills.position, Vector2(orb_r.x - skills.position.x, skills.size.y + 4.0 * f)), f)
 
 	left_piece = _piece("reference/corner_left", Rect2(lo, ls))
 	right_piece = _piece("reference/corner_right", Rect2(ro, rs))
@@ -1049,6 +1059,7 @@ func _process(delta: float) -> void:
 			quest_progress = q
 			refresh_quests()
 	if level_label != null: level_label.text = "Lv. %d" % hero_level()
+	if xp_fill != null: xp_fill.queue_redraw()
 	overlay.queue_redraw()
 	world_overlay.queue_redraw()
 
@@ -1079,6 +1090,17 @@ func _bar(at: Vector2, w: float, h: float, frac: float, col: Color) -> void:
 	world_overlay.draw_rect(Rect2(at - Vector2(1, 1), Vector2(w + 2, h + 2)), Color(0, 0, 0, 0.85))
 	world_overlay.draw_rect(Rect2(at, Vector2(w * clampf(frac, 0.0, 1.0), h)), col)
 
+func _draw_xp_fill() -> void:
+	# XP fill inside the thin channel
+	var xp_frac := fposmod(0.42 + lab.kills * 0.07, 1.0)
+	if lab.get("game_state") != null: xp_frac = clampf(float(lab.game_state.xp) / float(lab.game_state.xp_need()), 0.0, 1.0)
+	var fw: float = xp_rect.size.x * xp_frac
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y)), Color("6d35b8"))
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y * 0.5)), Color("8c55dc"))
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, maxf(1.0, xp_rect.size.y * 0.18))), Color("c9a8ff"))
+	if fw > 2.0:
+		xp_fill.draw_rect(Rect2(xp_rect.position + Vector2(fw - 2.0, 0), Vector2(2.0, xp_rect.size.y)), Color("e8dcff"))
+
 func _draw_overlay() -> void:
 	var cam: Camera3D = lab.camera
 
@@ -1103,15 +1125,6 @@ func _draw_overlay() -> void:
 			var at := r.position + Vector2(r.size.x - 6, 18)
 			overlay.draw_string_outline(font, at, str(n), HORIZONTAL_ALIGNMENT_RIGHT, -1, 16, 4, Color(0, 0, 0, 0.95))
 			overlay.draw_string(font, at, str(n), HORIZONTAL_ALIGNMENT_RIGHT, -1, 16, IVORY if n > 0 else Color("ff7a6a"))
-	# XP fill inside the thin channel
-	var xp_frac := fposmod(0.42 + lab.kills * 0.07, 1.0)
-	if lab.get("game_state") != null: xp_frac = clampf(float(lab.game_state.xp) / float(lab.game_state.xp_need()), 0.0, 1.0)
-	var fw: float = xp_rect.size.x * xp_frac
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y)), Color("6d35b8"))
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y * 0.5)), Color("8c55dc"))
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, maxf(1.0, xp_rect.size.y * 0.18))), Color("c9a8ff"))
-	if fw > 2.0:
-		overlay.draw_rect(Rect2(xp_rect.position + Vector2(fw - 2.0, 0), Vector2(2.0, xp_rect.size.y)), Color("e8dcff"))
 	# minimap frame + markers
 	if minimap_overview != null:
 		_draw_zone_minimap()

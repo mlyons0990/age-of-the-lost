@@ -43,9 +43,18 @@ func _run() -> void:
 	var vh: float = lab.get_viewport().get_visible_rect().size.y
 	var lr: Rect2 = hud.left_piece.get_global_rect()
 	var rr: Rect2 = hud.right_piece.get_global_rect()
-	check(absf(lr.position.x) < 0.5 and absf(lr.end.y - vh) < 0.5 and absf(rr.end.x - vw) < 0.5 and absf(rr.end.y - vh) < 0.5, "Corner statues + globes flush to the left/right/bottom edges")
-	check(hud.xp_rect.position.x > hud.potion_slots[4].rect.end.x
-		and hud.xp_rect.end.x < hud.bar_slots[0].rect.position.x, "XP bar fits between the two bars")
+	var left_inset: Array = hud.meta_cache["left"]["edge_inset"]
+	var right_inset: Array = hud.meta_cache["right"]["edge_inset"]
+	var left_scale: float = lr.size.x / hud.left_piece.texture.get_width()
+	var right_scale: float = rr.size.x / hud.right_piece.texture.get_width()
+	check(absf(lr.position.x + float(left_inset[0]) * left_scale) < .5
+		and absf(rr.end.x - float(right_inset[0]) * right_scale - vw) < .5
+		and absf(lr.end.y - float(left_inset[1]) * left_scale - vh) < .5
+		and absf(rr.end.y - float(right_inset[1]) * right_scale - vh) < .5,
+		"Visible corner art touches both sides and the bottom edge")
+	check(hud.strip_rect.position.x == 0.0 and hud.strip_rect.end.x == vw
+		and hud.strip_rect.end.y == vh and hud.xp_rect.position.x < hud.potion_slots[0].rect.position.x
+		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x, "XP rail joins both HUD groups")
 	var overlap := false
 	var wells: Array = hud.bar_slots + hud.potion_slots
 	for first in wells:

@@ -47,15 +47,19 @@ func _run() -> void:
 		"Both glass openings share the same circular display diameter")
 	_check(_has_clean_corners(hud.left_piece.texture) and _has_clean_corners(hud.right_piece.texture),
 		"Both globe sprites have a transparent matte")
+	_check(_visible_edges_are_flush(hud, bounds), "Visible globe artwork touches the sides and bottom")
 	_check(hud.potion_icons[0].texture.resource_path.ends_with("/reference/flask_health.png")
 		and hud.potion_icons[4].texture.resource_path.ends_with("/reference/flask_mana.png"),
 		"The potion belt loads the tall ruby and cobalt flasks")
 	_check(hud.skill_loadout.size() == 8 and hud.mouse_skill_buttons.size() == 3, "All eight skill assignments remain available")
 	_check(bounds.encloses(hud.hp_label.get_global_rect()) and bounds.encloses(hud.mp_label.get_global_rect()),
 		"Both framed value plates fit the viewport")
-	_check(hud.potion_slots[4].rect.end.x < hud.xp_rect.position.x
-		and hud.xp_rect.end.x < hud.bar_slots[0].rect.position.x,
-		"The central XP track fits between the two bars")
+	_check(is_equal_approx(hud.strip_rect.position.x, bounds.position.x)
+		and is_equal_approx(hud.strip_rect.end.x, bounds.end.x)
+		and is_equal_approx(hud.strip_rect.end.y, bounds.end.y)
+		and hud.xp_rect.position.x < hud.potion_slots[0].rect.position.x
+		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x,
+		"The rail spans the bottom edge and the XP channel reaches both HUD groups")
 	_check(bounds.encloses(hud.xp_rect) and bounds.encloses(hud.level_label.get_global_rect()),
 		"The XP track and level badge fit the viewport")
 	for i in 5:
@@ -105,6 +109,19 @@ func _has_clean_corners(texture: Texture2D) -> bool:
 	var last := image.get_size() - Vector2i.ONE
 	for at in [Vector2i.ZERO, Vector2i(last.x, 0), Vector2i(0, last.y), last]:
 		if image.get_pixelv(at).a > .02:
+			return false
+	return true
+
+func _visible_edges_are_flush(hud: Node, bounds: Rect2) -> bool:
+	for side in ["left", "right"]:
+		var piece: TextureRect = hud.left_piece if side == "left" else hud.right_piece
+		var rectangle := piece.get_global_rect()
+		var edge: Array = hud.meta_cache[side]["edge_inset"]
+		var scale_factor := rectangle.size.x / float(piece.texture.get_width())
+		var outer := (rectangle.position.x + float(edge[0]) * scale_factor if side == "left"
+			else rectangle.end.x - float(edge[0]) * scale_factor)
+		var expected := bounds.position.x if side == "left" else bounds.end.x
+		if absf(outer - expected) > .5 or absf(rectangle.end.y - float(edge[1]) * scale_factor - bounds.end.y) > .5:
 			return false
 	return true
 

@@ -54,11 +54,11 @@ func _run() -> void:
 	_check(hud.skill_loadout.size() == 8 and hud.mouse_skill_buttons.size() == 3, "All eight skill assignments remain available")
 	_check(bounds.encloses(hud.hp_label.get_global_rect()) and bounds.encloses(hud.mp_label.get_global_rect()),
 		"Both framed value plates fit the viewport")
-	_check(hud.strip_rect.position.x > bounds.position.x
-		and hud.strip_rect.end.x < bounds.end.x
+	_check(hud.strip_rect.position.x >= hud.orb_l.x + hud.orb_l.z
+		and hud.strip_rect.end.x <= hud.orb_r.x - hud.orb_r.z
 		and hud.xp_rect.position.x < hud.potion_slots[0].rect.position.x
 		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x,
-		"The slim XP channel reaches both groups inside the globe artwork")
+		"The XP rail joins both bars and its backing stops before the globe glass")
 	_check(bounds.encloses(hud.xp_rect) and bounds.encloses(hud.level_label.get_global_rect()),
 		"The XP track and level badge fit the viewport")
 	for i in 5:

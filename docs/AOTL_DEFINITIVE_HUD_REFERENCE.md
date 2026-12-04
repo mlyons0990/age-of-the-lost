@@ -62,6 +62,6 @@ The HUD aligns the visible globe outlines to the sides and bottom, using the mea
 
 The original globe-and-statue sprites extend slightly past the sides so the statues themselves cover the edges. The HUD uses the measured sprite bounds and a scaled horizontal overlap. The continuous XP rail joins both groups. The lower HUD recalculates its position when the viewport aspect ratio changes and preserves the equipped skills and bindings.
 
-### Transparent lower HUD framing
+### Clear globe surrounds
 
-The lower frames use bronze outlines around the potion belt and skill bar. The XP channel is a separate slim frame that joins both HUD groups. The world remains visible through the space between controls and outside the glass and statue silhouettes.
+The potion belt and skill bar retain their dark fills and bronze frames. The dark XP rail connects both bars, and its backing ends on the bar side of each globe. The globe art and statues sit directly over the scene with transparent surrounds.

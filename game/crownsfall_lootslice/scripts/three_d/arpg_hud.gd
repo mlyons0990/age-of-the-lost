@@ -498,13 +498,13 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		belt_width, flask_size.y + key_height + rim * 2.0)
 	var skills := Rect2(skill_right - skill_width, foot - skill_size - key_height - rim * 2.0,
 		skill_width, skill_size + key_height + rim * 2.0)
-	# The XP channel meets each panel without a full-width backing.
-	var rail_start := belt.position.x - 4.0 * f
-	var rail_end := skills.end.x + 4.0 * f
-	var rail := Rect2(rail_start, H - 23.0 * f, rail_end - rail_start, 19.0 * f)
-	_reference_frame(root, rail, f)
+	# Keep the XP backing between the two bars, clear of the globe art.
+	var fill_start := belt.position.x - 4.0 * f
+	var fill_end := skills.end.x + 4.0 * f
+	var rail := Rect2(fill_start, H - 24.0 * f, fill_end - fill_start, 24.0 * f)
+	_reference_plaque(root, rail, f, Color("6d5030"))
 	strip_rect = rail
-	xp_rect = rail.grow(-3.0 * f)
+	xp_rect = Rect2(fill_start, rail.position.y + 7.0 * f, fill_end - fill_start, 13.0 * f)
 	xp_fill = Control.new()
 	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	xp_fill.draw.connect(_draw_xp_fill)
@@ -550,13 +550,12 @@ func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
 	frame.size = bounds.size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.draw.connect(func():
-		var chamfer := minf(10.0 * f, frame.size.y * .36)
+		var chamfer := 10.0 * f
+		var outer := _reference_frame_path(frame.size, 0.0, chamfer)
+		frame.draw_colored_polygon(outer, Color("0d0c0b"))
 		for bevel in [[0.0, Color("b09164")], [2.0, Color("413025")], [5.0, Color("795c42")],
 				[8.0, Color("251b16")]]:
-			var inset := float(bevel[0]) * f
-			if inset * 2.0 + 5.0 * f > frame.size.y:
-				break
-			var line := _reference_frame_path(frame.size, inset, chamfer)
+			var line := _reference_frame_path(frame.size, float(bevel[0]) * f, chamfer)
 			line.append(line[0])
 			frame.draw_polyline(line, bevel[1], maxf(1.0, f), true)
 	)

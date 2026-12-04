@@ -52,9 +52,11 @@ func _run() -> void:
 		and absf(lr.end.y - float(left_inset[1]) * left_scale - vh) < .5
 		and absf(rr.end.y - float(right_inset[1]) * right_scale - vh) < .5,
 		"Visible corner art covers both sides and sits against the bottom")
-	check(hud.strip_rect.position.x > 0.0 and hud.strip_rect.end.x < vw
+	check(hud.strip_rect.position.x >= hud.orb_l.x + hud.orb_l.z
+		and hud.strip_rect.end.x <= hud.orb_r.x - hud.orb_r.z
 		and hud.strip_rect.end.y <= vh and hud.xp_rect.position.x < hud.potion_slots[0].rect.position.x
-		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x, "XP rail joins both HUD groups")
+		and hud.xp_rect.end.x > hud.bar_slots[4].rect.end.x,
+		"XP rail joins both HUD groups and its backing stops before the globe glass")
 	var overlap := false
 	var wells: Array = hud.bar_slots + hud.potion_slots
 	for first in wells:

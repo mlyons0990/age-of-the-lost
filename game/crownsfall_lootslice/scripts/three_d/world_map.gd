@@ -191,6 +191,11 @@ func toggle() -> void:
 func shown_zone() -> String:
 	return view_zone if view_zone != "" else current_zone_id()
 
+const HINT := "M / Esc to close  ·  Tab to switch"
+## World-map nodes sit inside this inset of the map area, leaving room for the "You are here" tag above a node
+## and the name + level lines below it, so edge zones never spill over the frame or the footer hint.
+const NODE_INSET := {"left": 84.0, "right": 84.0, "top": 76.0, "bottom": 112.0}
+
 func _layout() -> void:
 	var vs := get_viewport_rect().size
 	var frame := Rect2(Vector2(40, 34), vs - Vector2(80, 68))
@@ -284,9 +289,17 @@ func zone_markers(zid: String) -> Array:
 		var unlocked: bool = lab.waypoint_net != null and lab.waypoint_net.is_unlocked(String(w["id"]))
 		if unlocked:
 			out.append({"kind": "waypoint", "name": String(w.get("name", "Waypoint")), "sub": "Waypoint", "at": Vector2(float(w["at"][0]), float(w["at"][1]))})
+	var exit_at := out.map(func(e): return e["at"])
+	var seen_pois := {}
 	for p in z.get("map_pois", []):
 		var at := Vector2(float(p["at"][0]), float(p["at"][1]))
 		if p.get("kind", "") != "npc" and not _seen(zid, at): continue        # places appear once explored
+		# the zone builds put a landmark on every exit (and older Whisperwood data repeats them): the exit marker
+		# already names that spot, so a second label there only collides with it
+		if exit_at.any(func(e): return (e as Vector2).distance_to(at) < 40.0): continue
+		var key := "%s@%d,%d" % [p["name"], int(at.x), int(at.y)]
+		if seen_pois.has(key): continue
+		seen_pois[key] = true
 		out.append({"kind": String(p.get("kind", "landmark")), "name": String(p["name"]), "sub": String(p.get("blurb", "")), "at": at})
 	for m in quest_markers(zid):
 		out.append({"kind": "quest_done" if m["done"] else "quest", "name": m["label"], "sub": m["quest"] + (" (complete)" if m["done"] else ""), "at": m["at"], "r": m["r"]})
@@ -332,7 +345,7 @@ func _draw() -> void:
 	draw_rect(close_rect, Color(0.1, 0.08, 0.07), true)
 	draw_rect(close_rect, GOLD_DIM, false, 1.5)
 	_text(close_rect.get_center() + Vector2(0, 8), "✕", 20, IVORY, true)
-	_text(Vector2(frame.end.x - 70, frame.position.y + 44), "M / Esc to close  ·  Tab to switch", 14, Color("a8977a"), false, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(close_rect.position.x - 20, frame.position.y + 44), HINT, 14, Color("a8977a"), false, HORIZONTAL_ALIGNMENT_RIGHT)
 	if mode == "zone": _draw_zone()
 	else: _draw_world()
 	_draw_side()
@@ -347,11 +360,45 @@ func _text(at: Vector2, s: String, size: int, col: Color, bold := true, align :=
 	draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, width, size, 4, Color(0, 0, 0, 0.9))
 	draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, width, size, col)
 
+## Panel title in the header band between the tabs and the key hint (centred there, shrunk to fit so a long
+## world title never runs into the WORLD MAP tab or the hint).
+func _title(s: String) -> void:
+	var x0: float = (tabs["world"] as Rect2).end.x + 24.0
+	var x1: float = close_rect.position.x - 20.0 - font_regular.get_string_size(HINT, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x - 24.0
+	var size := 26
+	while size > 15 and font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > x1 - x0:
+		size -= 1
+	_text(Vector2((x0 + x1) * 0.5, area.position.y - 18), s, size, GOLD)
+
+## Word-wrapped left-aligned text; returns the baseline y after the last line.
+func _wrapped(x: float, y: float, s: String, size: int, col: Color, width: float, line_h: float, bold := false) -> float:
+	var f: Font = font if bold else font_regular
+	var line := ""
+	for word in s.split(" ", false):
+		var trial := word if line == "" else line + " " + word
+		if line != "" and f.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			_text(Vector2(x, y), line, size, col, bold, HORIZONTAL_ALIGNMENT_LEFT)
+			y += line_h
+			line = word
+		else:
+			line = trial
+	if line != "":
+		_text(Vector2(x, y), line, size, col, bold, HORIZONTAL_ALIGNMENT_LEFT)
+	return y
+
+## "Monster level 10–10" reads as a typo: a single-level range shows one number.
+static func level_label(s: String) -> String:
+	var rx := RegEx.create_from_string("(\\d+)\\s*[–-]\\s*(\\d+)")
+	var m := rx.search(s)
+	if m != null and m.get_string(1) == m.get_string(2):
+		return s.substr(0, m.get_start()) + m.get_string(1) + s.substr(m.get_end())
+	return s
+
 func _draw_zone() -> void:
 	var zid := shown_zone()
 	var z := zone_data(zid)
 	var nm := String(z.get("name", zid)).split(" — ")[0]
-	_text(Vector2(area.get_center().x, area.position.y - 18), nm.to_upper(), 26, GOLD)
+	_title(nm.to_upper())
 	draw_rect(area, Color(0.02, 0.02, 0.02))
 	var tex := map_texture(zid)
 	var sz: Array = z.get("size", [1, 1])
@@ -369,10 +416,15 @@ func _draw_zone() -> void:
 	# markers (quest areas first, then icons, hero last)
 	var ms := zone_markers(zid)
 	ms.sort_custom(func(a, b): return _order(a["kind"]) < _order(b["kind"]))
+	var labelled := []          # [name, screen pos]: a second marker of the same name close by gets no label
 	for m in ms:
 		var p := px_to_screen(m["at"])
 		if not area.grow(-4).has_point(p): continue
-		_draw_marker(m, p, true)
+		var show := true
+		for l in labelled:
+			if l[0] == String(m["name"]) and (l[1] as Vector2).distance_to(p) < 60.0: show = false
+		if show: labelled.append([String(m["name"]), p])
+		_draw_marker(m, p, show)
 	draw_rect(area, GOLD_DIM, false, 1.5)
 	var pct := int(round(explored_fraction(zid) * 100.0))
 	_text(area.position + Vector2(12, area.size.y - 12), "Explored %d%%" % pct, 15, IVORY, false, HORIZONTAL_ALIGNMENT_LEFT)
@@ -429,7 +481,12 @@ func _draw_marker(m: Dictionary, p: Vector2, label: bool, scale_ := 1.0, canvas:
 			c.draw_circle(p, 2.5 * s, GOLD)
 	if label and m["kind"] != "hero":
 		var q: bool = m["kind"] in ["quest", "quest_done"]
-		_text(p + Vector2(0, 30 if q else -16), String(m["name"]), 15, Color("f2c14e") if q else IVORY)   # quest names below
+		var lp := p + Vector2(0, 30 if q else -16)
+		if canvas == null:   # full map: keep the whole label inside the map frame
+			var half: float = font.get_string_size(String(m["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x * 0.5 + 6.0
+			lp.x = clampf(lp.x, area.position.x + half, maxf(area.position.x + half, area.end.x - half))
+			lp.y = clampf(lp.y, area.position.y + 20.0, area.end.y - 30.0)
+		_text(lp, String(m["name"]), 15, Color("f2c14e") if q else IVORY)   # quest names below
 
 func _draw_world() -> void:
 	var wm: Dictionary = world.get("map", {})
@@ -437,7 +494,7 @@ func _draw_world() -> void:
 	var title := String(wm.get("title", "World")).to_upper()
 	for a in wm.get("acts", []):
 		if int(a["act"]) == act: title += "  ·  ACT %s: %s" % [["I", "II", "III", "IV", "V", "VI", "VII"][act - 1], String(a["name"]).to_upper()]
-	_text(Vector2(area.get_center().x, area.position.y - 18), title, 26, GOLD)
+	_title(title)
 	draw_rect(area, Color(0.07, 0.06, 0.045))
 	# faint parchment grid
 	for i in range(1, 12):
@@ -447,8 +504,10 @@ func _draw_world() -> void:
 		var y := area.position.y + area.size.y * i / 8.0
 		draw_line(Vector2(area.position.x, y), Vector2(area.end.x, y), Color(1, 0.9, 0.7, 0.035), 1.0)
 	var pos := {}
+	var inset := Rect2(area.position + Vector2(NODE_INSET["left"], NODE_INSET["top"]),
+		area.size - Vector2(NODE_INSET["left"] + NODE_INSET["right"], NODE_INSET["top"] + NODE_INSET["bottom"]))
 	for n in act_nodes(act):
-		pos[n["id"]] = area.position + Vector2(float(n["at"][0]), float(n["at"][1])) * area.size
+		pos[n["id"]] = inset.position + Vector2(float(n["at"][0]), float(n["at"][1])) * inset.size
 	for l in wm.get("links", []):
 		if not (pos.has(l[0]) and pos.has(l[1])): continue
 		var known := is_discovered(l[0]) and is_discovered(l[1])
@@ -470,7 +529,7 @@ func _draw_world() -> void:
 		_text(c + Vector2(0, 56), String(n["name"]) if known else "???", 19, IVORY if known else Color(0.6, 0.58, 0.55))
 		# every reachable zone shows its level range (an undiscovered one too, so the player can judge the danger)
 		if n.has("levels") and not bool(n.get("locked", false)):
-			_text(c + Vector2(0, 78), String(n["levels"]), 16, Color("d9b46a") if known else Color(0.7, 0.62, 0.48), false)
+			_text(c + Vector2(0, 78), level_label(String(n["levels"])), 16, Color("d9b46a") if known else Color(0.7, 0.62, 0.48), false)
 		if n["id"] == here:
 			draw_arc(c, 42.0, 0, TAU, 48, Color("f2d27a"), 2.5, true)
 			_draw_marker({"kind": "hero", "angle": -PI * 0.5}, c + Vector2(0, -50), false)
@@ -559,11 +618,15 @@ func _draw_side() -> void:
 	_text(Vector2(side.position.x + 16, y), "QUESTS", 19, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT); y += 12
 	for q in active_quests():
 		y += 26
+		if y > side.end.y - 330.0:          # keep the legend on screen: later quests are in the journal
+			_text(Vector2(side.position.x + 16, y), "…more in the quest journal", 13, Color("a8977a"), false, HORIZONTAL_ALIGNMENT_LEFT)
+			break
 		var done := quest_done(q)
-		_text(Vector2(side.position.x + 16, y), ("✓  " if done else "◆  ") + String(q["name"]), 16, Color(0.6, 0.6, 0.6) if done else Color("e8b85c"), true, HORIZONTAL_ALIGNMENT_LEFT)
+		var wrap_w := side.size.x - 34.0 - 14.0
+		y = _wrapped(side.position.x + 16, y, ("✓  " if done else "◆  ") + String(q["name"]), 16, Color(0.6, 0.6, 0.6) if done else Color("e8b85c"), side.size.x - 30.0, 20.0, true)
 		y += 21
 		var obj := String(q["objective"]) + ((" (%d/%d)" % [quest_progress(q), int(q["count"])]) if int(q.get("count", 0)) > 0 else "")
-		_text(Vector2(side.position.x + 34, y), obj, 14, Color("cfc7b8"), false, HORIZONTAL_ALIGNMENT_LEFT)
+		y = _wrapped(side.position.x + 34, y, obj, 14, Color("cfc7b8"), wrap_w, 18.0)
 		var zs := {}
 		for m in q.get("markers", []): zs[world_id_of(String(m["zone"]))] = true
 		var where := []
@@ -572,7 +635,7 @@ func _draw_side() -> void:
 				if n["id"] == wid: where.append(String(n["name"]))
 		if where.is_empty(): continue
 		y += 19
-		_text(Vector2(side.position.x + 34, y), "In: " + ", ".join(where), 13, Color("a8977a"), false, HORIZONTAL_ALIGNMENT_LEFT)
+		y = _wrapped(side.position.x + 34, y, "In: " + ", ".join(where), 13, Color("a8977a"), side.size.x - 48.0, 17.0)
 	y += 42
 	_text(Vector2(side.position.x + 16, y), "LEGEND", 19, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT); y += 8
 	for e in [["hero", "You"], ["waypoint", "Waypoint (discovered)"], ["exit", "Zone exit"], ["quest", "Quest objective"], ["npc", "Character"], ["landmark", "Point of interest"], ["cache", "Cache"], ["secret", "Secret (once found)"]]:

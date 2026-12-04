@@ -43,8 +43,13 @@ func _run() -> void:
 	await _wait(func(): return lab.waypoint_panel != null and is_instance_valid(lab.waypoint_panel), 6.0)
 	check(lab.waypoint_panel != null and is_instance_valid(lab.waypoint_panel), "Clicking the town waypoint walks there and opens the waypoint window")
 	if lab.waypoint_panel != null and is_instance_valid(lab.waypoint_panel):
-		var b: Button = lab.waypoint_panel.buttons["whisperwood_shrine"]
-		check(b.disabled and "???" in b.text, "Locked waypoints show as ??? and cannot be chosen")
+		var wp = lab.waypoint_panel
+		var more = wp.find_child("Undiscovered", true, false)
+		check(not wp.buttons.has("whisperwood_shrine") and more != null and "to discover" in more.text, "Locked waypoints are not choosable; the window counts them instead (%s)" % (more.text if more != null else "none"))
+		await process_frame
+		var vs: Vector2 = root.get_visible_rect().size
+		check(wp.panel.position.y >= 0.0 and wp.panel.get_global_rect().end.y <= vs.y, "The waypoint window fits on screen (%s)" % str(wp.panel.get_global_rect()))
+		check(wp.buttons.keys().all(func(k): return int(wp.net.get_entry(k)["act"]) == 1 or wp.net.get_entry(k)["town"]), "The window lists the current act's waypoints only")
 		await _shot("waypoint_town_panel")
 		lab.waypoint_panel.close()
 	# walk out through the portal to Whisperwood

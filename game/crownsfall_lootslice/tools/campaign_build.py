@@ -686,7 +686,18 @@ ART_BASE = {"revenant": dict(hp=66.0, dmg=13.0, speed=2.4, range=1.3, atk_cd=1.7
             "skeleton": dict(hp=56.0, dmg=12.0, speed=2.2, range=1.3, atk_cd=1.6, wind=0.5, rad=0.4, xp=1.3, height=1.9, speed_m=3.0),
             "archer": dict(hp=40.0, dmg=10.0, speed=2.3, range=1.2, atk_cd=2.2, wind=0.8, rad=0.4, xp=1.3, height=1.85, speed_m=3.2, ranged=True),
             "spider": dict(hp=44.0, dmg=10.0, speed=2.7, range=1.1, atk_cd=1.3, wind=0.4, rad=0.5, xp=1.2, height=1.0, speed_m=4.0)}
-HEAVY = ("brute", "bruiser")
+# Act I families painted 12-04: each keeps the stats of the stand-in it replaces (balance unchanged), with its own size
+for _art, _like, _h, _sp in [("golem", "brute", 2.6, 2.5), ("clockwork", "revenant", 2.0, 3.1), ("ghoul", "revenant", 1.9, 3.2),
+                             ("wisp", "slime", 0.95, 3.6), ("acolyte", "revenant", 2.0, 3.3), ("eel", "slime", 1.35, 3.4),
+                             ("crab", "slime", 0.95, 3.5), ("treant", "brute", 2.7, 2.4), ("riftbeast", "brute", 1.6, 3.0)]:
+    ART_BASE[_art] = dict(ART_BASE[_like], height=_h, speed_m=_sp)
+HEAVY = ("brute", "bruiser", "golem", "treant", "riftbeast")
+# foes that took new art but keep the stats of their old stand-in (heavy hitters drawn as clockwork soldiers)
+STATS_FROM = {"Unmade Guard": "brute", "The Clockwork Centurion": "brute"}
+def foe_base(name, art):
+    b = dict(ART_BASE[STATS_FROM.get(name, art)])
+    b["height"] = ART_BASE[art]["height"]; b["speed_m"] = ART_BASE[art]["speed_m"]
+    return b
 mt = json.load(open("data/monster_types.json")) if os.path.exists("data/monster_types.json") else {}
 enc = json.load(open("data/encounters.json"))
 npcs = json.load(open("data/npcs.json")) if os.path.exists("data/npcs.json") else {"safe_zones": ["crownsfall"], "zones": {}}
@@ -725,15 +736,15 @@ for zid in sorted(DESIGN):
     fam = []
     for i, foe in enumerate(d.get("foes", [])):
         nm, art, tint = foe[:3]                     # optional 4th element: height override (a taller warden)
-        k = f"{key}_{i}"; base = dict(ART_BASE[art])
+        k = f"{key}_{i}"; base = foe_base(nm, art)
         mt[k] = {"name": nm, **{kk: base[kk] for kk in ("hp", "dmg", "speed", "range", "atk_cd", "wind", "rad", "xp")}, "art": art, "tint": list(tint), "height": foe[3] if len(foe) > 3 else base["height"], "speed_m": base["speed_m"]}
         if base.get("ranged"): mt[k]["ranged"] = True
         fam.append(k)
     mech = d["mech"]; qid = reg["quest"]
     boss_key = None
     if mech[0] == "boss":
-        boss_key = f"{key}_boss"; art = mech[2]; base = dict(ART_BASE[art])
-        mt[boss_key] = {"name": mech[1], "hp": round(base["hp"] * (2.6 if art not in HEAVY else 1.4) + 20 * act, 1), "dmg": round(base["dmg"] * 1.6, 1), "speed": base["speed"], "range": base["range"] + 0.2,
+        boss_key = f"{key}_boss"; art = mech[2]; base = foe_base(mech[1], art)
+        mt[boss_key] = {"name": mech[1], "hp": round(base["hp"] * (2.6 if STATS_FROM.get(mech[1], art) not in HEAVY else 1.4) + 20 * act, 1), "dmg": round(base["dmg"] * 1.6, 1), "speed": base["speed"], "range": base["range"] + 0.2,
                         "atk_cd": base["atk_cd"], "wind": base["wind"], "rad": base["rad"] + 0.1, "xp": 3.4 + 0.2 * act, "art": art,
                         "tint": list(d.get("boss_tint", d["foes"][0][2] if d.get("foes") else (1, 1, 1))), "height": d.get("boss_height", base["height"] * 1.18), "speed_m": base["speed_m"]}
         if fam: mt[boss_key]["adds"] = fam[0]

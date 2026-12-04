@@ -231,22 +231,22 @@
  },
  "mossbell_hamlet_2": {
   "name": "Hollowed Miller",
-  "hp": 130.0,
-  "dmg": 20.0,
-  "speed": 1.6,
-  "range": 1.7,
-  "atk_cd": 2.4,
+  "hp": 120.0,
+  "dmg": 19.0,
+  "speed": 1.7,
+  "range": 1.6,
+  "atk_cd": 2.3,
   "wind": 0.75,
-  "rad": 0.65,
-  "xp": 2.4,
-  "art": "brute",
+  "rad": 0.6,
+  "xp": 2.2,
+  "art": "bruiser",
   "tint": [
-   0.74,
+   0.8,
    0.82,
-   0.7
+   0.78
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 2.3,
+  "speed_m": 2.6
  },
  "mossbell_hamlet_boss": {
   "name": "The Millhaunt",
@@ -258,34 +258,34 @@
   "wind": 0.5,
   "rad": 0.52,
   "xp": 3.6,
-  "art": "revenant",
+  "art": "acolyte",
   "tint": [
    0.75,
    0.85,
    0.8
   ],
-  "height": 2.3009999999999997,
+  "height": 2.36,
   "speed_m": 3.3,
   "adds": "mossbell_hamlet_0"
  },
  "silverroot_grove_0": {
   "name": "Echo Hound",
-  "hp": 30.0,
+  "hp": 34.0,
   "dmg": 9.0,
-  "speed": 2.5,
+  "speed": 2.8,
   "range": 1.0,
-  "atk_cd": 1.2,
-  "wind": 0.4,
-  "rad": 0.36,
+  "atk_cd": 1.1,
+  "wind": 0.35,
+  "rad": 0.4,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wolf",
   "tint": [
    1.0,
    0.84,
    0.5
   ],
   "height": 1.05,
-  "speed_m": 3.4
+  "speed_m": 4.2
  },
  "silverroot_grove_1": {
   "name": "Echo of a Hunter",
@@ -316,14 +316,14 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "treant",
   "tint": [
    1.0,
-   0.8,
-   0.5
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 2.7,
+  "speed_m": 2.4
  },
  "silverroot_grove_boss": {
   "name": "The Echo Stag",
@@ -335,14 +335,14 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "treant",
   "tint": [
    1.0,
    0.84,
    0.5
   ],
-  "height": 3.0089999999999995,
-  "speed_m": 2.5,
+  "height": 3.186,
+  "speed_m": 2.4,
   "adds": "silverroot_grove_0"
  },
  "silverroot_grove_echo": {
@@ -393,14 +393,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    1.0,
    0.6,
    0.4
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "ashen_tollway_2": {
   "name": "Cult Enforcer",
@@ -451,14 +451,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "ghoul",
   "tint": [
-   0.66,
-   0.82,
-   0.9
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 1.9,
+  "speed_m": 3.2
  },
  "bellwater_mills_1": {
   "name": "Mill Rat",
@@ -489,13 +489,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.8,
-   0.82,
-   0.86
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "bellwater_mills_boss": {
@@ -508,13 +508,13 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.66,
-   0.82,
-   0.9
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 3.0089999999999995,
+  "height": 3.068,
   "speed_m": 2.5,
   "adds": "bellwater_mills_0"
  },
@@ -566,13 +566,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.88,
-   0.86,
-   0.8
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "sablemarket_vaults_0": {
@@ -681,13 +681,13 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "eel",
   "tint": [
-   0.55,
-   0.8,
-   0.86
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.05,
+  "height": 1.35,
   "speed_m": 3.4
  },
  "old_crown_cistern_2": {
@@ -700,13 +700,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.8,
-   0.84,
-   0.88
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "undercroft_0": {
@@ -738,14 +738,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    1.0,
    0.86,
    0.6
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "undercroft_2": {
   "name": "Crypt Knight",
@@ -776,13 +776,13 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "golem",
   "tint": [
    0.9,
    0.9,
    0.98
   ],
-  "height": 3.0089999999999995,
+  "height": 3.068,
   "speed_m": 2.5,
   "adds": "undercroft_0"
  },
@@ -834,14 +834,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.78,
    0.6,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "cathedral_of_the_nameless_2": {
   "name": "Nave Sentinel",
@@ -853,13 +853,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.7,
-   0.6,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "cathedral_of_the_nameless_boss": {
@@ -892,13 +892,13 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "acolyte",
   "tint": [
-   0.4,
-   0.38,
-   0.5
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.95,
+  "height": 2.0,
   "speed_m": 3.3
  },
  "first_anchor_chamber_1": {
@@ -911,14 +911,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    1.0,
    0.86,
    0.55
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "first_anchor_chamber_2": {
   "name": "Index Construct",
@@ -930,13 +930,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.95,
-   0.86,
-   0.6
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "first_anchor_chamber_boss": {
@@ -949,13 +949,13 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "golem",
   "tint": [
    1.0,
    0.82,
    0.45
   ],
-  "height": 3.0089999999999995,
+  "height": 3.068,
   "speed_m": 2.5,
   "adds": "first_anchor_chamber_0"
  },
@@ -988,14 +988,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.8,
    0.55,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "crownsfall_citadel_2": {
   "name": "Unmade Guard",
@@ -1007,14 +1007,14 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "clockwork",
   "tint": [
-   0.75,
-   0.62,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 2.0,
+  "speed_m": 3.1
  },
  "crownsfall_citadel_boss": {
   "name": "The Court Tear",
@@ -7352,14 +7352,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "ghoul",
   "tint": [
-   0.62,
-   0.86,
-   0.66
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 1.9,
+  "speed_m": 3.2
  },
  "hollowmere_1": {
   "name": "Mirelight Wisp",
@@ -7371,14 +7371,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.74,
    1.0,
    0.82
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "hollowmere_2": {
   "name": "Mire Lurker",
@@ -7429,14 +7429,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "ghoul",
   "tint": [
-   0.6,
-   0.84,
-   0.82
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 1.9,
+  "speed_m": 3.2
  },
  "sunken_chapel_1": {
   "name": "Chapel Eel",
@@ -7448,13 +7448,13 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "eel",
   "tint": [
-   0.62,
-   0.9,
-   0.86
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.05,
+  "height": 1.35,
   "speed_m": 3.4
  },
  "sunken_chapel_2": {
@@ -7486,13 +7486,13 @@
   "wind": 0.5,
   "rad": 0.52,
   "xp": 3.6,
-  "art": "revenant",
+  "art": "acolyte",
   "tint": [
    0.45,
    0.95,
    0.9
   ],
-  "height": 2.3009999999999997,
+  "height": 2.36,
   "speed_m": 3.3,
   "adds": "sunken_chapel_0"
  },
@@ -7678,33 +7678,33 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "crab",
   "tint": [
    1.0,
-   0.7,
-   0.62
+   1.0,
+   1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.5
  },
  "wreckers_strand_2": {
   "name": "Wreck Hulk",
-  "hp": 130.0,
-  "dmg": 20.0,
-  "speed": 1.6,
-  "range": 1.7,
-  "atk_cd": 2.4,
+  "hp": 120.0,
+  "dmg": 19.0,
+  "speed": 1.7,
+  "range": 1.6,
+  "atk_cd": 2.3,
   "wind": 0.75,
-  "rad": 0.65,
-  "xp": 2.4,
-  "art": "brute",
+  "rad": 0.6,
+  "xp": 2.2,
+  "art": "bruiser",
   "tint": [
-   0.62,
-   0.84,
-   0.72
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 2.3,
+  "speed_m": 2.6
  },
  "smugglers_grotto_0": {
   "name": "Grotto Smuggler",
@@ -7735,14 +7735,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "crab",
   "tint": [
    1.0,
-   0.66,
-   0.55
+   1.0,
+   1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.5
  },
  "smugglers_grotto_2": {
   "name": "Grotto Bruiser",
@@ -7812,14 +7812,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "ghoul",
   "tint": [
-   0.86,
-   0.9,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 1.9,
+  "speed_m": 3.2
  },
  "lanternfall_cliffs_1": {
   "name": "Lantern Wisp",
@@ -7831,33 +7831,33 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    1.0,
    0.92,
    0.6
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "lanternfall_cliffs_2": {
   "name": "Cliff Brute",
-  "hp": 130.0,
-  "dmg": 20.0,
-  "speed": 1.6,
-  "range": 1.7,
-  "atk_cd": 2.4,
+  "hp": 120.0,
+  "dmg": 19.0,
+  "speed": 1.7,
+  "range": 1.6,
+  "atk_cd": 2.3,
   "wind": 0.75,
-  "rad": 0.65,
-  "xp": 2.4,
-  "art": "brute",
+  "rad": 0.6,
+  "xp": 2.2,
+  "art": "bruiser",
   "tint": [
-   0.78,
-   0.8,
-   0.84
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 2.3,
+  "speed_m": 2.6
  },
  "riftscar_moor_0": {
   "name": "Clockwork Soldier",
@@ -7869,14 +7869,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "clockwork",
   "tint": [
    1.0,
-   0.78,
-   0.45
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 2.0,
+  "speed_m": 3.1
  },
  "riftscar_moor_1": {
   "name": "Rift Mite",
@@ -7888,14 +7888,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.78,
    0.55,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "riftscar_moor_2": {
   "name": "Rift Beast",
@@ -7907,14 +7907,14 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "riftbeast",
   "tint": [
-   0.75,
-   0.55,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 1.6,
+  "speed_m": 3.0
  },
  "riftscar_moor_boss": {
   "name": "The Clockwork Centurion",
@@ -7926,14 +7926,14 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "clockwork",
   "tint": [
    1.0,
    0.8,
    0.4
   ],
-  "height": 3.0089999999999995,
-  "speed_m": 2.5,
+  "height": 2.36,
+  "speed_m": 3.1,
   "adds": "riftscar_moor_0"
  },
  "oldwatch_0": {
@@ -7946,14 +7946,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "clockwork",
   "tint": [
    1.0,
-   0.78,
-   0.45
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 2.0,
+  "speed_m": 3.1
  },
  "oldwatch_1": {
   "name": "Rift Mite",
@@ -7965,14 +7965,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.78,
    0.55,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "oldwatch_2": {
   "name": "Rift Beast",
@@ -7984,14 +7984,14 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "riftbeast",
   "tint": [
-   0.75,
-   0.55,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 1.6,
+  "speed_m": 3.0
  },
  "brackwater_ruins_0": {
   "name": "Concord Phantom",
@@ -8041,13 +8041,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.82,
-   0.86,
-   0.9
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "brackwater_ruins_echo": {
@@ -8098,14 +8098,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.95,
    0.95,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "shattered_observatory_2": {
   "name": "Ruin Golem",
@@ -8117,13 +8117,13 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "golem",
   "tint": [
-   0.82,
-   0.86,
-   0.9
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
+  "height": 2.6,
   "speed_m": 2.5
  },
  "shattered_observatory_boss": {
@@ -8136,13 +8136,13 @@
   "wind": 0.75,
   "rad": 0.75,
   "xp": 3.6,
-  "art": "brute",
+  "art": "golem",
   "tint": [
    1.0,
    0.9,
    0.55
   ],
-  "height": 3.0089999999999995,
+  "height": 3.068,
   "speed_m": 2.5,
   "adds": "shattered_observatory_0"
  },
@@ -8156,14 +8156,14 @@
   "wind": 0.5,
   "rad": 0.42,
   "xp": 1.4,
-  "art": "revenant",
+  "art": "clockwork",
   "tint": [
    1.0,
-   0.78,
-   0.45
+   1.0,
+   1.0
   ],
-  "height": 1.95,
-  "speed_m": 3.3
+  "height": 2.0,
+  "speed_m": 3.1
  },
  "first_rift_1": {
   "name": "Rift Mite",
@@ -8175,14 +8175,14 @@
   "wind": 0.4,
   "rad": 0.36,
   "xp": 1.0,
-  "art": "slime",
+  "art": "wisp",
   "tint": [
    0.78,
    0.55,
    1.0
   ],
-  "height": 1.05,
-  "speed_m": 3.4
+  "height": 0.95,
+  "speed_m": 3.6
  },
  "first_rift_2": {
   "name": "Rift Beast",
@@ -8194,14 +8194,14 @@
   "wind": 0.75,
   "rad": 0.65,
   "xp": 2.4,
-  "art": "brute",
+  "art": "riftbeast",
   "tint": [
-   0.75,
-   0.55,
-   0.95
+   1.0,
+   1.0,
+   1.0
   ],
-  "height": 2.55,
-  "speed_m": 2.5
+  "height": 1.6,
+  "speed_m": 3.0
  },
  "first_rift_boss": {
   "name": "The Riftwarden",

@@ -27,10 +27,10 @@ PAL = {
     "darksteel": dict(c=(0.30, 0.31, 0.34), m=1.0, r=0.35),
     "silver":   dict(c=(0.90, 0.91, 0.94), m=1.0, r=0.16),
     "bronze":   dict(c=(0.62, 0.36, 0.16), m=1.0, r=0.36),
-    "royal":    dict(c=(0.05, 0.12, 0.45), m=0.0, r=0.45),
-    "royalleather": dict(c=(0.04, 0.08, 0.28), m=0.0, r=0.6),
-    "ivory":    dict(c=(0.88, 0.83, 0.70), m=0.0, r=0.42),
-    "indigo":   dict(c=(0.10, 0.07, 0.30), m=0.0, r=0.45),
+    "royal":    dict(c=(0.018, 0.05, 0.24), m=0.0, r=0.4),
+    "royalleather": dict(c=(0.015, 0.035, 0.15), m=0.0, r=0.6),
+    "ivory":    dict(c=(0.74, 0.68, 0.54), m=0.0, r=0.42),
+    "indigo":   dict(c=(0.035, 0.022, 0.13), m=0.0, r=0.4),
     "leather":  dict(c=(0.22, 0.11, 0.05), m=0.0, r=0.65),
     "ebony":    dict(c=(0.07, 0.04, 0.03), m=0.0, r=0.5),
     "walnut":   dict(c=(0.26, 0.13, 0.06), m=0.0, r=0.55),
@@ -213,7 +213,7 @@ def cone(name, r1, depth, material, at, rot, seg=8):
     return o
 
 
-def slab(name, outline, depth, material, curve_k=0.0, at=(0, 0, 0), bevel=0.006, cuts=4):
+def slab(name, outline, depth, material, curve_k=0.0, at=(0, 0, 0), bevel=0.006, cuts=4, smooth=True):
     """Flat plate from a 2D outline in the XZ plane, `depth` thick along Y, optionally bowed (shields)."""
     bm = bmesh.new()
     vs = [bm.verts.new((x, 0, z)) for x, z in outline]
@@ -231,6 +231,9 @@ def slab(name, outline, depth, material, curve_k=0.0, at=(0, 0, 0), bevel=0.006,
     bm.free()
     o = _obj(name, me, material)
     o.location = at
+    if not smooth:
+        for poly in me.polygons:
+            poly.use_smooth = False
     if bevel:
         md = o.modifiers.new("bev", "BEVEL")
         md.width = bevel
@@ -368,7 +371,7 @@ def knight_shield(theme):
         tube(P + "_Rim", front(o, -0.002, k), 0.012, "silver", cyclic=True, poly=True)
         for i, (rx, rz) in enumerate(((0.19, 0.31), (0.13, 0.21))):
             tube(P + "_Orbit%d" % i, front(ellipse(rx, rz, 48), -0.004, k), 0.005, "bronze", cyclic=True, poly=True)
-        slab(P + "_Moon", crescent(0.1, 0.08, 0.05, rot=math.radians(30)), 0.012, "silver", at=(0, -0.035, 0.0), bevel=0.003, cuts=1)
+        slab(P + "_Moon", crescent(0.1, 0.08, 0.05, rot=math.radians(30)), 0.012, "silver", at=(0, -0.035, 0.0), bevel=0.003, cuts=0, smooth=False)
         gem(P + "_Star", 0.02, "lunar", at=(0.09, -0.03, 0.2), sub=1)
 
 
@@ -406,7 +409,7 @@ def staff(theme):
         for z in (-0.1, 0.1, 0.5, hi - 0.02):
             torus(P + "_Band", 0.017, 0.005, "silver", at=(0, 0, z), seg=20, mseg=6)
         cone(P + "_Ferrule", 0.015, 0.07, "silver", at=(0, 0, lo - 0.03), rot=(math.pi, 0, 0))
-        slab(P + "_Crescent", crescent(0.2, 0.165, 0.09, rot=math.pi / 2, cz=hi + 0.2), 0.016, "bronze", at=(0, 0.008, 0), bevel=0.003, cuts=1)
+        slab(P + "_Crescent", crescent(0.2, 0.165, 0.09, rot=math.pi / 2, cz=hi + 0.2), 0.016, "bronze", at=(0, 0.008, 0), bevel=0.003, cuts=0, smooth=False)
         for i, rot in enumerate([(math.pi / 2, 0, 0), (math.pi / 2, 0, math.pi / 2), (0, 0, 0)]):
             torus(P + "_Arm%d" % i, 0.085, 0.006, "silver", at=(0, 0, hi + 0.2), rot=rot, seg=32, mseg=6)
         ball(P + "_Core", 0.045, "lunar", at=(0, 0, hi + 0.2))
@@ -504,7 +507,7 @@ def cleric_shield(theme):
         slab(P + "_Front", o, 0.03, "indigo", curve_k=k * 0.6)
         tube(P + "_Rim", front(o, -0.002, k * 0.6), 0.013, "silver", cyclic=True, poly=True)
         tube(P + "_Inner", front(ellipse(0.24, 0.24, 64), -0.004, k * 0.6), 0.005, "bronze", cyclic=True, poly=True)
-        slab(P + "_Moon", crescent(0.14, 0.11, 0.07, rot=math.radians(25)), 0.012, "silver", at=(0, -0.045, 0), bevel=0.003, cuts=1)
+        slab(P + "_Moon", crescent(0.14, 0.11, 0.07, rot=math.radians(25)), 0.012, "silver", at=(0, -0.045, 0), bevel=0.003, cuts=0, smooth=False)
         for x, z, s in [(0.12, 0.12, 0.022), (0.17, -0.05, 0.014), (0.05, 0.19, 0.012)]:
             gem(P + "_Star", s, "lunar", at=(x, -0.035, z), sub=1)
 

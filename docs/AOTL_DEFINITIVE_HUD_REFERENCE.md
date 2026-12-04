@@ -64,4 +64,4 @@ The original globe-and-statue sprites extend slightly past the sides so the stat
 
 ### Clear globe surrounds
 
-The potion belt and skill bar retain their dark fills and bronze frames. The dark XP rail connects both bars, and its backing ends on the bar side of each globe. The globe art and statues sit directly over the scene with transparent surrounds.
+The potion belt and skill bar retain their dark fills and bronze frames. Shaped trim fills the inside corners next to the bezels, including the space beside the T slot, and reaches down to the XP rail. The dark XP rail connects both bars, and its backing ends on the bar side of each globe. The globe art and statues sit directly over the scene with transparent surrounds.

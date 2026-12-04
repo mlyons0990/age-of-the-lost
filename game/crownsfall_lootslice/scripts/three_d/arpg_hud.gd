@@ -498,6 +498,8 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		belt_width, flask_size.y + key_height + rim * 2.0)
 	var skills := Rect2(skill_right - skill_width, foot - skill_size - key_height - rim * 2.0,
 		skill_width, skill_size + key_height + rim * 2.0)
+	_reference_globe_join(root, belt.position, -1.0, H, f)
+	_reference_globe_join(root, Vector2(skills.end.x, skills.position.y), 1.0, H, f)
 	# Keep the XP backing between the two bars, clear of the globe art.
 	var fill_start := belt.position.x - 4.0 * f
 	var fill_end := skills.end.x + 4.0 * f
@@ -543,6 +545,25 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var mp_box := Rect2(skills.end.x - rim - 165.0 * f, values_y, 165.0 * f, 25.0 * f)
 	hp_label = _reference_value(root, hp_box, f)
 	mp_label = _reference_value(root, mp_box, f)
+
+func _reference_globe_join(root: Control, edge: Vector2, direction: float, bottom: float, f: float) -> void:
+	var join := Control.new()
+	join.position = edge
+	join.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Follow the inner bezel down to the sculpted base, with the artwork covering the seam.
+	var bevel := PackedVector2Array([Vector2(-8.0 * direction * f, 0.0)])
+	var casing := PackedVector2Array([bevel[0], Vector2(5.0 * direction * f, 0.0)])
+	for point: Vector2 in [Vector2(6, -100), Vector2(10, -83), Vector2(20, -63), Vector2(39, -43),
+			Vector2(53, -30), Vector2(43, -23), Vector2(32, -17), Vector2(26, -11), Vector2(16, 0)]:
+		var height := bottom + point.y * f - edge.y
+		casing.append(Vector2(point.x * direction * f, height))
+		bevel.append(Vector2((point.x - 12.0) * direction * f, height))
+	casing.append(Vector2(-8.0 * direction * f, bottom - edge.y))
+	join.draw.connect(func():
+		join.draw_colored_polygon(casing, Color("16120e"))
+		join.draw_polyline(bevel, Color("59422d"), maxf(1.0, 2.0 * f), true)
+	)
+	root.add_child(join)
 
 func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
 	var frame := Control.new()

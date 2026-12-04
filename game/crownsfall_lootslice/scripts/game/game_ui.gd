@@ -174,7 +174,14 @@ func over_ui(m: Vector2) -> bool:
 func toast(text: String, col := IVORY, secs := 2.5, size := 24) -> void:
 	var l := _label(text, size, col)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(1000, 0)
+	# a soft dark backing hugging the text keeps stacked notices readable over bright painted zones
+	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.03, 0.02, 0.02, 0.5)
+	bg.set_corner_radius_all(8)
+	bg.content_margin_left = 18; bg.content_margin_right = 18
+	bg.content_margin_top = 1; bg.content_margin_bottom = 2
+	l.add_theme_stylebox_override("normal", bg)
 	toasts.add_child(l)
 	while toasts.get_child_count() > 5: toasts.get_child(0).free()
 	var tw := l.create_tween()

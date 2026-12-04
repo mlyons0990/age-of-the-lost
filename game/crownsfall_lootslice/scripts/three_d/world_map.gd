@@ -386,6 +386,14 @@ func _wrapped(x: float, y: float, s: String, size: int, col: Color, width: float
 		_text(Vector2(x, y), line, size, col, bold, HORIZONTAL_ALIGNMENT_LEFT)
 	return y
 
+## World-map blurbs end with the zone's era from the bible register ("... roadside shrines. Present."): shown as
+## its own line ("Era: Present") instead of a stray word after the description.
+static func blurb_text(s: String) -> String:
+	var m := RegEx.create_from_string("^(.*?)\\s*\\b(Present|Echo|Between)(?:/(present|echo|between))?\\.\\s*$").search(s)
+	if m == null: return s
+	var era := m.get_string(2) + ((" / " + m.get_string(3).capitalize()) if m.get_string(3) != "" else "")
+	return m.get_string(1) + "\nEra: " + era
+
 ## "Monster level 10–10" reads as a typo: a single-level range shows one number.
 static func level_label(s: String) -> String:
 	var rx := RegEx.create_from_string("(\\d+)\\s*[–-]\\s*(\\d+)")
@@ -536,7 +544,7 @@ func _draw_world() -> void:
 			_text(c + Vector2(0, -66), "You are here", 14, Color("f2d27a"))
 		if quest_nodes.has(n["id"]) and known:
 			_draw_marker({"kind": "quest", "name": ""}, c + Vector2(30, -26), false)
-		var sub := String(n.get("blurb", "")) if known else "Not yet discovered."
+		var sub := blurb_text(String(n.get("blurb", ""))) if known else "Not yet discovered."
 		var wps := _waypoint_count(String(n["id"]))
 		if known and wps.y > 0: sub += "\nWaypoints: %d / %d" % [wps.x, wps.y]
 		var entry := {"centre": c, "node": n, "sub": sub}

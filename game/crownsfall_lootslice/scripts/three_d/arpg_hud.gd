@@ -31,6 +31,7 @@ const SKILL_SLOTS := 8
 const SLOT_ACTIONS := ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "move", "skill_7", "skill_6"]
 const PRIMARY_SLOT := 5
 const POTION_SLOTS := 5
+const STATUE_EDGE_OVERLAP := 14.0
 var utility_button: Button
 var skill_tooltip: Control
 const DEFAULT_SKILLS := {"mage": ["Lance", "Nova", "Judgment", "", "", "Bolt", "", ""], "warrior": ["Cleave", "Dash", "Cast", "", "", "Slash", "", ""]}
@@ -476,8 +477,9 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var rs := Vector2(float(right["size"][0]), float(right["size"][1])) * right_scale
 	var left_edge := Vector2(left["edge_inset"][0], left["edge_inset"][1]) * left_scale
 	var right_edge := Vector2(right["edge_inset"][0], right["edge_inset"][1]) * right_scale
-	var lo := Vector2(-left_edge.x, H - ls.y + left_edge.y)
-	var ro := Vector2(W - rs.x + right_edge.x, H - rs.y + right_edge.y)
+	var overlap := STATUE_EDGE_OVERLAP * f
+	var lo := Vector2(-left_edge.x - overlap, H - ls.y + left_edge.y)
+	var ro := Vector2(W - rs.x + right_edge.x + overlap, H - rs.y + right_edge.y)
 	orb_l = Vector3(lo.x + dl[0] * left_scale, lo.y + dl[1] * left_scale, dl[2] * left_scale)
 	orb_r = Vector3(ro.x + dr[0] * right_scale, ro.y + dr[1] * right_scale, dr[2] * right_scale)
 
@@ -498,8 +500,6 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 		skill_width, skill_size + key_height + rim * 2.0)
 	# Run one continuous base behind the two side panels and globe artwork.
 	var rail := Rect2(0.0, H - 24.0 * f, W, 24.0 * f)
-	_reference_edge_backing(root, left, lo, left_scale, 0.0, rail.position.y, false)
-	_reference_edge_backing(root, right, ro, right_scale, W, rail.position.y, true)
 	_reference_plaque(root, rail, f, Color("6d5030"))
 	strip_rect = rail
 	var fill_start := belt.position.x - 4.0 * f
@@ -544,31 +544,6 @@ func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
 	var mp_box := Rect2(skills.end.x - rim - 165.0 * f, values_y, 165.0 * f, 25.0 * f)
 	hp_label = _reference_value(root, hp_box, f)
 	mp_label = _reference_value(root, mp_box, f)
-
-func _reference_edge_backing(root: Control, meta: Dictionary, origin: Vector2, sprite_scale: float,
-		screen_edge: float, rail_top: float, mirrored: bool) -> void:
-	var outside := Control.new()
-	outside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var profile: Array = meta["edge_profile"]
-	var top := origin.y + float(profile[0][0]) * sprite_scale
-	var side := -1.0 if mirrored else 1.0
-	var outside_x := screen_edge - side
-	var last_x := screen_edge
-	var polygon := PackedVector2Array([Vector2(outside_x, top)])
-	for row in profile:
-		var y := origin.y + float(row[0]) * sprite_scale
-		if y > rail_top:
-			break
-		var inset := maxf(2.0, (float(row[1]) - float(meta["edge_inset"][0])) * sprite_scale + 3.0)
-		last_x = screen_edge + side * inset
-		polygon.append(Vector2(last_x, y))
-	polygon.append(Vector2(last_x, rail_top + 2.0))
-	polygon.append(Vector2(outside_x, rail_top + 2.0))
-	outside.draw.connect(func():
-		outside.draw_colored_polygon(polygon, Color("211810"))
-		outside.draw_line(Vector2(outside_x, top), polygon[1], Color("715234"), 1.0, true)
-	)
-	root.add_child(outside)
 
 func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
 	var frame := Control.new()

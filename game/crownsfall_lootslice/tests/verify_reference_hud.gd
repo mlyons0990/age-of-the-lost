@@ -47,7 +47,7 @@ func _run() -> void:
 		"Both glass openings share the same circular display diameter")
 	_check(_has_clean_corners(hud.left_piece.texture) and _has_clean_corners(hud.right_piece.texture),
 		"Both globe sprites have a transparent matte")
-	_check(_visible_edges_are_flush(hud, bounds), "Visible globe artwork touches the sides and bottom")
+	_check(_statues_cover_screen_edges(hud, bounds), "Visible globe artwork touches the sides and bottom")
 	_check(hud.potion_icons[0].texture.resource_path.ends_with("/reference/flask_health.png")
 		and hud.potion_icons[4].texture.resource_path.ends_with("/reference/flask_mana.png"),
 		"The potion belt loads the tall ruby and cobalt flasks")
@@ -98,7 +98,7 @@ func _run() -> void:
 	for frame in 4:
 		await process_frame
 	var resized := Rect2(Vector2.ZERO, root.get_visible_rect().size)
-	_check(not is_equal_approx(old_width, resized.size.x) and _visible_edges_are_flush(hud, resized)
+	_check(not is_equal_approx(old_width, resized.size.x) and _statues_cover_screen_edges(hud, resized)
 		and is_equal_approx(hud.strip_rect.end.x, resized.end.x)
 		and hud.bar_slots.size() == 5 and hud.skill_loadout == old_loadout,
 		"Changing aspect ratio keeps the HUD against the edges and preserves the loadout")
@@ -123,7 +123,7 @@ func _has_clean_corners(texture: Texture2D) -> bool:
 			return false
 	return true
 
-func _visible_edges_are_flush(hud: Node, bounds: Rect2) -> bool:
+func _statues_cover_screen_edges(hud: Node, bounds: Rect2) -> bool:
 	for side in ["left", "right"]:
 		var piece: TextureRect = hud.left_piece if side == "left" else hud.right_piece
 		var rectangle := piece.get_global_rect()
@@ -132,8 +132,16 @@ func _visible_edges_are_flush(hud: Node, bounds: Rect2) -> bool:
 		var outer := (rectangle.position.x + float(edge[0]) * scale_factor if side == "left"
 			else rectangle.end.x - float(edge[0]) * scale_factor)
 		var expected := bounds.position.x if side == "left" else bounds.end.x
-		if absf(outer - expected) > .5 or absf(rectangle.end.y - float(edge[1]) * scale_factor - bounds.end.y) > .5:
+		var overlap := expected - outer if side == "left" else outer - expected
+		if overlap <= 0.5 or absf(rectangle.end.y - float(edge[1]) * scale_factor - bounds.end.y) > .5:
 			return false
+		# The edge must intersect statue pixels down the lower part of the sprite.
+		var source := piece.texture.get_image()
+		var screen_x := expected + .5 if side == "left" else expected - .5
+		var src_x := floori((screen_x - rectangle.position.x) / scale_factor)
+		for fraction in [.60, .70, .80, .90]:
+			if source.get_pixel(src_x, roundi(source.get_height() * fraction)).a < .5:
+				return false
 	return true
 
 func _verify_hover(hud: Node, lab: Node, bounds: Rect2) -> void:

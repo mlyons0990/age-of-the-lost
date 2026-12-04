@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/item_visuals/cleric_weapon_magic.tres" id="21_qsust"]
 [ext_resource type="Resource" path="res://data/item_visuals/cleric_weapon_rare.tres" id="22_68s6t"]
 [ext_resource type="Resource" path="res://data/item_visuals/cleric_weapon_legendary.tres" id="23_4w32o"]
+[ext_resource type="Resource" path="res://data/item_visuals/crownsfall_sallet.tres" id="crownsfall_sallet"]
 
 [resource]
 script = ExtResource("12_y2uj4")
@@ -30,6 +31,7 @@ id = "cleric"
 display_name = "Cleric"
 hero_name = "Brother Aldric"
 description = "Mace and sun shield. Holy strikes that mend you, a shield of light, a prayer and pillars of dawn. Chainmail and steady healing."
+gear_appearances = Dictionary[String, ExtResource("1_3dxyf")]({"helm": ExtResource("crownsfall_sallet")})
 hero_model = ExtResource("6_66e2q")
 portrait = ExtResource("7_j2xab")
 idle_sprite = ExtResource("7_j2xab")

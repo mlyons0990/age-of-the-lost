@@ -31,7 +31,9 @@ const PILOT_KNIGHT_BONES := ["Hips", "Spine", "Head", "LeftUpLeg", "LeftLeg", "L
 const PILOT_STRIDE_SPEED := {"Walk": 3.80, "Run": 9.41, "Stroll": 0.72}
 const PILOT_STROLL_SPEED := 1.0
 ## Arms carry sword and shield steady while moving (library locomotion clips are unarmed motions).
+const PILOT_HAND_GRIPS := preload("res://scripts/three_d/pilot_hand_grips.gd")
 const ARM_CARRY := preload("res://scripts/three_d/arm_carry_modifier.gd")
+const SHARED_MELEE_READY := preload("res://scripts/three_d/shared_melee_ready.gd")
 const PILOT_ARM_BONES := ["RightShoulder", "RightArm", "RightForeArm", "RightHand", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand"]
 const PILOT_CARRY_WEIGHT := {"Walk": 0.8, "Run": 0.9, "Stroll": 0.75}
 var arm_carry: SkeletonModifier3D = null
@@ -217,14 +219,16 @@ func _ready() -> void:
 		model_candidates.push_front({"path": PILOT_MAGE, "source": "pilot_mage_opt_in"})
 	if class_data != null and class_data.hero_model != null:
 		# the game: the hero model comes from the class's ClassData resource (one controller for every class)
-		model_candidates.push_front({"path": class_data.hero_model.resource_path, "source": "pilot_mage_opt_in" if class_data.id == "mage" else "pilot_knight_opt_in"})
+		model_candidates.push_front({"scene": class_data.hero_model, "source": "pilot_mage_opt_in" if class_data.id == "mage" else "pilot_knight_opt_in"})
 	for option in model_candidates:
-		var path: String = option["path"]
-		if not ResourceLoader.exists(path):
-			continue
-		var packed := ResourceLoader.load(path, "PackedScene") as PackedScene
+		var packed := option.get("scene") as PackedScene
 		if packed == null:
-			continue
+			var path: String = option["path"]
+			if not ResourceLoader.exists(path):
+				continue
+			packed = ResourceLoader.load(path, "PackedScene") as PackedScene
+			if packed == null:
+				continue
 		var candidate := packed.instantiate() as Node3D
 		var valid := candidate != null and (_pilot_knight_is_valid(candidate) if option["source"] in PILOT_SOURCES else _production_model_is_valid(candidate))
 		if valid:
@@ -234,11 +238,16 @@ func _ready() -> void:
 			break
 		if candidate != null:
 			candidate.free()
-		push_warning("AOTL asset rejected at runtime: " + path + " (missing required skeleton or clips).")
+		push_warning("AOTL asset rejected at runtime: " + packed.resource_path + " (missing required skeleton or clips).")
 
 	add_child(body)
+	var shared_body := body.name == &"SharedHero" or body.find_child("SharedHero", true, false) != null
 	animation = body.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animation != null:
+		# The shared review body samples casting poses on the same clock as
+		# the impact check, even when the renderer misses a display frame.
+		if shared_body:
+			animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 		for name in animation.get_animation_list():
 			var logical := String(name).get_file().get_slice("|", String(name).get_file().get_slice_count("|") - 1)
 			clip_names[logical] = name
@@ -250,8 +259,15 @@ func _ready() -> void:
 	# GLB and the older models' animation mappings are never altered.
 	if active_model_source in ["warrior_r50_opt_in", "warrior_r52_opt_in", "warrior_r53_opt_in", "warrior_r54_opt_in", "warrior_r55_opt_in"] and clip_names.has("Slash_FullBody_R50"):
 		clip_names["Slash"] = clip_names["Slash_FullBody_R50"]
+	var grip_anchors := {}
+	var grips: SkeletonModifier3D
 	if is_pilot_hero():
-		_prepare_pilot_knight_clips()
+		var shared_melee: bool = shared_body and class_data != null and class_data.id in ["rogue", "cleric"]
+		_prepare_pilot_knight_clips(shared_melee)
+		var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		grips = PILOT_HAND_GRIPS.new()
+		skeleton.add_child(grips)
+		grip_anchors = grips.configure(body, skeleton, active_model_source == "pilot_mage_opt_in", shared_body, shared_melee)
 		_prepare_pilot_blade()
 		model_yaw_offset = PI
 		body.rotation.y = PI
@@ -272,7 +288,8 @@ func _ready() -> void:
 	equipment_sockets = EQUIPMENT_SOCKETS.new()
 	equipment_sockets.name = "WarriorEquipmentSockets"
 	add_child(equipment_sockets)
-	equipment_sockets_available = equipment_sockets.configure(body)
+	equipment_sockets.hand_grips = grips
+	equipment_sockets_available = equipment_sockets.configure(body, grip_anchors)
 
 
 func _toggle_terrain_ik() -> void:
@@ -344,29 +361,29 @@ var model_yaw_offset := 0.0
 
 func _prepare_pilot_blade() -> void:
 	var sk := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var points := {}
-	for part in [["hilt", "WEAPON_Crossguard"], ["tip", "WEAPON_Tip"]]:
-		var mi := body.find_child(part[1] + "*", true, false) as MeshInstance3D
-		if mi == null or mi.skin == null:
-			return
-		for i in mi.skin.get_bind_count():
-			var b := mi.skin.get_bind_bone(i)
-			var name := sk.get_bone_name(b) if b >= 0 else String(mi.skin.get_bind_name(i))
-			if name == PILOT_SWORD_HAND:
-				points[part[0]] = mi.skin.get_bind_pose(i) * mi.mesh.get_aabb().get_center()
-	if points.size() == 2:
-		pilot_blade = {"skeleton": sk, "bone": sk.find_bone(PILOT_SWORD_HAND), "hilt": points["hilt"], "tip": points["tip"]}
+	var guard := body.find_child("WEAPON_Crossguard", true, false) as MeshInstance3D
+	var tip := body.find_child("WEAPON_Tip", true, false) as MeshInstance3D
+	var hilt_point := PILOT_HAND_GRIPS.contact_point(guard, sk, PILOT_SWORD_HAND)
+	var tip_point := PILOT_HAND_GRIPS.contact_point(tip, sk, PILOT_SWORD_HAND)
+	if hilt_point.is_finite() and tip_point.is_finite():
+		pilot_blade = {
+			"skeleton": sk, "bone": sk.find_bone(PILOT_SWORD_HAND),
+			"guard": guard, "hilt": hilt_point, "tip": tip_point
+		}
 
-## World-space blade segment for swept hit tests, or {} when this model has none.
+## World-space segment for the visible bundled sword.
 func blade_segment() -> Dictionary:
 	if pilot_blade.is_empty():
+		return {}
+	var guard: MeshInstance3D = pilot_blade["guard"]
+	if not is_instance_valid(guard) or not guard.is_visible_in_tree():
 		return {}
 	var sk: Skeleton3D = pilot_blade["skeleton"]
 	var pose: Transform3D = sk.global_transform * sk.get_bone_global_pose(int(pilot_blade["bone"]))
 	return {"hilt": pose * (pilot_blade["hilt"] as Vector3), "tip": pose * (pilot_blade["tip"] as Vector3)}
 
 ## Pilot knight: Dodge plays the library roll in place (the controller moves the body), Death plays Dead.
-func _prepare_pilot_knight_clips() -> void:
+func _prepare_pilot_knight_clips(shared_melee: bool) -> void:
 	clip_names["Dodge"] = clip_names["Roll_Dodge"]
 	if clip_names.has("RunFast") and clip_names.has("Casual_Walk"):
 		clip_names["Walk"] = clip_names["Run"]          # retargeted jog for default movement
@@ -402,6 +419,11 @@ func _prepare_pilot_knight_clips() -> void:
 	_prepare_armed_library_clips()
 	# Last: the carry pose seeks the player, which caches the clip library; every clip edit and addition above
 	# must come first (a stale cache after later library changes crashed the engine on the next frame, 11-27).
+	if shared_melee:
+		var ready := SHARED_MELEE_READY.make_clip(animation.get_animation(clip_names["Idle"]), sk, class_data.id)
+		if ready != null:
+			animation.get_animation_library("").add_animation("Shared_Ready", ready)
+			clip_names["Idle"] = "Shared_Ready"
 	_setup_arm_carry()
 
 func _prepare_armed_library_clips() -> void:

@@ -81,7 +81,7 @@ func setup(owner_lab, st) -> void:
 	gear_visuals = GEAR_VISUALS.new()
 	gear_visuals.name = "GearVisuals"
 	lab.player.add_child(gear_visuals)
-	gear_visuals.setup(lab.player.body, lab.player.class_data)
+	gear_visuals.setup(lab.player.body, lab.player.class_data, lab.player.equipment_sockets)
 	apply_stats(true)
 	lab.player.external_costs = true
 	lab.player.primary_action = func(): use_skill(String(state.bar[5]) if state.bar.size() == 8 else "")

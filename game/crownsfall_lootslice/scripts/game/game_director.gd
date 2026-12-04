@@ -281,7 +281,7 @@ func summon_adds(src: Node3D, n: int) -> void:
 		var m := _spawn_monster(String(MONSTER.type_def(src.type_key).get("adds", "slime")), src.level, false, false, at)
 		m.pack = pack; pack.append(m); m.state = "chase"
 	lab.effects.ring(src.global_position, 3.5, Color("9c6bff"), 0.7)
-	ui.toast("%s calls the %s to its aid!" % [src.ename, "mere" if zone_id() == "hollowmere" else "wood"], Color("c9a8ff"))
+	ui.toast("%s calls %s to its aid!" % [src.ename, {"hollowmere": "the mere", "whisperwood_forest": "the wood", "whisperwood": "the wood", "silverroot_grove": "the grove"}.get(zone_id(), "its kin")], Color("c9a8ff"))
 
 func _spawn_npcs(zid: String) -> void:
 	for d in NPCS.get(zid, []):

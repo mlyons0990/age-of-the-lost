@@ -56,7 +56,7 @@ func setup(director) -> void:
 	toasts.alignment = BoxContainer.ALIGNMENT_BEGIN
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toasts.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	toasts.position = Vector2(-500, 150)
+	toasts.position = Vector2(-500, 166)
 	toasts.size = Vector2(1000, 300)
 	toasts.add_theme_constant_override("separation", 4)
 	root.add_child(toasts)

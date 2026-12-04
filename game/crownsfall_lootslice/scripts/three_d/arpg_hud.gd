@@ -180,7 +180,13 @@ func refresh_quests() -> void:
 		quest_box.add_child(ol)
 	if quest_panel != null:
 		quest_panel.visible = not qs.is_empty()
-		quest_panel.size.y = 14 + 44 * qs.size()
+		_fit_quest_panel.call_deferred()
+
+## The panel backing grows with the tracker's wrapped text so no objective spills out below it.
+func _fit_quest_panel() -> void:
+	if quest_panel == null or quest_box == null: return
+	quest_box.reset_size()
+	quest_panel.size.y = quest_box.get_combined_minimum_size().y + 14
 
 func _tex(name: String) -> Texture2D:
 	return load(UI + name + ".png")

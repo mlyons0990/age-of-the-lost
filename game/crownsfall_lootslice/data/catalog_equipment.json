@@ -374,5 +374,257 @@
     ],
     "portrait_id": "sunward_relic_surcoat",
     "outfit_model": "res://models/outfits/cleric_t3.glb"
+  },
+  "aurelian_hood": {
+    "name": "Aurelian Hood",
+    "slot": "hood",
+    "classes": [
+      "mage"
+    ],
+    "minimum_item_level": 3,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "aurelian_hood",
+    "source_asset_id": "aotl_armor_cloth_cloth_head_002",
+    "stat": "armor",
+    "multiplier": 1.05
+  },
+  "aurelian_gloves": {
+    "name": "Aurelian Gloves",
+    "slot": "wraps",
+    "classes": [
+      "mage"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "aurelian_gloves",
+    "source_asset_id": "aotl_armor_cloth_cloth_gloves_002",
+    "critical_chance": 0.008
+  },
+  "aurelian_slippers": {
+    "name": "Aurelian Slippers",
+    "slot": "slippers",
+    "classes": [
+      "mage"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "aurelian_slippers",
+    "source_asset_id": "aotl_armor_cloth_cloth_boots_002",
+    "stat": "armor",
+    "multiplier": 1.05
+  },
+  "aurelian_sash": {
+    "name": "Aurelian Sash",
+    "slot": "belt",
+    "classes": [
+      "mage"
+    ],
+    "minimum_item_level": 5,
+    "footprint": [
+      2,
+      1
+    ],
+    "portrait_id": "aurelian_sash",
+    "source_asset_id": "aotl_armor_cloth_cloth_belt_002",
+    "stat": "hp",
+    "multiplier": 1.05
+  },
+  "greenmarch_cowl": {
+    "name": "Greenmarch Cowl",
+    "slot": "helm",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 3,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "greenmarch_cowl",
+    "source_asset_id": "aotl_armor_leather_leather_head_002",
+    "stat": "armor",
+    "multiplier": 1.07
+  },
+  "greenmarch_gloves": {
+    "name": "Greenmarch Gloves",
+    "slot": "gloves",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "greenmarch_gloves",
+    "source_asset_id": "aotl_armor_leather_leather_gloves_002",
+    "critical_chance": 0.012
+  },
+  "greenmarch_boots": {
+    "name": "Greenmarch Boots",
+    "slot": "boots",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "greenmarch_boots",
+    "source_asset_id": "aotl_armor_leather_leather_boots_002",
+    "stat": "armor",
+    "multiplier": 1.07
+  },
+  "greenmarch_utility_belt": {
+    "name": "Greenmarch Utility Belt",
+    "slot": "belt",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 5,
+    "footprint": [
+      2,
+      1
+    ],
+    "portrait_id": "greenmarch_utility_belt",
+    "source_asset_id": "aotl_armor_leather_leather_belt_002",
+    "stat": "hp",
+    "multiplier": 1.07
+  },
+  "watchguard_coif": {
+    "name": "Watchguard Coif",
+    "slot": "helm",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 3,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "watchguard_coif",
+    "source_asset_id": "aotl_armor_mail_mail_head_002",
+    "stat": "armor",
+    "multiplier": 1.09
+  },
+  "watchguard_mail_gloves": {
+    "name": "Watchguard Mail Gloves",
+    "slot": "gloves",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "watchguard_mail_gloves",
+    "source_asset_id": "aotl_armor_mail_mail_gloves_002",
+    "critical_chance": 0.009
+  },
+  "watchguard_mail_boots": {
+    "name": "Watchguard Mail Boots",
+    "slot": "boots",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "watchguard_mail_boots",
+    "source_asset_id": "aotl_armor_mail_mail_boots_002",
+    "stat": "armor",
+    "multiplier": 1.09
+  },
+  "watchguard_girdle": {
+    "name": "Watchguard Girdle",
+    "slot": "belt",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 5,
+    "footprint": [
+      2,
+      1
+    ],
+    "portrait_id": "watchguard_girdle",
+    "source_asset_id": "aotl_armor_mail_mail_belt_002",
+    "stat": "hp",
+    "multiplier": 1.09
+  },
+  "citadel_helm": {
+    "name": "Citadel Helm",
+    "slot": "helm",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 3,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "citadel_helm",
+    "source_asset_id": "aotl_armor_plate_plate_head_002",
+    "stat": "armor",
+    "multiplier": 1.11
+  },
+  "citadel_gauntlets": {
+    "name": "Citadel Gauntlets",
+    "slot": "gloves",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "citadel_gauntlets",
+    "source_asset_id": "aotl_armor_plate_plate_gloves_002",
+    "critical_chance": 0.01
+  },
+  "citadel_sabatons": {
+    "name": "Citadel Sabatons",
+    "slot": "boots",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 4,
+    "footprint": [
+      2,
+      2
+    ],
+    "portrait_id": "citadel_sabatons",
+    "source_asset_id": "aotl_armor_plate_plate_boots_002",
+    "stat": "armor",
+    "multiplier": 1.11
+  },
+  "citadel_war_belt": {
+    "name": "Citadel War Belt",
+    "slot": "belt",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 5,
+    "footprint": [
+      2,
+      1
+    ],
+    "portrait_id": "citadel_war_belt",
+    "source_asset_id": "aotl_armor_plate_plate_belt_002",
+    "stat": "hp",
+    "multiplier": 1.11
   }
 }

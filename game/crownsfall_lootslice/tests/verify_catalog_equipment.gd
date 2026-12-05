@@ -7,7 +7,7 @@ var failures := 0
 func _initialize() -> void:
 	var limits := SYSTEMS.equipment_bases()
 	var starter_count := limits.values().filter(func(entry): return int(entry["minimum_item_level"]) <= 12).size()
-	check(starter_count == 14, "All fourteen starter and relic weapons and armor bases are available")
+	check(starter_count == 30, "All thirty early equipment bases are available")
 	var found := {}
 	for cls in ["warrior", "mage", "rogue", "cleric"]:
 		seed(1189)
@@ -41,6 +41,14 @@ func _initialize() -> void:
 		"Existing explicit starter items keep their base type and size")
 	check(not SYSTEMS.clean_item({"slot": "ring", "base_id": "crownguard_sword"}).has("base_id"),
 		"Save normalization drops a mismatched base without deleting the item")
+	var sash: Dictionary = found.get("aurelian_sash", {})
+	check(SYSTEMS.footprint(sash) == Vector2i(2, 1) and SYSTEMS.class_allows(sash, "mage")
+		and not SYSTEMS.class_allows(sash, "warrior"), "The cloth belt keeps its 2×1 footprint and class lock")
+	var boots: Dictionary = found.get("citadel_sabatons", {})
+	check(SYSTEMS.footprint(boots) == Vector2i(2, 2) and SYSTEMS.default_slot(boots) == "boots",
+		"The new plate boots equip in the boots slot")
+	var gloves: Dictionary = found.get("greenmarch_gloves", {})
+	check(float(gloves.get("crit", 0.0)) > 0.0, "The Rogue gloves carry an offensive critical chance implicit")
 	print("AOTL EQUIPMENT RESULT %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 

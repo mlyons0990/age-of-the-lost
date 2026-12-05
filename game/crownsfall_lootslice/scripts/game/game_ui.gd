@@ -140,8 +140,14 @@ func _modal(kind: String, width := 560.0, title := "") -> VBoxContainer:
 		v.add_child(_centered(pl))
 	panel = shade
 	pc.resized.connect(func(): _place(pc, kind))
-	_place.call_deferred(pc, kind)
+	_place_later.call_deferred(pc.get_instance_id(), kind)
 	return v
+
+# Deferred placement can outlive a modal that was closed/rebuilt in the same frame.
+func _place_later(control_id: int, kind: String) -> void:
+	var pc := instance_from_id(control_id)
+	if not is_instance_valid(pc) or not pc is Control or pc.is_queued_for_deletion(): return
+	_place(pc, kind)
 
 func _place(pc: Control, kind: String) -> void:
 	var vs := root.get_viewport_rect().size

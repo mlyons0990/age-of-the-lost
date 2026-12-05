@@ -736,6 +736,7 @@ func skill_impact(kind: String, direction: Vector3) -> void:
 		if id == "": return
 		casting = {"def": skill_def(id), "id": id, "aim": lab.player.aim_point, "from": lab.player.global_position}
 	var c := casting; casting = {}
+	casting_from = c.get("from", Vector3.INF)
 	var d: Dictionary = c["def"]
 	var p = lab.player
 	var origin: Vector3 = p.global_position
@@ -816,7 +817,8 @@ func _apply_hits(hits: Array, d: Dictionary, id: String, dir: Vector3, centre :=
 		var h := skill_hit(d, id)
 		var away: Vector3 = dir if centre == Vector3.INF else Vector3(m.global_position.x - centre.x, 0, m.global_position.z - centre.z).normalized()
 		var dead_now: bool = m.hit(float(h["amount"]))
-		lab.effects.sparks(m.damage_center(), Color("c3a9ff") if state.class_id == "mage" else Color("ffca70"), 10)
+		if _vfx() != null: _vfx().hit(m.damage_center(), element_of(id))
+		else: lab.effects.sparks(m.damage_center(), Color("c3a9ff") if state.class_id == "mage" else Color("ffca70"), 10)
 		if dead_now: lab.kills += 1
 		else:
 			m.apply_status(float(d.get("slow", 0.0)), float(d.get("slow_t", 0.0)), float(d.get("stun", 0.0)), float(h["amount"]) * float(d.get("burn", 0.0)), away * float(d.get("knock", 0.0)))
@@ -845,6 +847,10 @@ func _blink(d: Dictionary, aim: Vector3) -> bool:
 	lab.zone_last_ok = p.global_position
 	lab.zone_route = PackedVector2Array()
 	lab.effects.ring(to, 1.0, Color("c3a9ff"), 0.35)
+	if _vfx() != null:
+		var el := element_of(String(d.get("id", "arcane_fold")))
+		_vfx().burst(from, el, 1.3)
+		_vfx().burst(p.global_position, el, 1.5)
 	if d.has("radius"):
 		var at: Vector3 = p.global_position if bool(d.get("land", false)) else from
 		_circle_hit(at, float(d["radius"]), d, String(d.get("id", "arcane_fold")))
@@ -869,8 +875,12 @@ func _tick_skills(delta: float) -> void:
 		if g["t"] <= 0.0:
 			pending_ground.erase(g)
 			_circle_hit(g["at"], g["r"], g["def"], g["id"])
-			lab.effects.cast(g["at"], Color("c3a9ff") if state.class_id == "mage" else Color("ffe5a4"))
-			lab.effects.ring(g["at"], g["r"], Color("ffffff"), 0.3)
+			if _vfx() != null:
+				_vfx().pillar(g["at"], element_of(g["id"]), g["r"])
+				_vfx().linger(g["at"], element_of(g["id"]), g["r"], 2.0)
+			else:
+				lab.effects.cast(g["at"], Color("c3a9ff") if state.class_id == "mage" else Color("ffe5a4"))
+				lab.effects.ring(g["at"], g["r"], Color("ffffff"), 0.3)
 
 func learn_unlocks() -> void:
 	for id in state.unlock_skills():
@@ -1066,23 +1076,42 @@ func _tick_shake(delta: float) -> void:
 	elif cam.h_offset != 0.0 or cam.v_offset != 0.0:
 		cam.h_offset = 0.0; cam.v_offset = 0.0; shake = 0.0
 
-## Each skill's own release flourish, coloured per skill, on top of its shape's effect.
-const FLOURISH := {
-	"charge": ["slash", "ffd27a"], "rally": ["ring", "ffd36a"], "hammer": ["ring", "ffb35c"], "reprisal": ["ring", "f2e2b0"],
-	"arcane_fold": ["cast", "b49bff"], "winter_crown": ["ring", "9fe3ff"],
-	"twin_cut": ["slash", "c9ff9e"], "shadowstep": ["cast", "8a7cff"], "smoke_veil": ["ring", "9aa0a8"],
-	"blade_dance": ["slash", "ff8fb3"], "death_mark": ["slash", "ff5a6e"],
-	"sanctuary": ["ring", "fff1b8"], "prayer": ["cast", "fff6d0"], "dawnfall": ["cast", "ffcf6b"], "consecrate": ["ring", "ffe08a"],
+## Each skill's element: which painted flipbook / particle colours its effects use (12-05 step 3).
+const SKILL_ELEMENT := {
+	"slash": "impact", "cleave": "impact", "charge": "holy", "rally": "holy", "hammer": "lightning", "reprisal": "impact",
+	"cinder_thread": "fire", "glacial_stitch": "frost", "arcane_fold": "arcane", "ashen_ward": "fire",
+	"starfall_script": "arcane", "winter_crown": "frost",
+	"twin_cut": "impact", "fan_of_knives": "impact", "shadowstep": "shadow", "smoke_veil": "smoke",
+	"blade_dance": "shadow", "death_mark": "shadow",
+	"smite": "holy", "radiant_sweep": "holy", "sanctuary": "holy", "prayer": "holy", "dawnfall": "holy", "consecrate": "fire",
 }
+func element_of(id: String) -> String:
+	return String(SKILL_ELEMENT.get(id, "arcane" if state.class_id == "mage" else "impact"))
+
+func _vfx():
+	return lab.get("vfx") if lab != null else null
+
+## The skill's release: particles shaped by what the skill does.
 func _flourish(id: String, at: Vector3, dir: Vector3) -> void:
-	if not FLOURISH.has(id) or lab == null or lab.effects == null: return
-	var kind: String = FLOURISH[id][0]
-	var col := Color(String(FLOURISH[id][1]))
-	match kind:
-		"slash": lab.effects.slash(at + Vector3.UP * 1.0 + dir * 0.9, dir, col, true)
-		"ring": lab.effects.ring(at, 1.2, col, 0.4)
-		"cast": lab.effects.cast(at + Vector3.UP * 1.2, col)
-	lab.effects.sparks(at + Vector3.UP * 1.1 + dir * 0.6, col, 14)
+	var v = _vfx()
+	if v == null: return
+	var d := skill_def(id) if id != "" else {}
+	var el := element_of(id)
+	match String(d.get("shape", "")):
+		"arc":
+			v.burst(at + dir * 1.2, el, 1.4)
+		"dash":
+			v.trail(casting_from if casting_from.is_finite() else at - dir * 3.0, at, el)
+			v.burst(at + dir * 0.8, el, 1.5)
+		"nova":
+			v.nova(at, el, float(d.get("radius", 2.5)))
+		"buff", "ward":
+			v.aura(lab.player, el, float(d.get("duration", 4.0)))
+		"ground":
+			pass                           # resolved where it lands (_tick_skills -> pillar)
+		_:
+			v.burst(at + dir * 0.8, el, 1.2)
+var casting_from := Vector3.INF
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_EXIT_TREE or what == NOTIFICATION_PREDELETE:

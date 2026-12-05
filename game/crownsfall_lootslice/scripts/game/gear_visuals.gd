@@ -3,13 +3,16 @@ extends Node
 ## ClassData's ItemVisual resources (by item rarity) and applies them to the hero's own meshes:
 ##   weapon  -> restyles the weapon meshes (tint + emissive glow by rarity)
 ##   offhand -> shows / restyles the shield (Knight) or tome (Mage); hidden when no off-hand is equipped
-##   armor   -> recolours the body's cloth and metal (shaders/hero_armor.gdshader) by armour tier
+##   armor   -> recolours the body's cloth and metal (shaders/hero_armor.gdshader) by armour tier; rare and
+##              legendary armour swap in the T2 Veteran / T3 Relic outfit body (ItemVisual.outfit, step 3)
 const ARMOR_SHADER := preload("res://shaders/hero_armor.gdshader")
 const HERO_TOON := preload("res://scripts/three_d/hero_toon.gd")
 var body: Node3D
 var class_data: Resource
 var originals := {}              # mesh instance id -> [original material per surface]
 var applied := {}                # slot -> visual id (for tests)
+var base_body := {}              # the class's own body: {"mesh", "skin"} (outfit tier 1)
+var outfit_id := ""              # outfit currently worn ("" = the base body)
 
 func setup(hero_body: Node3D, cd: Resource) -> void:
 	body = hero_body
@@ -19,6 +22,45 @@ func setup(hero_body: Node3D, cd: Resource) -> void:
 		var mats := []
 		for i in m.mesh.get_surface_count(): mats.append(m.mesh.surface_get_material(i))
 		originals[m.get_instance_id()] = mats
+	var b := _body_mesh()
+	if b != null: base_body = {"mesh": b.mesh, "skin": b.skin}
+
+func _body_mesh() -> MeshInstance3D:
+	for mi in body.find_children("char*", "MeshInstance3D", true, false):
+		return mi as MeshInstance3D
+	return null
+
+## Wear an outfit tier: put the outfit's fitted body mesh (same skeleton, same bone order) on the hero's own body
+## node, so the skeleton, clips, weapons and sockets are untouched. null = the class's base outfit.
+func _outfit(v: Resource) -> void:
+	var want: PackedScene = v.get("outfit") if v != null else null
+	var id := want.resource_path if want != null else ""
+	if id == outfit_id: return
+	var b := _body_mesh()
+	if b == null or base_body.is_empty(): return
+	var mesh: Mesh = base_body["mesh"]
+	var skin: Skin = base_body["skin"]
+	if want != null:
+		var inst := want.instantiate()
+		var src := inst.find_children("char*", "MeshInstance3D", true, false)
+		if not src.is_empty():
+			mesh = (src[0] as MeshInstance3D).mesh
+			skin = (src[0] as MeshInstance3D).skin
+		inst.free()
+	for i in b.get_surface_override_material_count():
+		b.set_surface_override_material(i, null)
+	b.material_override = null
+	b.mesh = mesh
+	b.skin = skin
+	var mats := []
+	for i in mesh.get_surface_count(): mats.append(mesh.surface_get_material(i))
+	originals[b.get_instance_id()] = mats
+	if HERO_TOON.enabled:          # (HERO_TOON.apply walks children only, so the body's own surfaces here)
+		for i in mats.size():
+			var tm = HERO_TOON.make(mats[i])
+			if tm != null: b.set_surface_override_material(i, tm)
+	outfit_id = id
+	applied["outfit"] = id.get_file().get_basename() if id != "" else ""
 
 func _meshes(prefix: String) -> Array:
 	var out := []
@@ -41,7 +83,9 @@ func apply(gear: Dictionary) -> void:
 	_style(ov, "offhand", off_prefix)
 	var socketed: bool = ov != null and ov.model != null and _sockets() != null
 	for m in _meshes(off_prefix): m.visible = off != null and not socketed
-	_armor(_visual(class_data.armor_visuals, gear.get("armor")))
+	var av := _visual(class_data.armor_visuals, gear.get("armor"))
+	_outfit(av)
+	_armor(av)
 
 ## Items with their own model (ItemVisual.model, e.g. models/weapons/held/*_held.glb) go into the hero's grip socket
 ## (equipment_sockets3d) and replace the fitted weapon; items without one restyle the hero's own meshes.
@@ -97,7 +141,7 @@ func _armor(v: Resource) -> void:
 		var m := mi as MeshInstance3D
 		if not String(m.name).begins_with("char"): continue
 		var src = originals.get(m.get_instance_id(), [null])[0]
-		if v == null or (v.cloth.a <= 0.0 and v.metal.a <= 0.0) or not src is BaseMaterial3D or src.albedo_texture == null:
+		if v == null or v.outfit != null or (v.cloth.a <= 0.0 and v.metal.a <= 0.0) or not src is BaseMaterial3D or src.albedo_texture == null:
 			m.material_override = null
 			continue
 		if HERO_TOON.enabled:

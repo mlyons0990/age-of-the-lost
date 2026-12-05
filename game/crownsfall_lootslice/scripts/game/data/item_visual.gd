@@ -12,6 +12,9 @@ extends Resource
 @export_group("Body armour tier")
 @export var cloth := Color(0, 0, 0, 0)         ## recolours the cape / robe (alpha 0 = keep)
 @export var metal := Color(0, 0, 0, 0)         ## tints the plate / trim (alpha 0 = keep)
+## Outfit tier (step 3, 12-05): a whole new body (T2 Veteran / T3 Relic, models/outfits/<class>_t<n>.glb) fitted to
+## this class's skeleton by tools/fit_tier_outfit.py. Replaces the body mesh; cloth / metal are then not applied.
+@export var outfit: PackedScene
 @export_group("Attached model")
 @export var model: PackedScene
 @export var bone := ""

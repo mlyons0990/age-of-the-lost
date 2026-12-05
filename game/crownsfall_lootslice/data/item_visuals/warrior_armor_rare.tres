@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="ItemVisual" format=3]
+[gd_resource type="Resource" script_class="ItemVisual" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/data/item_visual.gd" id="1_i00be"]
+
+[ext_resource type="PackedScene" path="res://models/outfits/knight_t2.glb" id="2_outfit"]
 
 [resource]
 script = ExtResource("1_i00be")
@@ -10,3 +12,4 @@ tint = Color(1.08, 1, 0.86, 1)
 glow = Color(1, 0.82, 0.35, 0.55)
 cloth = Color(0.5411765, 0.13333334, 0.1882353, 1)
 metal = Color(0.8901961, 0.7607843, 0.47843137, 1)
+outfit = ExtResource("2_outfit")

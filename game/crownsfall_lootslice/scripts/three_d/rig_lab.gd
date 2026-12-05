@@ -21,6 +21,7 @@ const WAYPOINT_RUNE_M := 1.8       # glowing rune circle fitted to the painted b
 ## This deliberately does NOT replace the established 2D plaza; keep both.
 const HERO := preload("res://scripts/three_d/rig_controller.gd")
 const FX := preload("res://scripts/three_d/rig_effects.gd")
+const SPELL_VFX := preload("res://scripts/three_d/spell_vfx.gd")
 const RADIANT_FX := preload("res://scripts/three_d/radiant_vfx.gd")
 const ARPG_HUD := preload("res://scripts/three_d/arpg_hud.gd")
 const DUMMY := preload("res://scripts/three_d/training_dummy.gd")
@@ -33,6 +34,7 @@ const BLUE := Color("274f99")
 var player
 var camera: Camera3D
 var effects: Node3D
+var vfx: Node3D          # particle spell effects (scripts/three_d/spell_vfx.gd)
 var targets: Array = []
 var info: Label
 var hpbar: ProgressBar
@@ -177,6 +179,9 @@ func _ready() -> void:
 	player.camera = camera
 	effects = FX.new()
 	add_child(effects)
+	vfx = SPELL_VFX.new()
+	vfx.name = "SpellVFX"
+	add_child(vfx)
 	if radiant_spell_fx:
 		radiant = RADIANT_FX.new()
 		radiant.name = "RadiantFX"

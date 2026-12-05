@@ -489,10 +489,19 @@ func _prepare_weapon_moves() -> void:
 	var moves: Dictionary = class_data.weapon_moves
 	for kind in moves:
 		register_move(String(kind), moves[kind])
+	# skills with their own clip (step 2) go in now too: the library must not change once the carry pose has cached
+	# it, or the player keeps stale clip data and the engine crashes a frame later (12-05, as on 11-27)
+	for s in class_data.get("skills"):
+		if s != null and not s.move.is_empty():
+			register_move("Skill_" + s.id, s.move)
 
 ## Add a trimmed move (Move_<key>) from a hero clip; skills with their own animation register "Skill_<id>" this way.
+## Only during setup (_prepare_weapon_moves); later it is a lookup that returns whether the move exists.
 func register_move(key: String, spec: Dictionary) -> bool:
 	if weapon_moves.has(key): return true
+	if arm_carry != null:
+		push_warning("register_move(%s) after setup: the clip library is cached; not added" % key)
+		return false
 	if animation == null or not clip_names.has(String(spec.get("clip", ""))): return false
 	var src := animation.get_animation(clip_names[String(spec["clip"])])
 	var cut := _trimmed(src, float(spec["t0"]), minf(float(spec["t1"]), src.length))

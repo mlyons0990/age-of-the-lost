@@ -429,7 +429,7 @@ func _rarity_col(it: Dictionary) -> Color:
 	return Color(String(GD.RARITY[clampi(int(it.get("rarity", 0)), 0, 3)]["color"]))
 
 func _portrait(it: Dictionary) -> Texture2D:
-	return ART.inventory_portrait(String(it.get("unique_id", it.get("slot", "weapon"))))
+	return ART.inventory_portrait(SYS.portrait_id(it))
 
 func _draw_inv() -> void:
 	var st = dir.state
@@ -575,7 +575,7 @@ func _item_card(it: Dictionary, extra: String, equipped := false) -> Control:
 	head.add_theme_stylebox_override("panel", SKIN.flat(Color(col.darkened(0.82), 0.95), Color(col, 0.5), 0, Vector4(10, 6, 10, 6), 0))
 	var hv := VBoxContainer.new(); hv.add_theme_constant_override("separation", 0)
 	head.add_child(hv)
-	var base := String(SYS.NAMES.get(String(it.get("slot", "")), ""))
+	var base := SYS.base_name(it)
 	for line in ([String(it.get("name", "?"))] + ([base] if rarity >= 2 and base != "" else [])):
 		var l := _label(line, 18, col)
 		l.add_theme_constant_override("outline_size", 3)
@@ -595,12 +595,13 @@ func _item_card(it: Dictionary, extra: String, equipped := false) -> Control:
 	if float(it.get("armor", 0)) > 0: props.append(grey % "Armour: " + "[color=#ffffff]%d[/color]" % int(it["armor"]))
 	body.call("\n".join(props))
 	sep.call()
-	body.call(grey % "Requires Level " + "[color=#ffffff]%d[/color]" % maxi(1, int(it.get("level", 1)) - 2) + grey % ("   ·   Item Level %d" % int(it.get("level", 1))))
+	body.call(grey % "Requires Level " + "[color=#ffffff]%d[/color]" % int(it.get("level", 1)) + grey % ("   ·   Item Level %d" % SYS.item_level(it)))
 	var mods: Array = []
 	if float(it.get("hp", 0)) > 0: mods.append("+%d to maximum Life" % int(it["hp"]))
 	if float(it.get("crit", 0)) > 0: mods.append("+%.1f%% to Critical Strike Chance" % (float(it["crit"]) * 100.0))
 	for key in SYS.ATTRS:
 		if float(it.get(key, 0)) > 0: mods.append("+%d to %s" % [int(it[key]), String(key).capitalize()])
+	mods.append_array(SYS.AFFIXES.lines(it))
 	if not mods.is_empty():
 		sep.call()
 		body.call("[color=#%s]%s[/color]" % [MOD_COL.to_html(false), "\n".join(mods)])

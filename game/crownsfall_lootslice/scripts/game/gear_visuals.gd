@@ -7,6 +7,8 @@ extends Node
 ##              legendary armour swap in the T2 Veteran / T3 Relic outfit body (ItemVisual.outfit, step 3)
 const ARMOR_SHADER := preload("res://shaders/hero_armor.gdshader")
 const HERO_TOON := preload("res://scripts/three_d/hero_toon.gd")
+const SYSTEMS := preload("res://scripts/systems.gd")
+const ITEM_VISUAL := preload("res://scripts/game/data/item_visual.gd")
 var body: Node3D
 var class_data: Resource
 var originals := {}              # mesh instance id -> [original material per surface]
@@ -73,17 +75,55 @@ func _visual(list: Array, item) -> Resource:
 	if item == null or list.is_empty(): return null
 	return list[clampi(int(item.get("rarity", 0)), 0, list.size() - 1)]
 
+## The named base selects its fitted model independently of rarity.
+func _held_visual(list: Array, item, slot: String) -> Resource:
+	var fallback := _visual(list, item)
+	if not item is Dictionary:
+		return fallback
+	var base := SYSTEMS.item_base(item)
+	var path := String(base.get("held_model", ""))
+	if path.is_empty():
+		return fallback
+	var sockets := _sockets()
+	if sockets == null or not sockets.has_authored_grip(slot) or not ResourceLoader.exists(path, "PackedScene"):
+		return fallback
+	var scene := load(path) as PackedScene
+	if scene == null:
+		return fallback
+	var visual := ITEM_VISUAL.new()
+	visual.id = "catalog_" + String(item["base_id"])
+	visual.slot = slot
+	visual.model = scene
+	return visual
+
+## A named chest base keeps its fitted outfit independent of other equipped gear.
+func _armor_visual(item) -> Resource:
+	var fallback := _visual(class_data.armor_visuals, item)
+	if not item is Dictionary:
+		return fallback
+	var path := String(SYSTEMS.item_base(item).get("outfit_model", ""))
+	if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"):
+		return fallback
+	var outfit := load(path) as PackedScene
+	if outfit == null:
+		return fallback
+	var visual := ITEM_VISUAL.new()
+	visual.id = "catalog_" + String(item["base_id"])
+	visual.slot = "armor"
+	visual.outfit = outfit
+	return visual
+
 ## Apply the whole gear set (slot -> item dictionary, as in game_state.gd).
 func apply(gear: Dictionary) -> void:
 	if body == null or class_data == null: return
-	_style(_visual(class_data.weapon_visuals, gear.get("weapon")), "weapon", class_data.weapon_visuals[0].mesh_prefix if not class_data.weapon_visuals.is_empty() else "")
+	_style(_held_visual(class_data.weapon_visuals, gear.get("weapon"), "weapon"), "weapon", class_data.weapon_visuals[0].mesh_prefix if not class_data.weapon_visuals.is_empty() else "")
 	var off = gear.get("offhand")
 	var off_prefix: String = class_data.offhand_visuals[0].mesh_prefix if not class_data.offhand_visuals.is_empty() else ""
-	var ov := _visual(class_data.offhand_visuals, off)
+	var ov := _held_visual(class_data.offhand_visuals, off, "offhand")
 	_style(ov, "offhand", off_prefix)
 	var socketed: bool = ov != null and ov.model != null and _sockets() != null
 	for m in _meshes(off_prefix): m.visible = off != null and not socketed
-	var av := _visual(class_data.armor_visuals, gear.get("armor"))
+	var av := _armor_visual(gear.get("armor"))
 	_outfit(av)
 	_armor(av)
 

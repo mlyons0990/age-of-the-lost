@@ -189,6 +189,8 @@ func remove_from_bag(uid: String) -> Dictionary:
 	return {}
 
 func can_equip(item: Dictionary) -> String:
+	if item.has("affixes") and SYS.AFFIXES.clean(item, item["affixes"]) != item["affixes"]:
+		return "This item's affixes are invalid for its base."
 	if not SYS.class_allows(item, class_id): return "Your class cannot use this."
 	if int(item.get("level", 1)) > level: return "Requires level %d." % int(item.get("level", 1))
 	return ""

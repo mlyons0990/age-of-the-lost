@@ -1,0 +1,6011 @@
+{
+  "schema_version": 1,
+  "baseline": "18a21eba0b436c644c5bd57a7e23802421f953d2",
+  "status": "catalog_and_balance_review",
+  "reference": [
+    "https://www.poewiki.net/wiki/Item_level",
+    "https://www.poe2wiki.net/wiki/Item_level"
+  ],
+  "scaling": {
+    "candidate_item_level_cap": 70,
+    "tier_unlock_item_levels": [
+      1,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "base_unlock_varies_by_base": true,
+    "item_level_independent_of_required_character_level": true,
+    "drop_source_level_offsets": {
+      "normal": 0,
+      "magic": 1,
+      "rare": 2,
+      "unique": 2
+    },
+    "reward_level_source": "authored quest or reward context",
+    "affix_limits": {
+      "normal": [
+        0,
+        0
+      ],
+      "magic": [
+        1,
+        1
+      ],
+      "rare": [
+        3,
+        3
+      ]
+    },
+    "affix_limit_order": [
+      "prefixes",
+      "suffixes"
+    ],
+    "runtime_affixes": [
+      "added_physical",
+      "armor",
+      "crit_chance_pct",
+      "defensive_attribute",
+      "maximum_life",
+      "offensive_attribute",
+      "spell_power"
+    ],
+    "notes": "Only registry entries with a runtime stat roll in the review build. Fixed named effects and quest receipts use their own rules."
+  },
+  "profiles": {
+    "weapon": {
+      "base_growth_basis_points_per_ilvl": 125,
+      "affixes": [
+        "added_physical",
+        "offensive_element",
+        "attack_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "caster_weapon": {
+      "base_growth_basis_points_per_ilvl": 115,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "shield": {
+      "base_growth_basis_points_per_ilvl": 95,
+      "affixes": [
+        "armor",
+        "resistance_pct",
+        "block_pct",
+        "defensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "caster_offhand": {
+      "base_growth_basis_points_per_ilvl": 85,
+      "affixes": [
+        "spell_power",
+        "cast_speed_pct"
+      ],
+      "approval": "needs_affix_approval"
+    },
+    "helm": {
+      "base_growth_basis_points_per_ilvl": 75,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "armor": {
+      "base_growth_basis_points_per_ilvl": 125,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "mitigation_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "legs": {
+      "base_growth_basis_points_per_ilvl": 100,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct"
+      ],
+      "approval": "reserved_slot"
+    },
+    "gloves": {
+      "base_growth_basis_points_per_ilvl": 65,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "boots": {
+      "base_growth_basis_points_per_ilvl": 70,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "movement_speed_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "belt": {
+      "base_growth_basis_points_per_ilvl": 55,
+      "affixes": [
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "potion_effect_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "ring": {
+      "base_growth_basis_points_per_ilvl": 45,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "amulet": {
+      "base_growth_basis_points_per_ilvl": 55,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    }
+  },
+  "affixes": {
+    "added_physical": {
+      "allowed_profiles": [
+        "weapon"
+      ],
+      "position": "prefix",
+      "exclusive_group": "added_physical",
+      "weight": 110,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "dmg",
+        "label": "Physical Damage",
+        "multiplier": 1.0
+      }
+    },
+    "offensive_element": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "offensive_element",
+      "weight": 75,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "spell_power": {
+      "allowed_profiles": [
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "spell_power",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "spell_power",
+        "label": "Spell Power",
+        "multiplier": 1.0
+      }
+    },
+    "attack_speed_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "attack_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "cast_speed_pct": {
+      "allowed_profiles": [
+        "gloves",
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "cast_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "crit_chance_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_chance_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "crit",
+        "label": "Critical Strike Chance",
+        "multiplier": 0.01
+      }
+    },
+    "crit_damage_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_damage_pct",
+      "weight": 40,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "armor": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "armor",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "armor",
+        "label": "Armour",
+        "multiplier": 1.0
+      }
+    },
+    "maximum_life": {
+      "allowed_profiles": [
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "prefix",
+      "exclusive_group": "maximum_life",
+      "weight": 105,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "hp",
+        "label": "Maximum Life",
+        "multiplier": 1.0
+      }
+    },
+    "resistance_pct": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "resistance_pct",
+      "weight": 65,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "block_pct": {
+      "allowed_profiles": [
+        "shield"
+      ],
+      "position": "suffix",
+      "exclusive_group": "block_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "defensive_attribute": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "defensive_attribute",
+      "weight": 60,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "vitality",
+        "label": "Vitality",
+        "multiplier": 1.0
+      }
+    },
+    "offensive_attribute": {
+      "allowed_profiles": [
+        "helm",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "offensive_attribute",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "strength",
+        "label": "Strength",
+        "multiplier": 1.0
+      }
+    },
+    "mitigation_pct": {
+      "allowed_profiles": [
+        "armor"
+      ],
+      "position": "suffix",
+      "exclusive_group": "mitigation_pct",
+      "weight": 35,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "movement_speed_pct": {
+      "allowed_profiles": [
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "movement_speed_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "potion_effect_pct": {
+      "allowed_profiles": [
+        "belt"
+      ],
+      "position": "suffix",
+      "exclusive_group": "potion_effect_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    }
+  },
+  "equipment": [
+    {
+      "id": "aotl_one_hand_melee_sword_002",
+      "name": "Crownguard Sword",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "sword",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownguard_sword",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownguard_sword.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sword_002.png",
+        "sha256": "8ca0d68709a39c4c2a9285a85f2c926c0a2d9ca0ddeee66777d6724b16bc776b",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "crownguard_sword",
+        "name": "Crownguard Sword",
+        "slot": "weapon",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 1.06,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "crownguard_sword",
+        "source_asset_id": "aotl_one_hand_melee_sword_002"
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_axe_002",
+      "name": "Wayfarer Axe",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "axe",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "wayfarer_axe",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/wayfarer_axe.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_axe_002.png",
+        "sha256": "51e42f18b98021a0e826a31ad71321da9381cdfcacf9bbf3e0e0e8b825c6c70d",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "wayfarer_axe",
+        "name": "Wayfarer Axe",
+        "slot": "weapon",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 5,
+        "stat": "dmg",
+        "multiplier": 1.13,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "wayfarer_axe",
+        "source_asset_id": "aotl_one_hand_melee_axe_002"
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_mace_002",
+      "name": "Dawnkeeper Mace",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "mace",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "dawnkeeper_mace",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/dawnkeeper_mace.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_mace_002.png",
+        "sha256": "3bc976a2accf4b08f420b621aeb75e77dc74318ef659e451c14e6d816ef785b2",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "dawnkeeper_mace",
+        "name": "Dawnkeeper Mace",
+        "slot": "weapon",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 1.08,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "dawnkeeper_mace",
+        "source_asset_id": "aotl_one_hand_melee_mace_002"
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_dagger_002",
+      "name": "Veilrunner Dagger",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "dagger",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "veilrunner_dagger",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/veilrunner_dagger.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_dagger_002.png",
+        "sha256": "99f7f2171d5ba36e781fe68aec14af2bc854a011e450146d4415ce43316462c0",
+        "pixels": [
+          128,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "veilrunner_dagger",
+        "name": "Veilrunner Dagger",
+        "slot": "weapon",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 0.91,
+        "footprint": [
+          1,
+          2
+        ],
+        "portrait_id": "veilrunner_dagger",
+        "source_asset_id": "aotl_one_hand_melee_dagger_002",
+        "critical_chance": 0.025
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_fist_weapon_002",
+      "name": "Ironbriar Knuckle Guard",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "fist_weapon",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_fist_weapon_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_flail_002",
+      "name": "Bellward Flail",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "flail",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_flail_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_sceptre_002",
+      "name": "Votive Sceptre",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "sceptre",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sceptre_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_short_spear_002",
+      "name": "Borderwatch Short Spear",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "short_spear",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_short_spear_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greatsword_002",
+      "name": "Oathkeeper Greatsword",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greatsword",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greatsword_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greataxe_002",
+      "name": "Deepforge Greataxe",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greataxe",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greataxe_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greatmace_002",
+      "name": "Citadel Maul",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greatmace",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greatmace_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_polearm_002",
+      "name": "Gatewarden Halberd",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "polearm",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_polearm_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_quarterstaff_002",
+      "name": "Waywood Quarterstaff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "quarterstaff",
+      "footprint": [
+        1,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_quarterstaff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_war_staff_002",
+      "name": "Sunforge War Staff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "war_staff",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_war_staff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_bow_002",
+      "name": "Ranger Ash Bow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "bow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_bow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_longbow_002",
+      "name": "Farwatch Longbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "longbow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_longbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_recurve_bow_002",
+      "name": "Moonwillow Recurve",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "recurve_bow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_recurve_bow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_crossbow_002",
+      "name": "Caravan Crossbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "crossbow",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_heavy_crossbow_002",
+      "name": "Bastion Arbalest",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "heavy_crossbow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_heavy_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_hand_crossbow_002",
+      "name": "Veilmark Hand Crossbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "hand_crossbow",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_hand_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_arquebus_002",
+      "name": "Emberlock Arquebus",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "arquebus",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_wand_002",
+      "name": "Cinderweave Wand",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "wand",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_wand_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_runic_wand_002",
+      "name": "Chronicle Rune Wand",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "runic_wand",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_runic_wand_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_channeling_rod_002",
+      "name": "Aurelian Channeling Rod",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "channeling_rod",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_channeling_rod_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_mystic_staff_002",
+      "name": "Epoch Staff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "mystic_staff",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_mystic_staff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_sceptre_002",
+      "name": "Dawnscript Arcane Sceptre",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "sceptre",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_sceptre_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_shield_002",
+      "name": "Frontier Round Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "shield",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_buckler_002",
+      "name": "Duelist Buckler",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "buckler",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_buckler_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_tower_shield_002",
+      "name": "Gatehouse Tower Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "tower_shield",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_tower_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_kite_shield_002",
+      "name": "Royal Kite Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "kite_shield",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_kite_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_spell_focus_002",
+      "name": "Riftglass Focus",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "spell_focus",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_spell_focus_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_orb_002",
+      "name": "Aether Vessel",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "orb",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_orb_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_tome_002",
+      "name": "Wayfarer Field Tome",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "tome",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_tome_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_grimoire_002",
+      "name": "Chronicle Grimoire",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "grimoire",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_grimoire_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_catalyst_002",
+      "name": "Leyglass Catalyst",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "catalyst",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_catalyst_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_quiver_002",
+      "name": "Greenmarch Quiver",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "quiver",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "quiver",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_quiver_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_totem_002",
+      "name": "Oldroot Totem",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "totem",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_totem_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_idol_002",
+      "name": "Remembrance Idol",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "idol",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_idol_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_fetish_002",
+      "name": "Reedbound Fetish",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "fetish",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_fetish_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_jewelry_ring_002",
+      "name": "Sapphire Signet Ring",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "ring",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "ring",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_ring_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_jewelry_amulet_002",
+      "name": "Wayfarer Memory Sigil",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "amulet",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "amulet",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_amulet_002.png",
+        "sha256": "09d462713ef24bb949d27f64727c764043cd38c3e2b4e311d1f075b2ca384f5e",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "suggested_runtime_base_id": "amulet"
+      }
+    },
+    {
+      "id": "aotl_jewelry_belt_002",
+      "name": "Wayfarer Utility Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_head_002",
+      "name": "Aurelian Hood",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_hood",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_hood.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_head_002.png",
+        "sha256": "2057a48fa109417134e99d3cf73d23c7da64897e2da705ff849db61fc06e49ff",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_hood",
+        "name": "Aurelian Hood",
+        "slot": "hood",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 3,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "aurelian_hood",
+        "source_asset_id": "aotl_armor_cloth_cloth_head_002",
+        "stat": "armor",
+        "multiplier": 1.05
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_chest_002",
+      "name": "Aurelian Vestments",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_vestments",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_vestments.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_chest_002.png",
+        "sha256": "598cc4565a5adab01cd04ccae6f90eb68116d5aab2c82650eda79a7184403d63",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_vestments",
+        "name": "Aurelian Vestments",
+        "slot": "robe",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 1.1,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "aurelian_vestments",
+        "source_asset_id": "aotl_armor_cloth_cloth_chest_002"
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_gloves_002",
+      "name": "Aurelian Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_gloves",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_gloves.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_gloves_002.png",
+        "sha256": "fb2a9d3e5ea3d1612ad9bebc74e7dd21b74c211f10d0fca12af669dc947fe0b7",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_gloves",
+        "name": "Aurelian Gloves",
+        "slot": "wraps",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "aurelian_gloves",
+        "source_asset_id": "aotl_armor_cloth_cloth_gloves_002",
+        "critical_chance": 0.008
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_boots_002",
+      "name": "Aurelian Slippers",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_slippers",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_slippers.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_boots_002.png",
+        "sha256": "b8abaf4e30de678666be93b45ca8e07226d90c40fd0bf53c226370a54677082f",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_slippers",
+        "name": "Aurelian Slippers",
+        "slot": "slippers",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "aurelian_slippers",
+        "source_asset_id": "aotl_armor_cloth_cloth_boots_002",
+        "stat": "armor",
+        "multiplier": 1.05
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_belt_002",
+      "name": "Aurelian Sash",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_sash",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_sash.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_belt_002.png",
+        "sha256": "014d9b4556047425e18034f4d0521173848e531e2acc947ccee21a4291109f3d",
+        "pixels": [
+          256,
+          128
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_sash",
+        "name": "Aurelian Sash",
+        "slot": "belt",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 5,
+        "footprint": [
+          2,
+          1
+        ],
+        "portrait_id": "aurelian_sash",
+        "source_asset_id": "aotl_armor_cloth_cloth_belt_002",
+        "stat": "hp",
+        "multiplier": 1.05
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_head_002",
+      "name": "Greenmarch Cowl",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_cowl",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_cowl.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_head_002.png",
+        "sha256": "35970b42b81c3a12bc001c05364577b89949a09454e840a74e9b6f2291bba0cd",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_cowl",
+        "name": "Greenmarch Cowl",
+        "slot": "helm",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 3,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "greenmarch_cowl",
+        "source_asset_id": "aotl_armor_leather_leather_head_002",
+        "stat": "armor",
+        "multiplier": 1.07
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_chest_002",
+      "name": "Greenmarch Jerkin",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_jerkin",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_jerkin.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_chest_002.png",
+        "sha256": "321ebff507c4a3dd0752f885523bfce5a6f08a736f72ac7fd41305bebd11fd96",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_jerkin",
+        "name": "Greenmarch Jerkin",
+        "slot": "armor",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 0.86,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "greenmarch_jerkin",
+        "source_asset_id": "aotl_armor_leather_leather_chest_002"
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_gloves_002",
+      "name": "Greenmarch Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_gloves",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_gloves.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_gloves_002.png",
+        "sha256": "e19b037398bf10ff9605a4f03fc9e077acaf17b84973df6f72568cf3818cf070",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_gloves",
+        "name": "Greenmarch Gloves",
+        "slot": "gloves",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "greenmarch_gloves",
+        "source_asset_id": "aotl_armor_leather_leather_gloves_002",
+        "critical_chance": 0.012
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_boots_002",
+      "name": "Greenmarch Boots",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_boots",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_boots.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_boots_002.png",
+        "sha256": "241d1ee8194c10e3445225134d95cc377e79ef29969215113f466839506cb91f",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_boots",
+        "name": "Greenmarch Boots",
+        "slot": "boots",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "greenmarch_boots",
+        "source_asset_id": "aotl_armor_leather_leather_boots_002",
+        "stat": "armor",
+        "multiplier": 1.07
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_belt_002",
+      "name": "Greenmarch Utility Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_utility_belt",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_utility_belt.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_belt_002.png",
+        "sha256": "c7d8ecffb76dcf47c38265e9d432511e5b1b42d0a985f0f1920efbdd88854555",
+        "pixels": [
+          256,
+          128
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_utility_belt",
+        "name": "Greenmarch Utility Belt",
+        "slot": "belt",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 5,
+        "footprint": [
+          2,
+          1
+        ],
+        "portrait_id": "greenmarch_utility_belt",
+        "source_asset_id": "aotl_armor_leather_leather_belt_002",
+        "stat": "hp",
+        "multiplier": 1.07
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_head_002",
+      "name": "Watchguard Coif",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_coif",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_coif.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_head_002.png",
+        "sha256": "9ccf1d2badc2d9ad63484e5c26fe441877469c6884f25b6abb220f40a7040ac0",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_coif",
+        "name": "Watchguard Coif",
+        "slot": "helm",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 3,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "watchguard_coif",
+        "source_asset_id": "aotl_armor_mail_mail_head_002",
+        "stat": "armor",
+        "multiplier": 1.09
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_chest_002",
+      "name": "Watchguard Hauberk",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_hauberk",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_hauberk.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_chest_002.png",
+        "sha256": "770af877eac73d0562695501b178cb0c62fabd39edc327eb5791ea1a38949169",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_hauberk",
+        "name": "Watchguard Hauberk",
+        "slot": "armor",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 0.97,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "watchguard_hauberk",
+        "source_asset_id": "aotl_armor_mail_mail_chest_002"
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_gloves_002",
+      "name": "Watchguard Mail Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_mail_gloves",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_mail_gloves.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_gloves_002.png",
+        "sha256": "1490e3e9c4ae67a7b94eadf5a80e61502a85338931500f0c2b182df410aa1e43",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_mail_gloves",
+        "name": "Watchguard Mail Gloves",
+        "slot": "gloves",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "watchguard_mail_gloves",
+        "source_asset_id": "aotl_armor_mail_mail_gloves_002",
+        "critical_chance": 0.009
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_boots_002",
+      "name": "Watchguard Mail Boots",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_mail_boots",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_mail_boots.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_boots_002.png",
+        "sha256": "8d0aafe01b4e6dac63f68bb878ad25788c8f76c81a34e47eceb413e893c3ab3e",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_mail_boots",
+        "name": "Watchguard Mail Boots",
+        "slot": "boots",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "watchguard_mail_boots",
+        "source_asset_id": "aotl_armor_mail_mail_boots_002",
+        "stat": "armor",
+        "multiplier": 1.09
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_belt_002",
+      "name": "Watchguard Girdle",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_girdle",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_girdle.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_belt_002.png",
+        "sha256": "1ed9c0a6685ea983bfc937216d3c3c07f8d5a8e08ef13a604fa922e707958439",
+        "pixels": [
+          256,
+          128
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_girdle",
+        "name": "Watchguard Girdle",
+        "slot": "belt",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 5,
+        "footprint": [
+          2,
+          1
+        ],
+        "portrait_id": "watchguard_girdle",
+        "source_asset_id": "aotl_armor_mail_mail_belt_002",
+        "stat": "hp",
+        "multiplier": 1.09
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_head_002",
+      "name": "Citadel Helm",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_helm",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_helm.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_head_002.png",
+        "sha256": "71261245533efdfebfaa689a1d3672c93f93f42af7041760a59e182cb8e0bd29",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_helm",
+        "name": "Citadel Helm",
+        "slot": "helm",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 3,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "citadel_helm",
+        "source_asset_id": "aotl_armor_plate_plate_head_002",
+        "stat": "armor",
+        "multiplier": 1.11
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_chest_002",
+      "name": "Citadel Cuirass",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_cuirass",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_cuirass.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_chest_002.png",
+        "sha256": "e69e2b95106d69bfbc67029962beadc53fc117a13e0b022b6788adf6b09d8bce",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_cuirass",
+        "name": "Citadel Cuirass",
+        "slot": "armor",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 1.1,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "citadel_cuirass",
+        "source_asset_id": "aotl_armor_plate_plate_chest_002"
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_gloves_002",
+      "name": "Citadel Gauntlets",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_gauntlets",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_gauntlets.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_gloves_002.png",
+        "sha256": "1c96a8d30fd6635beed8db7292079bdcd1ab3f1fdcd0e02f1ff6d4d5209cb075",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_gauntlets",
+        "name": "Citadel Gauntlets",
+        "slot": "gloves",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "citadel_gauntlets",
+        "source_asset_id": "aotl_armor_plate_plate_gloves_002",
+        "critical_chance": 0.01
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_boots_002",
+      "name": "Citadel Sabatons",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_sabatons",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_sabatons.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_boots_002.png",
+        "sha256": "c71cae9e44d4bccfadb07047cd32766cca70605b846e4222b0a2c645a946da04",
+        "pixels": [
+          256,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_sabatons",
+        "name": "Citadel Sabatons",
+        "slot": "boots",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 4,
+        "footprint": [
+          2,
+          2
+        ],
+        "portrait_id": "citadel_sabatons",
+        "source_asset_id": "aotl_armor_plate_plate_boots_002",
+        "stat": "armor",
+        "multiplier": 1.11
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_belt_002",
+      "name": "Citadel War Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_war_belt",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_war_belt.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_belt_002.png",
+        "sha256": "8203267ab7033078a1a2676b5479ccdde8b42a380dea11adb1de89e6757318b3",
+        "pixels": [
+          256,
+          128
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_war_belt",
+        "name": "Citadel War Belt",
+        "slot": "belt",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 5,
+        "footprint": [
+          2,
+          1
+        ],
+        "portrait_id": "citadel_war_belt",
+        "source_asset_id": "aotl_armor_plate_plate_belt_002",
+        "stat": "hp",
+        "multiplier": 1.11
+      }
+    },
+    {
+      "id": "amulet",
+      "name": "Memory Sigil",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        1
+      ],
+      "destination": "amulet",
+      "two_handed": false,
+      "profile": "amulet",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "amulet",
+        "footprint": [
+          1,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "Memory Sigil",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_vector_fails_style_review",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/amulet.png",
+        "style_accepted": false,
+        "runtime_enabled": true,
+        "sha256": "df9d1b2697795cb711826cd601e4a7d6f8f380485d748dedf06492281227c9b3",
+        "pixels": [
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "id": "armor",
+      "name": "Plate Cuirass",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "destination": "armor",
+      "two_handed": false,
+      "profile": "armor",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "armor",
+        "footprint": [
+          2,
+          3
+        ],
+        "mage_allowed": false,
+        "name": "Plate Cuirass",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/armor.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "042afa733e731186441897875b723684866950724d55193a748f00328f3aa5f8",
+        "pixels": [
+          128,
+          192
+        ]
+      }
+    },
+    {
+      "id": "belt",
+      "name": "War Belt",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        1
+      ],
+      "destination": "belt",
+      "two_handed": false,
+      "profile": "belt",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "belt",
+        "footprint": [
+          2,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "War Belt",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/belt.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "8f4ab35ec52a9382590e79e05af52f35835be4da9620d701119210a1ee63b536",
+        "pixels": [
+          128,
+          64
+        ]
+      }
+    },
+    {
+      "id": "boots",
+      "name": "Sabatons",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "boots",
+      "two_handed": false,
+      "profile": "boots",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "boots",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Sabatons",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/boots.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "71d1039da6be7fff7fe996ecf506a499f6fcc4b449305e5403c52a554bd2bdf6",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "focus",
+      "name": "Prismatic Focus",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        2
+      ],
+      "destination": "offhand",
+      "two_handed": false,
+      "profile": "caster_offhand",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "offhand",
+        "footprint": [
+          1,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Prismatic Focus",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/focus.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "dc3ec6d999e054dafdd697f896f4119bbfba6da502dabdc5d6d7e345eadcdbd3",
+        "pixels": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "gloves",
+      "name": "Gauntlets",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "gloves",
+      "two_handed": false,
+      "profile": "gloves",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "gloves",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Gauntlets",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/gloves.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "1bd1036aa64985381eac6db7fe68377cb5fa34c3ac78b4e4c299a22eec352384",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "helm",
+      "name": "Sallet",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "helm",
+      "two_handed": false,
+      "profile": "helm",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "helm",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Sallet",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/helm.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "a8b4e56d8597f7ce943ac6e980dc1d22ef35ca50271f834b1111f4b2cc4d9861",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "hood",
+      "name": "Scholar Hood",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "helm",
+      "two_handed": false,
+      "profile": "helm",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "helm",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Scholar Hood",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/hood.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "6f46ac25ed1ff3db55f0a6b6397dcd9a25153f1b0f8217f9fb8508c144f9b084",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "offhand",
+      "name": "Kite Shield",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "offhand",
+      "two_handed": false,
+      "profile": "shield",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "offhand",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Kite Shield",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/offhand.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "9b5c624e2b41063c4f8cf00692f11c3e53ad0cf2948edf8ed6aef60e344cb65f",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "ring",
+      "name": "Signet Ring",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        1
+      ],
+      "destination": "ring1",
+      "two_handed": false,
+      "profile": "ring",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "ring1",
+        "footprint": [
+          1,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "Signet Ring",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/ring.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "5c4d2757e5e66ebc4fbfe7e2a4fe3fb7835c6771f66ee9b08858015060d0c55c",
+        "pixels": [
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "id": "robe",
+      "name": "Wayfarer Robe",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "destination": "armor",
+      "two_handed": false,
+      "profile": "armor",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "armor",
+        "footprint": [
+          2,
+          3
+        ],
+        "mage_allowed": true,
+        "name": "Wayfarer Robe",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/robe.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "d13f36e871b094d2ac8e94dd5c1cd49d858b821d698d9b5d0e9ab22c894fa290",
+        "pixels": [
+          128,
+          192
+        ]
+      }
+    },
+    {
+      "id": "slippers",
+      "name": "Spellweave Slippers",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "boots",
+      "two_handed": false,
+      "profile": "boots",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "boots",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Spellweave Slippers",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/slippers.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "f26ffe6e5b470e919f86f8cf107323c6a07bc47c181bcd5c4c5d0120ee76205d",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "staff",
+      "name": "Aurelian Staff",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        4
+      ],
+      "destination": "weapon",
+      "two_handed": true,
+      "profile": "caster_weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          2,
+          4
+        ],
+        "mage_allowed": true,
+        "name": "Aurelian Staff",
+        "two_handed": true,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/staff.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "c53b675292bb85de1f854f2704f2cc7a9279270d2cfe39d97e92ca14e3c01c5e",
+        "pixels": [
+          128,
+          256
+        ]
+      }
+    },
+    {
+      "id": "wand",
+      "name": "Ember Wand",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        2
+      ],
+      "destination": "weapon",
+      "two_handed": false,
+      "profile": "caster_weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          1,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Ember Wand",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/wand.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "92e73c3f329d4d9473f9f5e317ab178b3b932ad4d38c0b432c746e661b9d62aa",
+        "pixels": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "weapon",
+      "name": "Longsword",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        3
+      ],
+      "destination": "weapon",
+      "two_handed": false,
+      "profile": "weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          1,
+          3
+        ],
+        "mage_allowed": false,
+        "name": "Longsword",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/art_expansion02/portraits/weapon.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "1ba7dc2324140115b98e35ed958fac601c5e059731acd546649ca7daa3029748",
+        "pixels": [
+          64,
+          192
+        ]
+      }
+    },
+    {
+      "id": "wraps",
+      "name": "Silk Wraps",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "gloves",
+      "two_handed": false,
+      "profile": "gloves",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "gloves",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Silk Wraps",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/wraps.png",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "sha256": "13833dbf1e46694b51f68b8579d96968fbc6af641d44cdc40619fdd49ce6ed5b",
+        "pixels": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "band_of_continuance",
+      "name": "Band of Continuance",
+      "slot": "ring",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Ember Aura keeps its last paid pulse for 0.4s after movement cancels another action. It still pays upkeep; it cannot bypass insufficient mana.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "emberwake_circlet",
+      "name": "Emberwake Circlet",
+      "slot": "helm",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Ember Aura pulses every 0.4s instead of 0.5s; multiply per-pulse damage and cost by 0.8 so DPS and cost/s remain unchanged. Each paid pulse extends an existing burn by 0.15s, capped at 4s.",
+      "implementation_status": "implemented",
+      "runtime_base": "hood",
+      "implementation_reference": "runtime_unique_definitions.json",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": [
+        2,
+        2
+      ],
+      "runtime_enabled": true,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "riftglass_focus",
+      "name": "Riftglass Focus",
+      "slot": "offhand",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Arcane Fold leaves a memory focus for 3s. Starfall Script can target it once to repeat at 35% damage. Repeats cannot create repeats or return resources.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_vestment",
+      "name": "Crownless Vestment",
+      "slot": "armor",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, body piece. Cloth; Mage usable in the proposed full class system.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_sign",
+      "name": "Crownless Sign",
+      "slot": "amulet",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, amulet piece. No bonus until the required number of distinct set-piece IDs is worn.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_steps",
+      "name": "Crownless Steps",
+      "slot": "boots",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, boots piece. Two pieces: recover 3 mana once per second when a paid aura pulse damages a cursed target. Three: first aura pulse after Arcane Fold has +25% radius for that pulse only.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "a1_relic_longsword",
+      "name": "Crownsfall Relic Longsword",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_longsword",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_longsword.png",
+        "pixels": [
+          128,
+          384
+        ],
+        "sha256": "7dac071b0b11cf3bcd48fc0eca804945bbeff0a0548adb6ac3a34e053939208d",
+        "held_model_sha256": "c2e617372b1436f676eb238532e7037db186c80cf3099eb0d78e929b63082ce0",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "crownsfall_relic_longsword",
+        "name": "Crownsfall Relic Longsword",
+        "slot": "weapon",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 10,
+        "stat": "dmg",
+        "multiplier": 1.14,
+        "footprint": [
+          1,
+          3
+        ],
+        "source_asset_id": "a1_relic_longsword",
+        "portrait_id": "crownsfall_relic_longsword",
+        "held_model": "res://models/weapons/held/a1_relic_longsword_held.glb"
+      }
+    },
+    {
+      "id": "a2_relic_knight_shield",
+      "name": "Crownsfall Relic Heater Shield",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_heater_shield",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_heater_shield.png",
+        "pixels": [
+          256,
+          256
+        ],
+        "sha256": "7f327eb7177a3beaaa60b8198695595913eb1160992a57c2d9e54aeed2d677e3",
+        "held_model_sha256": "ce0265344c91e3aa654adf86c7e6e8428abcb33b5c50947d45d5fc7b54929585",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "crownsfall_relic_heater_shield",
+        "name": "Crownsfall Relic Heater Shield",
+        "slot": "offhand",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 10,
+        "stat": "armor",
+        "multiplier": 1.12,
+        "footprint": [
+          2,
+          2
+        ],
+        "source_asset_id": "a2_relic_knight_shield",
+        "portrait_id": "crownsfall_relic_heater_shield",
+        "held_model": "res://models/weapons/held/a2_relic_knight_shield_held.glb"
+      }
+    },
+    {
+      "id": "a5_relic_mace",
+      "name": "Crownsfall Relic Mace",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_mace",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_mace.png",
+        "pixels": [
+          128,
+          384
+        ],
+        "sha256": "fe03b4513b2129b091f5f1c651f2e0b491e77b822ee07715362a07f4753b8316",
+        "held_model_sha256": "fb56a2aab52555c3be702578d1d7501b7a2608df5035c7139a6be2d47c2baad1",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "crownsfall_relic_mace",
+        "name": "Crownsfall Relic Mace",
+        "slot": "weapon",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 10,
+        "stat": "dmg",
+        "multiplier": 1.13,
+        "footprint": [
+          1,
+          3
+        ],
+        "source_asset_id": "a5_relic_mace",
+        "portrait_id": "crownsfall_relic_mace",
+        "held_model": "res://models/weapons/held/a5_relic_mace_held.glb"
+      }
+    },
+    {
+      "id": "a6_relic_sun_shield",
+      "name": "Crownsfall Relic Sun Shield",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_sun_shield",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_sun_shield.png",
+        "pixels": [
+          256,
+          256
+        ],
+        "sha256": "4ead255a8cea37b99c668d1456d824d2bfe1d438c93a6c7a30f10b63a19233ab",
+        "held_model_sha256": "7bf49e4acfa6728d86690d63418a82a00d08f3ec8be66dc131051882c5552ec7",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "crownsfall_relic_sun_shield",
+        "name": "Crownsfall Relic Sun Shield",
+        "slot": "offhand",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 10,
+        "stat": "armor",
+        "multiplier": 1.1,
+        "footprint": [
+          2,
+          2
+        ],
+        "source_asset_id": "a6_relic_sun_shield",
+        "portrait_id": "crownsfall_relic_sun_shield",
+        "held_model": "res://models/weapons/held/a6_relic_sun_shield_held.glb"
+      }
+    },
+    {
+      "id": "b4_rift_dagger",
+      "name": "Riftforged Dagger",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "weapon",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "riftforged_dagger",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/riftforged_dagger.png",
+        "pixels": [
+          128,
+          256
+        ],
+        "sha256": "c3a198da20e769439b6260b5e19640cb1242b88e587b8a18eaf1839c48aa121b",
+        "held_model_sha256": "0a15f5cbf51754bef3489196dc86dfa2db6da5741c14d0c6e7f4a3ea82f360e7",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "riftforged_dagger",
+        "name": "Riftforged Dagger",
+        "slot": "weapon",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 10,
+        "stat": "dmg",
+        "multiplier": 0.95,
+        "critical_chance": 0.032,
+        "footprint": [
+          1,
+          2
+        ],
+        "source_asset_id": "b4_rift_dagger",
+        "portrait_id": "riftforged_dagger",
+        "held_model": "res://models/weapons/held/b4_rift_dagger_held.glb"
+      }
+    },
+    {
+      "id": "c3_echo_staff",
+      "name": "Echo-Silver Staff",
+      "kind": "equipment",
+      "source_kind": "fitted_relic_base",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "caster_weapon",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "echo_silver_staff",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/echo_silver_staff.png",
+        "pixels": [
+          256,
+          512
+        ],
+        "sha256": "7fa6997da2a22f5bc7e79b54d8d8309f7d22bbedd4d16300ef7544f51936e9da",
+        "held_model_sha256": "6f5a6f9f4d4b70180ca0c7f1471387f5906808fb8bfd7b10084b15afc098fc63",
+        "visual_source": "art/higgsfield_2026-11/weapons/PICKS.md"
+      },
+      "candidate_base_unlock_item_level": 10,
+      "runtime_variant": {
+        "id": "echo_silver_staff",
+        "name": "Echo-Silver Staff",
+        "slot": "staff",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 10,
+        "stat": "spell_power",
+        "multiplier": 1.12,
+        "footprint": [
+          2,
+          4
+        ],
+        "source_asset_id": "c3_echo_staff",
+        "portrait_id": "echo_silver_staff",
+        "held_model": "res://models/weapons/held/c3_echo_staff_held.glb"
+      }
+    },
+    {
+      "id": "cleric_t2",
+      "name": "Sunward Veteran Surcoat",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "sunward_veteran_surcoat",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/sunward_veteran_surcoat.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "de3e2ce0fcf5de7d4b5caaf86c1fd9727a2e4d7677fe1ccd3ca2f09f4e1d5c2a",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "80f35b374ed29c4fa1a20b53224d5da2a664a0d2e2ec01dbf58a6c8837458468"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "sunward_veteran_surcoat",
+        "name": "Sunward Veteran Surcoat",
+        "slot": "armor",
+        "source_asset_id": "cleric_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.06,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "cleric"
+        ],
+        "portrait_id": "sunward_veteran_surcoat",
+        "outfit_model": "res://models/outfits/cleric_t2.glb"
+      }
+    },
+    {
+      "id": "cleric_t3",
+      "name": "Sunward Relic Surcoat",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "sunward_relic_surcoat",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/sunward_relic_surcoat.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1c627db18964b2932c9b7853f4efdbeb2fd2a52249b4c40201fb7d0131ba37d8",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "0a56a8bd85f68e94fa68b84ccbf5511b5ee699f339c8780c6ad4f05cddfe38e1"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "sunward_relic_surcoat",
+        "name": "Sunward Relic Surcoat",
+        "slot": "armor",
+        "source_asset_id": "cleric_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.12,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "cleric"
+        ],
+        "portrait_id": "sunward_relic_surcoat",
+        "outfit_model": "res://models/outfits/cleric_t3.glb"
+      }
+    },
+    {
+      "id": "knight_t2",
+      "name": "Crownsfall Veteran Plate",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_veteran_plate",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_veteran_plate.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "caacdbc26f63c171338e6186d7c4ea67dd75a749f29f5babf8cb6c6e9ad5177c",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "ead10e29e473c683a1bcb4c284b309cc086d251379b21890a893ce67fdb98688"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "crownsfall_veteran_plate",
+        "name": "Crownsfall Veteran Plate",
+        "slot": "armor",
+        "source_asset_id": "knight_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.08,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "warrior"
+        ],
+        "portrait_id": "crownsfall_veteran_plate",
+        "outfit_model": "res://models/outfits/knight_t2.glb"
+      }
+    },
+    {
+      "id": "knight_t3",
+      "name": "Crownsfall Relic Cuirass",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_cuirass",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_cuirass.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1b921923b0a8a3f27a1bc7e92a7776ce5eb9716db70d5e8cd83d45ced539f2b7",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "9e6ed4d73699a515434e9fb4c9d379b6859b6a376d275fbfc1513ec5abea19e2"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "crownsfall_relic_cuirass",
+        "name": "Crownsfall Relic Cuirass",
+        "slot": "armor",
+        "source_asset_id": "knight_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.14,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "warrior"
+        ],
+        "portrait_id": "crownsfall_relic_cuirass",
+        "outfit_model": "res://models/outfits/knight_t3.glb"
+      }
+    },
+    {
+      "id": "mage_t2",
+      "name": "Echo-Silver Veteran Vestment",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "echo_silver_veteran_vestment",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/echo_silver_veteran_vestment.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "26444c038cccd3269866740843c2932b907648190a60e3745770a6dc4b9a1d28",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "ac9942e40fff32679d5611961ae133943b56b3dacb83b4a8cf237e4c773f0c7c"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "echo_silver_veteran_vestment",
+        "name": "Echo-Silver Veteran Vestment",
+        "slot": "robe",
+        "source_asset_id": "mage_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.07,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "mage"
+        ],
+        "portrait_id": "echo_silver_veteran_vestment",
+        "outfit_model": "res://models/outfits/mage_t2.glb"
+      }
+    },
+    {
+      "id": "mage_t3",
+      "name": "Echo-Silver Relic Vestment",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "echo_silver_relic_vestment",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/echo_silver_relic_vestment.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1ea431a6eb545bd7359426cc7ac9894434a5ab285981bd8a0318257f88a6bde8",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "b9af4b8f07af0706290f246ac3dec7076882599679e307665a47a224618eddc7"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "echo_silver_relic_vestment",
+        "name": "Echo-Silver Relic Vestment",
+        "slot": "robe",
+        "source_asset_id": "mage_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.13,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "mage"
+        ],
+        "portrait_id": "echo_silver_relic_vestment",
+        "outfit_model": "res://models/outfits/mage_t3.glb"
+      }
+    },
+    {
+      "id": "rogue_t2",
+      "name": "Greenmarch Veteran Jack",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_veteran_jack",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_veteran_jack.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "337ee53f4fc4eb9c9d5c17e9a925775ebc7fa980d3096c4d3e69cdfa07532604",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "d837f3e6d3a1c9241f9a09dc1ff390dac6265c70c9d1f86d4bd6290cda480852"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "greenmarch_veteran_jack",
+        "name": "Greenmarch Veteran Jack",
+        "slot": "armor",
+        "source_asset_id": "rogue_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 0.98,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "rogue"
+        ],
+        "portrait_id": "greenmarch_veteran_jack",
+        "outfit_model": "res://models/outfits/rogue_t2.glb"
+      }
+    },
+    {
+      "id": "rogue_t3",
+      "name": "Riftforged Relic Harness",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "riftforged_relic_harness",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/riftforged_relic_harness.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "d2f74b2984c546e267f89f5a1f70fb59498344aa511848c8715e51cb29945c48",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "d4a7a8f40977638fb43ff70a9de956326157bce86e75c111ea279ffc97522783"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "riftforged_relic_harness",
+        "name": "Riftforged Relic Harness",
+        "slot": "armor",
+        "source_asset_id": "rogue_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.05,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "rogue"
+        ],
+        "portrait_id": "riftforged_relic_harness",
+        "outfit_model": "res://models/outfits/rogue_t3.glb"
+      }
+    }
+  ],
+  "quest_collectibles": [
+    {
+      "id": "Q_A01_02",
+      "name": "Courier's Waymark",
+      "kind": "quest",
+      "zone": "ACT01_Z02",
+      "world_zones": [
+        "kingsroad_fields"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_02_1",
+        "Q_A01_02_2",
+        "Q_A01_02_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_02.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "8c5f6b3d537c78075d88feb78d151350966654b251f755ac1abb87da1d13c7fb"
+      }
+    },
+    {
+      "id": "Q_A01_R11",
+      "name": "Lighthouse Lens",
+      "kind": "quest",
+      "zone": "ACT01_R11",
+      "world_zones": [
+        "wreckers_strand"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R11_1",
+        "Q_A01_R11_2",
+        "Q_A01_R11_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R11.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "20dd41c1c87792117d12833f39f7ca15f2b3e99fb0bfc95421a24a2db33eab19"
+      }
+    },
+    {
+      "id": "Q_A01_R13",
+      "name": "Keeper's Journal Page",
+      "kind": "quest",
+      "zone": "ACT01_R13",
+      "world_zones": [
+        "lanternfall_cliffs"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R13_1",
+        "Q_A01_R13_2",
+        "Q_A01_R13_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R13.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "3d8c583431b0483153329e7945ba9be54b65eda83b099976e8ba39112d4d0303"
+      }
+    },
+    {
+      "id": "Q_A01_R16",
+      "name": "Concord Seal",
+      "kind": "quest",
+      "zone": "ACT01_R16",
+      "world_zones": [
+        "brackwater_ruins"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R16_1",
+        "Q_A01_R16_2",
+        "Q_A01_R16_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R16.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "16cc3d7e1fa768134dcf24b7b2cbcea07741f9a78cc7e401f238f79c64e82d05"
+      }
+    },
+    {
+      "id": "Q_A01_11",
+      "name": "Procession Echo",
+      "kind": "quest",
+      "zone": "ACT01_Z11",
+      "world_zones": [
+        "old_crown_cistern"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_11_1",
+        "Q_A01_11_2",
+        "Q_A01_11_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_11.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "2bc44cc25051450dbc916b36e2cc17d03a93febf503f4641e990d8ccc93df4d4"
+      }
+    },
+    {
+      "id": "Q_A02_03",
+      "name": "Surveyor's Map Leaf",
+      "kind": "quest",
+      "zone": "ACT02_Z03",
+      "world_zones": [
+        "glassreed_marsh"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_03_1",
+        "Q_A02_03_2",
+        "Q_A02_03_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_02/Q_A02_03.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "5ea5d147c41c45e288b6322f21ac7afd30672cfbf038e6d128f47163755dafe6",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A02_05",
+      "name": "Contradicting Toll Record",
+      "kind": "quest",
+      "zone": "ACT02_Z05",
+      "world_zones": [
+        "hearthstone_crossing"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_05_1",
+        "Q_A02_05_2",
+        "Q_A02_05_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_02/Q_A02_05.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "576aca8d2c052d687c4ecb7b0ef62e41f137855171f1c1fc600c51bfb3e7cb9f",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A02_07",
+      "name": "Warning Dispatch",
+      "kind": "quest",
+      "zone": "ACT02_Z07",
+      "world_zones": [
+        "windcut_pass"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_07_1",
+        "Q_A02_07_2",
+        "Q_A02_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_02/Q_A02_07.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "0f060afd9840fc755a76694f5f6eb65ff92918407ea4e33ffd1fb65011a38870",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A03_06",
+      "name": "Continuity Lesson",
+      "kind": "quest",
+      "zone": "ACT03_Z06",
+      "world_zones": [
+        "sapphire_academy"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_06_1",
+        "Q_A03_06_2",
+        "Q_A03_06_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_03/Q_A03_06.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "532373c640805ef99fb5cca6a0f3effb84fc57b6424d16fc480b7871e8d3c8bd",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A03_12",
+      "name": "Index Fragment",
+      "kind": "quest",
+      "zone": "ACT03_Z12",
+      "world_zones": [
+        "elyndors_archive"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_12_1",
+        "Q_A03_12_2",
+        "Q_A03_12_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_03/Q_A03_12.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "0cbe55b5bd15bc795a1f2f8189a2c611de0acd1c6e1466595f3412549a186512",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A03_14",
+      "name": "Test Record",
+      "kind": "quest",
+      "zone": "ACT03_Z14",
+      "world_zones": [
+        "preservation_laboratory"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_14_1",
+        "Q_A03_14_2",
+        "Q_A03_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_03/Q_A03_14.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "f7a3e3fe5f09a5889d85d7ce7972c71be615bff3707d6f78ec9dcd139934ab1b",
+        "discarded_source_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04"
+      }
+    },
+    {
+      "id": "Q_A04_01",
+      "name": "Rescued Passenger",
+      "kind": "quest",
+      "zone": "ACT04_Z01",
+      "world_zones": [
+        "last_dawn_station"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_01_1",
+        "Q_A04_01_2",
+        "Q_A04_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_07",
+      "name": "Name We Carry",
+      "kind": "quest",
+      "zone": "ACT04_Z07",
+      "world_zones": [
+        "cathedral_before_the_fall"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_07_1",
+        "Q_A04_07_2",
+        "Q_A04_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_08",
+      "name": "Sera's Evidence",
+      "kind": "quest",
+      "zone": "ACT04_Z08",
+      "world_zones": [
+        "senate_of_ash"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_08_1",
+        "Q_A04_08_2",
+        "Q_A04_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_10",
+      "name": "Coherent Witness",
+      "kind": "quest",
+      "zone": "ACT04_Z10",
+      "world_zones": [
+        "the_first_sundering"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_10_1",
+        "Q_A04_10_2",
+        "Q_A04_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_14",
+      "name": "Surviving Name",
+      "kind": "quest",
+      "zone": "ACT04_Z14",
+      "world_zones": [
+        "keepers_lantern"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_14_1",
+        "Q_A04_14_2",
+        "Q_A04_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_01",
+      "name": "Forecast Cylinder",
+      "kind": "quest",
+      "zone": "ACT05_Z01",
+      "world_zones": [
+        "broken_meridian"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_01_1",
+        "Q_A05_01_2",
+        "Q_A05_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_06",
+      "name": "Republic Charter Page",
+      "kind": "quest",
+      "zone": "ACT05_Z06",
+      "world_zones": [
+        "moonfall_republic"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_06_1",
+        "Q_A05_06_2",
+        "Q_A05_06_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_10",
+      "name": "Anchor Key",
+      "kind": "quest",
+      "zone": "ACT05_Z10",
+      "world_zones": [
+        "unbound_causeway"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_10_1",
+        "Q_A05_10_2",
+        "Q_A05_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_13",
+      "name": "Covenant Seal",
+      "kind": "quest",
+      "zone": "ACT05_Z13",
+      "world_zones": [
+        "hearth_of_names"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_13_1",
+        "Q_A05_13_2",
+        "Q_A05_13_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_01",
+      "name": "Rescued Family",
+      "kind": "quest",
+      "zone": "ACT06_Z01",
+      "world_zones": [
+        "crownsfall_under_siege"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_01_1",
+        "Q_A06_01_2",
+        "Q_A06_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_08",
+      "name": "Forbidden Future Record",
+      "kind": "quest",
+      "zone": "ACT06_Z08",
+      "world_zones": [
+        "archive_of_forbidden_futures"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_08_1",
+        "Q_A06_08_2",
+        "Q_A06_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_14",
+      "name": "Regulator Seal",
+      "kind": "quest",
+      "zone": "ACT06_Z14",
+      "world_zones": [
+        "sevenfold_gate"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_14_1",
+        "Q_A06_14_2",
+        "Q_A06_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_01",
+      "name": "Recovered Index Entry",
+      "kind": "quest",
+      "zone": "ACT07_Z01",
+      "world_zones": [
+        "the_first_index"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_01_1",
+        "Q_A07_01_2",
+        "Q_A07_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_03",
+      "name": "Memory of Mercy",
+      "kind": "quest",
+      "zone": "ACT07_Z03",
+      "world_zones": [
+        "the_mercy_chamber"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_03_1",
+        "Q_A07_03_2",
+        "Q_A07_03_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_07",
+      "name": "Vigil Watch",
+      "kind": "quest",
+      "zone": "ACT07_Z07",
+      "world_zones": [
+        "caldrins_vigil"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_07_1",
+        "Q_A07_07_2",
+        "Q_A07_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_08",
+      "name": "Chamber Key",
+      "kind": "quest",
+      "zone": "ACT07_Z08",
+      "world_zones": [
+        "the_seven_chambers"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_08_1",
+        "Q_A07_08_2",
+        "Q_A07_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_10",
+      "name": "Refugee Escort",
+      "kind": "quest",
+      "zone": "ACT07_Z10",
+      "world_zones": [
+        "the_unwritten_shore"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_10_1",
+        "Q_A07_10_2",
+        "Q_A07_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    }
+  ],
+  "quest_equipment_rewards": [
+    {
+      "quest_id": "Q_A01_02",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R07",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R11",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R13",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R16",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R17",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R18",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_14",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_07",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_11",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_15",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_03",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_05",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_01",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_06",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_12",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_06",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_13",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_03",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    }
+  ],
+  "other_pickups": [
+    {
+      "id": "health_potion",
+      "name": "Health Potion",
+      "kind": "consumable",
+      "runtime_storage": "potions.health",
+      "stack_cap": 99,
+      "art_status": "approved_hud_ground_review_open",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
+    },
+    {
+      "id": "mana_potion",
+      "name": "Mana Potion",
+      "kind": "consumable",
+      "runtime_storage": "potions.mana",
+      "stack_cap": 99,
+      "art_status": "approved_hud_ground_review_open",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "kind": "currency",
+      "runtime_storage": "gold",
+      "art_status": "item_portrait_missing",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
+    }
+  ]
+}

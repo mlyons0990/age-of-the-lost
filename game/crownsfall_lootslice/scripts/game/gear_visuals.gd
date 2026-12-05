@@ -96,6 +96,23 @@ func _held_visual(list: Array, item, slot: String) -> Resource:
 	visual.model = scene
 	return visual
 
+## A named chest base keeps its fitted outfit independent of other equipped gear.
+func _armor_visual(item) -> Resource:
+	var fallback := _visual(class_data.armor_visuals, item)
+	if not item is Dictionary:
+		return fallback
+	var path := String(SYSTEMS.item_base(item).get("outfit_model", ""))
+	if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"):
+		return fallback
+	var outfit := load(path) as PackedScene
+	if outfit == null:
+		return fallback
+	var visual := ITEM_VISUAL.new()
+	visual.id = "catalog_" + String(item["base_id"])
+	visual.slot = "armor"
+	visual.outfit = outfit
+	return visual
+
 ## Apply the whole gear set (slot -> item dictionary, as in game_state.gd).
 func apply(gear: Dictionary) -> void:
 	if body == null or class_data == null: return
@@ -106,7 +123,7 @@ func apply(gear: Dictionary) -> void:
 	_style(ov, "offhand", off_prefix)
 	var socketed: bool = ov != null and ov.model != null and _sockets() != null
 	for m in _meshes(off_prefix): m.visible = off != null and not socketed
-	var av := _visual(class_data.armor_visuals, gear.get("armor"))
+	var av := _armor_visual(gear.get("armor"))
 	_outfit(av)
 	_armor(av)
 

@@ -230,5 +230,149 @@
     "source_asset_id": "a6_relic_sun_shield",
     "portrait_id": "crownsfall_relic_sun_shield",
     "held_model": "res://models/weapons/held/a6_relic_sun_shield_held.glb"
+  },
+  "crownsfall_veteran_plate": {
+    "name": "Crownsfall Veteran Plate",
+    "slot": "armor",
+    "source_asset_id": "knight_t2",
+    "minimum_item_level": 15,
+    "stat": "armor",
+    "multiplier": 1.08,
+    "drop_rarity": 2,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "warrior"
+    ],
+    "portrait_id": "crownsfall_veteran_plate",
+    "outfit_model": "res://models/outfits/knight_t2.glb"
+  },
+  "echo_silver_veteran_vestment": {
+    "name": "Echo-Silver Veteran Vestment",
+    "slot": "robe",
+    "source_asset_id": "mage_t2",
+    "minimum_item_level": 15,
+    "stat": "armor",
+    "multiplier": 1.07,
+    "drop_rarity": 2,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "mage"
+    ],
+    "portrait_id": "echo_silver_veteran_vestment",
+    "outfit_model": "res://models/outfits/mage_t2.glb"
+  },
+  "greenmarch_veteran_jack": {
+    "name": "Greenmarch Veteran Jack",
+    "slot": "armor",
+    "source_asset_id": "rogue_t2",
+    "minimum_item_level": 15,
+    "stat": "armor",
+    "multiplier": 0.98,
+    "drop_rarity": 2,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "rogue"
+    ],
+    "portrait_id": "greenmarch_veteran_jack",
+    "outfit_model": "res://models/outfits/rogue_t2.glb"
+  },
+  "sunward_veteran_surcoat": {
+    "name": "Sunward Veteran Surcoat",
+    "slot": "armor",
+    "source_asset_id": "cleric_t2",
+    "minimum_item_level": 15,
+    "stat": "armor",
+    "multiplier": 1.06,
+    "drop_rarity": 2,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "cleric"
+    ],
+    "portrait_id": "sunward_veteran_surcoat",
+    "outfit_model": "res://models/outfits/cleric_t2.glb"
+  },
+  "crownsfall_relic_cuirass": {
+    "name": "Crownsfall Relic Cuirass",
+    "slot": "armor",
+    "source_asset_id": "knight_t3",
+    "minimum_item_level": 30,
+    "stat": "armor",
+    "multiplier": 1.14,
+    "drop_rarity": 3,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "warrior"
+    ],
+    "portrait_id": "crownsfall_relic_cuirass",
+    "outfit_model": "res://models/outfits/knight_t3.glb"
+  },
+  "echo_silver_relic_vestment": {
+    "name": "Echo-Silver Relic Vestment",
+    "slot": "robe",
+    "source_asset_id": "mage_t3",
+    "minimum_item_level": 30,
+    "stat": "armor",
+    "multiplier": 1.13,
+    "drop_rarity": 3,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "mage"
+    ],
+    "portrait_id": "echo_silver_relic_vestment",
+    "outfit_model": "res://models/outfits/mage_t3.glb"
+  },
+  "riftforged_relic_harness": {
+    "name": "Riftforged Relic Harness",
+    "slot": "armor",
+    "source_asset_id": "rogue_t3",
+    "minimum_item_level": 30,
+    "stat": "armor",
+    "multiplier": 1.05,
+    "drop_rarity": 3,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "rogue"
+    ],
+    "portrait_id": "riftforged_relic_harness",
+    "outfit_model": "res://models/outfits/rogue_t3.glb"
+  },
+  "sunward_relic_surcoat": {
+    "name": "Sunward Relic Surcoat",
+    "slot": "armor",
+    "source_asset_id": "cleric_t3",
+    "minimum_item_level": 30,
+    "stat": "armor",
+    "multiplier": 1.12,
+    "drop_rarity": 3,
+    "footprint": [
+      2,
+      3
+    ],
+    "classes": [
+      "cleric"
+    ],
+    "portrait_id": "sunward_relic_surcoat",
+    "outfit_model": "res://models/outfits/cleric_t3.glb"
   }
 }

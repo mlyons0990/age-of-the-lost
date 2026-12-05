@@ -150,10 +150,11 @@ def build(source, art_manifest, equipment_art, variants):
     present = {entry["id"] for entry in equipment}
     for source_id in sorted(set(variants_by_source) - present):
         _, row = variants_by_source[source_id]
-        assert row.get("held_model") and source_id in equipment_art
+        assert (row.get("held_model") or row.get("outfit_model")) and source_id in equipment_art
         equipment.append({
             "id": source_id, "name": row["name"], "kind": "equipment",
-            "source_kind": "fitted_relic_base", "footprint": row["footprint"],
+            "source_kind": "fitted_relic_base" if row.get("held_model") else "fitted_outfit_base",
+            "footprint": row["footprint"],
             "profile": RUNTIMES.get(row["slot"], row["slot"]), "runtime_enabled": False,
         })
     assert set(equipment_art).issubset({entry["id"] for entry in equipment})

@@ -1,6 +1,6 @@
 # AOTL item catalog
 
-This review is pinned to the playable Godot branch at `18a21eba0b436c644c5bd57a7e23802421f953d2`. The catalog preserves 62 historic equipment concepts, 16 runtime base keys, six named unique and set records, six fitted relic bases, 28 quest collectible definitions, 100 equipment reward references, and the three other current campaign pickups (gold and two potions). Concept records and runtime bases have different IDs. A concept texture becomes a runtime portrait only after an explicit mapping and a style check.
+This review is pinned to the playable Godot branch at `18a21eba0b436c644c5bd57a7e23802421f953d2`. The catalog preserves 62 historic equipment concepts, 16 runtime base keys, six named unique and set records, six fitted relic bases, eight fitted armor bases, 28 quest collectible definitions, 100 equipment reward references, and the three other current campaign pickups (gold and two potions). Concept records and runtime bases have different IDs. A concept texture becomes a runtime portrait only after an explicit mapping and a style check.
 
 ## Item levels and affixes
 
@@ -15,6 +15,8 @@ For balance review, use `base × (1 + basis_points × max(0, item_level − base
 The review branch adds Crownguard Sword, Wayfarer Axe, Dawnkeeper Mace, Veilrunner Dagger, Aurelian Vestments, Greenmarch Jerkin, Watchguard Hauberk, and Citadel Cuirass as class-compatible drop and reward bases. The base IDs preserve class rules, footprint, bonuses and selected portrait through save inspection. The Rogue dagger takes 1 × 2 cells, the three other weapons 1 × 3 cells, and the chest pieces 2 × 3. The new artwork appears in Inventory and in the dropped-item sprite. Those eight bases still use the current hero outfit and slot visuals.
 
 The six fitted relic bases use the exact held models from the [approved hero picks](https://github.com/mlyons0990/age-of-the-lost/blob/18a21eba/art/higgsfield_2026-11/weapons/PICKS.md). Crownsfall Relic Longsword and Heater Shield drop for Warrior, Echo-Silver Staff for Mage, Riftforged Dagger for Rogue, and Crownsfall Relic Mace and Sun Shield for Cleric. They enter the proposed drop pools at item level 10. Their painted portraits match the fitted designs and their equip models are selected by base ID through the existing authored grips. The latest fixture attached the original heater shield GLB and verified equipped, ordinary, and empty off-hand transitions. The existing four-hero weapon-swap fixture remains the source for prior grip and animation QA.
+
+Eight named Veteran and Relic chest bases use the existing fitted [outfit tiers](https://github.com/mlyons0990/age-of-the-lost/blob/18a21eba/art/higgsfield_2026-11/tiers/README.md). Veteran armor enters class loot at item level 15 and rare rarity. Relic armor enters at item level 30 and legendary rarity. Each base has a painted 2 × 3 portrait matching its fitted outfit. Changing the chest item changes the fitted outfit, while the existing rig, animation clips and held weapons stay on the hero.
 
 ## Quest and artwork review
 

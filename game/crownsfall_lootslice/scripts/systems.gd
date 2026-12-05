@@ -87,11 +87,12 @@ static func portrait_id(item: Dictionary) -> String:
 	var base := item_base(item)
 	return String(item.get("unique_id", base.get("portrait_id", item.get("slot", "weapon"))))
 
-static func _base_for_drop(slot: String, class_id: String, item_lvl: int) -> String:
+static func _base_for_drop(slot: String, class_id: String, item_lvl: int, rarity: int) -> String:
 	var choices: Array[String] = []
 	for id in equipment_bases():
 		var entry: Dictionary = equipment_bases()[id]
-		if entry["slot"] == slot and class_id in entry["classes"] and item_lvl >= int(entry["minimum_item_level"]):
+		if entry["slot"] == slot and class_id in entry["classes"] and item_lvl >= int(entry["minimum_item_level"]) \
+				and int(entry.get("drop_rarity", rarity)) == rarity:
 			choices.append(String(id))
 	if choices.is_empty():
 		return ""
@@ -114,9 +115,9 @@ static func make_item(required_level: int, boost := 0.0, forced := "", class_id 
 	var item_lvl := clampi(source_item_level if source_item_level > 0 else required_level, 1, MAX_ITEM_LEVEL)
 	var keys := drop_pool(class_id)
 	var slot: String = forced if NAMES.has(forced) else keys[randi() % keys.size()]
-	var base_id := _base_for_drop(slot, class_id, item_lvl) if forced.is_empty() else ""
 	var roll := randf() + boost
 	var rarity := clampi(forced_rarity, 0, 3) if forced_rarity >= 0 else (3 if roll > 0.965 else (2 if roll > 0.83 else (1 if roll > 0.55 else 0)))
+	var base_id := _base_for_drop(slot, class_id, item_lvl, rarity) if forced.is_empty() else ""
 	var v: float = MULT[rarity] * randf_range(0.85, 1.15)
 	var it := {"uid": uid(), "slot": slot, "rarity": rarity, "level": required_level, "item_level": item_lvl, "name": NAMES[slot], "dmg": 0.0, "armor": 0.0, "hp": 0.0, "crit": 0.0, "spell_power": 0.0}
 	match slot:

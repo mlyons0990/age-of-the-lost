@@ -3870,6 +3870,382 @@
         "portrait_id": "echo_silver_staff",
         "held_model": "res://models/weapons/held/c3_echo_staff_held.glb"
       }
+    },
+    {
+      "id": "cleric_t2",
+      "name": "Sunward Veteran Surcoat",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "sunward_veteran_surcoat",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/sunward_veteran_surcoat.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "de3e2ce0fcf5de7d4b5caaf86c1fd9727a2e4d7677fe1ccd3ca2f09f4e1d5c2a",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "80f35b374ed29c4fa1a20b53224d5da2a664a0d2e2ec01dbf58a6c8837458468"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "sunward_veteran_surcoat",
+        "name": "Sunward Veteran Surcoat",
+        "slot": "armor",
+        "source_asset_id": "cleric_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.06,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "cleric"
+        ],
+        "portrait_id": "sunward_veteran_surcoat",
+        "outfit_model": "res://models/outfits/cleric_t2.glb"
+      }
+    },
+    {
+      "id": "cleric_t3",
+      "name": "Sunward Relic Surcoat",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "sunward_relic_surcoat",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/sunward_relic_surcoat.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1c627db18964b2932c9b7853f4efdbeb2fd2a52249b4c40201fb7d0131ba37d8",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "0a56a8bd85f68e94fa68b84ccbf5511b5ee699f339c8780c6ad4f05cddfe38e1"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "sunward_relic_surcoat",
+        "name": "Sunward Relic Surcoat",
+        "slot": "armor",
+        "source_asset_id": "cleric_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.12,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "cleric"
+        ],
+        "portrait_id": "sunward_relic_surcoat",
+        "outfit_model": "res://models/outfits/cleric_t3.glb"
+      }
+    },
+    {
+      "id": "knight_t2",
+      "name": "Crownsfall Veteran Plate",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_veteran_plate",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_veteran_plate.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "caacdbc26f63c171338e6186d7c4ea67dd75a749f29f5babf8cb6c6e9ad5177c",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "ead10e29e473c683a1bcb4c284b309cc086d251379b21890a893ce67fdb98688"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "crownsfall_veteran_plate",
+        "name": "Crownsfall Veteran Plate",
+        "slot": "armor",
+        "source_asset_id": "knight_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.08,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "warrior"
+        ],
+        "portrait_id": "crownsfall_veteran_plate",
+        "outfit_model": "res://models/outfits/knight_t2.glb"
+      }
+    },
+    {
+      "id": "knight_t3",
+      "name": "Crownsfall Relic Cuirass",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownsfall_relic_cuirass",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownsfall_relic_cuirass.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1b921923b0a8a3f27a1bc7e92a7776ce5eb9716db70d5e8cd83d45ced539f2b7",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "9e6ed4d73699a515434e9fb4c9d379b6859b6a376d275fbfc1513ec5abea19e2"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "crownsfall_relic_cuirass",
+        "name": "Crownsfall Relic Cuirass",
+        "slot": "armor",
+        "source_asset_id": "knight_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.14,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "warrior"
+        ],
+        "portrait_id": "crownsfall_relic_cuirass",
+        "outfit_model": "res://models/outfits/knight_t3.glb"
+      }
+    },
+    {
+      "id": "mage_t2",
+      "name": "Echo-Silver Veteran Vestment",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "echo_silver_veteran_vestment",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/echo_silver_veteran_vestment.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "26444c038cccd3269866740843c2932b907648190a60e3745770a6dc4b9a1d28",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "ac9942e40fff32679d5611961ae133943b56b3dacb83b4a8cf237e4c773f0c7c"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "echo_silver_veteran_vestment",
+        "name": "Echo-Silver Veteran Vestment",
+        "slot": "robe",
+        "source_asset_id": "mage_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 1.07,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "mage"
+        ],
+        "portrait_id": "echo_silver_veteran_vestment",
+        "outfit_model": "res://models/outfits/mage_t2.glb"
+      }
+    },
+    {
+      "id": "mage_t3",
+      "name": "Echo-Silver Relic Vestment",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "echo_silver_relic_vestment",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/echo_silver_relic_vestment.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "1ea431a6eb545bd7359426cc7ac9894434a5ab285981bd8a0318257f88a6bde8",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "b9af4b8f07af0706290f246ac3dec7076882599679e307665a47a224618eddc7"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "echo_silver_relic_vestment",
+        "name": "Echo-Silver Relic Vestment",
+        "slot": "robe",
+        "source_asset_id": "mage_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.13,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "mage"
+        ],
+        "portrait_id": "echo_silver_relic_vestment",
+        "outfit_model": "res://models/outfits/mage_t3.glb"
+      }
+    },
+    {
+      "id": "rogue_t2",
+      "name": "Greenmarch Veteran Jack",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_veteran_jack",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_veteran_jack.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "337ee53f4fc4eb9c9d5c17e9a925775ebc7fa980d3096c4d3e69cdfa07532604",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "d837f3e6d3a1c9241f9a09dc1ff390dac6265c70c9d1f86d4bd6290cda480852"
+      },
+      "candidate_base_unlock_item_level": 15,
+      "runtime_variant": {
+        "id": "greenmarch_veteran_jack",
+        "name": "Greenmarch Veteran Jack",
+        "slot": "armor",
+        "source_asset_id": "rogue_t2",
+        "minimum_item_level": 15,
+        "stat": "armor",
+        "multiplier": 0.98,
+        "drop_rarity": 2,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "rogue"
+        ],
+        "portrait_id": "greenmarch_veteran_jack",
+        "outfit_model": "res://models/outfits/rogue_t2.glb"
+      }
+    },
+    {
+      "id": "rogue_t3",
+      "name": "Riftforged Relic Harness",
+      "kind": "equipment",
+      "source_kind": "fitted_outfit_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "runtime_enabled": true,
+      "art": {
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "riftforged_relic_harness",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/riftforged_relic_harness.png",
+        "pixels": [
+          256,
+          384
+        ],
+        "sha256": "d2f74b2984c546e267f89f5a1f70fb59498344aa511848c8715e51cb29945c48",
+        "visual_source": "art/higgsfield_2026-11/tiers/README.md",
+        "outfit_model_sha256": "d4a7a8f40977638fb43ff70a9de956326157bce86e75c111ea279ffc97522783"
+      },
+      "candidate_base_unlock_item_level": 30,
+      "runtime_variant": {
+        "id": "riftforged_relic_harness",
+        "name": "Riftforged Relic Harness",
+        "slot": "armor",
+        "source_asset_id": "rogue_t3",
+        "minimum_item_level": 30,
+        "stat": "armor",
+        "multiplier": 1.05,
+        "drop_rarity": 3,
+        "footprint": [
+          2,
+          3
+        ],
+        "classes": [
+          "rogue"
+        ],
+        "portrait_id": "riftforged_relic_harness",
+        "outfit_model": "res://models/outfits/rogue_t3.glb"
+      }
     }
   ],
   "quest_collectibles": [

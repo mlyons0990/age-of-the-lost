@@ -1,0 +1,4487 @@
+{
+  "schema_version": 1,
+  "baseline": "18a21eba0b436c644c5bd57a7e23802421f953d2",
+  "status": "catalog_and_balance_review",
+  "reference": [
+    "https://www.poewiki.net/wiki/Item_level",
+    "https://www.poe2wiki.net/wiki/Item_level"
+  ],
+  "scaling": {
+    "candidate_item_level_cap": 70,
+    "tier_unlock_item_levels": [
+      1,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "base_unlock_varies_by_base": true,
+    "item_level_independent_of_required_character_level": true,
+    "drop_source_level_offsets": {
+      "normal": 0,
+      "magic": 1,
+      "rare": 2,
+      "unique": 2
+    },
+    "reward_level_source": "authored quest or reward context",
+    "affix_limits": {
+      "normal": [
+        0,
+        0
+      ],
+      "magic": [
+        1,
+        1
+      ],
+      "rare": [
+        3,
+        3
+      ]
+    },
+    "affix_limit_order": [
+      "prefixes",
+      "suffixes"
+    ],
+    "notes": "Design-only rollout. Fixed named effects and quest receipts use their own rules."
+  },
+  "profiles": {
+    "weapon": {
+      "base_growth_basis_points_per_ilvl": 125,
+      "affixes": [
+        "added_physical",
+        "offensive_element",
+        "attack_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "caster_weapon": {
+      "base_growth_basis_points_per_ilvl": 115,
+      "affixes": [
+        "spell_power",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "shield": {
+      "base_growth_basis_points_per_ilvl": 95,
+      "affixes": [
+        "armor",
+        "resistance_pct",
+        "block_pct",
+        "defensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "caster_offhand": {
+      "base_growth_basis_points_per_ilvl": 85,
+      "affixes": [
+        "spell_power",
+        "cast_speed_pct"
+      ],
+      "approval": "needs_affix_approval"
+    },
+    "helm": {
+      "base_growth_basis_points_per_ilvl": 75,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "armor": {
+      "base_growth_basis_points_per_ilvl": 125,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "mitigation_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "legs": {
+      "base_growth_basis_points_per_ilvl": 100,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct"
+      ],
+      "approval": "reserved_slot"
+    },
+    "gloves": {
+      "base_growth_basis_points_per_ilvl": 65,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "boots": {
+      "base_growth_basis_points_per_ilvl": 70,
+      "affixes": [
+        "armor",
+        "maximum_life",
+        "resistance_pct",
+        "movement_speed_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "belt": {
+      "base_growth_basis_points_per_ilvl": 55,
+      "affixes": [
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "potion_effect_pct"
+      ],
+      "approval": "candidate_values"
+    },
+    "ring": {
+      "base_growth_basis_points_per_ilvl": 45,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    },
+    "amulet": {
+      "base_growth_basis_points_per_ilvl": 55,
+      "affixes": [
+        "offensive_element",
+        "spell_power",
+        "attack_speed_pct",
+        "cast_speed_pct",
+        "crit_chance_pct",
+        "crit_damage_pct",
+        "maximum_life",
+        "resistance_pct",
+        "defensive_attribute",
+        "offensive_attribute"
+      ],
+      "approval": "candidate_values"
+    }
+  },
+  "affixes": {
+    "added_physical": {
+      "allowed_profiles": [
+        "weapon"
+      ],
+      "position": "prefix",
+      "exclusive_group": "added_physical",
+      "weight": 110,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "offensive_element": {
+      "allowed_profiles": [
+        "weapon",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "offensive_element",
+      "weight": 75,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "spell_power": {
+      "allowed_profiles": [
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "spell_power",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "attack_speed_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "attack_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "cast_speed_pct": {
+      "allowed_profiles": [
+        "gloves",
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "cast_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "crit_chance_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_chance_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "crit_damage_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_damage_pct",
+      "weight": 40,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "armor": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "armor",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ]
+    },
+    "maximum_life": {
+      "allowed_profiles": [
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "prefix",
+      "exclusive_group": "maximum_life",
+      "weight": 105,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ]
+    },
+    "resistance_pct": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "resistance_pct",
+      "weight": 65,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "block_pct": {
+      "allowed_profiles": [
+        "shield"
+      ],
+      "position": "suffix",
+      "exclusive_group": "block_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "defensive_attribute": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "defensive_attribute",
+      "weight": 60,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "offensive_attribute": {
+      "allowed_profiles": [
+        "helm",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "offensive_attribute",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "mitigation_pct": {
+      "allowed_profiles": [
+        "armor"
+      ],
+      "position": "suffix",
+      "exclusive_group": "mitigation_pct",
+      "weight": 35,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "movement_speed_pct": {
+      "allowed_profiles": [
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "movement_speed_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "potion_effect_pct": {
+      "allowed_profiles": [
+        "belt"
+      ],
+      "position": "suffix",
+      "exclusive_group": "potion_effect_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    }
+  },
+  "equipment": [
+    {
+      "id": "aotl_one_hand_melee_sword_002",
+      "name": "Crownguard Sword",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "sword",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sword_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_axe_002",
+      "name": "Wayfarer Axe",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "axe",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_axe_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_mace_002",
+      "name": "Dawnkeeper Mace",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "mace",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_mace_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_dagger_002",
+      "name": "Veilrunner Dagger",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "dagger",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_dagger_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_fist_weapon_002",
+      "name": "Ironbriar Knuckle Guard",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "fist_weapon",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_fist_weapon_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_flail_002",
+      "name": "Bellward Flail",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "flail",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_flail_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_sceptre_002",
+      "name": "Votive Sceptre",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "sceptre",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sceptre_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_one_hand_melee_short_spear_002",
+      "name": "Borderwatch Short Spear",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "one_hand_melee",
+      "type": "short_spear",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_short_spear_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greatsword_002",
+      "name": "Oathkeeper Greatsword",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greatsword",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greatsword_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greataxe_002",
+      "name": "Deepforge Greataxe",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greataxe",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greataxe_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_greatmace_002",
+      "name": "Citadel Maul",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "greatmace",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_greatmace_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_polearm_002",
+      "name": "Gatewarden Halberd",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "polearm",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_polearm_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_quarterstaff_002",
+      "name": "Waywood Quarterstaff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "quarterstaff",
+      "footprint": [
+        1,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_quarterstaff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_two_hand_melee_war_staff_002",
+      "name": "Sunforge War Staff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "two_hand_melee",
+      "type": "war_staff",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 8,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_two_hand_melee_war_staff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_bow_002",
+      "name": "Ranger Ash Bow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "bow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_bow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_longbow_002",
+      "name": "Farwatch Longbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "longbow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_longbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_recurve_bow_002",
+      "name": "Moonwillow Recurve",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "recurve_bow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_recurve_bow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_crossbow_002",
+      "name": "Caravan Crossbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "crossbow",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_heavy_crossbow_002",
+      "name": "Bastion Arbalest",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "heavy_crossbow",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_heavy_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_hand_crossbow_002",
+      "name": "Veilmark Hand Crossbow",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "hand_crossbow",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_ranged_hand_crossbow_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_ranged_arquebus_002",
+      "name": "Emberlock Arquebus",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "ranged",
+      "type": "arquebus",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "weapon",
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": false,
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_wand_002",
+      "name": "Cinderweave Wand",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "wand",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_wand_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_runic_wand_002",
+      "name": "Chronicle Rune Wand",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "runic_wand",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_runic_wand_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_channeling_rod_002",
+      "name": "Aurelian Channeling Rod",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "channeling_rod",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_channeling_rod_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_mystic_staff_002",
+      "name": "Epoch Staff",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "mystic_staff",
+      "footprint": [
+        2,
+        4
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_mystic_staff_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_caster_sceptre_002",
+      "name": "Dawnscript Arcane Sceptre",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "caster",
+      "type": "sceptre",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_weapon",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_caster_sceptre_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_shield_002",
+      "name": "Frontier Round Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "shield",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_buckler_002",
+      "name": "Duelist Buckler",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "buckler",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_buckler_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_tower_shield_002",
+      "name": "Gatehouse Tower Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "tower_shield",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_tower_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_kite_shield_002",
+      "name": "Royal Kite Shield",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "kite_shield",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "shield",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_kite_shield_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_spell_focus_002",
+      "name": "Riftglass Focus",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "spell_focus",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_spell_focus_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_orb_002",
+      "name": "Aether Vessel",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "orb",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_orb_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_tome_002",
+      "name": "Wayfarer Field Tome",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "tome",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_tome_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_grimoire_002",
+      "name": "Chronicle Grimoire",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "grimoire",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_grimoire_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_catalyst_002",
+      "name": "Leyglass Catalyst",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "catalyst",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_catalyst_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_quiver_002",
+      "name": "Greenmarch Quiver",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "quiver",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "quiver",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_quiver_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_totem_002",
+      "name": "Oldroot Totem",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "totem",
+      "footprint": [
+        1,
+        3
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_totem_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_idol_002",
+      "name": "Remembrance Idol",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "idol",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_idol_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_off_hand_fetish_002",
+      "name": "Reedbound Fetish",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "off_hand",
+      "type": "fetish",
+      "footprint": [
+        1,
+        2
+      ],
+      "profile": "caster_offhand",
+      "candidate_base_unlock_item_level": 3,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_off_hand_fetish_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_jewelry_ring_002",
+      "name": "Sapphire Signet Ring",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "ring",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "ring",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_ring_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_jewelry_amulet_002",
+      "name": "Wayfarer Memory Sigil",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "amulet",
+      "footprint": [
+        1,
+        1
+      ],
+      "profile": "amulet",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_amulet_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_jewelry_belt_002",
+      "name": "Wayfarer Utility Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "jewelry",
+      "type": "belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 4,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_jewelry_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_head_002",
+      "name": "Aurelian Hood",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_head_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_chest_002",
+      "name": "Aurelian Vestments",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_chest_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_gloves_002",
+      "name": "Aurelian Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_gloves_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_boots_002",
+      "name": "Aurelian Slippers",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_boots_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_cloth_cloth_belt_002",
+      "name": "Aurelian Sash",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_cloth",
+      "type": "cloth_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_head_002",
+      "name": "Greenmarch Cowl",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_head_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_chest_002",
+      "name": "Greenmarch Jerkin",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_chest_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_gloves_002",
+      "name": "Greenmarch Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_gloves_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_boots_002",
+      "name": "Greenmarch Boots",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_boots_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_leather_leather_belt_002",
+      "name": "Greenmarch Utility Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_leather",
+      "type": "leather_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_head_002",
+      "name": "Watchguard Coif",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_head_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_chest_002",
+      "name": "Watchguard Hauberk",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_chest_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_gloves_002",
+      "name": "Watchguard Mail Gloves",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_gloves_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_boots_002",
+      "name": "Watchguard Mail Boots",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_boots_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_mail_mail_belt_002",
+      "name": "Watchguard Girdle",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_mail",
+      "type": "mail_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_head_002",
+      "name": "Citadel Helm",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_head",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "helm",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_head_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_chest_002",
+      "name": "Citadel Cuirass",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_chest",
+      "footprint": [
+        2,
+        3
+      ],
+      "profile": "armor",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_chest_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_gloves_002",
+      "name": "Citadel Gauntlets",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_gloves",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "gloves",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_gloves_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_boots_002",
+      "name": "Citadel Sabatons",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_boots",
+      "footprint": [
+        2,
+        2
+      ],
+      "profile": "boots",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_boots_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "aotl_armor_plate_plate_belt_002",
+      "name": "Citadel War Belt",
+      "kind": "equipment",
+      "source_kind": "taxonomy_concept",
+      "family": "armor_plate",
+      "type": "plate_belt",
+      "footprint": [
+        2,
+        1
+      ],
+      "profile": "belt",
+      "candidate_base_unlock_item_level": 1,
+      "runtime_enabled": false,
+      "art": {
+        "status": "historic_reviewed_candidate",
+        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_belt_002.png",
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "amulet",
+      "name": "Memory Sigil",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        1
+      ],
+      "destination": "amulet",
+      "two_handed": false,
+      "profile": "amulet",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "amulet",
+        "footprint": [
+          1,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "Memory Sigil",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "armor",
+      "name": "Plate Cuirass",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "destination": "armor",
+      "two_handed": false,
+      "profile": "armor",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "armor",
+        "footprint": [
+          2,
+          3
+        ],
+        "mage_allowed": false,
+        "name": "Plate Cuirass",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "belt",
+      "name": "War Belt",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        1
+      ],
+      "destination": "belt",
+      "two_handed": false,
+      "profile": "belt",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "belt",
+        "footprint": [
+          2,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "War Belt",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "boots",
+      "name": "Sabatons",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "boots",
+      "two_handed": false,
+      "profile": "boots",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "boots",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Sabatons",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "focus",
+      "name": "Prismatic Focus",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        2
+      ],
+      "destination": "offhand",
+      "two_handed": false,
+      "profile": "caster_offhand",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "offhand",
+        "footprint": [
+          1,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Prismatic Focus",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "gloves",
+      "name": "Gauntlets",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "gloves",
+      "two_handed": false,
+      "profile": "gloves",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "gloves",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Gauntlets",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "helm",
+      "name": "Sallet",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "helm",
+      "two_handed": false,
+      "profile": "helm",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "helm",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Sallet",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "hood",
+      "name": "Scholar Hood",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "helm",
+      "two_handed": false,
+      "profile": "helm",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "helm",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Scholar Hood",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "offhand",
+      "name": "Kite Shield",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "offhand",
+      "two_handed": false,
+      "profile": "shield",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "offhand",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": false,
+        "name": "Kite Shield",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "ring",
+      "name": "Signet Ring",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        1
+      ],
+      "destination": "ring1",
+      "two_handed": false,
+      "profile": "ring",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "ring1",
+        "footprint": [
+          1,
+          1
+        ],
+        "mage_allowed": true,
+        "name": "Signet Ring",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "robe",
+      "name": "Wayfarer Robe",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        3
+      ],
+      "destination": "armor",
+      "two_handed": false,
+      "profile": "armor",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "armor",
+        "footprint": [
+          2,
+          3
+        ],
+        "mage_allowed": true,
+        "name": "Wayfarer Robe",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "slippers",
+      "name": "Spellweave Slippers",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "boots",
+      "two_handed": false,
+      "profile": "boots",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "boots",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Spellweave Slippers",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "staff",
+      "name": "Aurelian Staff",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        4
+      ],
+      "destination": "weapon",
+      "two_handed": true,
+      "profile": "caster_weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          2,
+          4
+        ],
+        "mage_allowed": true,
+        "name": "Aurelian Staff",
+        "two_handed": true,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "wand",
+      "name": "Ember Wand",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        2
+      ],
+      "destination": "weapon",
+      "two_handed": false,
+      "profile": "caster_weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          1,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Ember Wand",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "weapon",
+      "name": "Longsword",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        1,
+        3
+      ],
+      "destination": "weapon",
+      "two_handed": false,
+      "profile": "weapon",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "weapon",
+        "footprint": [
+          1,
+          3
+        ],
+        "mage_allowed": false,
+        "name": "Longsword",
+        "two_handed": false,
+        "warrior_allowed": true
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "wraps",
+      "name": "Silk Wraps",
+      "kind": "equipment",
+      "source_kind": "runtime_base",
+      "footprint": [
+        2,
+        2
+      ],
+      "destination": "gloves",
+      "two_handed": false,
+      "profile": "gloves",
+      "runtime_enabled": true,
+      "source_rules": {
+        "equipment_destination": "gloves",
+        "footprint": [
+          2,
+          2
+        ],
+        "mage_allowed": true,
+        "name": "Silk Wraps",
+        "two_handed": false,
+        "warrior_allowed": false
+      },
+      "candidate_base_unlock_item_level": 1,
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "band_of_continuance",
+      "name": "Band of Continuance",
+      "slot": "ring",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Ember Aura keeps its last paid pulse for 0.4s after movement cancels another action. It still pays upkeep; it cannot bypass insufficient mana.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "emberwake_circlet",
+      "name": "Emberwake Circlet",
+      "slot": "helm",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Ember Aura pulses every 0.4s instead of 0.5s; multiply per-pulse damage and cost by 0.8 so DPS and cost/s remain unchanged. Each paid pulse extends an existing burn by 0.15s, capped at 4s.",
+      "implementation_status": "implemented",
+      "runtime_base": "hood",
+      "implementation_reference": "runtime_unique_definitions.json",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": [
+        2,
+        2
+      ],
+      "runtime_enabled": true,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "runtime_portrait_requires_style_review",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "riftglass_focus",
+      "name": "Riftglass Focus",
+      "slot": "offhand",
+      "required_level": 40,
+      "rarity": "unique",
+      "effect": "Arcane Fold leaves a memory focus for 3s. Starfall Script can target it once to repeat at 35% damage. Repeats cannot create repeats or return resources.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_vestment",
+      "name": "Crownless Vestment",
+      "slot": "armor",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, body piece. Cloth; Mage usable in the proposed full class system.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_sign",
+      "name": "Crownless Sign",
+      "slot": "amulet",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, amulet piece. No bonus until the required number of distinct set-piece IDs is worn.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "crownless_steps",
+      "name": "Crownless Steps",
+      "slot": "boots",
+      "required_level": 40,
+      "rarity": "set",
+      "effect": "Crownless set, boots piece. Two pieces: recover 3 mana once per second when a paid aura pulse damages a cursed target. Three: first aura pulse after Arcane Fold has +25% radius for that pulse only.",
+      "implementation_status": "design_only",
+      "kind": "equipment",
+      "source_kind": "named_equipment",
+      "footprint": null,
+      "runtime_enabled": false,
+      "profile": "fixed_effect",
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    }
+  ],
+  "quest_collectibles": [
+    {
+      "id": "Q_A01_02",
+      "name": "Courier's Waymark",
+      "kind": "quest",
+      "zone": "ACT01_Z02",
+      "world_zones": [
+        "kingsroad_fields"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_02_1",
+        "Q_A01_02_2",
+        "Q_A01_02_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_02.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "8c5f6b3d537c78075d88feb78d151350966654b251f755ac1abb87da1d13c7fb"
+      }
+    },
+    {
+      "id": "Q_A01_R11",
+      "name": "Lighthouse Lens",
+      "kind": "quest",
+      "zone": "ACT01_R11",
+      "world_zones": [
+        "wreckers_strand"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R11_1",
+        "Q_A01_R11_2",
+        "Q_A01_R11_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R11.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "20dd41c1c87792117d12833f39f7ca15f2b3e99fb0bfc95421a24a2db33eab19"
+      }
+    },
+    {
+      "id": "Q_A01_R13",
+      "name": "Keeper's Journal Page",
+      "kind": "quest",
+      "zone": "ACT01_R13",
+      "world_zones": [
+        "lanternfall_cliffs"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R13_1",
+        "Q_A01_R13_2",
+        "Q_A01_R13_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R13.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "3d8c583431b0483153329e7945ba9be54b65eda83b099976e8ba39112d4d0303"
+      }
+    },
+    {
+      "id": "Q_A01_R16",
+      "name": "Concord Seal",
+      "kind": "quest",
+      "zone": "ACT01_R16",
+      "world_zones": [
+        "brackwater_ruins"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_R16_1",
+        "Q_A01_R16_2",
+        "Q_A01_R16_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_R16.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "16cc3d7e1fa768134dcf24b7b2cbcea07741f9a78cc7e401f238f79c64e82d05"
+      }
+    },
+    {
+      "id": "Q_A01_11",
+      "name": "Procession Echo",
+      "kind": "quest",
+      "zone": "ACT01_Z11",
+      "world_zones": [
+        "old_crown_cistern"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A01_11_1",
+        "Q_A01_11_2",
+        "Q_A01_11_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "visual_style_pass_preview",
+        "path": "items/quest/act_01/Q_A01_11.png",
+        "repository": "mlyons0990/age-of-the-lost-art",
+        "style_accepted": true,
+        "runtime_enabled": false,
+        "pixels": [
+          256,
+          256
+        ],
+        "inventory_preview_pixels": 72,
+        "sha256": "2bc44cc25051450dbc916b36e2cc17d03a93febf503f4641e990d8ccc93df4d4"
+      }
+    },
+    {
+      "id": "Q_A02_03",
+      "name": "Surveyor's Map Leaf",
+      "kind": "quest",
+      "zone": "ACT02_Z03",
+      "world_zones": [
+        "glassreed_marsh"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_03_1",
+        "Q_A02_03_2",
+        "Q_A02_03_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A02_05",
+      "name": "Contradicting Toll Record",
+      "kind": "quest",
+      "zone": "ACT02_Z05",
+      "world_zones": [
+        "hearthstone_crossing"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_05_1",
+        "Q_A02_05_2",
+        "Q_A02_05_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A02_07",
+      "name": "Warning Dispatch",
+      "kind": "quest",
+      "zone": "ACT02_Z07",
+      "world_zones": [
+        "windcut_pass"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A02_07_1",
+        "Q_A02_07_2",
+        "Q_A02_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A03_06",
+      "name": "Continuity Lesson",
+      "kind": "quest",
+      "zone": "ACT03_Z06",
+      "world_zones": [
+        "sapphire_academy"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_06_1",
+        "Q_A03_06_2",
+        "Q_A03_06_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A03_12",
+      "name": "Index Fragment",
+      "kind": "quest",
+      "zone": "ACT03_Z12",
+      "world_zones": [
+        "elyndors_archive"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_12_1",
+        "Q_A03_12_2",
+        "Q_A03_12_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A03_14",
+      "name": "Test Record",
+      "kind": "quest",
+      "zone": "ACT03_Z14",
+      "world_zones": [
+        "preservation_laboratory"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A03_14_1",
+        "Q_A03_14_2",
+        "Q_A03_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_01",
+      "name": "Rescued Passenger",
+      "kind": "quest",
+      "zone": "ACT04_Z01",
+      "world_zones": [
+        "last_dawn_station"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_01_1",
+        "Q_A04_01_2",
+        "Q_A04_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_07",
+      "name": "Name We Carry",
+      "kind": "quest",
+      "zone": "ACT04_Z07",
+      "world_zones": [
+        "cathedral_before_the_fall"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_07_1",
+        "Q_A04_07_2",
+        "Q_A04_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_08",
+      "name": "Sera's Evidence",
+      "kind": "quest",
+      "zone": "ACT04_Z08",
+      "world_zones": [
+        "senate_of_ash"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_08_1",
+        "Q_A04_08_2",
+        "Q_A04_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_10",
+      "name": "Coherent Witness",
+      "kind": "quest",
+      "zone": "ACT04_Z10",
+      "world_zones": [
+        "the_first_sundering"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_10_1",
+        "Q_A04_10_2",
+        "Q_A04_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A04_14",
+      "name": "Surviving Name",
+      "kind": "quest",
+      "zone": "ACT04_Z14",
+      "world_zones": [
+        "keepers_lantern"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A04_14_1",
+        "Q_A04_14_2",
+        "Q_A04_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_01",
+      "name": "Forecast Cylinder",
+      "kind": "quest",
+      "zone": "ACT05_Z01",
+      "world_zones": [
+        "broken_meridian"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_01_1",
+        "Q_A05_01_2",
+        "Q_A05_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_06",
+      "name": "Republic Charter Page",
+      "kind": "quest",
+      "zone": "ACT05_Z06",
+      "world_zones": [
+        "moonfall_republic"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_06_1",
+        "Q_A05_06_2",
+        "Q_A05_06_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_10",
+      "name": "Anchor Key",
+      "kind": "quest",
+      "zone": "ACT05_Z10",
+      "world_zones": [
+        "unbound_causeway"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_10_1",
+        "Q_A05_10_2",
+        "Q_A05_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A05_13",
+      "name": "Covenant Seal",
+      "kind": "quest",
+      "zone": "ACT05_Z13",
+      "world_zones": [
+        "hearth_of_names"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A05_13_1",
+        "Q_A05_13_2",
+        "Q_A05_13_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_01",
+      "name": "Rescued Family",
+      "kind": "quest",
+      "zone": "ACT06_Z01",
+      "world_zones": [
+        "crownsfall_under_siege"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_01_1",
+        "Q_A06_01_2",
+        "Q_A06_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_08",
+      "name": "Forbidden Future Record",
+      "kind": "quest",
+      "zone": "ACT06_Z08",
+      "world_zones": [
+        "archive_of_forbidden_futures"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_08_1",
+        "Q_A06_08_2",
+        "Q_A06_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A06_14",
+      "name": "Regulator Seal",
+      "kind": "quest",
+      "zone": "ACT06_Z14",
+      "world_zones": [
+        "sevenfold_gate"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A06_14_1",
+        "Q_A06_14_2",
+        "Q_A06_14_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_01",
+      "name": "Recovered Index Entry",
+      "kind": "quest",
+      "zone": "ACT07_Z01",
+      "world_zones": [
+        "the_first_index"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_01_1",
+        "Q_A07_01_2",
+        "Q_A07_01_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_03",
+      "name": "Memory of Mercy",
+      "kind": "quest",
+      "zone": "ACT07_Z03",
+      "world_zones": [
+        "the_mercy_chamber"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_03_1",
+        "Q_A07_03_2",
+        "Q_A07_03_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_07",
+      "name": "Vigil Watch",
+      "kind": "quest",
+      "zone": "ACT07_Z07",
+      "world_zones": [
+        "caldrins_vigil"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_07_1",
+        "Q_A07_07_2",
+        "Q_A07_07_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_08",
+      "name": "Chamber Key",
+      "kind": "quest",
+      "zone": "ACT07_Z08",
+      "world_zones": [
+        "the_seven_chambers"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_08_1",
+        "Q_A07_08_2",
+        "Q_A07_08_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    },
+    {
+      "id": "Q_A07_10",
+      "name": "Refugee Escort",
+      "kind": "quest",
+      "zone": "ACT07_Z10",
+      "world_zones": [
+        "the_unwritten_shore"
+      ],
+      "count": 3,
+      "receipt_ids": [
+        "Q_A07_10_1",
+        "Q_A07_10_2",
+        "Q_A07_10_3"
+      ],
+      "runtime_storage": "quest_receipts",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": [],
+      "art": {
+        "status": "missing",
+        "path": null,
+        "style_accepted": false
+      }
+    }
+  ],
+  "quest_equipment_rewards": [
+    {
+      "quest_id": "Q_A01_02",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R07",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R11",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R13",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R16",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R17",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_R18",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_14",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_07",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_11",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A01_15",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_03",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_05",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A02_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_01",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_06",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_12",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A03_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_13",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A04_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_06",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_08",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_13",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_14",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A05_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_03",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_10",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_12",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_14",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A06_15",
+      "rarity_index": 3,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_01",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_02",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_03",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_04",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_05",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_06",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_07",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_08",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_09",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_10",
+      "rarity_index": 1,
+      "selection": "runtime_equipment_reward"
+    },
+    {
+      "quest_id": "Q_A07_11",
+      "rarity_index": 2,
+      "selection": "runtime_equipment_reward"
+    }
+  ]
+}

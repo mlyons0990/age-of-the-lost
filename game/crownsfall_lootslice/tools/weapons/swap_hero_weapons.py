@@ -47,6 +47,8 @@ GRIPS = {"a1_relic_longsword.glb": (0.135, 0.016), "a5_relic_mace.glb": (0.20, 0
          "b4_rift_dagger.glb": (0.245, 0.014), "c3_echo_staff.glb": (0.42, 0.018)}
 FINGER_HALF = 1.1            # cm, finger half-thickness (fist radius = handle radius + this)
 SHIELD_GRIP_R = 1.0            # cm, the shield's leather grip bar inside the off-hand fist
+# blade flattening: (blend start, full from, kept thickness) as fractions of length above the guard
+BLADE_THIN = {"a1_relic_longsword.glb": (0.28, 0.33, 0.42)}
 IDLE_ARM_BREATH = 1.5        # held-idle arms: breathing amplitude vs the library idle
 GUARD_CLEAR = 4.5            # cm, index finger's distance under the guard
 
@@ -188,7 +190,11 @@ def handle_span(prof, L, frac=0.45):
 
 
 def width_axis(nv, z0, L):
-    blade = [v for v in nv if z0 + 0.45 * L < v.z < z0 + 0.8 * L]
+    """Edge direction. Tripo blades come out nearly square in section, so read it from the crossguard (the widest
+    band in the lower half), which spans the same way as the blade's edges."""
+    bands = [(k, [v for v in nv if z0 + L * k / 40 <= v.z < z0 + L * (k + 1) / 40]) for k in range(4, 20)]
+    k, _ = max(bands, key=lambda kb: (max(v.x for v in kb[1]) - min(v.x for v in kb[1])) * (max(v.y for v in kb[1]) - min(v.y for v in kb[1])) if kb[1] else 0)
+    blade = [v for v in nv if z0 + L * (k - 1) / 40 <= v.z < z0 + L * (k + 2) / 40]
     cx = sum(v.x for v in blade) / len(blade); cy = sum(v.y for v in blade) / len(blade)
     sxx = sum((v.x - cx) ** 2 for v in blade); syy = sum((v.y - cy) ** 2 for v in blade)
     sxy = sum((v.x - cx) * (v.y - cy) for v in blade)
@@ -280,6 +286,21 @@ for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
     nm = load_model(model)
     nv = [v.co.copy() for v in nm.data.vertices]
     z0 = min(v.z for v in nv); z1 = max(v.z for v in nv); L = z1 - z0
+    if model in BLADE_THIN:
+        # flatten the (near-square) Tripo blade across its flats so the edges read as edges
+        za, zb, keep = BLADE_THIN[model]
+        w = width_axis(nv, z0, L); t = Vector((0, 0, 1)).cross(w)
+        cen = {}
+        for v in nm.data.vertices:
+            f = min(1.0, max(0.0, ((v.co.z - z0) / L - za) / (zb - za)))
+            if f > 0:
+                k = int((v.co.z - z0) / L * 50)
+                if k not in cen:
+                    sl = [u for u in nv if abs((u.z - z0) / L * 50 - k - 0.5) < 1.0]
+                    cen[k] = sum((u.dot(t) for u in sl)) / len(sl)
+                d = v.co.dot(t) - cen[k]
+                v.co -= t * d * (1.0 - keep) * f
+        nv = [v.co.copy() for v in nm.data.vertices]
     s = target / L                                         # model metres -> world metres
     sc = s / CM                                            # model metres -> hand-frame cm
 

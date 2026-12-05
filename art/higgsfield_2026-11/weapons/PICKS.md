@@ -57,3 +57,11 @@ bones), and the idle / walk arms were the library A-pose. `tools/weapons/swap_he
 - re-poses the Idle arms PoE-style (breathing kept): knight / cleric shield arm bent, shield upright at the front-left,
   weapon arm relaxed; rogue daggers low and forward. The in-game carry layer copies these arms onto Walk / Run.
 QA: weapons/grips_blender_2026-12-05.png (Blender close-ups), weapons/heroes_ingame_2026-12-05.png (in game).
+
+## Sword edge fix (12-05, later)
+- The knight held the longsword flat: the blade cross-section is near square, so the width axis was misread.
+  `width_axis` now reads the crossguard band (widest slice in the lower half), and the A1 blade is thinned
+  to 42% depth (`BLADE_THIN`) so the edge reads as an edge.
+- Width maps to the hand's finger direction (hammer grip: edge toward the knuckles, flat against the palm side).
+- Checked in Blender: in `Slash`, the edge leads the swing on every frame (|edge·motion| 0.92–1.0).
+- Rogue daggers rebuilt with the same rule. QA: `sword_edge_2026-12-05.png`.

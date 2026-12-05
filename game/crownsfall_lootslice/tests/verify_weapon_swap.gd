@@ -68,7 +68,7 @@ func _run() -> void:
 		var item: Node3D = es.get_equipped("weapon")
 		_ok(item != null and item.is_visible_in_tree(), "%s: held weapon in the hand" % cls)
 		var after: Dictionary = p.blade_segment()
-		if not before.is_empty():
+		if cls == "warrior":           # the only hero with an exact fitted blade (crossguard / tip meshes)
 			var d := maxf(before["hilt"].distance_to(after["hilt"]), before["tip"].distance_to(after["tip"]))
 			_ok(d < 0.05, "%s: held copy matches the fitted sword (hilt/tip within %.3f m)" % [cls, d])
 		else:

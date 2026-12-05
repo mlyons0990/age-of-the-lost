@@ -111,6 +111,8 @@ func equip_node(slot: String, item: Node3D, local_offset: Transform3D = Transfor
 	var socket := get_socket(slot)
 	socket.add_child(item)
 	item.transform = local_offset
+	if authored.get(slot, false):
+		preload("res://scripts/three_d/hero_toon.gd").apply(item)
 	equipped[slot] = item
 	_set_builtin_visibility(slot, false)
 	return true

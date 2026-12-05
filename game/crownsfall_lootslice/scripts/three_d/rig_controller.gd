@@ -56,6 +56,7 @@ const WARRIOR_R37 := "res://models/AOTL_Warrior_R37.glb"
 const WARRIOR_R36 := "res://models/AOTL_Warrior_R36.glb"
 const TERRAIN_IK := preload("res://scripts/three_d/terrain_foot_ik.gd")
 const EQUIPMENT_SOCKETS := preload("res://scripts/three_d/equipment_sockets3d.gd")
+const HERO_TOON := preload("res://scripts/three_d/hero_toon.gd")
 const WEAPON_SWEEP := preload("res://scripts/three_d/weapon_sweep3d.gd")
 const WALK_SPEED := 4.3
 const RUN_SPEED := 6.7
@@ -237,6 +238,8 @@ func _ready() -> void:
 		push_warning("AOTL asset rejected at runtime: " + path + " (missing required skeleton or clips).")
 
 	add_child(body)
+	if active_model_source in PILOT_SOURCES:
+		HERO_TOON.apply(body)
 	animation = body.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animation != null:
 		for name in animation.get_animation_list():
@@ -339,6 +342,7 @@ func _toggle_equipment_socket_preview() -> void:
 
 ## Held weapons (models/weapons/held/*_held.glb): grip at the origin, so any of them fits any hero's grip socket.
 const HELD_DIR := "res://models/weapons/held/"
+const AUTHORED_REACH := 0.6      # m from the fist for heroes whose fitted weapon has no hilt / tip meshes
 var held_index := {"weapon": -1, "offhand": -1}
 
 static func held_weapons(slot: String) -> Array:
@@ -401,6 +405,10 @@ func blade_segment() -> Dictionary:
 			var t := item.find_child("TIP", true, false) as Node3D
 			if h != null and t != null:
 				return {"hilt": h.global_position, "tip": t.global_position}
+		# authored grip frame with the fitted weapon: +Y runs from the fist toward the head / tip
+		if equipment_sockets.has_authored_grip("weapon") and pilot_blade.is_empty():
+			var s: Node3D = equipment_sockets.get_socket("weapon")
+			return {"hilt": s.to_global(Vector3(0, 0.12, 0)), "tip": s.to_global(Vector3(0, AUTHORED_REACH, 0))}
 	if pilot_blade.is_empty():
 		return {}
 	var sk: Skeleton3D = pilot_blade["skeleton"]
@@ -607,6 +615,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F9: _toggle_terrain_ik()
 			KEY_F10: _toggle_terrain_ik_debug()
 			KEY_F11: _toggle_equipment_socket_preview()
+			KEY_F6: HERO_TOON.set_enabled(self, not HERO_TOON.enabled)
 			KEY_F8: cycle_held_weapon("weapon")
 			KEY_F7: cycle_held_weapon("offhand")
 			KEY_SPACE:

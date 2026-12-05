@@ -1353,7 +1353,7 @@ func _physics_body() -> void:
 		sweep_hit_instances.clear()
 	var sample: Dictionary = player.blade_segment()
 	if sample.is_empty():
-		var socket: BoneAttachment3D = player.equipment_sockets.get_socket("weapon")
+		var socket: Node3D = player.equipment_sockets.get_socket("weapon")
 		sample = WEAPON_SWEEP.blade_from_socket(socket)
 	if sample.is_empty():
 		return

@@ -8,6 +8,7 @@ var cam: Camera3D
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.substr(6)
+		if a == "--toon=0": load("res://scripts/three_d/hero_toon.gd").enabled = false
 	call_deferred("_run")
 
 func _shot(p, yaw_deg: float, tag: String, dist := 2.6) -> void:
@@ -41,6 +42,13 @@ func _run() -> void:
 		for m in lab.game.monsters.duplicate():
 			if is_instance_valid(m) and m.global_position.distance_to(p.global_position) < 20.0:
 				lab.game.monsters.erase(m); lab.targets.erase(m); m.queue_free()
+		# the real gameplay camera first (how the hero reads on the painted zone), cropped around him
+		await create_timer(1.0).timeout
+		await RenderingServer.frame_post_draw
+		var gcam := root.get_viewport().get_camera_3d()
+		var gimg := root.get_texture().get_image()
+		var gc: Vector2 = gcam.unproject_position(p.global_position + Vector3.UP * 0.9)
+		gimg.get_region(Rect2i(Vector2i(gc) - Vector2i(240, 200), Vector2i(480, 400))).save_png("%s/hero_%s_9_gamecam.png" % [out, cls])
 		cam = Camera3D.new(); cam.fov = 40.0; root.add_child(cam); cam.current = true
 		await create_timer(1.0).timeout
 		await _shot(p, 0.0, cls + "_0_idle_front")

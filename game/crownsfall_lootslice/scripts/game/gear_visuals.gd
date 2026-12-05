@@ -5,6 +5,7 @@ extends Node
 ##   offhand -> shows / restyles the shield (Knight) or tome (Mage); hidden when no off-hand is equipped
 ##   armor   -> recolours the body's cloth and metal (shaders/hero_armor.gdshader) by armour tier
 const ARMOR_SHADER := preload("res://shaders/hero_armor.gdshader")
+const HERO_TOON := preload("res://scripts/three_d/hero_toon.gd")
 var body: Node3D
 var class_data: Resource
 var originals := {}              # mesh instance id -> [original material per surface]
@@ -72,6 +73,10 @@ func _style(v: Resource, slot: String, prefix: String) -> void:
 		var mats: Array = originals.get(m.get_instance_id(), [])
 		for i in mats.size():
 			var src = mats[i]
+			if HERO_TOON.enabled and src is BaseMaterial3D:
+				var p := {} if v == null else {"tint": v.tint, "glow": v.glow}
+				m.set_surface_override_material(i, HERO_TOON.make(src, p))
+				continue
 			if v == null or (v.tint == Color.WHITE and v.glow.a <= 0.0) or not src is BaseMaterial3D:
 				m.set_surface_override_material(i, null)
 				continue
@@ -94,6 +99,9 @@ func _armor(v: Resource) -> void:
 		var src = originals.get(m.get_instance_id(), [null])[0]
 		if v == null or (v.cloth.a <= 0.0 and v.metal.a <= 0.0) or not src is BaseMaterial3D or src.albedo_texture == null:
 			m.material_override = null
+			continue
+		if HERO_TOON.enabled:
+			m.material_override = HERO_TOON.make(src, {"cloth": v.cloth, "metal": v.metal})
 			continue
 		var sm := ShaderMaterial.new()
 		sm.shader = ARMOR_SHADER

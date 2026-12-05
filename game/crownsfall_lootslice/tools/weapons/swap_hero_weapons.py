@@ -386,7 +386,8 @@ for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
         ho.data.transform(canon); ho.name = stem + "_held"; ho.data.name = stem + "_held"
         marks = {}
         if kind in ("long", "staff"):
-            marks = {"TIP": Vector((0, 0, (z1 - grip_z) * s)),
+            tipf = (sum(parts["WEAPON_Tip"]) / 2) if isinstance(parts, dict) and parts.get("WEAPON_Tip") else 1.0
+            marks = {"TIP": Vector((0, 0, (z0 + tipf * L - grip_z) * s)),
                      "HILT": Vector((0, 0, (z0 + (hilt_f if kind == "long" else gf + 0.06) * L - grip_z) * s))}
         HELD.append((stem, ho, marks))
     bpy.data.objects.remove(nm, do_unlink=True)

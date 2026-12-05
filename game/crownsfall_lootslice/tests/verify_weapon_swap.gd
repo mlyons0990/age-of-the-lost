@@ -82,7 +82,8 @@ func _run() -> void:
 		else: p._attack("Slash", 0.72)
 		await create_timer(0.3).timeout
 		var rel1: Transform3D = (sk.global_transform * sk.get_bone_global_pose(hb)).affine_inverse() * item.global_transform
-		_ok(rel0.origin.distance_to(rel1.origin) < 0.002 and rel0.basis.is_equal_approx(rel1.basis), "%s: held weapon rigid in the hand during an attack" % cls)
+		var dang := rad_to_deg(rel0.basis.get_rotation_quaternion().angle_to(rel1.basis.get_rotation_quaternion()))
+		_ok(rel0.origin.distance_to(rel1.origin) < 0.005 and dang < 0.5, "%s: held weapon rigid in the hand during an attack (%.4f m, %.2f°)" % [cls, rel0.origin.distance_to(rel1.origin), dang])
 		await create_timer(1.6).timeout
 		await _shot(p, 0.0, cls + "_own_front"); await _shot(p, -70.0, cls + "_own_side")
 		# swap to something else

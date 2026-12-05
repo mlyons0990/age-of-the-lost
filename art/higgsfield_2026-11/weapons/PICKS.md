@@ -65,3 +65,13 @@ QA: weapons/grips_blender_2026-12-05.png (Blender close-ups), weapons/heroes_ing
 - Width maps to the hand's finger direction (hammer grip: edge toward the knuckles, flat against the palm side).
 - Checked in Blender: in `Slash`, the edge leads the swing on every frame (|edge·motion| 0.92–1.0).
 - Rogue daggers rebuilt with the same rule. QA: `sword_edge_2026-12-05.png`.
+
+## Swappable weapons + relaxed sword carry (12-05)
+- Each armed hero GLB carries `SOCKET_weapon` / `SOCKET_offhand` grip frames (Godot imports them as BoneAttachment3D
+  children of RightHand / LeftHand / LeftForeArm). Held weapons live in `models/weapons/held/*_held.glb`: grip at the
+  origin, +Y to the tip, +X along the edge, HILT / TIP markers. Any held weapon fits any hero at identity.
+- `rig_controller.equip_held(slot, path)`; debug keys F8 (weapon) / F7 (off hand) cycle them. `ItemVisual.model` now
+  equips through the socket (gear_visuals). The hit segment follows the swapped weapon.
+- Knight idle re-authored like a WoW / PoE one-hand carry: arm hanging, wrist tipped 29° toward the pinky, blade forward
+  and a little down, edge down. The in-game wrist override is off for heroes with an authored grip.
+- `tests/verify_weapon_swap.gd`: 42/42. QA: `weapon_swap_ingame_2026-12-05.png`.

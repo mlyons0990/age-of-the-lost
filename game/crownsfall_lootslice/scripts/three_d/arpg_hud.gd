@@ -1,10 +1,11 @@
 extends CanvasLayer
-## ARPG HUD for the 3D lab, laid out after the owner's "AOTL 2.5D LAB v0.2" mockup (2026-11-20):
+## ARPG HUD for the 3D lab and campaign. Bottom layout follows the owner's November 30 reference.
 ## logo + lab panel (top-left), minimap + quest tracker (top-right), HP globe + potion belt (bottom-left),
 ## skill bar + MP globe (bottom-right), purple XP bar with level (bottom-centre), overhead nameplate with
 ## level badge and HP/MP bars, thin red bars over enemies. Art reused from the 2D Crownfall HUD.
 
 const UI_SKIN := preload("res://scripts/game/ui_skin.gd")
+const SKILL_TOOLTIP := preload("res://scripts/three_d/action_bar_skill_tooltip.gd")
 const UI := "res://assets/ui/arpg_hud/"
 const TILES := "res://assets/skill_tiles/"
 ## Owner 12-03/12-04: the approved dark iron + darker gold palette (same values as ui_skin.gd).
@@ -30,6 +31,9 @@ const SKILL_SLOTS := 8
 const SLOT_ACTIONS := ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "move", "skill_7", "skill_6"]
 const PRIMARY_SLOT := 5
 const POTION_SLOTS := 5
+const STATUE_EDGE_OVERLAP := 14.0
+var utility_button: Button
+var skill_tooltip: Control
 const DEFAULT_SKILLS := {"mage": ["Lance", "Nova", "Judgment", "", "", "Bolt", "", ""], "warrior": ["Cleave", "Dash", "Cast", "", "", "Slash", "", ""]}
 ## 1080p layout (scaled by screen height): slot, gap, frame border, XP bar height
 const SLOT := 60.0
@@ -37,9 +41,11 @@ const GAP := 4.0
 const BORDER := 7.0
 const XP_H := 18.0
 const FLASK := Vector2(44, 76)
-const FOOTER := 22.0          # approved close-ups: a dark key plate under every slot (1-5, Q W E R T, mouse)
 ## Potion types for the belt (click a potion well to choose).
-const POTION_TYPES := {"health": {"tex": "potion", "hp": 45.0, "mp": 0.0}, "mana": {"tex": "potion_mana", "hp": 0.0, "mp": 60.0}}
+const POTION_TYPES := {
+	"health": {"tex": "reference/flask_health", "hp": 45.0, "mp": 0.0},
+	"mana": {"tex": "reference/flask_mana", "hp": 0.0, "mp": 60.0}
+}
 const DEFAULT_POTIONS := ["health", "health", "health", "mana", "mana"]
 const POTION_CD := 6.0
 
@@ -64,10 +70,9 @@ void fragment() {
 """
 var hp_shade: ColorRect
 var meta_cache: Dictionary
-var frame_poly: PackedVector2Array
 var boss_points: Array = []
 var frame_body: Control
-var mouse_glyphs := {}
+var mouse_skill_buttons := {}
 var xp_tex: Texture2D
 var xp_tile_w := 120.0
 var mp_shade: ColorRect
@@ -125,6 +130,8 @@ func _on_zone_changed(_to: String) -> void:
 	if lab.get("game") != null:       # playable game: just the zone's name (levels live on the world map)
 		area_sub.text = ""
 var xp_rect: Rect2
+var xp_fill: Control
+var reference_bars: Control
 var quest_progress := 0
 
 const WORLD_MAP := preload("res://scripts/three_d/world_map.gd")
@@ -336,178 +343,12 @@ func _build() -> void:
 	quest_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(quest_box)
 	refresh_quests()
-	# --- bottom, PoE layout: painted statue + globe in each corner; between them, procedurally drawn bronze frames
-	# (exact straight bevels): a flask belt beside the life globe, a two-row skill block beside the mana globe
-	# (LMB MMB RMB over Q W E R T), and a thin XP bar along the bottom edge. Nothing overlaps; icons fill their wells.
-	var CM: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UI + "hud2.json"))
-	meta_cache = CM
-	var vs: Vector2 = lab.get_viewport().get_visible_rect().size
-	W = vs.x
-	H = vs.y
-	var f: float = H / 1080.0
-	var hi := f > 1.05
-	var cl: Dictionary = CM["left"]
-	var cr: Dictionary = CM["right"]
-	var lsz := Vector2(cl["size"][0], cl["size"][1]) * f
-	var rsz := Vector2(cr["size"][0], cr["size"][1]) * f
-	left_piece = _piece("hud2_corner_left@2x" if hi else "hud2_corner_left", Rect2(0, H - lsz.y, lsz.x, lsz.y))
-	right_piece = _piece("hud2_corner_right@2x" if hi else "hud2_corner_right", Rect2(W - rsz.x, H - rsz.y, rsz.x, rsz.y))
-	var lo := left_piece.position
-	var ro := right_piece.position
-	var dl: Array = cl["disc"]
-	var dr: Array = cr["disc"]
-	# HUD v2 (owner-approved Higgsfield art). Every element is placed against the corner art's measured silhouette
-	# (hud2.json "edge" per row), so nothing overlaps the globes and nothing leaves a gap:
-	#   rail (with XP groove) spans the full screen width along the bottom, under everything
-	#   flask belt butts against the HP globe art; stepped skill block (LMB MMB RMB over Q W E R T) against the mana art
-	#   frames stand on the rail (their bottoms tuck under its top trim); corners drawn over the rail; slots last.
-	var RL: Dictionary = CM["rail"]
-	var FR: Dictionary = CM["frame"]
-	var s_slot := SLOT * f
-	var s_gap := GAP * f
-	var fb: float = float(FR["border"]) * f + 2.0 * f
-	var fl := FLASK * f
-	var rail_h: float = float(RL["height"]) * f
-	var by0: float = H - rail_h
-	var stand: float = by0 + 10.0 * f
-	var pad: float = 4.0 * f
-	var fh: float = FOOTER * f
-	var edge_l := func(y0: float, y1: float) -> float:       # rightmost x of the HP art over screen rows y0..y1
-		var e: Array = cl["edge"]; var best := 0.0
-		for yy in range(int(y0), int(y1) + 1):
-			var k: int = int((yy - lo.y) / f)
-			if k >= 0 and k < e.size(): best = maxf(best, lo.x + float(e[k]) * f)
-		return best
-	var edge_r := func(y0: float, y1: float) -> float:       # leftmost x of the mana art over screen rows y0..y1
-		var e: Array = cr["edge"]; var best := W
-		for yy in range(int(y0), int(y1) + 1):
-			var k: int = int((yy - ro.y) / f)
-			if k >= 0 and k < e.size(): best = minf(best, ro.x + float(e[k]) * f)
-		return best
-	# flask belt
-	var belt_h: float = fl.y + 2 * fb + fh
-	var belt_x0: float = edge_l.call(stand - belt_h, stand) + pad
-	var belt := Rect2(belt_x0, stand - belt_h, 5 * fl.x + 4 * s_gap + 2 * fb, belt_h)
-	# skill block
-	var low_h: float = s_slot + 2 * fb + fh
-	var top_h: float = s_slot + 2 * fb + fh
-	var low_w: float = 5 * s_slot + 4 * s_gap + 2 * fb
-	var blk_top: float = stand - low_h - (s_slot + s_gap + fh)
-	var blk_x1: float = edge_r.call(blk_top, stand) - pad
-	var low := Rect2(blk_x1 - low_w, stand - low_h, low_w, low_h)
-	var top_x: float = low.position.x + 2 * (s_slot + s_gap)
-	var top := Rect2(top_x, blk_top, blk_x1 - top_x, top_h)
-	# frames reach behind the globe rings (drawn before the corners, so the ring covers their ends): the wedge where
-	# a ring curves away above the rail is filled with frame art instead of empty space. Slots stay outside the rings.
-	var disc_lx: float = lo.x + float(dl[0]) * f
-	var disc_rx: float = ro.x + float(dr[0]) * f
-	root.add_child(_frame9(Rect2(low.position, Vector2(disc_rx - low.position.x, low.size.y)), hi, f))
-	root.add_child(_frame9(Rect2(top.position, Vector2(disc_rx - top.position.x, top.size.y)), hi, f))
-	root.add_child(_frame9(Rect2(Vector2(disc_lx, belt.position.y), Vector2(belt.end.x - disc_lx, belt.size.y)), hi, f))
-	# the frame interior between each globe ring and its panel: bronze filigree panelling (the frame's own border art,
-	# tiled) instead of plain stone. Drawn before the corners, so the ring overlaps its outer end.
-	var pil_tex: Texture2D = _tex("hud2_pilaster@2x" if hi else "hud2_pilaster")
-	for zone in [Rect2(Vector2(disc_lx, belt.position.y + fb), Vector2(belt.position.x + fb - 2 * f - disc_lx, belt.size.y - 2 * fb)),
-			Rect2(Vector2(low.end.x - fb + 2 * f, low.position.y + fb), Vector2(disc_rx - (low.end.x - fb + 2 * f), low.size.y - 2 * fb)),
-			Rect2(Vector2(top.end.x - fb + 2 * f, top.position.y + fb), Vector2(disc_rx - (top.end.x - fb + 2 * f), top.size.y - fb))]:
-		var pz := TextureRect.new()
-		pz.texture = pil_tex
-		pz.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pz.stretch_mode = TextureRect.STRETCH_TILE
-		pz.position = zone.position
-		pz.size = zone.size * (2.0 if hi else 1.0)
-		if hi: pz.scale = Vector2(0.5, 0.5)
-		pz.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root.add_child(pz)
-	var cb: Array = CM["cap_belt"]["size"]
-	var cs2: Array = CM["cap_skill"]["size"]
-	root.add_child(_piece("hud2_cap_belt@2x" if hi else "hud2_cap_belt", Rect2(belt.end.x - 8 * f, stand - float(cb[1]) * f, float(cb[0]) * f, float(cb[1]) * f)))
-	root.add_child(_piece("hud2_cap_skill@2x" if hi else "hud2_cap_skill", Rect2(low.position.x - float(cs2[0]) * f + 8 * f, stand - float(cs2[1]) * f, float(cs2[0]) * f, float(cs2[1]) * f)))
-	# rail across the whole bottom (covers the frames' bottom edges and fills under both globes)
-	var rail := TextureRect.new()
-	rail.texture = _tex("hud2_rail@2x" if hi else "hud2_rail")
-	rail.stretch_mode = TextureRect.STRETCH_TILE
-	rail.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rail.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	rail.position = Vector2(0, by0)
-	rail.size = Vector2(W, rail_h)
-	if hi:
-		rail.scale = Vector2(0.5, 0.5); rail.size *= 2.0
-	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(rail)
-	strip_rect = Rect2(0, by0, W, rail_h)
-	frame_poly = PackedVector2Array([belt.position, belt.end, low.position, low.end, top.position, top.end,
-		Vector2(0, by0), Vector2(W, by0), Vector2(0, H), Vector2(W, H), Vector2(0, by0), Vector2(W, by0)])
-	root.add_child(left_piece)
-	root.add_child(right_piece)
-	# XP fill: in the groove, only where the groove is visible between the two corner pieces
-	var gr: Array = RL["groove"]
-	var gy0: float = by0 + float(gr[0]) * f
-	var gy1: float = gy0 + float(gr[1]) * f
-	var xl: float = edge_l.call(gy0, gy1) + 3 * f
-	var xr: float = edge_r.call(gy0, gy1) - 3 * f
-	xp_rect = Rect2(xl, gy0 + 1 * f, xr - xl, gy1 - gy0 - 2 * f)
-	orb_l = Vector3(lo.x + dl[0] * f, lo.y + dl[1] * f, dl[2] * f)
-	orb_r = Vector3(ro.x + dr[0] * f, ro.y + dr[1] * f, dr[2] * f)
-	hp_shade = _disc_shade(root, lo, f, dl)
-	mp_shade = _disc_shade(root, ro, f, dr)
-	(hp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("hud2_glass_left"))
-	(mp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("hud2_glass_right"))
-	var sk_m: float = float(CM["socket_skill"]["margin"])
-	var po_m: float = float(CM["socket_potion"]["margin"])
-	for i in POTION_SLOTS:
-		var r := Rect2(Vector2(belt.position.x + fb + i * (fl.x + s_gap), belt.position.y + fb), fl)
-		root.add_child(_socket9("hud2_socket_potion", r, po_m, hi))
-		potion_slots.append({"rect": r, "idx": i})
-		potion_icons.append(_well(root, r, "potion", i, (po_m * 0.55) * f / r.size.x))
-		key_labels["potion_%d" % (i + 1)] = _key_footer(root, r, f)
-	for i in SKILL_SLOTS:
-		var r: Rect2
-		if i < 5:
-			r = Rect2(Vector2(low.position.x + fb + i * (s_slot + s_gap), low.position.y + fb), Vector2(s_slot, s_slot))
-		else:
-			r = Rect2(Vector2(low.position.x + fb + (i - 3) * (s_slot + s_gap), top.position.y + fb), Vector2(s_slot, s_slot))
-		root.add_child(_socket9("hud2_socket_skill", r, sk_m, hi))
-		bar_slots.append({"rect": r, "idx": i})
-		skill_icons.append(_well(root, r, "skill", i, (sk_m * 0.7) * f / r.size.x))
-		key_labels[SLOT_ACTIONS[i]] = _key_footer(root, r, f)
-		if i >= 5:
-			mouse_glyphs[SLOT_ACTIONS[i]] = _mouse_glyph(root, _footer_rect(r, f), f)
-	# HP / MP values above their globe art (never over it)
-	hp_label = _label("HP", int(18 * f), IVORY)
-	hp_label.size = Vector2(220, 24) * f
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var label_y: float = minf(lo.y, ro.y) - 28 * f          # one shared line for HP and MP
-	hp_label.position = Vector2(orb_l.x - 110 * f, label_y)
-	root.add_child(hp_label)
-	mp_label = _label("MP", int(18 * f), IVORY)
-	mp_label.size = Vector2(220, 24) * f
-	mp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mp_label.position = Vector2(orb_r.x - 110 * f, label_y)
-	root.add_child(mp_label)
-	for vl in [hp_label, mp_label]:                        # approved close-ups: values sit on a dark inset plate
-		var plate := Panel.new()
-		var psb := StyleBoxFlat.new()
-		psb.bg_color = Color(0.035, 0.032, 0.03, 0.82)
-		psb.border_color = Color(GOLD_LINE, 0.55)
-		psb.set_border_width_all(1)
-		psb.set_corner_radius_all(1)
-		psb.shadow_color = Color(0, 0, 0, 0.4)
-		psb.shadow_size = 2
-		plate.add_theme_stylebox_override("panel", psb)
-		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plate.position = vl.position + Vector2(30, -1) * f
-		plate.size = Vector2(160, 26) * f
-		root.add_child(plate)
-		root.move_child(plate, vl.get_index())
-	var lv := _label("Lv. %d" % hero_level(), int(12 * f), IVORY)
-	level_label = lv
-	lv.size = Vector2(120 * f, xp_rect.size.y + 4 * f)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lv.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lv.position = Vector2(xp_rect.get_center().x - 60 * f, xp_rect.position.y - 2 * f)
-	lv.z_index = 2
-	root.add_child(lv)
+	reference_bars = Control.new()
+	reference_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(reference_bars)
+	_build_reference_bars(reference_bars, get_viewport().get_visible_rect().size)
+	get_viewport().size_changed.connect(_resize_reference_bars)
+	var f := lab.get_viewport().get_visible_rect().size.y / 1080.0
 	picker = PopupMenu.new()
 	picker.id_pressed.connect(_on_pick)
 	add_child(picker)
@@ -607,31 +448,230 @@ func _boss(ctrl: Control, at: Vector2, f: float) -> void:
 	ctrl.draw_circle(at, 4.2 * f, Color("5a4330"))
 	ctrl.draw_circle(at + Vector2(-0.8, -0.8) * f, 2.6 * f, Color("e8c27c"))
 
-func _frame9(r: Rect2, hi: bool, f: float) -> NinePatchRect:
-	var n := NinePatchRect.new()
-	n.texture = _tex("hud2_frame@2x" if hi else "hud2_frame")
-	n.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT     # ornaments repeat, never stretch
-	n.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
-	var m: int = roundi(float(meta_cache["frame"]["margin"]) * (2.0 if hi else 1.0))
-	n.patch_margin_left = m; n.patch_margin_right = m; n.patch_margin_top = m; n.patch_margin_bottom = m
-	n.position = r.position
-	n.size = r.size / (2.0 if hi else 1.0) * (1.0 if not hi else 1.0)
-	if hi:
-		n.size = r.size * 2.0
-		n.scale = Vector2(0.5, 0.5)
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return n
+func _resize_reference_bars() -> void:
+	_hide_skill_tip()
+	for child in reference_bars.get_children():
+		reference_bars.remove_child(child)
+		child.queue_free()
+	bar_slots.clear()
+	potion_slots.clear()
+	skill_icons.clear()
+	potion_icons.clear()
+	key_labels.clear()
+	_build_reference_bars(reference_bars, get_viewport().get_visible_rect().size)
+	_refresh_slots()
+	_refresh_keys()
 
-func _socket9(tex: String, r: Rect2, margin: float, hi: bool) -> NinePatchRect:
-	var n := NinePatchRect.new()
-	n.texture = _tex(tex + ("@2x" if hi else ""))
-	var m: int = roundi(margin * (2.0 if hi else 1.0))
-	n.patch_margin_left = m; n.patch_margin_right = m; n.patch_margin_top = m; n.patch_margin_bottom = m
-	n.position = r.position
-	n.size = r.size * (2.0 if hi else 1.0)
-	if hi: n.scale = Vector2(0.5, 0.5)
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return n
+func _build_reference_bars(root: Control, viewport_size: Vector2) -> void:
+	var f := minf(viewport_size.y / 1080.0, viewport_size.x / 1180.0)
+	var W := viewport_size.x
+	var H := viewport_size.y
+	meta_cache = JSON.parse_string(FileAccess.get_file_as_string(UI + "reference/layout.json"))
+	var left: Dictionary = meta_cache["left"]
+	var right: Dictionary = meta_cache["right"]
+	var dl: Array = left["disc"]
+	var dr: Array = right["disc"]
+	var left_scale := 73.0 * f / float(dl[2])
+	var right_scale := 73.0 * f / float(dr[2])
+	var ls := Vector2(float(left["size"][0]), float(left["size"][1])) * left_scale
+	var rs := Vector2(float(right["size"][0]), float(right["size"][1])) * right_scale
+	var left_edge := Vector2(left["edge_inset"][0], left["edge_inset"][1]) * left_scale
+	var right_edge := Vector2(right["edge_inset"][0], right["edge_inset"][1]) * right_scale
+	var overlap := STATUE_EDGE_OVERLAP * f
+	var lo := Vector2(-left_edge.x - overlap, H - ls.y + left_edge.y)
+	var ro := Vector2(W - rs.x + right_edge.x + overlap, H - rs.y + right_edge.y)
+	orb_l = Vector3(lo.x + dl[0] * left_scale, lo.y + dl[1] * left_scale, dl[2] * left_scale)
+	orb_r = Vector3(ro.x + dr[0] * right_scale, ro.y + dr[1] * right_scale, dr[2] * right_scale)
+
+	var foot := H - 22.0 * f
+	var key_height := 20.0 * f
+	var rim := 8.0 * f
+	var gap := 4.0 * f
+	var skill_size := 58.0 * f
+	var flask_size := Vector2(41.0, 68.0) * f
+	var utility_size := 43.0 * f
+	var belt_x := orb_l.x + float(left["ring_r"]) * left_scale - 4.0 * f
+	var skill_right := orb_r.x - float(right["ring_r"]) * right_scale + 4.0 * f
+	var belt_width := flask_size.x * POTION_SLOTS + gap * POTION_SLOTS + utility_size + rim * 2.0
+	var skill_width := skill_size * 5.0 + gap * 4.0 + rim * 2.0
+	var belt := Rect2(belt_x, foot - flask_size.y - key_height - rim * 2.0,
+		belt_width, flask_size.y + key_height + rim * 2.0)
+	var skills := Rect2(skill_right - skill_width, foot - skill_size - key_height - rim * 2.0,
+		skill_width, skill_size + key_height + rim * 2.0)
+	_reference_globe_join(root, belt.position, -1.0, H, f)
+	_reference_globe_join(root, Vector2(skills.end.x, skills.position.y), 1.0, H, f)
+	# Keep the XP backing between the two bars, clear of the globe art.
+	var fill_start := belt.position.x - 4.0 * f
+	var fill_end := skills.end.x + 4.0 * f
+	var rail := Rect2(fill_start, H - 24.0 * f, fill_end - fill_start, 24.0 * f)
+	_reference_plaque(root, rail, f, Color("6d5030"))
+	strip_rect = rail
+	xp_rect = Rect2(fill_start, rail.position.y + 7.0 * f, fill_end - fill_start, 13.0 * f)
+	xp_fill = Control.new()
+	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_fill.draw.connect(_draw_xp_fill)
+	root.add_child(xp_fill)
+	level_label = _reference_level(root, Vector2(W * .5, rail.get_center().y), f)
+	_reference_frame(root, Rect2(belt.position, belt.size + Vector2(0, 4.0 * f)), f)
+	_reference_frame(root, Rect2(skills.position, skills.size + Vector2(0, 4.0 * f)), f)
+
+	left_piece = _piece("reference/corner_left", Rect2(lo, ls))
+	right_piece = _piece("reference/corner_right", Rect2(ro, rs))
+	root.add_child(left_piece)
+	root.add_child(right_piece)
+	hp_shade = _disc_shade(root, lo, left_scale, dl)
+	mp_shade = _disc_shade(root, ro, right_scale, dr)
+	(hp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("reference/glass_left"))
+	(mp_shade.material as ShaderMaterial).set_shader_parameter("glass_mask", _tex("reference/glass_right"))
+
+	for i in POTION_SLOTS:
+		var at := belt.position + Vector2(rim + i * (flask_size.x + gap), rim)
+		var well := Rect2(at, flask_size)
+		potion_slots.append({"rect": well, "idx": i})
+		_reference_plaque(root, well, f, Color("392b21"))
+		potion_icons.append(_well(root, well, "potion", i, .07))
+		key_labels["potion_%d" % (i + 1)] = _reference_key(root, well, key_height, f)
+	for i in 5:
+		var at := skills.position + Vector2(rim + i * (skill_size + gap), rim)
+		var well := Rect2(at, Vector2.ONE * skill_size)
+		_reference_plaque(root, well.grow(1.0 * f), f, Color("735537"))
+		bar_slots.append({"rect": well, "idx": i})
+		skill_icons.append(_well(root, well, "skill", i, .0))
+		key_labels[SLOT_ACTIONS[i]] = _reference_key(root, well, key_height, f)
+	_reference_utility(root, Rect2(belt.end.x - rim - utility_size, belt.position.y + rim,
+		utility_size, flask_size.y), f)
+	var values_y := minf(belt.position.y, skills.position.y) - 25.0 * f
+	var hp_box := Rect2(belt.position.x + rim, values_y, 165.0 * f, 25.0 * f)
+	var mp_box := Rect2(skills.end.x - rim - 165.0 * f, values_y, 165.0 * f, 25.0 * f)
+	hp_label = _reference_value(root, hp_box, f)
+	mp_label = _reference_value(root, mp_box, f)
+
+func _reference_globe_join(root: Control, edge: Vector2, direction: float, bottom: float, f: float) -> void:
+	var join := Control.new()
+	join.position = edge
+	join.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Follow the inner bezel down to the sculpted base, with the artwork covering the seam.
+	var bevel := PackedVector2Array([Vector2(-8.0 * direction * f, 0.0)])
+	var casing := PackedVector2Array([bevel[0], Vector2(5.0 * direction * f, 0.0)])
+	for point: Vector2 in [Vector2(6, -100), Vector2(10, -83), Vector2(20, -63), Vector2(39, -43),
+			Vector2(53, -30), Vector2(43, -23), Vector2(32, -17), Vector2(26, -11), Vector2(16, 0)]:
+		var height := bottom + point.y * f - edge.y
+		casing.append(Vector2(point.x * direction * f, height))
+		bevel.append(Vector2((point.x - 12.0) * direction * f, height))
+	casing.append(Vector2(-8.0 * direction * f, bottom - edge.y))
+	join.draw.connect(func():
+		join.draw_colored_polygon(casing, Color("16120e"))
+		join.draw_polyline(bevel, Color("59422d"), maxf(1.0, 2.0 * f), true)
+	)
+	root.add_child(join)
+
+func _reference_frame(root: Control, bounds: Rect2, f: float) -> void:
+	var frame := Control.new()
+	frame.position = bounds.position
+	frame.size = bounds.size
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.draw.connect(func():
+		var chamfer := 10.0 * f
+		var outer := _reference_frame_path(frame.size, 0.0, chamfer)
+		frame.draw_colored_polygon(outer, Color("0d0c0b"))
+		for bevel in [[0.0, Color("b09164")], [2.0, Color("413025")], [5.0, Color("795c42")],
+				[8.0, Color("251b16")]]:
+			var line := _reference_frame_path(frame.size, float(bevel[0]) * f, chamfer)
+			line.append(line[0])
+			frame.draw_polyline(line, bevel[1], maxf(1.0, f), true)
+	)
+	root.add_child(frame)
+
+func _reference_frame_path(extent: Vector2, inset: float, chamfer: float) -> PackedVector2Array:
+	var x := extent.x - inset
+	var y := extent.y - inset
+	var tip := maxf(chamfer - inset, 2.0)
+	return PackedVector2Array([Vector2(inset + tip, inset), Vector2(x - tip, inset),
+		Vector2(x, inset + tip), Vector2(x, y - tip), Vector2(x - tip, y),
+		Vector2(inset + tip, y), Vector2(inset, y - tip), Vector2(inset, inset + tip)])
+
+func _reference_plaque(root: Control, bounds: Rect2, f: float, edge: Color) -> Panel:
+	var plaque := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("100e0d")
+	style.border_color = edge
+	style.set_border_width_all(maxi(1, roundi(f)))
+	style.set_corner_radius_all(roundi(4.0 * f))
+	plaque.add_theme_stylebox_override("panel", style)
+	plaque.position = bounds.position
+	plaque.size = bounds.size
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(plaque)
+	return plaque
+
+func _reference_value(root: Control, bounds: Rect2, f: float) -> Label:
+	_reference_plaque(root, bounds, f, Color("856445"))
+	var value := _label("", maxi(10, roundi(17.0 * f)), Color("f2ead9"), false)
+	value.position = bounds.position
+	value.size = bounds.size
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value.add_theme_constant_override("outline_size", 1)
+	value.add_theme_font_override("font", SKILL_TOOLTIP.TITLE)
+	root.add_child(value)
+	return value
+
+func _reference_key(root: Control, art: Rect2, height: float, f: float) -> Label:
+	var footer := Rect2(Vector2(art.position.x, art.end.y + f), Vector2(art.size.x, height - f))
+	var key := _reference_value(root, footer, f)
+	key.z_index = 2
+	return key
+
+func _reference_level(root: Control, center: Vector2, f: float) -> Label:
+	var border := Control.new()
+	border.position = center - Vector2(46.0, 12.0) * f
+	border.size = Vector2(92.0, 24.0) * f
+	border.z_index = 2
+	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	border.draw.connect(func():
+		var shape := PackedVector2Array([Vector2(9,0), Vector2(83,0), Vector2(92,12),
+			Vector2(83,24), Vector2(9,24), Vector2(0,12)])
+		for i in shape.size():
+			shape[i] *= f
+		border.draw_colored_polygon(shape, Color("15110f"))
+		shape.append(shape[0])
+		border.draw_polyline(shape, Color("a48154"), maxf(1.0, f), true)
+	)
+	root.add_child(border)
+	var value := _label("", maxi(10, roundi(15.0 * f)), IVORY, false)
+	value.add_theme_font_override("font", SKILL_TOOLTIP.TITLE)
+	value.size = border.size
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	border.add_child(value)
+	return value
+
+func _reference_utility(root: Control, bounds: Rect2, f: float) -> void:
+	_reference_plaque(root, bounds, f, Color("735537"))
+	var utility := Button.new()
+	utility.position = bounds.position
+	utility.size = bounds.size
+	utility.flat = true
+	utility.focus_mode = Control.FOCUS_NONE
+	utility.tooltip_text = "Inventory"
+	utility.pressed.connect(func():
+		if _in_game() and not lab.game.dead and lab.game.ui.panel_kind not in ["pause", "death", "epilogue"]:
+			lab.game.ui.toggle_inventory()
+	)
+	root.add_child(utility)
+	var icon := Control.new()
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.position = (bounds.size - Vector2(25,28) * f) * .5
+	icon.draw.connect(func():
+		icon.draw_rect(Rect2(Vector2(1, 6) * f, Vector2(23, 21) * f), Color("8a6139"))
+		icon.draw_rect(Rect2(Vector2(0, 5) * f, Vector2(25, 10) * f), Color("bd9258"))
+		icon.draw_rect(Rect2(Vector2(7, 0) * f, Vector2(11, 7) * f), Color("b08854"), false, maxf(1, 2 * f))
+		for x in [5, 17]:
+			icon.draw_rect(Rect2(Vector2(x, 12) * f, Vector2(3, 13) * f), Color("423022"))
+	)
+	utility.add_child(icon)
+	utility_button = utility
+
 
 func _nine(name: String, r: Rect2, margin: int, hi: bool) -> NinePatchRect:
 	var n := NinePatchRect.new()
@@ -643,74 +683,6 @@ func _nine(name: String, r: Rect2, margin: int, hi: bool) -> NinePatchRect:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return n
 
-## PoE-style mouse symbol for LMB / MMB / RMB slots: a small mouse with the bound button lit.
-func _mouse_glyph(root: Control, r: Rect2, f: float) -> Control:
-	var g := Control.new()
-	g.size = Vector2(r.size.y * 0.74, r.size.y + 1 * f)
-	g.position = r.get_center() - g.size * 0.5
-	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	g.z_index = 3
-	g.set_meta("button", 0)
-	g.draw.connect(func():
-		# mouse silhouette: rounded capsule; the bound button (whole left / right half of the top, or the wheel) lit gold
-		var w: float = g.size.x; var h: float = g.size.y
-		var rad: float = w * 0.5
-		var c := Vector2(w * 0.5, rad)
-		var body := PackedVector2Array()
-		for k in 21: body.append(c + Vector2(cos(PI + PI * k / 20.0), sin(PI + PI * k / 20.0)) * (rad - 1))
-		body.append(Vector2(w - 1, h - rad * 0.6)); body.append(Vector2(w * 0.5, h - 1)); body.append(Vector2(1, h - rad * 0.6))
-		var split_y: float = h * 0.46
-		g.draw_colored_polygon(body, Color(0.07, 0.06, 0.06, 0.92))
-		var btn: int = int(g.get_meta("button"))
-		var gold := Color("f2c45a")
-		if btn == 1 or btn == 3:
-			var half := PackedVector2Array()
-			var a0: float = PI if btn == 1 else PI * 1.5
-			for k in 11: half.append(c + Vector2(cos(a0 + PI * 0.5 * k / 10.0), sin(a0 + PI * 0.5 * k / 10.0)) * (rad - 2.2 * f))
-			if btn == 1:
-				half.append(Vector2(w * 0.5 - 0.8 * f, split_y - 1.2 * f)); half.append(Vector2(2.2 * f, split_y - 1.2 * f))
-			else:
-				half.append(Vector2(w - 2.2 * f, split_y - 1.2 * f)); half.append(Vector2(w * 0.5 + 0.8 * f, split_y - 1.2 * f))
-			g.draw_colored_polygon(half, gold)
-		elif btn == 2:
-			g.draw_rect(Rect2(Vector2(w * 0.5 - 2.4 * f, 4 * f), Vector2(4.8 * f, split_y - 6 * f)), gold)
-		var closed := body.duplicate(); closed.append(body[0])
-		g.draw_polyline(closed, Color("efe6cf"), 1.5 * f, true)
-		g.draw_line(Vector2(1.5 * f, split_y), Vector2(w - 1.5 * f, split_y), Color("efe6cf"), 1.3 * f, true)
-		if btn != 2:
-			g.draw_line(Vector2(w * 0.5, 1.5 * f), Vector2(w * 0.5, split_y), Color("efe6cf"), 1.3 * f, true)
-		)
-	root.add_child(g)
-	return g
-
-## The key plate under a slot (approved close-ups): its own dark inset footer, the binding centred on it.
-func _footer_rect(r: Rect2, f: float) -> Rect2:
-	return Rect2(r.position.x + 1 * f, r.end.y + 2 * f, r.size.x - 2 * f, FOOTER * f - 4 * f)
-
-func _key_footer(root: Control, r: Rect2, f: float) -> Label:
-	var fr := _footer_rect(r, f)
-	var plate := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.035, 0.032, 0.03, 0.96)
-	sb.border_color = Color(0.30, 0.27, 0.23, 0.9)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(2)
-	plate.add_theme_stylebox_override("panel", sb)
-	plate.position = fr.position
-	plate.size = fr.size
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(plate)
-	var l := _label("", int(14 * f), IVORY)
-	l.add_theme_constant_override("outline_size", 2)
-	l.position = fr.position
-	l.size = fr.size
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	l.z_index = 3
-	root.add_child(l)
-	return l
-
 func _well(root: Control, r: Rect2, kind: String, idx: int, inset_frac: float) -> TextureRect:
 	var b := Button.new()
 	b.flat = true
@@ -718,6 +690,10 @@ func _well(root: Control, r: Rect2, kind: String, idx: int, inset_frac: float) -
 	b.position = r.position
 	b.size = r.size
 	b.tooltip_text = "Click to change this %s slot" % kind
+	if kind == "skill" and lab.get("game_state") != null:
+		b.tooltip_text = ""
+		b.mouse_entered.connect(_show_skill_tip.bind(b, idx))
+		b.mouse_exited.connect(_hide_skill_tip)
 	b.pressed.connect(_open_picker.bind(kind, idx))
 	b.name = "%sWell%d" % [kind.capitalize(), idx + 1]
 	root.add_child(b)
@@ -732,6 +708,43 @@ func _well(root: Control, r: Rect2, kind: String, idx: int, inset_frac: float) -
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(t)
 	return t
+
+func _show_skill_tip(button: Button, index: int) -> void:
+	_hide_skill_tip()
+	if not _can_show_skill_tip():
+		return
+	var id: String = skill_loadout[index]
+	if id.is_empty():
+		return
+	var data: Dictionary = lab.game.skill_def(id)
+	if data.is_empty():
+		return
+	var shape: String = data.get("shape", "")
+	var deals_damage := shape not in ["ward", "buff"] and (shape != "blink" or data.has("radius"))
+	var hit: Vector2i = lab.game.skill_damage_range(data, id) if deals_damage else Vector2i.ZERO
+	var view := get_viewport().get_visible_rect().size
+	var card := SKILL_TOOLTIP.new()
+	card.z_index = 20
+	skill_tooltip = card
+	add_child(card)
+	card.configure(data, _skill_icon(id), lab.game_state.class_id, hit, lab.game_state.rank(id),
+		GAME_SKILLS.MAX_RANK, button.get_global_rect(), view)
+	await get_tree().process_frame
+	if is_instance_valid(card) and skill_tooltip == card:
+		card._place(view)
+
+func _can_show_skill_tip() -> bool:
+	if not _in_game() or lab.game.dead or bind_menu.visible or picker.visible or world_map.visible:
+		return false
+	var panels = lab.game.ui
+	return (panels.panel_kind.is_empty() and not panels.inv.visible and not panels.char_win.visible
+		and (panels.sk_panel == null or not panels.sk_panel.visible))
+
+func _hide_skill_tip() -> void:
+	if is_instance_valid(skill_tooltip):
+		skill_tooltip.hide()
+		skill_tooltip.queue_free()
+		skill_tooltip = null
 
 func _draw_plate(root: Control, r: Rect2, f: float) -> void:
 	var p := Panel.new()
@@ -776,7 +789,8 @@ func _skill_icon(sk: String) -> Texture2D:
 	return load(TILES + HERO_SKILLS[hero][sk] + ".png")
 
 func _refresh_slots() -> void:
-	for i in SKILL_SLOTS:
+	_hide_skill_tip()
+	for i in skill_icons.size():
 		var sk: String = skill_loadout[i]
 		skill_icons[i].texture = _skill_icon(sk)
 	for i in POTION_SLOTS:
@@ -784,20 +798,17 @@ func _refresh_slots() -> void:
 		potion_icons[i].texture = _tex(POTION_TYPES[pt]["tex"]) if pt != "" else null
 
 func _refresh_keys() -> void:
-	for a in key_labels.keys():
-		var t: String = kb.key_label(a)
-		var btn: int = {"LMB": 1, "MMB": 2, "RMB": 3}.get(t, 0)
-		if mouse_glyphs.has(a):
-			mouse_glyphs[a].visible = btn != 0
-			mouse_glyphs[a].set_meta("button", btn)
-			mouse_glyphs[a].queue_redraw()
-		key_labels[a].text = "" if (btn != 0 and mouse_glyphs.has(a)) else t
+	for a in key_labels:
+		key_labels[a].text = kb.key_label(a)
+	for a in mouse_skill_buttons:
+		mouse_skill_buttons[a].text = kb.key_label(a)
 	if bind_menu != null:
 		for a in bind_buttons.keys():
 			for i in 2:
 				bind_buttons[a][i].text = _bind_text(kb.binds[a][i])
 
 func _open_picker(kind: String, idx: int) -> void:
+	_hide_skill_tip()
 	picker.clear()
 	picker_target = [kind, idx]
 	var names: Array = _skill_names() if kind == "skill" else POTION_TYPES.keys()
@@ -872,6 +883,8 @@ func toggle_lab_panel() -> void:
 ## True while the mouse is over a HUD well or the bindings menu (clicks there must not walk the hero).
 func pointer_over_ui() -> bool:
 	var m := get_viewport().get_mouse_position()
+	if is_instance_valid(utility_button) and utility_button.get_global_rect().has_point(m):
+		return true
 	if bind_menu.visible and Rect2(bind_menu.position, bind_menu.size).has_point(m):
 		return true
 	for s in bar_slots + potion_slots:
@@ -1007,6 +1020,16 @@ func _build_bind_menu(root: Control, ui_k: float) -> void:
 	combine.button_pressed = kb.combine_move_attack
 	combine.toggled.connect(func(on): kb.combine_move_attack = on; kb.save_to_disk())
 	v.add_child(combine)
+	var mouse_skills := HBoxContainer.new()
+	mouse_skills.add_child(_label("Mouse skills", 16, GOLD))
+	for slot in range(5, SKILL_SLOTS):
+		var action := String(SLOT_ACTIONS[slot])
+		var change: Button = UI_SKIN.button(kb.key_label(action), 112, 32, 15)
+		change.pressed.connect(_open_picker.bind("skill", slot))
+		change.tooltip_text = "Change this mouse skill"
+		mouse_skills.add_child(change)
+		mouse_skill_buttons[action] = change
+	v.add_child(mouse_skills)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 16)
@@ -1023,6 +1046,7 @@ func _build_bind_menu(root: Control, ui_k: float) -> void:
 var bind_status: Label
 
 func toggle_bind_menu() -> void:
+	_hide_skill_tip()
 	bind_menu.visible = not bind_menu.visible
 	capturing = []
 	if bind_menu.visible:
@@ -1058,14 +1082,16 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if player == null:
 		return
+	if is_instance_valid(skill_tooltip) and not _can_show_skill_tip():
+		_hide_skill_tip()
 	for i in potion_cds.size():
 		potion_cds[i] = maxf(0.0, potion_cds[i] - delta)
 	hp_frac = clampf(player.hp / player.max_hp, 0.0, 1.0)
 	mp_frac = clampf(player.mana / player.max_mana, 0.0, 1.0)
 	(hp_shade.material as ShaderMaterial).set_shader_parameter("fill", hp_frac)
 	(mp_shade.material as ShaderMaterial).set_shader_parameter("fill", mp_frac)
-	hp_label.text = "HP %d / %d" % [roundi(player.hp), roundi(player.max_hp)]
-	mp_label.text = "MP %d / %d" % [roundi(player.mana), roundi(player.max_mana)]
+	hp_label.text = "HP %s / %s" % [_group_number(roundi(player.hp)), _group_number(roundi(player.max_hp))]
+	mp_label.text = "MP %s / %s" % [_group_number(roundi(player.mana)), _group_number(roundi(player.max_mana))]
 	var p: Vector3 = player.global_position
 	minimap_cam.look_at_from_position(p + Vector3.UP * 40.0, p, Vector3.FORWARD)
 	if world_map != null: world_map.tick(delta)
@@ -1075,8 +1101,15 @@ func _process(delta: float) -> void:
 			quest_progress = q
 			refresh_quests()
 	if level_label != null: level_label.text = "Lv. %d" % hero_level()
+	if xp_fill != null: xp_fill.queue_redraw()
 	overlay.queue_redraw()
 	world_overlay.queue_redraw()
+
+static func _group_number(value: int) -> String:
+	var digits := str(value)
+	for index in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(index, ",")
+	return digits
 
 func _cooldown_fraction(spell: String) -> float:
 	if spell == "":
@@ -1098,6 +1131,17 @@ func _unaffordable(spell: String) -> bool:
 func _bar(at: Vector2, w: float, h: float, frac: float, col: Color) -> void:
 	world_overlay.draw_rect(Rect2(at - Vector2(1, 1), Vector2(w + 2, h + 2)), Color(0, 0, 0, 0.85))
 	world_overlay.draw_rect(Rect2(at, Vector2(w * clampf(frac, 0.0, 1.0), h)), col)
+
+func _draw_xp_fill() -> void:
+	# XP fill inside the thin channel
+	var xp_frac := fposmod(0.42 + lab.kills * 0.07, 1.0)
+	if lab.get("game_state") != null: xp_frac = clampf(float(lab.game_state.xp) / float(lab.game_state.xp_need()), 0.0, 1.0)
+	var fw: float = xp_rect.size.x * xp_frac
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y)), Color("6d35b8"))
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y * 0.5)), Color("8c55dc"))
+	xp_fill.draw_rect(Rect2(xp_rect.position, Vector2(fw, maxf(1.0, xp_rect.size.y * 0.18))), Color("c9a8ff"))
+	if fw > 2.0:
+		xp_fill.draw_rect(Rect2(xp_rect.position + Vector2(fw - 2.0, 0), Vector2(2.0, xp_rect.size.y)), Color("e8dcff"))
 
 func _draw_overlay() -> void:
 	var cam: Camera3D = lab.camera
@@ -1123,15 +1167,6 @@ func _draw_overlay() -> void:
 			var at := r.position + Vector2(r.size.x - 6, 18)
 			overlay.draw_string_outline(font, at, str(n), HORIZONTAL_ALIGNMENT_RIGHT, -1, 16, 4, Color(0, 0, 0, 0.95))
 			overlay.draw_string(font, at, str(n), HORIZONTAL_ALIGNMENT_RIGHT, -1, 16, IVORY if n > 0 else Color("ff7a6a"))
-	# XP fill inside the thin channel
-	var xp_frac := fposmod(0.42 + lab.kills * 0.07, 1.0)
-	if lab.get("game_state") != null: xp_frac = clampf(float(lab.game_state.xp) / float(lab.game_state.xp_need()), 0.0, 1.0)
-	var fw: float = xp_rect.size.x * xp_frac
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y)), Color("6d35b8"))
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, xp_rect.size.y * 0.5)), Color("8c55dc"))
-	overlay.draw_rect(Rect2(xp_rect.position, Vector2(fw, maxf(1.0, xp_rect.size.y * 0.18))), Color("c9a8ff"))
-	if fw > 2.0:
-		overlay.draw_rect(Rect2(xp_rect.position + Vector2(fw - 2.0, 0), Vector2(2.0, xp_rect.size.y)), Color("e8dcff"))
 	# minimap frame + markers
 	if minimap_overview != null:
 		_draw_zone_minimap()

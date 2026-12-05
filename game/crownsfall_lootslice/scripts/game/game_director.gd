@@ -719,11 +719,22 @@ func use_skill(id: String) -> bool:
 
 ## Base hit of a skill: weapon (Knight) or spell (Mage) power from gear and level, the skill's multiplier, its rank,
 ## Rallying Cry, crits.
+const SKILL_DAMAGE_LOW := 0.92
+const SKILL_DAMAGE_HIGH := 1.08
+
 func skill_hit(d: Dictionary, id: String) -> Dictionary:
-	var power: float = float(stats["spell_power"]) * 1.9 if state.class_id == "mage" else float(stats["dmg"]) * 1.8
 	var crit: bool = randf() < float(stats["crit"])
-	var amt: float = power * float(d.get("dmg", 1.0)) * SKILLS.damage_mult(state.rank(id)) * (1.0 + (buff_dmg if buff_t > 0.0 else 0.0))
-	return {"amount": round(amt * randf_range(0.92, 1.08) * (1.6 if crit else 1.0)), "crit": crit}
+	var amt := _skill_damage(d, id)
+	return {"amount": round(amt * randf_range(SKILL_DAMAGE_LOW, SKILL_DAMAGE_HIGH) * (1.6 if crit else 1.0)), "crit": crit}
+
+## The ordinary hit before enemy mitigation, from the same calculation as combat.
+func skill_damage_range(d: Dictionary, id: String) -> Vector2i:
+	var amt := _skill_damage(d, id)
+	return Vector2i(roundi(amt * SKILL_DAMAGE_LOW), roundi(amt * SKILL_DAMAGE_HIGH))
+
+func _skill_damage(d: Dictionary, id: String) -> float:
+	var power: float = float(stats["spell_power"]) * 1.9 if state.class_id == "mage" else float(stats["dmg"]) * 1.8
+	return power * float(d.get("dmg", 1.0)) * SKILLS.damage_mult(state.rank(id)) * (1.0 + (buff_dmg if buff_t > 0.0 else 0.0))
 
 func roll_damage(kind: String) -> Dictionary:
 	var id := String(state.bar[5]) if state.bar.size() == 8 and String(state.bar[5]) != "" else String(SKILLS.defs(state.class_id)[0]["id"])

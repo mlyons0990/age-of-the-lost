@@ -38,4 +38,11 @@ numbers = {
 "duration": 5.0,
 "heal": 0.15
 }
+move = {
+"clip": "Smoke_Veil",
+"t0": 2.3,
+"t1": 4.3,
+"time": 1.1,
+"phase": 0.6
+}
 upgrades = Array[ExtResource("3_02lpo")]([SubResource("Resource_7duqa"), SubResource("Resource_kc6vo")])

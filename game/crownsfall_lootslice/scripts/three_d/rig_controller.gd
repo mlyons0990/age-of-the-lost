@@ -488,15 +488,20 @@ func _prepare_weapon_moves() -> void:
 	if class_data == null or class_data.get("weapon_moves") == null: return
 	var moves: Dictionary = class_data.weapon_moves
 	for kind in moves:
-		var spec: Dictionary = moves[kind]
-		if not clip_names.has(String(spec["clip"])): continue
-		var src := animation.get_animation(clip_names[String(spec["clip"])])
-		var cut := _trimmed(src, float(spec["t0"]), minf(float(spec["t1"]), src.length))
-		var sk_m := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-		_pin_hips(cut, sk_m.get_bone_rest(sk_m.find_bone("Hips")).origin)
-		animation.get_animation_library("").add_animation("Move_" + String(kind), cut)
-		clip_names["Move_" + String(kind)] = "Move_" + String(kind)
-		weapon_moves[String(kind)] = spec
+		register_move(String(kind), moves[kind])
+
+## Add a trimmed move (Move_<key>) from a hero clip; skills with their own animation register "Skill_<id>" this way.
+func register_move(key: String, spec: Dictionary) -> bool:
+	if weapon_moves.has(key): return true
+	if animation == null or not clip_names.has(String(spec.get("clip", ""))): return false
+	var src := animation.get_animation(clip_names[String(spec["clip"])])
+	var cut := _trimmed(src, float(spec["t0"]), minf(float(spec["t1"]), src.length))
+	var sk_m := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	_pin_hips(cut, sk_m.get_bone_rest(sk_m.find_bone("Hips")).origin)
+	animation.get_animation_library("").add_animation("Move_" + key, cut)
+	clip_names["Move_" + key] = "Move_" + key
+	weapon_moves[key] = spec
+	return true
 
 ## Keep the hips' height (crouch / rise) but drop their horizontal travel: the controller moves the hero, so a
 ## library clip's root motion would slide him off his spot and snap back when the attack ends.
@@ -697,9 +702,12 @@ func cast_spell(spell: String) -> bool:
 func spell_reach() -> float:
 	return float(MAGE_SPELLS[spell_variant]["reach"]) if spell_variant != "" else 2.2
 
-func _attack(kind: String, duration: float) -> void:
+var silent_attack := false      # plays the move but emits no impact (a blink's flourish: the skill already resolved)
+
+func _attack(kind: String, duration: float, silent := false) -> void:
 	if attack_t > 0.0 or dodge_t > 0.0 or attack_cd > 0.0:
 		return
+	silent_attack = silent
 	if kind == "Cast" and not external_costs and (spell_cd > 0.0 or mana < WARRIOR_CAST_COST):
 		return
 	if kind == "Cast" and not external_costs:
@@ -818,6 +826,10 @@ func _physics_process(delta: float) -> void:
 		if attack_type == "Dash":
 			velocity.x = last_face.x * 8.0
 			velocity.z = last_face.z * 8.0
+		elif weapon_moves.has(attack_type) and weapon_moves[attack_type].has("lunge") and elapsed < attack_duration * float(weapon_moves[attack_type]["phase"]):
+			# a dash skill's own move: drive forward until the contact point (12-05 step 2)
+			velocity.x = last_face.x * float(weapon_moves[attack_type]["lunge"])
+			velocity.z = last_face.z * float(weapon_moves[attack_type]["lunge"])
 		# Prefer the real imported animation playhead over a fixed 0.25 s
 		# shortcut. The R39/R47 WeaponRoot trajectory places slash contact
 		# near 57% of the Slash clip, after the windup.
@@ -837,7 +849,7 @@ func _physics_process(delta: float) -> void:
 		var contact_due := (clip_phase >= contact_phase if clip_phase >= 0.0 else elapsed >= attack_duration * 0.85)
 		if not has_impacted and contact_due:
 			has_impacted = true
-			impact.emit(global_position + last_face * (spell_reach() if attack_type == "Cast" else 1.4), attack_type, last_face)
+			if not silent_attack: impact.emit(global_position + last_face * (spell_reach() if attack_type == "Cast" else 1.4), attack_type, last_face)
 		if attack_t <= 0.0:
 			anim_state = ""
 			if not combo_spec.is_empty(): combo_last_end = Time.get_ticks_msec()

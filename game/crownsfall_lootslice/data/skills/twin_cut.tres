@@ -35,4 +35,11 @@ numbers = {
 "gain": 5.0,
 "range": 2.1
 }
+move = {
+"clip": "Twin_Cut",
+"t0": 0.1,
+"t1": 1.5,
+"time": 0.9,
+"phase": 0.37
+}
 upgrades = Array[ExtResource("3_yaeja")]([SubResource("Resource_4mnr1"), SubResource("Resource_k5aj3")])

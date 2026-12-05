@@ -40,4 +40,12 @@ numbers = {
 "stun": 0.5,
 "width": 1.4
 }
+move = {
+"clip": "Shield_Charge",
+"t0": 0.3,
+"t1": 1.8,
+"time": 1.0,
+"phase": 0.58,
+"lunge": 9.0
+}
 upgrades = Array[ExtResource("3_rnc38")]([SubResource("Resource_arkxm"), SubResource("Resource_bvmir")])

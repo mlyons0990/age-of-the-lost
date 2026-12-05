@@ -12,6 +12,9 @@ extends Resource
 @export_enum("Slash", "Cleave", "Dash", "Cast", "Bolt", "Lance", "Nova", "Judgment", "None") var animation := "Slash"   ## "None": instant (Arcane Fold)
 @export_enum("arc", "line", "dash", "nova", "ground", "blink", "buff", "ward") var shape := "arc"
 @export var sound := ""                        ## res://assets/audio/<sound>.wav ("" = none)
+## This skill's own animation (12-05 step 2): {"clip", "t0", "t1", "time", "phase"} -- the hero clip, the used window
+## (s), its played length (s) and the release point (0-1 of the played window). Empty = the shared `animation`.
+@export var move: Dictionary = {}
 @export_group("Cost")
 @export var mana_cost := 0.0
 @export var cooldown := 0.0
@@ -30,6 +33,7 @@ func to_dict() -> Dictionary:
 	d["icon"] = icon.resource_path.get_file().get_basename() if icon != null else ""
 	d["icon_texture"] = icon
 	if basic: d["basic"] = true
+	if not move.is_empty(): d["move"] = move
 	var mods := []
 	for m in upgrades:
 		var md: Dictionary = m.overrides.duplicate(true)

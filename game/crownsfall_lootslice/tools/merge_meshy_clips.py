@@ -76,6 +76,8 @@ for name, path in pairs:
     arm = [o for o in new if o.type == 'ARMATURE'][0]
     worst = 0.0
     for b in knight.data.bones:
+        if b.name not in arm.data.bones:   # prop bones (e.g. MAGE_Staff_Grip) are not on the clip rig
+            continue
         m1, m2 = b.matrix_local, arm.data.bones[b.name].matrix_local
         worst = max(worst, max(abs(m1[i][j] - m2[i][j]) for i in range(3) for j in range(3)),
                     (m1.translation - m2.translation).length * 0.01)

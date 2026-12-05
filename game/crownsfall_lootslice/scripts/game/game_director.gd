@@ -696,12 +696,16 @@ func use_skill(id: String) -> bool:
 		return false
 	var aim: Vector3 = p.aim_point
 	if p.attack_target != null and is_instance_valid(p.attack_target): aim = p.attack_target.global_position
+	# a skill with its own animation plays it as the move "Skill_<id>" (12-05 step 2)
+	var own_move: bool = d.has("move") and not d.get("lorecast", false) and p.has_method("register_move") and p.register_move("Skill_" + id, d["move"])
 	if d["shape"] == "blink":
 		if not _blink(d, aim): return false
+		if own_move: p._attack("Skill_" + id, 0.5, true)
 	else:
 		var before: int = p.attack_serial
 		var anim: String = d["anim"]
 		if d.get("lorecast", false): anim = String(SKILLS.defs(state.class_id)[0]["anim"])   # every class casts it with its own basic move
+		if own_move: anim = "Skill_" + id
 		if state.class_id == "mage" and p.MAGE_SPELLS.has(anim): p.use_skill(anim)
 		else:
 			if p.click_to_move: p._face_aim(); p.move_target = Vector3.INF
@@ -736,6 +740,7 @@ func skill_impact(kind: String, direction: Vector3) -> void:
 	var p = lab.player
 	var origin: Vector3 = p.global_position
 	var dir := Vector3(direction.x, 0, direction.z).normalized()
+	_flourish(String(c["id"]), origin, dir)
 	match String(d["shape"]):
 		"arc":
 			var hits := []
@@ -817,7 +822,9 @@ func _apply_hits(hits: Array, d: Dictionary, id: String, dir: Vector3, centre :=
 			m.apply_status(float(d.get("slow", 0.0)), float(d.get("slow_t", 0.0)), float(d.get("stun", 0.0)), float(h["amount"]) * float(d.get("burn", 0.0)), away * float(d.get("knock", 0.0)))
 		if d.has("gain") and not gained: lab.player.mana = minf(lab.player.max_mana, lab.player.mana + float(d["gain"])); gained = true
 		if d.has("heal_hit"): lab.player.restore(lab.player.max_hp * float(d["heal_hit"]), 0.0)
-	if not hits.is_empty(): play("hit", -14.0)
+	if not hits.is_empty():
+		play("hit", -14.0)
+		hit_feel(0.06 if float(d.get("dmg", 1.0)) >= 1.5 else 0.035, 0.10 if hits.size() >= 3 or float(d.get("dmg", 1.0)) >= 1.5 else 0.05)
 
 func _blink(d: Dictionary, aim: Vector3) -> bool:
 	var p = lab.player
@@ -930,6 +937,7 @@ func autosave() -> void:
 
 func _process(delta: float) -> void:
 	state.play_time += delta
+	_tick_shake(delta)
 	_tick_lorecasts()
 	save_t += delta
 	_tick_skills(delta)
@@ -1032,3 +1040,50 @@ func _learn_lorecast(ls: Dictionary) -> void:
 	ui.toast("Lorecast learned: " + String(d["name"]), Color("ffe08a"), 4.0, 24)
 	play("quest")
 	autosave()
+
+
+## Step 2 combat feel (12-05): hit-stop (a few real milliseconds of near-frozen time when a skill connects) and a
+## short camera shake on the camera's view offset, so it never fights the follow camera.
+const HIT_STOP_SCALE := 0.06
+var shake := 0.0
+var _stop_serial := 0
+
+func hit_feel(stop_s: float, shake_m: float) -> void:
+	shake = maxf(shake, shake_m)
+	if stop_s <= 0.0 or not is_inside_tree(): return
+	_stop_serial += 1
+	var serial := _stop_serial
+	Engine.time_scale = HIT_STOP_SCALE
+	await get_tree().create_timer(stop_s, true, false, true).timeout
+	if serial == _stop_serial: Engine.time_scale = 1.0
+
+func _tick_shake(delta: float) -> void:
+	var cam: Camera3D = lab.camera if lab != null and lab.get("camera") is Camera3D else null
+	if cam == null: return
+	if shake > 0.001:
+		cam.h_offset = randf_range(-shake, shake); cam.v_offset = randf_range(-shake, shake) * 0.6
+		shake = move_toward(shake, 0.0, delta * 0.9)
+	elif cam.h_offset != 0.0 or cam.v_offset != 0.0:
+		cam.h_offset = 0.0; cam.v_offset = 0.0; shake = 0.0
+
+## Each skill's own release flourish, coloured per skill, on top of its shape's effect.
+const FLOURISH := {
+	"charge": ["slash", "ffd27a"], "rally": ["ring", "ffd36a"], "hammer": ["ring", "ffb35c"], "reprisal": ["ring", "f2e2b0"],
+	"arcane_fold": ["cast", "b49bff"], "winter_crown": ["ring", "9fe3ff"],
+	"twin_cut": ["slash", "c9ff9e"], "shadowstep": ["cast", "8a7cff"], "smoke_veil": ["ring", "9aa0a8"],
+	"blade_dance": ["slash", "ff8fb3"], "death_mark": ["slash", "ff5a6e"],
+	"sanctuary": ["ring", "fff1b8"], "prayer": ["cast", "fff6d0"], "dawnfall": ["cast", "ffcf6b"], "consecrate": ["ring", "ffe08a"],
+}
+func _flourish(id: String, at: Vector3, dir: Vector3) -> void:
+	if not FLOURISH.has(id) or lab == null or lab.effects == null: return
+	var kind: String = FLOURISH[id][0]
+	var col := Color(String(FLOURISH[id][1]))
+	match kind:
+		"slash": lab.effects.slash(at + Vector3.UP * 1.0 + dir * 0.9, dir, col, true)
+		"ring": lab.effects.ring(at, 1.2, col, 0.4)
+		"cast": lab.effects.cast(at + Vector3.UP * 1.2, col)
+	lab.effects.sparks(at + Vector3.UP * 1.1 + dir * 0.6, col, 14)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EXIT_TREE or what == NOTIFICATION_PREDELETE:
+		Engine.time_scale = 1.0     # never leave the world frozen if a hit-stop is cut off

@@ -42,3 +42,18 @@ The C3 mist wisps and B4 lightning ribbons came out as solid spiral geometry; ow
   mage; columns idle front, idle shield side, idle weapon side, guard, attack).
 - Rebuilt: knight_pilot_armed.glb, mage_pilot_armed.glb, rogue_armed.glb, cleric_armed.glb.
 
+
+## Grip rebuild (free, 12-05) - owner: "still off, floating above the arm or not held correctly; compare to PoE"
+Root causes found by measuring the hands: the placeholder-copied sword sat on the BACK of the hand (~5 cm off the palm
+side), the shields were spaced by their rim lip so they stood off the forearm, the hands were open and flat (no finger
+bones), and the idle / walk arms were the library A-pose. `tools/weapons/swap_hero_weapons.py` now:
+- measures each hand (palm side, thumb/index edge, knuckle line) from the body mesh and bends the fingers of every
+  holding hand into a fist around the real handle radius (fingers drawn together, thumb closed);
+- puts each handle through the fist centre: blade / head out of the thumb-index side, edge in line with the knuckles,
+  fist just under the guard (grip points from each model's radius profile);
+- straps shields flush on the outer forearm (back surface measured against the bracer) with a leather grip bar in the
+  off-hand fist (SHIELD_Grip) strapped to the shield back;
+- moves the mage's animated MAGE_Staff_Grip bone into the fist;
+- re-poses the Idle arms PoE-style (breathing kept): knight / cleric shield arm bent, shield upright at the front-left,
+  weapon arm relaxed; rogue daggers low and forward. The in-game carry layer copies these arms onto Walk / Run.
+QA: weapons/grips_blender_2026-12-05.png (Blender close-ups), weapons/heroes_ingame_2026-12-05.png (in game).

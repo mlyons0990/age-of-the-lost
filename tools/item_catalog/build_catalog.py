@@ -146,9 +146,17 @@ def build(source, art_manifest, equipment_art, variants):
             })
     # Review a candidate with the same entry constraints as upcoming runtime work.
     assert len({entry["id"] for entry in equipment}) == len(equipment)
-    assert set(equipment_art).issubset({entry["id"] for entry in equipment})
     variants_by_source = {row["source_asset_id"]: (v_id, row) for v_id, row in variants.items()}
-    assert set(variants_by_source).issubset({entry["id"] for entry in equipment})
+    present = {entry["id"] for entry in equipment}
+    for source_id in sorted(set(variants_by_source) - present):
+        _, row = variants_by_source[source_id]
+        assert row.get("held_model") and source_id in equipment_art
+        equipment.append({
+            "id": source_id, "name": row["name"], "kind": "equipment",
+            "source_kind": "fitted_relic_base", "footprint": row["footprint"],
+            "profile": RUNTIMES.get(row["slot"], row["slot"]), "runtime_enabled": False,
+        })
+    assert set(equipment_art).issubset({entry["id"] for entry in equipment})
     for entry in equipment:
         if entry["id"] in equipment_art:
             entry["art"] = equipment_art[entry["id"]]

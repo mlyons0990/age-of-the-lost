@@ -6,7 +6,7 @@ var failures := 0
 
 func _initialize() -> void:
 	var limits := SYSTEMS.equipment_bases()
-	check(limits.size() == 8, "All eight painted weapon and armor bases are available")
+	check(limits.size() == 14, "All fourteen painted weapon and armor bases are available")
 	var found := {}
 	for cls in ["warrior", "mage", "rogue", "cleric"]:
 		seed(1189)
@@ -19,7 +19,7 @@ func _initialize() -> void:
 			assert(SYSTEMS.clean_item(item).base_id == item.base_id)
 			assert(SYSTEMS.footprint(item) == Vector2i(group.footprint[0], group.footprint[1]))
 			found[item.base_id] = item
-	check(found.size() == 8, "Each eligible class can roll every assigned base at its item level")
+	check(found.size() == limits.size(), "Each eligible class can roll every assigned base at its item level")
 	for entry in found.values():
 		check(SYSTEMS.gear_valid({SYSTEMS.default_slot(entry): entry}, limits[entry.base_id].classes[0], 1),
 			"The rolled item equips and validates: " + String(entry.base_id))

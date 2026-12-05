@@ -16,6 +16,7 @@ const GEAR_VISUALS := preload("res://scripts/game/gear_visuals.gd")
 var gear_visuals
 const GD := preload("res://scripts/game_data.gd")
 const TARGETING := preload("res://scripts/three_d/combat_targeting3d.gd")
+const CAST := preload("res://scripts/game/cast_body.gd")
 const NPC_MODELS := {"knight": "res://models/higgsfield_pilot/knight_pilot_armed.glb", "mage": "res://models/higgsfield_mage/mage_pilot_armed.glb"}
 ## NPCs per zone (data/npcs.json, written by tools/campaign_build.py from the bible's cast): id, name, model
 ## (3D stand-in until painted), at, tint [r,g,b], height, idle line, vendor, art (painted art key, default id).
@@ -292,7 +293,15 @@ func _spawn_npcs(zid: String) -> void:
 		node.global_position = at
 		var art := _npc_art(String(d.get("art", d["id"])))
 		var sprite: Sprite3D = null
-		if not art.is_empty():
+		var cast = null
+		var cs: Dictionary = CAST.npc_spec(String(d["name"]))
+		if not cs.is_empty():
+			# Step 4: the rigged 3D cast model (data/cast_models.json); a painted portrait still shows in dialogue
+			cast = CAST.new()
+			node.add_child(cast)
+			cast.build(cs, float(cs.get("height", d.get("height", 1.8))))
+			cast.rotation.y = 0.5
+		elif not art.is_empty():
 			# painted 2D NPC (owner: static NPCs are 2D), like the enemies: upright, standing on its feet
 			sprite = Sprite3D.new()
 			sprite.texture = art["idle"]
@@ -341,7 +350,7 @@ func _spawn_npcs(zid: String) -> void:
 		mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED; mark.no_depth_test = true; mark.render_priority = 8
 		mark.position = Vector3(0, 2.95, 0)
 		node.add_child(mark)
-		npcs.append({"id": d["id"], "name": d["name"], "node": node, "pos": at, "mark": mark, "sprite": sprite, "art": art})
+		npcs.append({"id": d["id"], "name": d["name"], "node": node, "pos": at, "mark": mark, "sprite": sprite, "art": art, "cast": cast})
 
 ## Painted NPC art (assets/npcs/<id>_idle.png, _talk.png, _portrait.png; tools/cut_npc_art.py): {} until it exists,
 ## and the NPC keeps its stand-in 3D model.
@@ -381,6 +390,16 @@ func _update_npc_poses() -> void:
 	var hp: Vector3 = lab.player.global_position
 	if talking_npc != "" and not ui.panel_kind in ["dialogue", "shop"]: talking_npc = ""
 	for n in npcs:
+		var c = n.get("cast")
+		if c != null and is_instance_valid(c):
+			# 3D cast NPCs talk with their hands while the hero is in their dialogue or shop, and turn to the hero
+			var talking := String(n["id"]) == talking_npc
+			c.play("Talk" if talking else "Idle")
+			var to_hero: Vector3 = hp - (n["node"] as Node3D).global_position
+			if talking or to_hero.length() < 6.0:
+				var want := atan2(to_hero.x, to_hero.z)
+				c.rotation.y = lerp_angle(c.rotation.y, want, 0.08)
+			continue
 		var sp = n.get("sprite")
 		if sp == null or not is_instance_valid(sp): continue
 		var art: Dictionary = n["art"]

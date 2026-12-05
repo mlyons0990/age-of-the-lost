@@ -8,6 +8,7 @@ extends Node3D
 ## player attack, targeting rule and HUD bar works unchanged.
 const GD := preload("res://scripts/game_data.gd")
 const HURTBOX := preload("res://scripts/three_d/hurtbox3d.gd")
+const CAST := preload("res://scripts/game/cast_body.gd")
 const TEX := {"slime": preload("res://assets/enemies/slime.png"), "revenant": preload("res://assets/enemies/revenant.png"), "brute": preload("res://assets/enemies/brute.png")}
 ## Painted poses (assets/enemies/poses, tools/cut_enemy_poses.py): idle, walk, windup, strike, hit, death, all at one
 ## scale per enemy (idle = IDLE_POSE_PX tall). An enemy without poses keeps its single painting.
@@ -158,6 +159,8 @@ static func base_tex(ak: String) -> Texture2D:
 	return p.get("idle", TEX["slime"])
 
 var type_tint := Color.WHITE
+## Painted bosses are drawn up to ~5 m tall; a rigged 3D body reads as a giant well before that.
+const BODY_MAX_M := 3.2
 const HEIGHT_M := {"slime": 1.15, "revenant": 2.05, "brute": 2.45}
 const SPEED_M := {"slime": 3.2, "revenant": 3.6, "brute": 2.7}
 const AGGRO_M := 9.0
@@ -201,6 +204,10 @@ var summoned := false
 var slam_cd := 4.0
 var phase := 0.0
 var sprite: Sprite3D
+## Step 4: a rigged 3D cast body (boss model, echo, elite of a boss family; data/cast_models.json) drawn instead
+## of the painting. The sprite stays (hidden) so the colour / pose logic below keeps one code path.
+var body   # CAST (cast_body.gd), or null
+var roared := false
 var shadow: MeshInstance3D
 var tele: MeshInstance3D
 var tele_mat: StandardMaterial3D
@@ -274,6 +281,18 @@ func _ready() -> void:
 	elif elite: sprite.modulate = Color(1.0, 0.95, 0.85) * type_tint
 	else: sprite.modulate = type_tint
 	add_child(sprite)
+	var cs: Dictionary = CAST.monster_spec(type_key, art_key(type_key), elite)
+	if not cs.is_empty():
+		cs = cs.duplicate()
+		if cs.get("elite", false) and not boss:
+			# elites of a boss family: the boss model, the type's colours, a gold affix glow
+			var bt: Array = cs.get("tint", [1, 1, 1])
+			cs["tint"] = [bt[0] * type_tint.r, bt[1] * type_tint.g, bt[2] * type_tint.b]
+			cs["glow"] = cs.get("glow", [1.0, 0.78, 0.35, 0.55])
+		body = CAST.new()
+		add_child(body)
+		body.build(cs, minf(height_m, BODY_MAX_M))
+		sprite.visible = false
 	# telegraph (red ground marker during wind-ups)
 	tele = MeshInstance3D.new()
 	var tm := PlaneMesh.new(); tm.size = Vector2(1, 1)
@@ -445,6 +464,13 @@ func _process(delta: float) -> void:
 	t += delta
 	if state == "dead":
 		dead_t += delta
+		if body != null:
+			# the Dead clip plays out, holds, then the body sinks into the ground
+			body.play("Dead")
+			body.position.y = -maxf(0.0, dead_t - 1.6) * height_m * 0.5
+			shadow.visible = dead_t < 1.6
+			if dead_t > 2.4: queue_free()
+			return
 		if poses.is_empty():
 			sprite.modulate.a = clampf(1.0 - dead_t / 0.9, 0.0, 1.0)
 			sprite.position.y = -dead_t * 0.35
@@ -476,6 +502,22 @@ func _process(delta: float) -> void:
 	sprite.rotation.z = 0.0
 	if state == "wind": sprite.position.y -= 0.04 * height_m
 	sprite.scale = Vector3.ONE * (1.0 + lunge * 0.08)
+	if body != null: _drive_body(want)
+
+## The 3D body's clip for the painted pose the state machine picked: a boss roars once when it first aggroes.
+func _drive_body(want: String) -> void:
+	var b = body
+	b.shade(sprite.modulate, flash / 0.16 if flash > 0.0 else 0.0)
+	if boss and state == "chase" and not roared and b.has("Roar"):
+		roared = true
+		b.play("Roar", 1.0, true)
+	if b.current == "Roar" and b.anim.is_playing() and want in ["idle", "walk", "walk_cycle"]: return
+	match want:
+		"hit": b.play("Hit", 1.4)
+		"windup": b.play("Attack", 0.55 / maxf(0.2, wind_time))
+		"strike": b.play("Attack", 1.0)
+		"walk", "walk_cycle": b.play("Walk", clampf(velocity_hint / 2.2, 0.6, 1.8))
+		_: b.play("Stance" if state != "idle" and b.has("Stance") else "Idle")
 
 func _physics_process(delta: float) -> void:
 	if state == "dead" or director == null: return
@@ -570,6 +612,7 @@ func _arrow_fx(to: Vector3) -> void:
 
 func _face(dir: Vector3) -> void:
 	if absf(dir.x) > 0.05: sprite.flip_h = dir.x < 0.0
+	if body != null: body.face(dir)
 
 func _chase(target: Vector3, delta: float) -> void:
 	path_t -= delta

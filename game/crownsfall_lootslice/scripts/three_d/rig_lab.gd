@@ -1499,9 +1499,26 @@ func handle_click(screen: Vector2, force_stand := false, combine_move_attack := 
 			waypoint_pending = ""
 			open_waypoint_panel(String(wp["id"]))
 
+## F12: joint range-of-motion test on the player (scripts/three_d/rig_rom.gd): every joint sweeps through its
+## limits on each axis, then a full turn. F12 again stops it.
+var rom_driver: Node = null
+func toggle_rom_test() -> void:
+	if is_instance_valid(rom_driver):
+		rom_driver.stop(); rom_driver = null
+		return
+	var RR = load("res://scripts/three_d/rig_rom.gd")
+	rom_driver = RR.Driver.new()
+	if game != null:
+		rom_driver.step.connect(func(t: String) -> void: game.ui.toast("Joint test: " + t, Color("f2c14e"), 1.1, 20))
+		rom_driver.finished.connect(func() -> void: game.ui.toast("Joint test complete", Color("f2c14e"), 2.0, 20))
+	rom_driver.start(player.body)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if hud == null and player != null and player.click_to_move and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		handle_click(event.position, Input.is_key_pressed(KEY_SHIFT))
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12 and player != null:
+		toggle_rom_test()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
 		strict_weapon_sweep = not strict_weapon_sweep
 		contact_samples.clear()

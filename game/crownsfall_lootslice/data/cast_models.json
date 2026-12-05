@@ -1,0 +1,50 @@
+{
+  "_doc": "Step 4 Act I cast (owner 12-05, 'Approve all 661'). models/cast/<model>.glb, rigged 1.8 m, clips Idle Walk Talk Stance Attack Hit Dead Roar (tools/build_cast_model.sh). npcs: by NPC display name (the same person keeps their model in later acts); tint recolours a shared model for the other Act I NPCs. monsters: by monster type key (bosses, echoes; tint [r,g,b], glow [r,g,b,strength]). elite_families: elites of a painted family with a boss model wear it, recoloured by the type's tint, with a gold affix glow. Types not listed keep their paintings (non-humanoid bosses: Echo Stag, slimes, the Millhaunt, the Choirmaster, the Clockwork Centurion).",
+  "npcs": {
+    "Mira Thorne": "mira",
+    "Captain Ralden": "ralden",
+    "Regent Maera Ashford": "maera",
+    "Marshal Garran Holt": "garran",
+    "Joren Pike": "joren",
+    "Tamsin Reed": "tamsin",
+    "Rowan Hale": "rowan",
+    "Harbourmaster Wenna": "wenna",
+    "Quartermaster Ysolde": {"model": "mira", "tint": [1.0, 0.86, 0.74]},
+    "Widow Ansel": {"model": "maera", "tint": [0.66, 0.68, 0.78]},
+    "Bera Flint": {"model": "wenna", "tint": [1.0, 0.84, 0.66]},
+    "Highward Trader": {"model": "rowan", "tint": [1.0, 0.88, 0.68]},
+    "Crownsfall Trader": {"model": "rowan", "tint": [0.92, 0.84, 1.0]},
+    "Chandler Brisk": {"model": "garran", "tint": [1.0, 0.86, 0.68]},
+    "Sergeant Hode": {"model": "ralden", "tint": [0.84, 0.96, 0.84]}
+  },
+  "monsters": {
+    "bramblewatch_boss": "kettle",
+    "ashen_tollway_boss": "varro",
+    "sablemarket_vaults_boss": {"model": "varro", "tint": [0.78, 0.9, 1.05], "glow": [1.0, 0.8, 0.4, 0.25]},
+    "bellwater_mills_boss": {"model": "golem", "tint": [0.74, 0.92, 1.0], "glow": [0.4, 0.8, 1.0, 0.35]},
+    "undercroft_boss": {"model": "golem", "tint": [0.78, 0.78, 0.9], "glow": [0.6, 0.5, 1.0, 0.3]},
+    "first_anchor_chamber_boss": {"model": "golem", "tint": [1.0, 0.86, 0.6], "glow": [1.0, 0.75, 0.3, 0.4]},
+    "shattered_observatory_boss": {"model": "golem", "tint": [0.9, 0.86, 1.05], "glow": [0.75, 0.6, 1.0, 0.45]},
+    "cathedral_of_the_nameless_boss": "caldrin",
+    "mossbarrow_crypts_boss": {"model": "caldrin", "tint": [0.9, 0.92, 0.82], "glow": [0.6, 1.0, 0.7, 0.3]},
+    "crownsfall_citadel_boss": {"model": "riftwarden", "tint": [1.0, 0.8, 0.9], "glow": [1.0, 0.4, 0.6, 0.3]},
+    "first_rift_boss": "riftwarden",
+    "smugglers_grotto_boss": "velka",
+    "hollowmere_boss": {"model": "velka", "tint": [0.72, 0.9, 1.0], "glow": [0.4, 0.9, 1.0, 0.35]},
+    "whisperwood_forest_boss": "thornwarden",
+    "greyfen_causeway_boss": {"model": "thornwarden", "tint": [1.0, 0.82, 0.6], "glow": [1.0, 0.6, 0.25, 0.25]},
+    "silverroot_grove_echo": {"model": "rowan", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]},
+    "undercroft_echo": {"model": "garran", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]},
+    "mossbarrow_crypts_echo": {"model": "garran", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]},
+    "sunken_chapel_echo": {"model": "tamsin", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]},
+    "smugglers_grotto_echo": {"model": "joren", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]},
+    "brackwater_ruins_echo": {"model": "ralden", "tint": [0.78, 0.95, 1.15], "glow": [0.55, 0.9, 1.0, 0.8]}
+  },
+  "elite_families": {
+    "bruiser": "kettle",
+    "bandit": "varro",
+    "revenant": "caldrin",
+    "brute": "thornwarden",
+    "golem": "golem"
+  }
+}

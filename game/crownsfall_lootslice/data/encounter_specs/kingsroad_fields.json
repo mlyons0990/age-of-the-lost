@@ -1,0 +1,122 @@
+{
+ "zone": "kingsroad_fields",
+ "levels": [
+  1,
+  2
+ ],
+ "packs": 30,
+ "seed": 978,
+ "spacing": 1050,
+ "groups": [
+  [
+   5,
+   [
+    "kingsroad_fields_0",
+    "kingsroad_fields_0"
+   ]
+  ],
+  [
+   3,
+   [
+    "kingsroad_fields_1",
+    "kingsroad_fields_1",
+    "kingsroad_fields_1"
+   ]
+  ],
+  [
+   3,
+   [
+    "kingsroad_fields_0",
+    "kingsroad_fields_1",
+    "kingsroad_fields_1"
+   ]
+  ],
+  [
+   2,
+   [
+    "kingsroad_fields_2"
+   ],
+   true
+  ],
+  [
+   2,
+   [
+    "kingsroad_fields_2",
+    "kingsroad_fields_0"
+   ]
+  ],
+  [
+   1,
+   [
+    "kingsroad_fields_0",
+    "kingsroad_fields_0",
+    "kingsroad_fields_0"
+   ],
+   true
+  ]
+ ],
+ "fixed": [
+  {
+   "at": [
+    2209,
+    3548
+   ],
+   "types": [
+    "kingsroad_fields_1",
+    "kingsroad_fields_1"
+   ],
+   "elite": false,
+   "guardian": "kingsroad_fields_g1",
+   "elite_type": "kingsroad_fields_0",
+   "elite_name": "Hob Marrow, Bandit Chief",
+   "page": "Q_A01_02_1"
+  },
+  {
+   "at": [
+    7326,
+    1762
+   ],
+   "types": [
+    "kingsroad_fields_1",
+    "kingsroad_fields_1"
+   ],
+   "elite": false,
+   "guardian": "kingsroad_fields_g2",
+   "elite_type": "kingsroad_fields_1",
+   "elite_name": "The Mile-Eater",
+   "page": "Q_A01_02_2"
+  },
+  {
+   "at": [
+    12116,
+    4468
+   ],
+   "types": [
+    "kingsroad_fields_1",
+    "kingsroad_fields_1"
+   ],
+   "elite": false,
+   "guardian": "kingsroad_fields_g3",
+   "elite_type": "kingsroad_fields_2",
+   "elite_name": "Grain-Cart Raider",
+   "page": "Q_A01_02_3"
+  }
+ ],
+ "keep_clear": [
+  [
+   2209,
+   3548,
+   700
+  ],
+  [
+   7326,
+   1762,
+   700
+  ],
+  [
+   12116,
+   4468,
+   700
+  ]
+ ]
+}

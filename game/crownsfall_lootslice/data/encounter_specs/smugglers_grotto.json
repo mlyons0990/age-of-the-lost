@@ -1,0 +1,88 @@
+{
+ "zone": "smugglers_grotto",
+ "levels": [
+  6,
+  7
+ ],
+ "packs": 14,
+ "seed": 555,
+ "spacing": 700,
+ "groups": [
+  [
+   5,
+   [
+    "smugglers_grotto_0",
+    "smugglers_grotto_0"
+   ]
+  ],
+  [
+   3,
+   [
+    "smugglers_grotto_1",
+    "smugglers_grotto_1",
+    "smugglers_grotto_1"
+   ]
+  ],
+  [
+   3,
+   [
+    "smugglers_grotto_0",
+    "smugglers_grotto_1",
+    "smugglers_grotto_1"
+   ]
+  ],
+  [
+   2,
+   [
+    "smugglers_grotto_2"
+   ],
+   true
+  ],
+  [
+   2,
+   [
+    "smugglers_grotto_2",
+    "smugglers_grotto_0"
+   ]
+  ],
+  [
+   1,
+   [
+    "smugglers_grotto_0",
+    "smugglers_grotto_0",
+    "smugglers_grotto_0"
+   ],
+   true
+  ]
+ ],
+ "fixed": [
+  {
+   "at": [
+    11418,
+    1543
+   ],
+   "types": [],
+   "boss": "smugglers_grotto_boss_u",
+   "boss_type": "smugglers_grotto_boss",
+   "boss_name": "Corsair Queen Velka",
+   "needs_quest": "Q_A01_R12"
+  }
+ ],
+ "keep_clear": [
+  [
+   6142,
+   4257,
+   700
+  ],
+  [
+   11418,
+   1543,
+   700
+  ],
+  [
+   11418,
+   1543,
+   800
+  ]
+ ]
+}

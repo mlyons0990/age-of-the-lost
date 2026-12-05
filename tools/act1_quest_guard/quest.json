@@ -1,0 +1,34 @@
+{
+  "id": "Q_A01_01",
+  "name": "A Bell Without a Ringer",
+  "zone_id": "ACT01_Z01",
+  "giver": "mira",
+  "auto": false,
+  "steps": {
+    "active": {
+      "objective": "Meet archivist Mira Thorne; investigate missing royal courier Joren Pike and a bell heard by only a few citizens.",
+      "markers": [
+        {
+          "zone": "crownsfall",
+          "npc": "mira"
+        }
+      ]
+    }
+  },
+  "reward": {
+    "xp": 108,
+    "gold": 80
+  },
+  "talk": {
+    "active": [
+      "Mira Thorne",
+      "Meet archivist Mira Thorne; investigate missing royal courier Joren Pike and a bell heard by only a few citizens..",
+      "Mira becomes the field contact."
+    ]
+  },
+  "talk_complete": true,
+  "also": [
+    "Q_A01_09"
+  ],
+  "next": "Q_A01_02"
+}

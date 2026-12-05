@@ -2,6 +2,10 @@ extends Node
 ## Non-destructive 3D equipment sockets for AOTL's articulated Warrior.
 ## Actual inventory systems can call equip_scene()/unequip() without modifying
 ## any baked animation, imported GLB, or skinned mesh. Runtime-only attachment.
+## Armed heroes (12-05) carry authored grip frames, `SOCKET_weapon` / `SOCKET_offhand`, under their hand / forearm
+## bones: origin in the fist (or on the forearm for a shield), +Y toward the tip, +X along the edge. Any held weapon
+## GLB from tools/weapons/swap_hero_weapons.py (models/weapons/held/, grip at its origin, same axes) drops in at
+## identity and is held exactly like the fitted original.
 
 const SLOT_BONES := {
 	"weapon": ["WeaponRoot", "HandR", "RightHand"],    # RightHand: pilot knight (right-handed, sword)
@@ -10,7 +14,8 @@ const SLOT_BONES := {
 
 var skeleton: Skeleton3D
 var model_root: Node3D
-var sockets: Dictionary = {}
+var sockets: Dictionary = {}       # slot -> Node3D (authored grip frame, or a BoneAttachment3D on the hand)
+var authored: Dictionary = {}      # slot -> true when the socket is an authored grip frame
 var equipped: Dictionary = {}
 var built_in: Dictionary = {}
 var original_visibility: Dictionary = {}
@@ -18,10 +23,12 @@ var available: bool = false
 
 static func belongs_to_slot(mesh_name: String, slot: String) -> bool:
 	var s := mesh_name.to_lower()
+	if s.contains("shield_grip"):
+		return false                  # the leather bar inside the off-hand fist stays with the hand
 	if slot == "weapon":
-		return s.contains("weapon_")
+		return (s.contains("weapon_") and not s.contains("daggerl")) or s.contains("mage_staff")
 	if slot == "offhand":
-		return s.contains("shield_")
+		return s.contains("shield_") or s.contains("weapon_daggerl")
 	return false
 
 func configure(imported_model: Node3D) -> bool:
@@ -33,6 +40,13 @@ func configure(imported_model: Node3D) -> bool:
 	if skeleton == null:
 		return false
 	for slot in ["weapon", "offhand"]:
+		var frame := model_root.find_child("SOCKET_" + slot, true, false) as Node3D
+		if frame != null:
+			sockets[slot] = frame
+			authored[slot] = true
+			equipped[slot] = null
+			built_in[slot] = []
+			continue
 		var bone_name := ""
 		for option in SLOT_BONES[slot]:
 			if skeleton.find_bone(option) >= 0:
@@ -60,8 +74,22 @@ func configure(imported_model: Node3D) -> bool:
 func has_slot(slot: String) -> bool:
 	return sockets.has(slot)
 
-func get_socket(slot: String) -> BoneAttachment3D:
-	return sockets.get(slot) as BoneAttachment3D
+func get_socket(slot: String) -> Node3D:
+	return sockets.get(slot) as Node3D
+
+func has_authored_grip(slot: String) -> bool:
+	return authored.get(slot, false)
+
+func get_equipped(slot: String) -> Node3D:
+	var item = equipped.get(slot)
+	return item as Node3D if is_instance_valid(item) else null
+
+## Bone name the slot follows (the authored frame's BoneAttachment3D parent, or the socket itself).
+func socket_bone(slot: String) -> String:
+	var n: Node = get_socket(slot)
+	while n != null and not n is BoneAttachment3D:
+		n = n.get_parent()
+	return (n as BoneAttachment3D).bone_name if n != null else ""
 
 func equip_scene(slot: String, scene: PackedScene, local_offset: Transform3D = Transform3D.IDENTITY) -> bool:
 	if not has_slot(slot) or scene == null:
@@ -83,6 +111,8 @@ func equip_node(slot: String, item: Node3D, local_offset: Transform3D = Transfor
 	var socket := get_socket(slot)
 	socket.add_child(item)
 	item.transform = local_offset
+	if authored.get(slot, false):
+		preload("res://scripts/three_d/hero_toon.gd").apply(item)
 	equipped[slot] = item
 	_set_builtin_visibility(slot, false)
 	return true
@@ -111,7 +141,8 @@ func status() -> Dictionary:
 	var out := {}
 	for slot in ["weapon", "offhand"]:
 		out[slot] = {
-			"socket": get_socket(slot).bone_name if has_slot(slot) else "",
+			"socket": socket_bone(slot) if has_slot(slot) else "",
+			"authored": has_authored_grip(slot),
 			"equipped": is_instance_valid(equipped.get(slot)),
 			"builtin_mesh_count": (built_in[slot] as Array).size() if has_slot(slot) else 0
 		}

@@ -1,7 +1,6 @@
 extends CanvasLayer
 ## Game screens over the HUD, all built from the painted AOTL UI kit (scripts/game/ui_skin.gd): notifications, area
-## banner, boss bar, NPC dialogue, the Quartermaster's shop, the hero window (I: Equipment with a live 3D view of the
-## hero in his gear, C: Character sheet), the skill tree (K), death screen, pause menu and Options (Esc), epilogue.
+## banner, boss bar, NPC dialogue, shop, inventory (I), character stats (C), skills (K), and pause/options (Esc).
 const SKILLS_DB := preload("res://scripts/game/skills.gd")
 const SKILLS := preload("res://scripts/game/skills.gd")
 const SYS := preload("res://scripts/systems.gd")
@@ -17,7 +16,6 @@ const MUTED := Color("9a8c74")
 const CELL := 48.0
 const SLOT := 56.0
 const POTION_PRICE := {"health": 20, "mana": 20}
-const DOLL_LAYER := 1 << 19          # render layer the hero window's camera sees (the hero only)
 
 var dir
 var font: Font
@@ -33,16 +31,12 @@ var panel: Control = null          # the one open modal panel (dialogue / shop /
 var panel_kind := ""
 var inv: Control                   # Inventory window, right (I): live 3D hero, equipment slots, bag (open with the shop)
 var inv_draw: Control              # equipment slots + bag (drawn)
-var char_win: Control              # Character window, left (C): portrait, attributes, skills, Offense / Defence / Journey
+var char_win: Control              # Character window, left (C): progression, attributes, Offense / Defence / Journey
 var char_page: Control             # its content
 var char_tab := "offense"
 var hover_item: Dictionary = {}
 var tip: PanelContainer
-var tip_label: RichTextLabel
 var tip_box: VBoxContainer
-var doll_vp: SubViewport
-var doll_cam: Camera3D
-var doll_box: Control
 
 func setup(director) -> void:
 	dir = director
@@ -88,7 +82,6 @@ func setup(director) -> void:
 	tip_box.add_theme_constant_override("separation", 0)
 	tip_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tip.add_child(tip_box)
-	tip_label = _tip_rich()
 	add_child(tip)
 
 # ---------------- small widgets ----------------
@@ -366,7 +359,7 @@ func _build_inventory() -> void:
 	_layout_slots(content.size.x)
 	bag_origin = Vector2((content.size.x - SYS.WIDTH * CELL) * 0.5, stats_y + 40)
 	# the character sheet is its own window on the left
-	var cw := SKIN.window("tall", "Character")
+	var cw := SKIN.window("tall", "Character", Vector2(500, 520))
 	char_win = cw["root"]
 	char_win.visible = false
 	root.add_child(char_win)
@@ -624,123 +617,83 @@ func _tip_rich() -> RichTextLabel:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
 
-## Character sheet (left window, C): portrait medallion, name, class, level and experience; six attribute plaques;
-## the skills on the bar; Offense / Defence / Journey tabs with every number the game uses.
+## Character sheet (C). Keep progression, attributes and tabbed stats together.
 func _build_character() -> void:
 	_clear(char_page)
 	var st = dir.state
-	var cd: Resource = SKILLS.class_data(st.class_id)
-	var w := char_page.size.x
-	# header: portrait medallion + name, class, experience
-	var med := Control.new()
-	med.position = Vector2(8, 0); med.size = Vector2(150, 150)
-	med.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	char_page.add_child(med)
-	var face := TextureRect.new()
-	face.texture = cd.portrait
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	face.position = Vector2(19, 19); face.size = Vector2(112, 112)
-	var sm := ShaderMaterial.new()
-	sm.shader = _portrait_shader()
-	face.material = sm
-	med.add_child(face)
-	var ring := TextureRect.new()
-	ring.texture = SKIN.tex("medallion")
-	ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ring.stretch_mode = TextureRect.STRETCH_SCALE
-	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
-	med.add_child(ring)
-	var nm := _label(String(st.hero_name), 28, GOLD)
-	nm.position = Vector2(172, 8)
-	char_page.add_child(nm)
-	var sub := _label("Level %d %s" % [st.level, SKILLS.display_name(st.class_id)], 19, IVORY, false)
-	sub.position = Vector2(172, 46)
-	char_page.add_child(sub)
-	var xp := Control.new()
-	xp.position = Vector2(172, 82); xp.size = Vector2(w - 188, 24)
-	xp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var frac: float = clampf(float(st.xp) / maxf(1.0, float(st.xp_need())), 0.0, 1.0)
-	xp.draw.connect(func():
-		xp.draw_texture_rect(SKIN.tex("slider_track"), Rect2(Vector2.ZERO, xp.size), false)
-		xp.draw_rect(Rect2(Vector2(10, 7), Vector2((xp.size.x - 20) * frac, xp.size.y - 14)), Color(0.55, 0.35, 0.9, 0.9)))
-	char_page.add_child(xp)
-	var xpl := _label("Experience %d / %d   ·   %d skill point%s" % [st.xp, st.xp_need(), st.skill_points, "" if st.skill_points == 1 else "s"], 14, MUTED, false)
-	xpl.position = Vector2(172, 110)
-	char_page.add_child(xpl)
-	# six attribute plaques
 	var s: Dictionary = st.stats()
-	var a: Dictionary = s["attributes"]
-	var attrs := [["Strength", "strength"], ["Dexterity", "dexterity"], ["Vitality", "vitality"], ["Intelligence", "intelligence"], ["Wisdom", "wisdom"], ["Charisma", "charisma"]]
-	var pw := (w - 16 - 2 * 10) / 3.0
-	for i in attrs.size():
-		var r := Rect2(8 + (i % 3) * (pw + 10), 160 + (i / 3) * 66, pw, 58)
+	var sheet := VBoxContainer.new()
+	sheet.position = Vector2(14, 10)
+	sheet.size = char_page.size - Vector2(28, 20)
+	sheet.add_theme_constant_override("separation", 8)
+	char_page.add_child(sheet)
+
+	var level := _stat_line("Level %d %s" % [st.level, SKILLS.display_name(st.class_id)],
+		"%d skill point%s" % [st.skill_points, "" if st.skill_points == 1 else "s"])
+	(level.get_child(0) as Label).add_theme_color_override("font_color", GOLD)
+	sheet.add_child(level)
+	sheet.add_child(_stat_line("Experience", "%d / %d" % [st.xp, st.xp_need()]))
+	var xp := ProgressBar.new()
+	xp.show_percentage = false
+	xp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp.max_value = maxf(1.0, float(st.xp_need()))
+	xp.value = st.xp
+	xp.custom_minimum_size.y = 7
+	xp.add_theme_stylebox_override("background", SKIN.flat(Color("100e0d"), GOLD_DIM))
+	xp.add_theme_stylebox_override("fill", SKIN.flat(Color("7246ac"), Color("ac84d9"), 1, Vector4.ZERO))
+	sheet.add_child(xp)
+	sheet.add_child(SKIN.divider(0))
+
+	var attrs := GridContainer.new()
+	attrs.columns = 3
+	attrs.add_theme_constant_override("h_separation", 8)
+	attrs.add_theme_constant_override("v_separation", 5)
+	sheet.add_child(attrs)
+	for attr in ["strength", "dexterity", "vitality", "intelligence", "wisdom", "charisma"]:
 		var plate := PanelContainer.new()
-		plate.add_theme_stylebox_override("panel", SKIN.box("choice", Vector4(26, 18, 26, 18), Vector4(18, 4, 18, 4), false))
-		plate.position = r.position; plate.size = r.size; plate.custom_minimum_size = r.size
-		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var hb := HBoxContainer.new()
-		hb.alignment = BoxContainer.ALIGNMENT_CENTER
-		hb.add_theme_constant_override("separation", 10)
-		var val := _label("%d" % int(a[attrs[i][1]]), 24, GOLD)
-		hb.add_child(val)
-		hb.add_child(_label(attrs[i][0], 15, IVORY, false))
-		plate.add_child(hb)
-		char_page.add_child(plate)
-	# the skills on the bar
-	var sy := 296.0
-	var sh := _label("SKILLS ON THE BAR", 15, GOLD); sh.position = Vector2(10, sy); char_page.add_child(sh)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	row.position = Vector2(10, sy + 24)
-	char_page.add_child(row)
-	var keys := ["Q", "W", "E", "R", "T", "LMB", "MMB", "RMB"]
-	var shown := 0
-	for i in [5, 0, 1, 2, 3, 4, 7, 6]:
-		var id := String(st.bar[i]) if st.bar.size() == 8 else ""
-		var cell := TextureRect.new()
-		cell.texture = SKIN.tex("cell")
-		cell.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		cell.custom_minimum_size = Vector2(60, 60)
-		var d: Dictionary = SKILLS.def(st.class_id, id) if id != "" else {}
-		if not d.is_empty():
-			var ic := TextureRect.new()
-			ic.texture = d.get("icon_texture")
-			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			ic.position = Vector2(7, 7); ic.size = Vector2(46, 46)
-			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			cell.add_child(ic)
-			var rk := _label("%d" % st.rank(id), 13, Color("ffe7a8")); rk.position = Vector2(44, 40); cell.add_child(rk)
-			cell.mouse_filter = Control.MOUSE_FILTER_STOP
-			cell.mouse_entered.connect(func(): _tip_text("[b]%s[/b]  ·  rank %d\n%s" % [d["name"], st.rank(id), d["desc"]]))
-			cell.mouse_exited.connect(func(): tip.visible = false)
-		var k := _label(keys[i], 11, MUTED, false); k.position = Vector2(5, 2); cell.add_child(k)
-		row.add_child(cell)
-		shown += 1
-	# Offense / Defence / Journey
+		plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		plate.add_theme_stylebox_override("panel",
+			SKIN.flat(SKIN.IRON_HI, SKIN.IRON_EDGE, 1, Vector4(8, 2, 8, 2)))
+		plate.add_child(_stat_line(attr.capitalize(), str(int(s["attributes"][attr]))))
+		attrs.add_child(plate)
+
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
-	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	tabs.position = Vector2(0, sy + 98); tabs.size = Vector2(w, 46)
+	sheet.add_child(tabs)
 	for t in [["offense", "Offense"], ["defence", "Defence"], ["journey", "Journey"]]:
-		var b := SKIN.tab(t[1], char_tab == t[0], 176.0)
 		var tid: String = t[0]
-		b.pressed.connect(func(): dir.play("click", -10.0); char_tab = tid; _build_character())
-		tabs.add_child(b)
-	char_page.add_child(tabs)
-	var rows := _char_rows(st, s)
-	var ly := sy + 152
-	for i in rows.size():
-		var stripe := ColorRect.new()
-		stripe.color = Color(1, 0.9, 0.7, 0.045) if i % 2 == 0 else Color(0, 0, 0, 0.12)
-		stripe.position = Vector2(8, ly - 2); stripe.size = Vector2(w - 16, 28)
-		stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		char_page.add_child(stripe)
-		var l := _label(String(rows[i][0]), 16, MUTED, false); l.position = Vector2(18, ly); char_page.add_child(l)
-		var v := _label(String(rows[i][1]), 16, IVORY); v.position = Vector2(w - 18 - 240, ly)
-		v.custom_minimum_size = Vector2(240, 0); v.size = Vector2(240, 24); v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		char_page.add_child(v)
-		ly += 28
+		var button := SKIN.tab(t[1], char_tab == tid, 115.0)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(func():
+			dir.play("click", -10.0)
+			char_tab = tid
+			_build_character())
+		tabs.add_child(button)
+
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 2)
+	sheet.add_child(rows)
+	for pair in _char_rows(st, s):
+		var plate := PanelContainer.new()
+		plate.add_theme_stylebox_override("panel",
+			SKIN.flat(SKIN.IRON_HI, SKIN.IRON_EDGE, 0, Vector4(9, 1, 9, 1)))
+		plate.add_child(_stat_line(str(pair[0]), str(pair[1])))
+		rows.add_child(plate)
+
+func _stat_line(caption: String, amount: String) -> HBoxContainer:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 10)
+	line.custom_minimum_size.y = 26
+	var title := _label(caption, 16, Color("b9ac94"), false)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_constant_override("outline_size", 0)
+	line.add_child(title)
+	var value := _label(amount, 17, IVORY, false)
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value.add_theme_constant_override("outline_size", 0)
+	line.add_child(value)
+	return line
 
 ## The rows of the selected character tab, from the same formulas the game uses (stats, armour, skills).
 func _char_rows(st, s: Dictionary) -> Array:
@@ -770,21 +723,6 @@ func _char_rows(st, s: Dictionary) -> Array:
 				["Skill damage per rank", "+%d%%" % int(round(SKILLS.RANK_DMG * 100.0))], ["Strength bonus", "+%.1f%% damage" % (0.8 * float(s["attributes"]["strength"]))],
 				["Intelligence bonus", "+%.1f%% spells" % ((1.8 if st.class_id == "mage" else 0.6) * float(s["attributes"]["intelligence"]))]]
 
-var _portrait_sh: Shader
-## Circle-masked portrait, upper body (the render is full length): sample the top third, centred on the head.
-func _portrait_shader() -> Shader:
-	if _portrait_sh == null:
-		_portrait_sh = Shader.new()
-		_portrait_sh.code = """shader_type canvas_item;
-void fragment() {
-	vec2 uv = vec2(0.5 + (UV.x - 0.5) * 0.62, 0.02 + UV.y * 0.36);
-	vec4 c = texture(TEXTURE, uv);
-	float d = distance(UV, vec2(0.5));
-	vec3 bg = mix(vec3(0.16, 0.13, 0.11), vec3(0.05, 0.045, 0.04), d * 2.0);
-	COLOR = vec4(mix(bg, c.rgb, c.a), smoothstep(0.5, 0.48, d));
-}"""
-	return _portrait_sh
-
 # ---------------- skill tree (K) ----------------
 
 var sk_panel: Control
@@ -792,6 +730,10 @@ var sk_box: Control                 # the tree (one node per skill)
 var sk_detail: VBoxContainer
 var sk_detail_scroll: ScrollContainer
 var sk_selected := ""
+var sk_mode := "spellbook"
+var sk_tabs: HBoxContainer
+var skill_hover: Control
+var skill_hover_target: Control
 
 func _build_skills() -> void:
 	var w := SKIN.window("wide", "SKILLS")
@@ -799,6 +741,10 @@ func _build_skills() -> void:
 	sk_panel.visible = false
 	root.add_child(sk_panel)
 	root.resized.connect(_place_skills)
+	root.resized.connect(_hide_skill_hover)
+	sk_panel.visibility_changed.connect(func():
+		if not sk_panel.visible:
+			_hide_skill_hover())
 	(w["close"] as TextureButton).pressed.connect(func(): sk_panel.visible = false; tip.visible = false)
 	var content: Control = w["content"]
 	var bg := TextureRect.new()
@@ -810,9 +756,13 @@ func _build_skills() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(bg)
 	content.clip_contents = true
+	sk_tabs = HBoxContainer.new()
+	sk_tabs.position = Vector2(10, 4)
+	sk_tabs.add_theme_constant_override("separation", 6)
+	content.add_child(sk_tabs)
 	sk_box = Control.new()
-	sk_box.position = Vector2(10, 0)
-	sk_box.size = Vector2(800, content.size.y)
+	sk_box.position = Vector2(10, 46)
+	sk_box.size = Vector2(800, content.size.y - 50)
 	sk_box.mouse_filter = Control.MOUSE_FILTER_PASS
 	content.add_child(sk_box)
 	var detail_bg := PanelContainer.new()
@@ -850,11 +800,35 @@ func toggle_skills() -> void:
 	else: tip.visible = false
 
 func refresh_skills() -> void:
+	_hide_skill_hover()
+	_clear(sk_tabs)
+	for mode in [["spellbook", "Spellbook"], ["talents", "Talent Tree"]]:
+		var id: String = mode[0]
+		var tab := SKIN.tab(mode[1], sk_mode == id, 162.0)
+		tab.pressed.connect(func():
+			sk_mode = id
+			refresh_skills())
+		sk_tabs.add_child(tab)
 	_clear(sk_box)
 	var st = dir.state
 	var defs: Array = SKILLS.defs(st.class_id)
 	if sk_selected == "" or SKILLS.def(st.class_id, sk_selected).is_empty(): sk_selected = String(defs[0]["id"])
-	# tiers by unlock level, left to right
+	if sk_mode == "spellbook":
+		var entries := defs.duplicate()
+		for id in st.skills:
+			var lore := SKILLS.lore_def(String(id))
+			if not lore.is_empty():
+				entries.append(lore)
+		_build_spellbook(entries)
+	else:
+		if SKILLS.def(st.class_id, sk_selected).get("lorecast", false):
+			sk_selected = String(defs[0]["id"])
+		_build_talent_tree(defs)
+	_refresh_skill_detail()
+
+func _build_talent_tree(defs: Array) -> void:
+	var st = dir.state
+	# Tiers run left to right by unlock level.
 	var tiers := {}
 	for d in defs:
 		var u := int(d["unlock"])
@@ -915,11 +889,7 @@ func refresh_skills() -> void:
 			sel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sel.draw.connect(func(): sel.draw_rect(Rect2(Vector2(-4, -4), sel.size + Vector2(8, 8)), Color(1.0, 0.85, 0.45, 0.95), false, 3.0))
 			node.add_child(sel)
-		node.pressed.connect(func():
-			dir.play("click", -10.0)
-			sk_selected = id
-			refresh_skills()
-			sk_detail_scroll.scroll_vertical = 0)
+		_bind_skill_entry(node, id)
 		node.mouse_entered.connect(func(): node.modulate = Color(1.18, 1.12, 1.0))
 		node.mouse_exited.connect(func(): node.modulate = Color.WHITE)
 		sk_box.add_child(node)
@@ -939,11 +909,87 @@ func refresh_skills() -> void:
 			pips.add_child(pip)
 		pips.position = c + Vector2(-42.5, node_sz * 0.5 + 24)
 		sk_box.add_child(pips)
-	var hint := _label("Click a skill to inspect it  ·  click a bar slot on the HUD to place a skill  ·  ranks add 14% damage each", 14, MUTED, false)
+	var hint := _label("Hover to inspect  ·  click to select an upgrade", 14, MUTED, false)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.position = Vector2(0, sk_box.size.y - 28); hint.size = Vector2(sk_box.size.x, 22)
 	sk_box.add_child(hint)
-	_refresh_skill_detail()
+func _build_spellbook(defs: Array) -> void:
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	SKIN.style_scroll(scroll)
+	sk_box.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 4)
+	scroll.add_child(list)
+	for data in defs:
+		var id: String = data["id"]
+		var rank: int = dir.state.rank(id)
+		var row := SKIN.tab(str(data["name"]), sk_selected == id, 300.0)
+		row.name = "spell_" + id
+		row.custom_minimum_size.y = 46
+		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.icon = data.get("icon_texture")
+		row.add_theme_constant_override("icon_max_width", 34)
+		row.add_theme_constant_override("h_separation", 12)
+		list.add_child(row)
+		var status := _label("Rank %d / %d" % [rank, SKILLS.MAX_RANK] if rank > 0
+			else "Level %d" % int(data["unlock"]), 15, IVORY if rank > 0 else MUTED, false)
+		status.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		status.offset_right = -16
+		status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(status)
+		_bind_skill_entry(row, id)
+
+func _bind_skill_entry(entry: BaseButton, id: String) -> void:
+	entry.pressed.connect(func():
+		dir.play("click", -10.0)
+		sk_selected = id
+		refresh_skills()
+		sk_detail_scroll.scroll_vertical = 0)
+	entry.mouse_entered.connect(func(): _show_skill_hover(entry, id))
+	entry.mouse_exited.connect(func():
+		if skill_hover_target == entry:
+			_hide_skill_hover())
+
+func _show_skill_hover(entry: Control, id: String) -> void:
+	_hide_skill_hover()
+	if not entry.is_visible_in_tree() or not sk_panel.visible:
+		return
+	var data: Dictionary = dir.skill_def(id)
+	var rank: int = dir.state.rank(id)
+	var hit: Vector2i = dir.skill_damage_range(data, id) if SKILL_CARD.deals_damage(data) else Vector2i.ZERO
+	var card := SKILL_CARD.new()
+	card.z_index = 40
+	root.add_child(card)
+	skill_hover = card
+	skill_hover_target = entry
+	card.configure_detail(data, data.get("icon_texture"), dir.state.class_id, hit, rank, SKILLS.MAX_RANK, 358.0)
+	card.name = "SkillHoverTooltip"
+	_place_skill_hover(card, entry)
+	await get_tree().process_frame
+	if is_instance_valid(card) and skill_hover == card and is_instance_valid(entry):
+		_place_skill_hover(card, entry)
+
+func _place_skill_hover(card: Control, entry: Control) -> void:
+	var bounds := root.get_viewport_rect().size
+	var target := entry.get_global_rect()
+	var extent := card.custom_minimum_size
+	var x := target.end.x + 12.0
+	if x + extent.x > bounds.x - 10.0:
+		x = target.position.x - extent.x - 12.0
+	card.position = Vector2(clampf(x, 10.0, maxf(10.0, bounds.x - extent.x - 10.0)),
+		clampf(target.get_center().y - extent.y * .5, 10.0, maxf(10.0, bounds.y - extent.y - 10.0)))
+
+func _hide_skill_hover() -> void:
+	if is_instance_valid(skill_hover):
+		root.remove_child(skill_hover)
+		skill_hover.queue_free()
+	skill_hover = null
+	skill_hover_target = null
+
 
 func _refresh_skill_detail() -> void:
 	_clear(sk_detail)
@@ -951,7 +997,9 @@ func _refresh_skill_detail() -> void:
 	var id := sk_selected
 	var d: Dictionary = SKILLS.def(st.class_id, id)
 	var r: int = st.rank(id)
-	var rd: Dictionary = dir.skill_def(id)
+	var selected := _label(str(d["name"]), 22, GOLD)
+	selected.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sk_detail.add_child(selected)
 	var status := HBoxContainer.new()
 	status.alignment = BoxContainer.ALIGNMENT_CENTER
 	status.add_theme_constant_override("separation", 18)
@@ -961,10 +1009,9 @@ func _refresh_skill_detail() -> void:
 		status.add_child(_label("Unlocks at level %d" % int(d["unlock"]), 16, MUTED, false))
 	elif d.get("basic", false):
 		status.add_child(_label("Primary attack", 16, IVORY, false))
-	var card := SKILL_CARD.new()
-	var hit: Vector2i = dir.skill_damage_range(rd, id) if SKILL_CARD.deals_damage(rd) else Vector2i.ZERO
-	sk_detail.add_child(card)
-	card.configure_detail(rd, d.get("icon_texture"), st.class_id, hit, r, SKILLS.MAX_RANK, 380.0)
+	if r > 0:
+		status.add_child(_label("Rank %d / %d" % [r, SKILLS.MAX_RANK], 16, IVORY, false))
+	sk_detail.add_child(SKIN.divider(0))
 	var up := _button("Rank up  (+14% damage)" if r > 0 else "Not learned yet", func():
 		var why: String = st.rank_up(id)
 		if why != "": toast(why, Color("ff7a6a"), 1.4, 18)
@@ -995,18 +1042,6 @@ func _refresh_skill_detail() -> void:
 			if why != "": toast(why, Color("ff7a6a"), 1.4, 18)
 			dir.play("click", -10.0); refresh_skills(); dir.autosave())
 		sk_detail.add_child(b)
-
-func _tip_text(bb: String) -> void:
-	_clear(tip_box)
-	tip_box.add_theme_constant_override("separation", 0)
-	tip.add_theme_stylebox_override("panel", SKIN.tooltip_box())
-	tip_label = _tip_rich()
-	tip_box.add_child(tip_label)
-	tip_label.text = bb
-	tip.visible = true
-	tip.reset_size()
-	var m := root.get_viewport().get_mouse_position()
-	tip.position = Vector2(m.x + 18, clampf(m.y + 10, 8, root.get_viewport_rect().size.y - tip.size.y - 8))
 
 # ---------------- death / pause / options / epilogue ----------------
 

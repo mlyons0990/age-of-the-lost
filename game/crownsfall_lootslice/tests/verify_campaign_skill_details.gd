@@ -1,9 +1,9 @@
 extends SceneTree
-## Run against the hydrated campaign with disposable XDG data. Pass 720 or 1080 and an optional JPEG path.
+## Test the portrait-free Character screen and hover-only Skills views against the hydrated campaign.
 const BOOT := preload("res://scripts/game/game_boot.gd")
 const GAME := preload("res://scenes/game.tscn")
-const SKILLS := preload("res://scripts/game/skills.gd")
 const STATE := preload("res://scripts/game/game_state.gd")
+const SKILLS := preload("res://scripts/game/skills.gd")
 
 var checks := 0
 var failures := 0
@@ -17,30 +17,51 @@ func _check(ok: bool, detail: String) -> void:
 		failures += 1
 	print(("PASS " if ok else "FAIL ") + detail)
 
-func _layout() -> void:
+func _frames() -> void:
 	for frame in 4:
 		await process_frame
 
-func _labels(node: Node) -> String:
-	var copy := ""
+func _texts(node: Node) -> String:
+	if not is_instance_valid(node):
+		return ""
+	var result: PackedStringArray = []
 	for label in node.find_children("*", "Label", true, false):
-		copy += label.text + "\n"
+		result.append(label.text)
 	for label in node.find_children("*", "RichTextLabel", true, false):
-		copy += label.get_parsed_text() + "\n"
-	return copy
+		result.append(label.get_parsed_text())
+	return "\n".join(result)
 
-func _select(ui: Node, id: String) -> void:
-	var node := ui.sk_box.get_node("node_" + id) as TextureButton
-	node.pressed.emit()
-	await _layout()
+func _button(node: Node, text: String) -> Button:
+	for child in node.find_children("*", "Button", true, false):
+		if child.text.begins_with(text):
+			return child
+	return null
+
+func _key(code: Key) -> void:
+	var key := InputEventKey.new()
+	key.physical_keycode = code
+	key.pressed = true
+	root.push_input(key)
+
+func _pointer(at: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = at
+	root.push_input(motion, true)
+
+func _capture(flag: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(flag):
+			await RenderingServer.frame_post_draw
+			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix(flag), .86) == OK, "Captured " + flag)
 
 func _run() -> void:
-	var args := OS.get_cmdline_user_args()
-	root.size = Vector2i(1280, 720) if args.has("720") else Vector2i(1920, 1080)
 	var starting := STATE.new_character("mage")
 	starting.level = 8
 	starting.unlock_skills()
-	starting.skill_points = SKILLS.MOD_RANK - 1
+	starting.skill_points = 3
+	starting.xp = 60
 	starting.save()
 	BOOT.class_id = "mage"
 	BOOT.new_game = true
@@ -49,70 +70,75 @@ func _run() -> void:
 	for frame in 12:
 		await physics_frame
 	var ui: Node = lab.game.ui
-	var state = lab.game.state
-	var key := InputEventKey.new()
-	key.physical_keycode = KEY_K
-	key.pressed = true
-	root.push_input(key)
-	await _layout()
-	_check(ui.sk_panel.visible and ui.blocking(), "K opens the campaign Skills panel")
-	if not ui.sk_panel.visible:
-		quit(1)
-		return
 	var view := root.get_visible_rect()
-	var panel_rect: Rect2 = ui.sk_panel.get_global_rect()
-	_check(view.encloses(panel_rect) and ui.over_ui(panel_rect.get_center()), "Skills panel and input bounds fit the viewport")
-	await _select(ui, "cinder_thread")
-	var card: Node = ui.sk_detail.get_node("SkillDetailCard")
-	var card_text := _labels(card)
-	var spell: Dictionary = lab.game.skill_def("cinder_thread")
-	var hit: Vector2i = lab.game.skill_damage_range(spell, "cinder_thread")
-	_check("Fire" in card_text and "%s – %s" % [hit.x, hit.y] in card_text, "The Fire card shows the live combat damage range")
-	_check("Mana Cost" in card_text and "Cooldown" in card_text, "The card shows mana and cooldown")
-	_check(card.pointer.is_empty() and card.bezel.get_global_rect().position.y < card.panel.get_global_rect().position.y,
-		"The embedded card uses the projecting icon and stays anchored in its pane")
-	var scroller: ScrollContainer = ui.sk_detail_scroll
-	var scrollbar := scroller.get_v_scroll_bar()
-	_check(scrollbar.visible and scrollbar.max_value > scrollbar.page, "Rank and modifier controls can scroll into view")
-	for i in SKILLS.MOD_RANK - 1:
+	_key(KEY_C)
+	await _frames()
+	_check(ui.char_win.visible and view.encloses(ui.char_win.get_global_rect()), "C opens a fully visible Character screen")
+	_check(ui.char_page.find_children("*", "TextureRect", true, false).is_empty(), "Character contains no portraits or skill imagery")
+	var stats := _texts(ui.char_page)
+	_check("Level 8 Mage" in stats and "Experience" in stats and "Strength" in stats and "Critical chance" in stats,
+		"Character shows the live level, experience, attributes and offensive stats")
+	_button(ui.char_page, "Defence").pressed.emit()
+	await _frames()
+	_check("Damage reduction" in _texts(ui.char_page), "Defence shows damage reduction")
+	_button(ui.char_page, "Journey").pressed.emit()
+	await _frames()
+	_check("Quests completed" in _texts(ui.char_page), "Journey shows quest stats")
+	_button(ui.char_page, "Offense").pressed.emit()
+	_key(KEY_I)
+	await _frames()
+	_check(ui.inv.visible and ui.char_win.visible and not ui.inv.get_global_rect().intersects(ui.char_win.get_global_rect()),
+		"Inventory opens independently beside Character")
+	await _capture("--character=")
+	_key(KEY_K)
+	await _frames()
+	_check(ui.sk_panel.visible and view.encloses(ui.sk_panel.get_global_rect()), "K opens a fully visible Skills panel")
+	_check(ui.skill_hover == null and ui.sk_mode == "spellbook", "Spellbook opens with no tooltip")
+	var cinder := ui.sk_box.find_child("spell_cinder_thread", true, false) as BaseButton
+	_pointer(cinder.get_global_rect().get_center())
+	await _frames()
+	var card: Node = ui.skill_hover
+	var hit: Vector2i = lab.game.skill_damage_range(lab.game.skill_def("cinder_thread"), "cinder_thread")
+	_check("Cinder Thread" in _texts(card) and "%s – %s" % [hit.x, hit.y] in _texts(card),
+		"Spellbook mouse hover shows the spell's live combat damage")
+	_check(is_instance_valid(card) and view.encloses(card.panel.get_global_rect()) and view.encloses(card.bezel.get_global_rect()),
+		"The hover card stays inside the viewport")
+	await _capture("--spellbook=")
+	_pointer(Vector2(20, 20))
+	await _frames()
+	_check(ui.skill_hover == null, "Moving off the spell dismisses its tooltip")
+	_button(ui.sk_tabs, "Talent Tree").pressed.emit()
+	await _frames()
+	_check(ui.skill_hover == null and ui.sk_mode == "talents", "Talent Tree opens without a tooltip")
+	var node := ui.sk_box.get_node("node_cinder_thread") as BaseButton
+	node.pressed.emit()
+	await _frames()
+	_check(ui.skill_hover == null, "Selecting a talent without hovering leaves the tooltip closed")
+	for i in 2:
 		var rank_button: Button = ui.sk_detail.get_node("rank_up")
-		_check(not rank_button.disabled, "Rank up is available with a point")
+		_check(not rank_button.disabled, "A point can still be spent on a learned spell")
 		rank_button.pressed.emit()
-		await _layout()
-	_check(state.rank("cinder_thread") == SKILLS.MOD_RANK and state.skill_points == 0, "Ranking up spends points and updates the skill")
-	_check("Rank %d / %d" % [SKILLS.MOD_RANK, SKILLS.MAX_RANK] in _labels(ui.sk_detail.get_node("SkillDetailCard")),
-		"The card reflects the new rank")
-	var kindle: Button
-	for child in ui.sk_detail.get_children():
-		if child is Button and child.text.begins_with("Kindle"):
-			kindle = child
-			break
-	_check(kindle != null and not kindle.disabled, "Kindle is available at the modifier rank")
-	if kindle != null and not kindle.disabled:
-		scroller.ensure_control_visible(kindle)
-		await _layout()
-		_check(scroller.scroll_vertical > 0, "The modifier is reachable by scrolling")
+		await _frames()
+	var kindle := _button(ui.sk_detail, "Kindle")
+	_check(kindle != null and not kindle.disabled, "Kindle unlocks at the modifier rank")
+	if not kindle.disabled:
 		kindle.pressed.emit()
-		await _layout()
-		_check(state.skill_mod("cinder_thread") == "kindle", "Selecting Kindle updates the live spell")
-		_check("Burning" in _labels(ui.sk_detail.get_node("SkillDetailCard")), "Kindle adds the Burning detail")
-	scroller.scroll_vertical = 0
-	await _layout()
-	var upgraded_card: Node = ui.sk_detail.get_node("SkillDetailCard")
-	_check(scroller.get_global_rect().encloses(upgraded_card.panel.get_global_rect()),
-		"The upgraded spell card fits in the pane before scrolling to modifiers")
-	for arg in args:
-		if arg.begins_with("--shot=") and DisplayServer.get_name() != "headless":
-			await RenderingServer.frame_post_draw
-			_check(root.get_texture().get_image().save_jpg(arg.trim_prefix("--shot="), .87) == OK, "Captured the Skills panel")
-	await _select(ui, "ashen_ward")
-	_check("Damage\n" not in _labels(ui.sk_detail.get_node("SkillDetailCard")), "Ward omits a hit damage roll")
-	await _select(ui, "winter_crown")
-	_check(state.rank("winter_crown") == 0 and "Unlocks at level" in _labels(ui.sk_detail), "Locked skills retain their unlock requirement")
-	_check(ui.sk_detail.get_node("rank_up").disabled and scroller.scroll_vertical == 0,
-		"Locked skills cannot rank up and selection returns to the card")
-	root.push_input(key)
-	await _layout()
-	_check(not ui.sk_panel.visible, "K closes the campaign Skills panel")
-	print("CAMPAIGN SKILLS RESULT %d checks, %d failures" % [checks, failures])
+		await _frames()
+	node = ui.sk_box.get_node("node_cinder_thread") as BaseButton
+	_pointer(node.get_global_rect().get_center())
+	await _frames()
+	_check("Rank 3 / 5" in _texts(ui.skill_hover) and "Burning" in _texts(ui.skill_hover),
+		"Talent hover reflects the purchased rank and active modifier")
+	await _capture("--talents=")
+	var locked := ui.sk_box.get_node("node_winter_crown") as BaseButton
+	_pointer(locked.get_global_rect().get_center())
+	await _frames()
+	_check("Winter Crown" in _texts(ui.skill_hover) and "Rank 0 / 5" in _texts(ui.skill_hover),
+		"An unlearned talent remains inspectable")
+	_key(KEY_K)
+	await _frames()
+	_check(not ui.sk_panel.visible and ui.skill_hover == null, "Closing Skills dismisses the hover tooltip")
+	print("CAMPAIGN CHARACTER AND SKILLS %d checks, %d failures" % [checks, failures])
+	lab.queue_free()
+	await process_frame
 	quit(1 if failures else 0)

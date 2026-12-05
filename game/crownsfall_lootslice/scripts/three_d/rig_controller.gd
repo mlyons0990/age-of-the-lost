@@ -653,6 +653,7 @@ func _skill(i: int) -> void:
 ## Use a skill by name (from a skill-bar slot), toward the cursor in click-to-move mode.
 const WARRIOR_SKILLS := {"Slash": 0.72, "Cleave": 0.76, "Dash": 0.68, "Cast": 1.4}
 func use_skill(skill_name: String) -> void:
+	silent_attack = false      # a spell always resolves, even straight after a blink's silent flourish
 	if click_to_move:
 		_face_aim()
 		stop_moving()
@@ -852,6 +853,7 @@ func _physics_process(delta: float) -> void:
 			if not silent_attack: impact.emit(global_position + last_face * (spell_reach() if attack_type == "Cast" else 1.4), attack_type, last_face)
 		if attack_t <= 0.0:
 			anim_state = ""
+			silent_attack = false
 			if not combo_spec.is_empty(): combo_last_end = Time.get_ticks_msec()
 	elif hit_t > 0.0:
 		hit_t = maxf(0.0, hit_t - delta)

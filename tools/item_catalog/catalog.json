@@ -45,7 +45,16 @@
       "prefixes",
       "suffixes"
     ],
-    "notes": "Design-only rollout. Fixed named effects and quest receipts use their own rules."
+    "runtime_affixes": [
+      "added_physical",
+      "armor",
+      "crit_chance_pct",
+      "defensive_attribute",
+      "maximum_life",
+      "offensive_attribute",
+      "spell_power"
+    ],
+    "notes": "Only registry entries with a runtime stat roll in the review build. Fixed named effects and quest receipts use their own rules."
   },
   "profiles": {
     "weapon": {
@@ -255,7 +264,12 @@
             26
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "dmg",
+        "label": "Physical Damage",
+        "multiplier": 1.0
+      }
     },
     "offensive_element": {
       "allowed_profiles": [
@@ -411,7 +425,12 @@
             26
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "spell_power",
+        "label": "Spell Power",
+        "multiplier": 1.0
+      }
     },
     "attack_speed_pct": {
       "allowed_profiles": [
@@ -644,7 +663,12 @@
             8
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "crit",
+        "label": "Critical Strike Chance",
+        "multiplier": 0.01
+      }
     },
     "crit_damage_pct": {
       "allowed_profiles": [
@@ -799,7 +823,12 @@
             44
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "armor",
+        "label": "Armour",
+        "multiplier": 1.0
+      }
     },
     "maximum_life": {
       "allowed_profiles": [
@@ -879,7 +908,12 @@
             44
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "hp",
+        "label": "Maximum Life",
+        "multiplier": 1.0
+      }
     },
     "resistance_pct": {
       "allowed_profiles": [
@@ -1112,7 +1146,12 @@
             17
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "vitality",
+        "label": "Vitality",
+        "multiplier": 1.0
+      }
     },
     "offensive_attribute": {
       "allowed_profiles": [
@@ -1188,7 +1227,12 @@
             17
           ]
         }
-      ]
+      ],
+      "runtime": {
+        "stat": "strength",
+        "label": "Strength",
+        "multiplier": 1.0
+      }
     },
     "mitigation_pct": {
       "allowed_profiles": [

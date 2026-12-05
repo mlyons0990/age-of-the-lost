@@ -601,6 +601,7 @@ func _item_card(it: Dictionary, extra: String, equipped := false) -> Control:
 	if float(it.get("crit", 0)) > 0: mods.append("+%.1f%% to Critical Strike Chance" % (float(it["crit"]) * 100.0))
 	for key in SYS.ATTRS:
 		if float(it.get(key, 0)) > 0: mods.append("+%d to %s" % [int(it[key]), String(key).capitalize()])
+	mods.append_array(SYS.AFFIXES.lines(it))
 	if not mods.is_empty():
 		sep.call()
 		body.call("[color=#%s]%s[/color]" % [MOD_COL.to_html(false), "\n".join(mods)])

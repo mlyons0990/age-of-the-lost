@@ -1,0 +1,1305 @@
+{
+  "schema_version": 1,
+  "profiles_by_base": {
+    "amulet": "amulet",
+    "armor": "armor",
+    "belt": "belt",
+    "boots": "boots",
+    "focus": "caster_offhand",
+    "gloves": "gloves",
+    "helm": "helm",
+    "hood": "helm",
+    "offhand": "shield",
+    "ring": "ring",
+    "robe": "armor",
+    "slippers": "boots",
+    "staff": "caster_weapon",
+    "wand": "caster_weapon",
+    "weapon": "weapon",
+    "wraps": "gloves"
+  },
+  "rarity_caps": [
+    {
+      "prefix": 0,
+      "suffix": 0
+    },
+    {
+      "prefix": 1,
+      "suffix": 1
+    },
+    {
+      "prefix": 3,
+      "suffix": 3
+    },
+    {
+      "prefix": 3,
+      "suffix": 3
+    }
+  ],
+  "affixes": {
+    "added_physical": {
+      "allowed_profiles": [
+        "weapon"
+      ],
+      "position": "prefix",
+      "exclusive_group": "added_physical",
+      "weight": 110,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "dmg",
+        "label": "Physical Damage",
+        "multiplier": 1.0
+      }
+    },
+    "offensive_element": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "offensive_element",
+      "weight": 75,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "spell_power": {
+      "allowed_profiles": [
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet",
+        "gloves"
+      ],
+      "position": "prefix",
+      "exclusive_group": "spell_power",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "spell_power",
+        "label": "Spell Power",
+        "multiplier": 1.0
+      }
+    },
+    "attack_speed_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "attack_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "cast_speed_pct": {
+      "allowed_profiles": [
+        "gloves",
+        "caster_weapon",
+        "caster_offhand",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "cast_speed_pct",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "crit_chance_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "gloves",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_chance_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "crit",
+        "label": "Critical Strike Chance",
+        "multiplier": 0.01
+      }
+    },
+    "crit_damage_pct": {
+      "allowed_profiles": [
+        "weapon",
+        "caster_weapon",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "crit_damage_pct",
+      "weight": 40,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "armor": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "armor",
+      "weight": 100,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "armor",
+        "label": "Armour",
+        "multiplier": 1.0
+      }
+    },
+    "maximum_life": {
+      "allowed_profiles": [
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "prefix",
+      "exclusive_group": "maximum_life",
+      "weight": 105,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            5,
+            9
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            10,
+            14
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            15,
+            19
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            20,
+            24
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            25,
+            29
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            30,
+            34
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            35,
+            39
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            40,
+            44
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "hp",
+        "label": "Maximum Life",
+        "multiplier": 1.0
+      }
+    },
+    "resistance_pct": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "armor",
+        "legs",
+        "boots",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "resistance_pct",
+      "weight": 65,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            3,
+            5
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            9,
+            11
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            12,
+            14
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            15,
+            17
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            18,
+            20
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            21,
+            23
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    "block_pct": {
+      "allowed_profiles": [
+        "shield"
+      ],
+      "position": "suffix",
+      "exclusive_group": "block_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "defensive_attribute": {
+      "allowed_profiles": [
+        "shield",
+        "helm",
+        "belt",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "defensive_attribute",
+      "weight": 60,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "vitality",
+        "label": "Vitality",
+        "multiplier": 1.0
+      }
+    },
+    "offensive_attribute": {
+      "allowed_profiles": [
+        "helm",
+        "ring",
+        "amulet"
+      ],
+      "position": "suffix",
+      "exclusive_group": "offensive_attribute",
+      "weight": 55,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ],
+      "runtime": {
+        "stat": "strength",
+        "label": "Strength",
+        "multiplier": 1.0
+      }
+    },
+    "mitigation_pct": {
+      "allowed_profiles": [
+        "armor"
+      ],
+      "position": "suffix",
+      "exclusive_group": "mitigation_pct",
+      "weight": 35,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            2,
+            2
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            3,
+            3
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            4,
+            4
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            5,
+            5
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            6,
+            6
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            7,
+            7
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "movement_speed_pct": {
+      "allowed_profiles": [
+        "boots"
+      ],
+      "position": "prefix",
+      "exclusive_group": "movement_speed_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "potion_effect_pct": {
+      "allowed_profiles": [
+        "belt"
+      ],
+      "position": "suffix",
+      "exclusive_group": "potion_effect_pct",
+      "weight": 45,
+      "tiers": [
+        {
+          "tier": 1,
+          "minimum_item_level": 1,
+          "range": [
+            2,
+            3
+          ]
+        },
+        {
+          "tier": 2,
+          "minimum_item_level": 10,
+          "range": [
+            4,
+            5
+          ]
+        },
+        {
+          "tier": 3,
+          "minimum_item_level": 20,
+          "range": [
+            6,
+            7
+          ]
+        },
+        {
+          "tier": 4,
+          "minimum_item_level": 30,
+          "range": [
+            8,
+            9
+          ]
+        },
+        {
+          "tier": 5,
+          "minimum_item_level": 40,
+          "range": [
+            10,
+            11
+          ]
+        },
+        {
+          "tier": 6,
+          "minimum_item_level": 50,
+          "range": [
+            12,
+            13
+          ]
+        },
+        {
+          "tier": 7,
+          "minimum_item_level": 60,
+          "range": [
+            14,
+            15
+          ]
+        },
+        {
+          "tier": 8,
+          "minimum_item_level": 70,
+          "range": [
+            16,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

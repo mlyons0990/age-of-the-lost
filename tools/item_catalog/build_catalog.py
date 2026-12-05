@@ -46,6 +46,17 @@ AFFIXES = (
     ("movement_speed_pct", ("boots",), "prefix", 2, 45),
     ("potion_effect_pct", ("belt",), "suffix", 2, 45),
 )
+# Only these effects are consumed by the current stats system.
+RUNTIME_STATS = {
+    "added_physical": ("dmg", "Physical Damage", 1.0),
+    "spell_power": ("spell_power", "Spell Power", 1.0),
+    "crit_chance_pct": ("crit", "Critical Strike Chance", 0.01),
+    "armor": ("armor", "Armour", 1.0),
+    "maximum_life": ("hp", "Maximum Life", 1.0),
+    "defensive_attribute": ("vitality", "Vitality", 1.0),
+    "offensive_attribute": ("strength", "Strength", 1.0),
+}
+
 # Flat gain in basis points of the base value for each item level above the base unlock.
 BASE_GROWTH = {"weapon": 125, "caster_weapon": 115, "shield": 95, "caster_offhand": 85,
                "helm": 75, "armor": 125, "legs": 100, "gloves": 65, "boots": 70,
@@ -184,9 +195,31 @@ def build(source, art_manifest, equipment_art, variants):
             "reward_level_source": "authored quest or reward context",
             "affix_limits": {"normal": [0, 0], "magic": [1, 1], "rare": [3, 3]},
             "affix_limit_order": ["prefixes", "suffixes"],
-            "notes": "Design-only rollout. Fixed named effects and quest receipts use their own rules.",
+            "runtime_affixes": sorted(RUNTIME_STATS),
+            "notes": "Only registry entries with a runtime stat roll in the review build. Fixed named effects and quest receipts use their own rules.",
         },
         "profiles": profiles,
+        "affixes": affix_registry()["affixes"],
+        "equipment": equipment, "quest_collectibles": collectibles, "quest_equipment_rewards": rewards,
+        "other_pickups": [
+            {**entry, "item_level": None, "equip_requirement": None, "affixes": []} for entry in OTHER_PICKUPS
+        ],
+    }
+
+
+def affix_registry():
+    return {
+        "schema_version": 1,
+        "profiles_by_base": {
+            "amulet": "amulet", "armor": "armor", "belt": "belt", "boots": "boots",
+            "focus": "caster_offhand", "gloves": "gloves", "helm": "helm", "hood": "helm",
+            "offhand": "shield", "ring": "ring", "robe": "armor", "slippers": "boots",
+            "staff": "caster_weapon", "wand": "caster_weapon", "weapon": "weapon", "wraps": "gloves",
+        },
+        "rarity_caps": [
+            {"prefix": 0, "suffix": 0}, {"prefix": 1, "suffix": 1},
+            {"prefix": 3, "suffix": 3}, {"prefix": 3, "suffix": 3},
+        ],
         "affixes": {
             affix: {
                 "allowed_profiles": list(slots), "position": position, "exclusive_group": affix,
@@ -195,13 +228,11 @@ def build(source, art_manifest, equipment_art, variants):
                     {"tier": i, "minimum_item_level": level, "range": [unit * i, unit * i + unit - 1]}
                     for i, level in enumerate(GATES, 1)
                 ],
+                **({"runtime": dict(zip(("stat", "label", "multiplier"), RUNTIME_STATS[affix]))}
+                   if affix in RUNTIME_STATS else {}),
             }
             for affix, slots, position, unit, weight in AFFIXES
         },
-        "equipment": equipment, "quest_collectibles": collectibles, "quest_equipment_rewards": rewards,
-        "other_pickups": [
-            {**entry, "item_level": None, "equip_requirement": None, "affixes": []} for entry in OTHER_PICKUPS
-        ],
     }
 
 
@@ -212,12 +243,15 @@ def main():
     parser.add_argument("--quest-art", type=Path)
     parser.add_argument("--equipment-art", type=Path)
     parser.add_argument("--variants", type=Path)
+    parser.add_argument("--affix-registry", type=Path)
     args = parser.parse_args()
     manifest = json.loads(args.quest_art.read_text()) if args.quest_art else {}
     equipment_art = json.loads(args.equipment_art.read_text()) if args.equipment_art else {}
     variants = json.loads(args.variants.read_text()) if args.variants else {}
     result = build(args.source, manifest, equipment_art, variants)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
+    if args.affix_registry:
+        args.affix_registry.write_text(json.dumps(affix_registry(), indent=2) + "\n")
 
 
 if __name__ == "__main__":

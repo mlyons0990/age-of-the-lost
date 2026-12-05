@@ -3,6 +3,7 @@ extends RefCounted
 const WIDTH := 10
 const HEIGHT := 6
 const MAX_ITEM_LEVEL := 70
+const AFFIXES := preload("res://scripts/game/item_affixes.gd")
 const SLOTS := ["weapon", "offhand", "helm", "armor", "gloves", "belt", "boots", "amulet", "ring1", "ring2"]
 const ATTRS := ["strength", "dexterity", "vitality", "intelligence", "wisdom", "charisma"]
 const FOOTPRINTS := {"weapon": Vector2i(1, 3), "offhand": Vector2i(2, 2), "helm": Vector2i(2, 2), "armor": Vector2i(2, 3), "gloves": Vector2i(2, 2), "belt": Vector2i(2, 1), "boots": Vector2i(2, 2), "amulet": Vector2i(1, 1), "ring": Vector2i(1, 1), "staff": Vector2i(2, 4), "wand": Vector2i(1, 2), "focus": Vector2i(1, 2), "robe": Vector2i(2, 3), "hood": Vector2i(2, 2), "wraps": Vector2i(2, 2), "slippers": Vector2i(2, 2)}
@@ -14,6 +15,7 @@ static var _equipment_bases := {}
 
 static func make_unique() -> Dictionary:
 	var item := make_item(40, 0.0, "hood", "mage", 40, 3)
+	item.erase("affixes")
 	for key in ATTRS: item.erase(key)
 	item.merge({"name":"Emberwake Circlet", "unique_id":UNIQUE_ID, "armor":60.0, "intelligence":12.0, "value":125},true)
 	return item
@@ -147,8 +149,9 @@ static func make_item(required_level: int, boost := 0.0, forced := "", class_id 
 			it["crit"] = float(base["critical_chance"])
 		it["name"] = base["name"]
 	if rarity >= 1:
-		var attr: String = ATTRS[randi() % ATTRS.size()]
-		it[attr] = float(it.get(attr, 0)) + maxi(1, roundi((1 + item_lvl * 0.2) * v))
+		var affixes := AFFIXES.roll(it)
+		if not affixes.is_empty():
+			it["affixes"] = affixes
 		it["name"] = ["", "Etched ", "Dawnforged ", "Epochbound "][rarity] + base_name(it)
 	it["value"] = roundi((5 + item_lvl * 2) * MULT[rarity] * (1 + rarity))
 	return it
@@ -175,6 +178,7 @@ static func gear_valid(gear: Dictionary, class_id: String, level: int) -> bool:
 		if item == null: continue
 		if not item is Dictionary or not legal_slot(item, slot) or not class_allows(item, class_id) or int(item.get("level", 1)) > level: return false
 		if not unique_valid(item): return false
+		if item.has("affixes") and AFFIXES.clean(item, item["affixes"]) != item["affixes"]: return false
 		if item.has("unique_id"):
 			if unique_ids.has(item.unique_id): return false
 			unique_ids[item.unique_id] = true
@@ -190,6 +194,10 @@ static func derive(level: int, gear: Dictionary, modifiers: Dictionary, class_id
 		if it is Dictionary:
 			for k in a: a[k] += float(it.get(k, 0.0))
 			for k in g: g[k] += float(it.get(k, 0.0))
+			var modifiers_on_item := AFFIXES.bonuses(it)
+			for key in modifiers_on_item:
+				if a.has(key): a[key] += float(modifiers_on_item[key])
+				elif g.has(key): g[key] += float(modifiers_on_item[key])
 	var power: float = (10 + 3 * (level - 1) + g.dmg) * (1 + 0.008 * a.strength + float(modifiers.get("dmg", 0)))
 	var spell: float = power * (1 + 0.006 * a.intelligence) + g.spell_power
 	if class_id == "mage": spell = (10 + 2.5 * (level - 1) + g.spell_power) * (1 + 0.018 * a.intelligence + float(modifiers.get("spell_dmg", 0)))
@@ -213,4 +221,7 @@ static func clean_item(raw: Variant) -> Dictionary:
 	out["y"] = clampi(int(raw.get("y", 0)), 0, HEIGHT - 1)
 	out["value"] = clampi(int(raw.get("value", 5)), 1, 100000)
 	if raw.has("unique_id") and unique_valid(raw): out.unique_id = raw.unique_id
+	var affixes := AFFIXES.clean(out, raw.get("affixes", []))
+	if not affixes.is_empty():
+		out["affixes"] = affixes
 	return out

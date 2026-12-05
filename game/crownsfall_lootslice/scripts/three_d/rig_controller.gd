@@ -337,6 +337,40 @@ func _toggle_equipment_socket_preview() -> void:
 			equipment_sockets.equip_node(slot, _debug_equipment_item(slot), offset)
 
 
+## Held weapons (models/weapons/held/*_held.glb): grip at the origin, so any of them fits any hero's grip socket.
+const HELD_DIR := "res://models/weapons/held/"
+var held_index := {"weapon": -1, "offhand": -1}
+
+static func held_weapons(slot: String) -> Array:
+	var out := []
+	for f in ResourceLoader.list_directory(HELD_DIR):
+		if not f.ends_with("_held.glb"): continue
+		if (slot == "offhand") == f.contains("shield"): out.append(HELD_DIR + f)
+	if slot == "offhand":                   # dual wield: any one-hander in the off hand
+		out += held_weapons("weapon").filter(func(x): return not String(x).contains("staff"))
+	out.sort()
+	return out
+
+## Swap in a held weapon scene by path ("" = back to the hero's own fitted weapon). Debug keys F8 / F7 cycle them.
+func equip_held(slot: String, path: String) -> bool:
+	if not equipment_sockets_available or not equipment_sockets.has_slot(slot):
+		return false
+	if path == "":
+		equipment_sockets.unequip(slot)
+		return true
+	var scene := load(path) as PackedScene
+	return equipment_sockets.equip_scene(slot, scene)
+
+func cycle_held_weapon(slot: String) -> String:
+	var list := held_weapons(slot)
+	held_index[slot] = held_index[slot] + 1
+	if held_index[slot] >= list.size():
+		held_index[slot] = -1
+		equip_held(slot, "")
+		return ""
+	equip_held(slot, list[held_index[slot]])
+	return list[held_index[slot]]
+
 ## Pilot knight: blade hilt/tip in the sword-hand bone's space, from the real crossguard and tip meshes.
 var pilot_blade := {}
 ## The hand-built rigs face −Z; the Meshy knight faces +Z (glTF forward), so it turns an extra half circle.
@@ -359,6 +393,14 @@ func _prepare_pilot_blade() -> void:
 
 ## World-space blade segment for swept hit tests, or {} when this model has none.
 func blade_segment() -> Dictionary:
+	# a swapped-in held weapon carries its own HILT / TIP markers
+	if equipment_sockets_available:
+		var item: Node3D = equipment_sockets.get_equipped("weapon")
+		if item != null:
+			var h := item.find_child("HILT", true, false) as Node3D
+			var t := item.find_child("TIP", true, false) as Node3D
+			if h != null and t != null:
+				return {"hilt": h.global_position, "tip": t.global_position}
 	if pilot_blade.is_empty():
 		return {}
 	var sk: Skeleton3D = pilot_blade["skeleton"]
@@ -471,7 +513,8 @@ func _setup_arm_carry() -> void:
 	arm_carry = ARM_CARRY.new()
 	arm_carry.name = "ArmCarryModifier"
 	sk.add_child(arm_carry)
-	var wrist := _sword_hand_rest(sk)
+	# heroes with an authored grip (SOCKET_weapon) hold the blade in their Idle already: no wrist override
+	var wrist := Quaternion.IDENTITY if body.find_child("SOCKET_weapon", true, false) != null else _sword_hand_rest(sk)
 	if wrist != Quaternion.IDENTITY:
 		rots[PILOT_ARM_BONES.find(PILOT_SWORD_HAND)] = wrist
 	arm_carry.setup(sk, PILOT_ARM_BONES, rots)
@@ -564,6 +607,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F9: _toggle_terrain_ik()
 			KEY_F10: _toggle_terrain_ik_debug()
 			KEY_F11: _toggle_equipment_socket_preview()
+			KEY_F8: cycle_held_weapon("weapon")
+			KEY_F7: cycle_held_weapon("offhand")
 			KEY_SPACE:
 				if click_to_move: _face_aim()
 				_dodge()

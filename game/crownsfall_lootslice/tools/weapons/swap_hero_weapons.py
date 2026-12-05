@@ -56,7 +56,9 @@ GUARD_CLEAR = 4.5            # cm, index finger's distance under the guard
 # forearm direction, and where the thumb (grip axis toward the blade / shield top) should point.
 F = lambda x, y, z: Vector((x, y, z)).normalized()
 POSES = {
-    "knight": {"Right": (F(-0.16, -0.10, -0.98), F(-0.10, -0.55, -0.83), F(0.0, -0.80, 0.60)),
+    # knight: relaxed one-hand carry (arm hanging, small elbow bend, wrist tipped toward the pinky so the blade
+    # runs forward and a little down at hip height, edge down) -- the 4th entry is the blade direction
+    "knight": {"Right": (F(-0.18, 0.10, -0.98), F(-0.10, -0.22, -0.97), F(-0.22, -0.93, -0.30), F(-0.22, -0.93, -0.30)),
                "Left": (F(0.20, -0.20, -0.96), F(-0.45, -0.86, 0.22), F(0.0, 0.10, 1.0))},
     "cleric": {"Right": (F(-0.16, -0.10, -0.98), F(-0.10, -0.55, -0.83), F(0.0, -0.80, 0.60)),
                "Left": (F(0.20, -0.20, -0.96), F(-0.45, -0.86, 0.22), F(0.0, 0.10, 1.0))},
@@ -266,6 +268,8 @@ CM = 0.01 * hero.matrix_world.to_scale()[0] / 0.01      # hand-frame unit in met
 
 made = []
 HANDS = {}
+SOCKETS = []        # (slot, bone, socket world matrix)
+HELD = []           # (stem, object in grip frame, markers {name: point})
 for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
     old_axis = None
     if kind == "staff":
@@ -321,6 +325,11 @@ for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
         local = Matrix.Translation(hand.centre()) @ (Fm @ E.transposed()).to_4x4() @ Matrix.Scale(sc, 4) @ Matrix.Translation(-Vector((gx, gy, grip_z)))
         place = Mh @ local
         group = hand_bone
+        # grip frame: origin in the fist, +Z toward the tip, +X along the edge (world metres)
+        socket_w = Mh @ Matrix.Translation(hand.centre()) @ Fm.to_4x4() @ Matrix.Scale(1.0 / CM, 4)
+        canon = Matrix.Scale(s, 4) @ E.transposed().to_4x4() @ Matrix.Translation(-Vector((gx, gy, grip_z)))
+        guard = parts.get("WEAPON_Crossguard") if isinstance(parts, dict) else None
+        hilt_f = (guard[0] + guard[1]) / 2 if guard else gf + 0.06
         if kind == "staff":
             # pivot in the fist, staff along its old (upright-keyed) direction; move the grip bone into the fist
             gb = "MAGE_Staff_Grip"
@@ -329,6 +338,8 @@ for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
             side = side.normalized() if side.length > 1e-3 else Vector((1, 0, 0))
             rot = frame_matrix((side, old_axis.cross(side), old_axis))
             place = Matrix.Translation(fist_w) @ rot.to_4x4() @ Matrix.Scale(s, 4) @ Matrix.Translation(-Vector((gx, gy, grip_z)))
+            socket_w = Matrix.Translation(fist_w) @ rot.to_4x4()
+            canon = Matrix.Scale(s, 4) @ Matrix.Translation(-Vector((gx, gy, grip_z)))
             zh = (Mh.to_3x3().normalized() @ Vector((0, 0, 1))).normalized()
             print("mage staff vs fist axis: %.0f deg" % math.degrees(math.acos(min(1, abs(zh.dot(old_axis))))))
             bpy.context.view_layer.objects.active = hero
@@ -362,9 +373,22 @@ for kind, hand_bone, model, target, old_names, parts in WEAPONS[hero_name]:
         place = Matrix.Translation(P) @ rot.to_4x4() @ Matrix.Scale(s, 4) @ Matrix.Translation(-Q)
         group = fore
         made.append(("SHIELD_Grip", shield_grip(hand, Mh, n, P), hand_bone))
+        socket_w = Matrix.Translation(P) @ rot.to_4x4()           # origin on the shield back, +X out, +Z up
+        canon = Matrix.Scale(s, 4) @ Matrix.Translation(-Q)
         print("%-7s %-10s shield: forearm outer surface %.1f cm off the bone, flush back, skinned to %s" %
               (hero_name, hand_bone, d_out * 100, fore))
     split_and_skin(nm, parts, z0, L, place, hero, group, made)
+    slot = "weapon" if hand_bone.startswith("Right") else "offhand"
+    SOCKETS.append((slot, group if kind != "staff" else hand_bone, socket_w))
+    stem = os.path.splitext(model)[0]
+    if stem not in [h[0] for h in HELD]:
+        ho = nm.copy(); ho.data = nm.data.copy(); bpy.context.scene.collection.objects.link(ho)
+        ho.data.transform(canon); ho.name = stem + "_held"; ho.data.name = stem + "_held"
+        marks = {}
+        if kind in ("long", "staff"):
+            marks = {"TIP": Vector((0, 0, (z1 - grip_z) * s)),
+                     "HILT": Vector((0, 0, (z0 + (hilt_f if kind == "long" else gf + 0.06) * L - grip_z) * s))}
+        HELD.append((stem, ho, marks))
     bpy.data.objects.remove(nm, do_unlink=True)
 
 for pname, o, group in made:
@@ -393,7 +417,9 @@ def repose_idle(pose):
     sc_.frame_set(f0)
     bones = []
     old0 = {}
-    for side, (d_up, d_fore, d_thumb) in pose.items():
+    for side, dirs in pose.items():
+        d_up, d_fore, d_thumb = dirs[:3]
+        d_blade = dirs[3] if len(dirs) > 3 else None
         hb = side + "Hand"
         sz = HANDS[hb].sz
         names = (side + "Arm", side + "ForeArm", hb)
@@ -421,6 +447,13 @@ def repose_idle(pose):
         tw = t.rotation_difference(want)
         pf.matrix = Matrix.Translation(pf.matrix.translation) @ (Wi @ tw.to_matrix() @ R).to_4x4()
         bpy.context.view_layer.update()
+        if d_blade is not None:
+            # tip the wrist (pinky side) so the grip axis -- the blade -- runs along d_blade
+            g = (W @ ph.matrix.to_3x3() @ Vector((0, 0, sz))).normalized()
+            qd = g.rotation_difference(d_blade)
+            ph.matrix = Matrix.Translation(ph.matrix.translation) @ (Wi @ qd.to_matrix() @ W @ ph.matrix.to_3x3()).to_4x4()
+            bpy.context.view_layer.update()
+            print("%s wrist deviation %.0f deg" % (hb, math.degrees(qd.angle)))
     new0 = {nme: hero.pose.bones[nme].rotation_quaternion.copy() for nme in bones}
     # rewrite every Idle key: new(t) = new0 * (old0^-1 * old(t))^1.5  (keeps the breathing)
     fcs = fcurves(act)
@@ -443,6 +476,19 @@ def repose_idle(pose):
     print("re-posed Idle arms:", ", ".join(bones))
 
 
+hero.data.pose_position = 'REST'
+bpy.context.view_layer.update()
+for slot, bone, mw in SOCKETS:
+    e = bpy.data.objects.new("SOCKET_" + slot, None)
+    bpy.context.scene.collection.objects.link(e)
+    e.empty_display_size = 0.05
+    e.parent = hero; e.parent_type = 'BONE'; e.parent_bone = bone
+    bpy.context.view_layer.update()
+    e.matrix_world = mw
+    print("socket %-8s on %-12s" % (slot, bone))
+hero.data.pose_position = 'POSE'
+bpy.context.view_layer.update()
+
 if hero_name in POSES:
     repose_idle(POSES[hero_name])
 
@@ -455,9 +501,25 @@ for img in bpy.data.images:
         img.filepath_raw = path; img.file_format = 'PNG'; img.save()
         if img.packed_file: img.unpack(method='REMOVE')
         img.filepath = path; img.source = 'FILE'; img.reload(); img.pack()
+# held weapons for the swap system: one GLB each, grip at the origin, +Z (Godot +Y) toward the tip, +X the edge
+HELD_DIR = os.path.join(MODELS, "held")
+os.makedirs(HELD_DIR, exist_ok=True)
+for stem, ho, marks in HELD:
+    bpy.ops.object.select_all(action='DESELECT')
+    ho.select_set(True)
+    for mn, pt in marks.items():
+        m = bpy.data.objects.new(mn, None); bpy.context.scene.collection.objects.link(m)
+        m.parent = ho; m.location = pt; m.select_set(True)
+    bpy.context.view_layer.objects.active = ho
+    path = os.path.join(HELD_DIR, stem + "_held.glb")
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_animations=False)
+    print("wrote", path)
+for stem, ho, marks in HELD:          # exported; keep them out of the hero scene
+    for c in list(ho.children): bpy.data.objects.remove(c, do_unlink=True)
+    bpy.data.objects.remove(ho, do_unlink=True)
 bpy.ops.object.select_all(action='DESELECT')
 for o in bpy.context.view_layer.objects:
-    if o == hero or o.parent == hero:
+    if (o == hero or o.parent == hero) and not o.name.endswith("_held"):
         o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=out_glb, export_format='GLB', use_selection=True, export_apply=False,
                           export_animations=True, export_animation_mode='ACTIONS', export_force_sampling=True)

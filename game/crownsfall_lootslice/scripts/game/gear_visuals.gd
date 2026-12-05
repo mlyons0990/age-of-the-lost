@@ -36,13 +36,38 @@ func apply(gear: Dictionary) -> void:
 	_style(_visual(class_data.weapon_visuals, gear.get("weapon")), "weapon", class_data.weapon_visuals[0].mesh_prefix if not class_data.weapon_visuals.is_empty() else "")
 	var off = gear.get("offhand")
 	var off_prefix: String = class_data.offhand_visuals[0].mesh_prefix if not class_data.offhand_visuals.is_empty() else ""
-	for m in _meshes(off_prefix): m.visible = off != null
-	_style(_visual(class_data.offhand_visuals, off), "offhand", off_prefix)
+	var ov := _visual(class_data.offhand_visuals, off)
+	_style(ov, "offhand", off_prefix)
+	var socketed: bool = ov != null and ov.model != null and _sockets() != null
+	for m in _meshes(off_prefix): m.visible = off != null and not socketed
 	_armor(_visual(class_data.armor_visuals, gear.get("armor")))
+
+## Items with their own model (ItemVisual.model, e.g. models/weapons/held/*_held.glb) go into the hero's grip socket
+## (equipment_sockets3d) and replace the fitted weapon; items without one restyle the hero's own meshes.
+func _sockets() -> Node:
+	var p := get_parent()
+	return p.get("equipment_sockets") if p != null and p.get("equipment_sockets_available") else null
 
 func _style(v: Resource, slot: String, prefix: String) -> void:
 	applied[slot] = v.id if v != null else ""
-	for mi in _meshes(prefix):
+	var sockets := _sockets()
+	var targets := _meshes(prefix)
+	if sockets != null and sockets.has_slot(slot):
+		var cur: Node3D = sockets.get_equipped(slot)
+		if v != null and v.model != null:
+			if cur == null or cur.get_meta("visual_id", "") != v.id:
+				sockets.equip_scene(slot, v.model, v.offset)
+				cur = sockets.get_equipped(slot)
+				if cur != null: cur.set_meta("visual_id", v.id)
+			targets = cur.find_children("*", "MeshInstance3D", true, false) if cur != null else []
+			for t in targets:
+				if not originals.has(t.get_instance_id()):
+					var mats := []
+					for i in t.mesh.get_surface_count(): mats.append(t.mesh.surface_get_material(i))
+					originals[t.get_instance_id()] = mats
+		elif cur != null:
+			sockets.unequip(slot)
+	for mi in targets:
 		var m := mi as MeshInstance3D
 		var mats: Array = originals.get(m.get_instance_id(), [])
 		for i in mats.size():

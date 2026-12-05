@@ -719,9 +719,7 @@ func _show_skill_tip(button: Button, index: int) -> void:
 	var data: Dictionary = lab.game.skill_def(id)
 	if data.is_empty():
 		return
-	var shape: String = data.get("shape", "")
-	var deals_damage := shape not in ["ward", "buff"] and (shape != "blink" or data.has("radius"))
-	var hit: Vector2i = lab.game.skill_damage_range(data, id) if deals_damage else Vector2i.ZERO
+	var hit: Vector2i = lab.game.skill_damage_range(data, id) if SKILL_TOOLTIP.deals_damage(data) else Vector2i.ZERO
 	var view := get_viewport().get_visible_rect().size
 	var card := SKILL_TOOLTIP.new()
 	card.z_index = 20

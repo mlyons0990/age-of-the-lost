@@ -478,7 +478,9 @@ func _drop_loot(m: Node3D) -> void:
 	var n_items := 3 if m.boss else (1 + int(randf() < 0.35) if m.elite else int(randf() < 0.16))
 	for i in n_items:
 		var boost: float = 0.35 if m.boss else (0.12 if m.elite else 0.0)
-		drops.append({"kind": "item", "item": SYS.make_item(m.level, boost, "", state.class_id if randf() < 0.85 else SKILLS.ORDER.filter(func(c): return c != state.class_id).pick_random())})
+		var drop_class: String = state.class_id if randf() < 0.85 else SKILLS.ORDER.filter(func(c): return c != state.class_id).pick_random()
+		var item_lvl := SYS.drop_item_level(m.level, m.elite, m.boss)
+		drops.append({"kind": "item", "item": SYS.make_item(m.level, boost, "", drop_class, item_lvl)})
 	for i in drops.size():
 		var a := TAU * i / maxf(1.0, drops.size()) + randf() * 0.5
 		var p := at + Vector3(cos(a), 0, sin(a)) * (0.0 if drops.size() == 1 else randf_range(0.6, 1.3))
@@ -602,11 +604,8 @@ func complete_quest(id: String) -> void:
 	var gained: int = state.add_xp(int(r.get("xp", 0)))
 	var msg := "Quest complete: %s   +%d XP  +%d gold" % [q["name"], int(r.get("xp", 0)), int(r.get("gold", 0))]
 	if r.has("item_rarity"):
-		var it: Dictionary = SYS.make_item(state.level, 0.0, "", state.class_id)
-		it["rarity"] = int(r["item_rarity"])
-		var mult: float = SYS.MULT[it["rarity"]] / SYS.MULT[0]
-		for k in ["dmg", "armor", "hp", "spell_power"]: it[k] = round(float(it.get(k, 0)) * mult)
-		it["name"] = ["", "Etched ", "Dawnforged ", "Epochbound "][it["rarity"]] + String(SYS.NAMES[it["slot"]])
+		var item_lvl := int(r.get("item_level", state.level))
+		var it: Dictionary = SYS.make_item(state.level, 0.0, "", state.class_id, item_lvl, int(r["item_rarity"]))
 		if state.add_item(it): msg += "   +" + String(it["name"])
 		else: spawn_loot({"kind": "item", "item": it}, lab.player.global_position + Vector3(1, 0, 0))
 	ui.toast(msg, Color("f2c14e"), 4.0, 22)

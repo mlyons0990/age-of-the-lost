@@ -3,6 +3,7 @@ extends Node3D
 ## pillar for rare and better items and quest items, a small bob. Gold, potions and quest items are picked up by
 ## walking over them; gear by clicking it (the hero walks there and picks it up).
 const GD := preload("res://scripts/game_data.gd")
+const ITEMS := preload("res://scripts/systems.gd")
 var kind := "gold"               # gold | potion | item | quest
 var amount := 0
 var potion := "health"
@@ -47,7 +48,7 @@ func _ready() -> void:
 	var tex: Texture2D = null
 	match kind:
 		"item":
-			tex = preload("res://scripts/art_library.gd").inventory_portrait(String(item.get("slot", "weapon")))
+			tex = preload("res://scripts/art_library.gd").inventory_portrait(ITEMS.portrait_id(item))
 		"potion":
 			var p := "res://assets/ui/arpg_hud/%s.png" % ("potion" if potion == "health" else "potion_mana")
 			if ResourceLoader.exists(p): tex = load(p)

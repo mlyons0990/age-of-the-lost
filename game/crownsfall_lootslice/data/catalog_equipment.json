@@ -1,0 +1,131 @@
+{
+  "crownguard_sword": {
+    "name": "Crownguard Sword",
+    "slot": "weapon",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 2,
+    "stat": "dmg",
+    "multiplier": 1.06,
+    "footprint": [
+      1,
+      3
+    ],
+    "portrait_id": "crownguard_sword",
+    "source_asset_id": "aotl_one_hand_melee_sword_002"
+  },
+  "wayfarer_axe": {
+    "name": "Wayfarer Axe",
+    "slot": "weapon",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 5,
+    "stat": "dmg",
+    "multiplier": 1.13,
+    "footprint": [
+      1,
+      3
+    ],
+    "portrait_id": "wayfarer_axe",
+    "source_asset_id": "aotl_one_hand_melee_axe_002"
+  },
+  "dawnkeeper_mace": {
+    "name": "Dawnkeeper Mace",
+    "slot": "weapon",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 2,
+    "stat": "dmg",
+    "multiplier": 1.08,
+    "footprint": [
+      1,
+      3
+    ],
+    "portrait_id": "dawnkeeper_mace",
+    "source_asset_id": "aotl_one_hand_melee_mace_002"
+  },
+  "veilrunner_dagger": {
+    "name": "Veilrunner Dagger",
+    "slot": "weapon",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 2,
+    "stat": "dmg",
+    "multiplier": 0.91,
+    "footprint": [
+      1,
+      2
+    ],
+    "portrait_id": "veilrunner_dagger",
+    "source_asset_id": "aotl_one_hand_melee_dagger_002",
+    "critical_chance": 0.025
+  },
+  "aurelian_vestments": {
+    "name": "Aurelian Vestments",
+    "slot": "robe",
+    "classes": [
+      "mage"
+    ],
+    "minimum_item_level": 2,
+    "stat": "armor",
+    "multiplier": 1.1,
+    "footprint": [
+      2,
+      3
+    ],
+    "portrait_id": "aurelian_vestments",
+    "source_asset_id": "aotl_armor_cloth_cloth_chest_002"
+  },
+  "greenmarch_jerkin": {
+    "name": "Greenmarch Jerkin",
+    "slot": "armor",
+    "classes": [
+      "rogue"
+    ],
+    "minimum_item_level": 2,
+    "stat": "armor",
+    "multiplier": 0.86,
+    "footprint": [
+      2,
+      3
+    ],
+    "portrait_id": "greenmarch_jerkin",
+    "source_asset_id": "aotl_armor_leather_leather_chest_002"
+  },
+  "watchguard_hauberk": {
+    "name": "Watchguard Hauberk",
+    "slot": "armor",
+    "classes": [
+      "cleric"
+    ],
+    "minimum_item_level": 2,
+    "stat": "armor",
+    "multiplier": 0.97,
+    "footprint": [
+      2,
+      3
+    ],
+    "portrait_id": "watchguard_hauberk",
+    "source_asset_id": "aotl_armor_mail_mail_chest_002"
+  },
+  "citadel_cuirass": {
+    "name": "Citadel Cuirass",
+    "slot": "armor",
+    "classes": [
+      "warrior"
+    ],
+    "minimum_item_level": 2,
+    "stat": "armor",
+    "multiplier": 1.1,
+    "footprint": [
+      2,
+      3
+    ],
+    "portrait_id": "citadel_cuirass",
+    "source_asset_id": "aotl_armor_plate_plate_chest_002"
+  }
+}

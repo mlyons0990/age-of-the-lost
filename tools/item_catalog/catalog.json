@@ -1426,12 +1426,38 @@
         3
       ],
       "profile": "weapon",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sword_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "crownguard_sword",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/crownguard_sword.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_sword_002.png",
+        "sha256": "8ca0d68709a39c4c2a9285a85f2c926c0a2d9ca0ddeee66777d6724b16bc776b",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "crownguard_sword",
+        "name": "Crownguard Sword",
+        "slot": "weapon",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 1.06,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "crownguard_sword",
+        "source_asset_id": "aotl_one_hand_melee_sword_002"
       }
     },
     {
@@ -1446,12 +1472,38 @@
         3
       ],
       "profile": "weapon",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 5,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_axe_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "wayfarer_axe",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/wayfarer_axe.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_axe_002.png",
+        "sha256": "51e42f18b98021a0e826a31ad71321da9381cdfcacf9bbf3e0e0e8b825c6c70d",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "wayfarer_axe",
+        "name": "Wayfarer Axe",
+        "slot": "weapon",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 5,
+        "stat": "dmg",
+        "multiplier": 1.13,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "wayfarer_axe",
+        "source_asset_id": "aotl_one_hand_melee_axe_002"
       }
     },
     {
@@ -1466,12 +1518,38 @@
         3
       ],
       "profile": "weapon",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_mace_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "dawnkeeper_mace",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/dawnkeeper_mace.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_mace_002.png",
+        "sha256": "3bc976a2accf4b08f420b621aeb75e77dc74318ef659e451c14e6d816ef785b2",
+        "pixels": [
+          128,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "dawnkeeper_mace",
+        "name": "Dawnkeeper Mace",
+        "slot": "weapon",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 1.08,
+        "footprint": [
+          1,
+          3
+        ],
+        "portrait_id": "dawnkeeper_mace",
+        "source_asset_id": "aotl_one_hand_melee_mace_002"
       }
     },
     {
@@ -1486,12 +1564,39 @@
         2
       ],
       "profile": "weapon",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_dagger_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "veilrunner_dagger",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/veilrunner_dagger.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_one_hand_melee_dagger_002.png",
+        "sha256": "99f7f2171d5ba36e781fe68aec14af2bc854a011e450146d4415ce43316462c0",
+        "pixels": [
+          128,
+          256
+        ]
+      },
+      "runtime_variant": {
+        "id": "veilrunner_dagger",
+        "name": "Veilrunner Dagger",
+        "slot": "weapon",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 2,
+        "stat": "dmg",
+        "multiplier": 0.91,
+        "footprint": [
+          1,
+          2
+        ],
+        "portrait_id": "veilrunner_dagger",
+        "source_asset_id": "aotl_one_hand_melee_dagger_002",
+        "critical_chance": 0.025
       }
     },
     {
@@ -2290,12 +2395,38 @@
         3
       ],
       "profile": "armor",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_chest_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "aurelian_vestments",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/aurelian_vestments.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_cloth_cloth_chest_002.png",
+        "sha256": "598cc4565a5adab01cd04ccae6f90eb68116d5aab2c82650eda79a7184403d63",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "aurelian_vestments",
+        "name": "Aurelian Vestments",
+        "slot": "robe",
+        "classes": [
+          "mage"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 1.1,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "aurelian_vestments",
+        "source_asset_id": "aotl_armor_cloth_cloth_chest_002"
       }
     },
     {
@@ -2390,12 +2521,38 @@
         3
       ],
       "profile": "armor",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_chest_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "greenmarch_jerkin",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/greenmarch_jerkin.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_leather_leather_chest_002.png",
+        "sha256": "321ebff507c4a3dd0752f885523bfce5a6f08a736f72ac7fd41305bebd11fd96",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "greenmarch_jerkin",
+        "name": "Greenmarch Jerkin",
+        "slot": "armor",
+        "classes": [
+          "rogue"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 0.86,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "greenmarch_jerkin",
+        "source_asset_id": "aotl_armor_leather_leather_chest_002"
       }
     },
     {
@@ -2490,12 +2647,38 @@
         3
       ],
       "profile": "armor",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_chest_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "watchguard_hauberk",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/watchguard_hauberk.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_mail_mail_chest_002.png",
+        "sha256": "770af877eac73d0562695501b178cb0c62fabd39edc327eb5791ea1a38949169",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "watchguard_hauberk",
+        "name": "Watchguard Hauberk",
+        "slot": "armor",
+        "classes": [
+          "cleric"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 0.97,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "watchguard_hauberk",
+        "source_asset_id": "aotl_armor_mail_mail_chest_002"
       }
     },
     {
@@ -2590,12 +2773,38 @@
         3
       ],
       "profile": "armor",
-      "candidate_base_unlock_item_level": 1,
-      "runtime_enabled": false,
+      "candidate_base_unlock_item_level": 2,
+      "runtime_enabled": true,
       "art": {
-        "status": "historic_reviewed_candidate",
-        "path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_chest_002.png",
-        "style_accepted": false
+        "status": "visual_style_pass_preview",
+        "style_accepted": true,
+        "runtime_enabled": true,
+        "runtime_base_id": "citadel_cuirass",
+        "repository": "mlyons0990/age-of-the-lost",
+        "path": "game/crownsfall_lootslice/assets/item_portraits/citadel_cuirass.png",
+        "source_path": "art/item_taxonomy/2026-11-12/runtime_items/aotl_armor_plate_plate_chest_002.png",
+        "sha256": "e69e2b95106d69bfbc67029962beadc53fc117a13e0b022b6788adf6b09d8bce",
+        "pixels": [
+          256,
+          384
+        ]
+      },
+      "runtime_variant": {
+        "id": "citadel_cuirass",
+        "name": "Citadel Cuirass",
+        "slot": "armor",
+        "classes": [
+          "warrior"
+        ],
+        "minimum_item_level": 2,
+        "stat": "armor",
+        "multiplier": 1.1,
+        "footprint": [
+          2,
+          3
+        ],
+        "portrait_id": "citadel_cuirass",
+        "source_asset_id": "aotl_armor_plate_plate_chest_002"
       }
     },
     {

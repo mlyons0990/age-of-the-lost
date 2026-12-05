@@ -78,7 +78,7 @@ def art(path, state):
     return {"status": state, "path": path, "style_accepted": False}
 
 
-def build(source, art_manifest, equipment_art):
+def build(source, art_manifest, equipment_art, variants):
     taxonomy = read(source, "taxonomy.source")["entries"]
     runtime = read(source, "item_base_definitions.source")
     quests = read(source, "quests.source")["quests"]
@@ -147,9 +147,17 @@ def build(source, art_manifest, equipment_art):
     # Review a candidate with the same entry constraints as upcoming runtime work.
     assert len({entry["id"] for entry in equipment}) == len(equipment)
     assert set(equipment_art).issubset({entry["id"] for entry in equipment})
+    variants_by_source = {row["source_asset_id"]: (v_id, row) for v_id, row in variants.items()}
+    assert set(variants_by_source).issubset({entry["id"] for entry in equipment})
     for entry in equipment:
         if entry["id"] in equipment_art:
             entry["art"] = equipment_art[entry["id"]]
+        if entry["id"] in variants_by_source:
+            v_id, row = variants_by_source[entry["id"]]
+            assert entry["footprint"] == row["footprint"] and entry["art"]["style_accepted"]
+            entry["candidate_base_unlock_item_level"] = row["minimum_item_level"]
+            entry["runtime_enabled"] = True
+            entry["runtime_variant"] = {"id": v_id, **row}
     assert all(entry["art"]["path"] for entry in equipment if entry["art"]["style_accepted"])
     assert set(art_manifest).issubset({entry["id"] for entry in collectibles})
     assert all(entry["profile"] in profiles or entry["profile"] in {"quiver", "fixed_effect"} for entry in equipment)
@@ -194,10 +202,12 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--quest-art", type=Path)
     parser.add_argument("--equipment-art", type=Path)
+    parser.add_argument("--variants", type=Path)
     args = parser.parse_args()
     manifest = json.loads(args.quest_art.read_text()) if args.quest_art else {}
     equipment_art = json.loads(args.equipment_art.read_text()) if args.equipment_art else {}
-    result = build(args.source, manifest, equipment_art)
+    variants = json.loads(args.variants.read_text()) if args.variants else {}
+    result = build(args.source, manifest, equipment_art, variants)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
 
 

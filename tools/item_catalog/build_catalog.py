@@ -17,12 +17,20 @@ BASE_UNLOCKS = {
     "two_hand_melee": 8, "ranged": 5, "one_hand_melee": 1, "caster": 1, "off_hand": 3,
     "jewelry": 4, "armor_cloth": 1, "armor_leather": 1, "armor_mail": 1, "armor_plate": 1,
 }
+OTHER_PICKUPS = (
+    {"id": "health_potion", "name": "Health Potion", "kind": "consumable",
+     "runtime_storage": "potions.health", "stack_cap": 99, "art_status": "approved_hud_ground_review_open"},
+    {"id": "mana_potion", "name": "Mana Potion", "kind": "consumable",
+     "runtime_storage": "potions.mana", "stack_cap": 99, "art_status": "approved_hud_ground_review_open"},
+    {"id": "gold", "name": "Gold", "kind": "currency",
+     "runtime_storage": "gold", "art_status": "item_portrait_missing"},
+)
 CAP = 70
 GATES = (1, 10, 20, 30, 40, 50, 60, 70)
 # Approved allocations from issue #89, with AOTL-specific values for tuning review.
 AFFIXES = (
     ("added_physical", ("weapon",), "prefix", 3, 110),
-    ("offensive_element", ("weapon", "ring", "amulet", "gloves"), "prefix", 2, 75),
+    ("offensive_element", ("weapon", "caster_weapon", "ring", "amulet", "gloves"), "prefix", 2, 75),
     ("spell_power", ("caster_weapon", "caster_offhand", "ring", "amulet", "gloves"), "prefix", 3, 100),
     ("attack_speed_pct", ("weapon", "gloves", "ring", "amulet"), "suffix", 2, 55),
     ("cast_speed_pct", ("gloves", "caster_weapon", "caster_offhand", "ring", "amulet"), "suffix", 2, 55),
@@ -70,7 +78,7 @@ def art(path, state):
     return {"status": state, "path": path, "style_accepted": False}
 
 
-def build(source, art_manifest):
+def build(source, art_manifest, equipment_art):
     taxonomy = read(source, "taxonomy.source")["entries"]
     runtime = read(source, "item_base_definitions.source")
     quests = read(source, "quests.source")["quests"]
@@ -138,7 +146,11 @@ def build(source, art_manifest):
             })
     # Review a candidate with the same entry constraints as upcoming runtime work.
     assert len({entry["id"] for entry in equipment}) == len(equipment)
-    assert all(entry["art"]["style_accepted"] is False for entry in equipment)
+    assert set(equipment_art).issubset({entry["id"] for entry in equipment})
+    for entry in equipment:
+        if entry["id"] in equipment_art:
+            entry["art"] = equipment_art[entry["id"]]
+    assert all(entry["art"]["path"] for entry in equipment if entry["art"]["style_accepted"])
     assert set(art_manifest).issubset({entry["id"] for entry in collectibles})
     assert all(entry["profile"] in profiles or entry["profile"] in {"quiver", "fixed_effect"} for entry in equipment)
     assert all(entry["art"]["path"] for entry in collectibles if entry["art"]["style_accepted"])
@@ -170,6 +182,9 @@ def build(source, art_manifest):
             for affix, slots, position, unit, weight in AFFIXES
         },
         "equipment": equipment, "quest_collectibles": collectibles, "quest_equipment_rewards": rewards,
+        "other_pickups": [
+            {**entry, "item_level": None, "equip_requirement": None, "affixes": []} for entry in OTHER_PICKUPS
+        ],
     }
 
 
@@ -178,9 +193,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--quest-art", type=Path)
+    parser.add_argument("--equipment-art", type=Path)
     args = parser.parse_args()
     manifest = json.loads(args.quest_art.read_text()) if args.quest_art else {}
-    result = build(args.source, manifest)
+    equipment_art = json.loads(args.equipment_art.read_text()) if args.equipment_art else {}
+    result = build(args.source, manifest, equipment_art)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
 
 

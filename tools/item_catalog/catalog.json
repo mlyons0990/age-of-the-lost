@@ -62,6 +62,7 @@
     "caster_weapon": {
       "base_growth_basis_points_per_ilvl": 115,
       "affixes": [
+        "offensive_element",
         "spell_power",
         "cast_speed_pct",
         "crit_chance_pct",
@@ -259,6 +260,7 @@
     "offensive_element": {
       "allowed_profiles": [
         "weapon",
+        "caster_weapon",
         "ring",
         "amulet",
         "gloves"
@@ -3448,9 +3450,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          183,
+          187,
+          185,
+          190
+        ]
       }
     },
     {
@@ -3472,9 +3483,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          182,
+          188,
+          186,
+          185
+        ]
       }
     },
     {
@@ -3496,9 +3516,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          191,
+          184,
+          184,
+          193
+        ]
       }
     },
     {
@@ -3520,9 +3549,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          192,
+          187,
+          195,
+          193
+        ]
       }
     },
     {
@@ -3544,9 +3582,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          182,
+          183,
+          192,
+          189
+        ]
       }
     },
     {
@@ -3568,9 +3615,18 @@
       "equip_requirement": null,
       "affixes": [],
       "art": {
-        "status": "missing",
+        "status": "needs_transparent_redraw",
         "path": null,
-        "style_accepted": false
+        "style_accepted": false,
+        "runtime_enabled": false,
+        "review_reason": "Pale matte remains visible around the silhouette on the dark inventory background.",
+        "candidate_sheet_sha256": "c30c54323464daaaf8621e36fa020a466bf4315317f3ecadb02b2281dd53fd04",
+        "near_corner_alpha": [
+          188,
+          190,
+          192,
+          196
+        ]
       }
     },
     {
@@ -4482,6 +4538,40 @@
       "quest_id": "Q_A07_11",
       "rarity_index": 2,
       "selection": "runtime_equipment_reward"
+    }
+  ],
+  "other_pickups": [
+    {
+      "id": "health_potion",
+      "name": "Health Potion",
+      "kind": "consumable",
+      "runtime_storage": "potions.health",
+      "stack_cap": 99,
+      "art_status": "approved_hud_ground_review_open",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
+    },
+    {
+      "id": "mana_potion",
+      "name": "Mana Potion",
+      "kind": "consumable",
+      "runtime_storage": "potions.mana",
+      "stack_cap": 99,
+      "art_status": "approved_hud_ground_review_open",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "kind": "currency",
+      "runtime_storage": "gold",
+      "art_status": "item_portrait_missing",
+      "item_level": null,
+      "equip_requirement": null,
+      "affixes": []
     }
   ]
 }
